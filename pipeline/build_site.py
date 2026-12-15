@@ -106,6 +106,39 @@ footer a{color:var(--accent);text-decoration:none}
 .note td{padding:2px 0;border-bottom:1px solid var(--line)}
 .note td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--ink2);font-size:13px}
+/* 누적 적중도 */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:560px){ .metrics{grid-template-columns:repeat(2,1fr)} }
+.metric{background:var(--chip);border-radius:12px;padding:9px 10px}
+.metric .k{font-size:11px;color:var(--ink3)}
+.metric .v{font-size:18px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:2px}
+.metric .s{font-size:10.5px;color:var(--ink2);margin-top:2px;line-height:1.35}
+.hintline{font-size:11.5px;color:var(--ink2);margin-top:10px;background:var(--chip);border-radius:10px;padding:8px 10px;line-height:1.55}
+.hintline b{color:var(--ink)}
+.base{font-size:11px;color:var(--ink3);margin-top:8px;line-height:1.6}
+.base b{color:var(--ink2)}
+.mkt{margin-top:9px;font-size:12px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px;line-height:1.6}
+.mkt b{color:var(--ink);font-variant-numeric:tabular-nums}
+.break{font-size:11.5px;color:var(--ink2);margin-top:7px;font-variant-numeric:tabular-nums}
+.break b{color:var(--ink)}
+.res{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.res:last-child{border-bottom:0}
+.res .l{min-width:0}
+.res .t{font-size:10.5px;color:var(--ink3)}
+.res .m{font-variant-numeric:tabular-nums;margin-top:1px}
+.res .m b{font-weight:650}
+.res .sub2{font-size:10.5px;color:var(--ink3);margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.45}
+.res .r{white-space:nowrap;flex:0 0 auto}
+.hit{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.hit.y{color:#0b7a45;background:#e8f8ef;border:1px solid #a7e3c4}
+.hit.n{color:#8a1c1c;background:#fdeaea;border:1px solid #f4bcbc}
+html[data-theme="dark"] .hit.y{color:#6ee7b7;background:#0f2a20;border-color:#1f5f45}
+html[data-theme="dark"] .hit.n{color:#fca5a5;background:#2a1414;border-color:#5f2323}
+@media (prefers-color-scheme: dark){
+  .hit.y{color:#6ee7b7;background:#0f2a20;border-color:#1f5f45}
+  .hit.n{color:#fca5a5;background:#2a1414;border-color:#5f2323}
+}
+.small{font-size:11.5px;color:var(--ink3);padding:6px 0 2px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -120,6 +153,7 @@ footer a{color:var(--accent);text-decoration:none}
   </header>
   <div class="strip" id="strip"></div>
   <div class="note" id="note"></div>
+  <section id="track"></section>
   <main id="list"></main>
   <footer id="foot"></footer>
 </div>
@@ -189,6 +223,77 @@ document.getElementById('sub').textContent = D.subtitle || '';
 document.getElementById('upd').textContent = '마지막 갱신 ' + D.updated_kst + ' (KST) · ' + (D.mode==='auto'?'자동 갱신':'수동 빌드');
 document.getElementById('strip').innerHTML = (D.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
 document.getElementById('note').innerHTML = D.note || '';
+
+/* ---------------------------------------------------------------- 누적 적중도 */
+const koName = n => (D.teams && D.teams[n] && D.teams[n].ko) ? D.teams[n].ko : n;
+const f1 = v => v==null ? '—' : (v*100).toFixed(1)+'%';
+const f3 = v => v==null ? '—' : Number(v).toFixed(3);
+const fmt = v => (v==null || isNaN(v)) ? '—' : v;
+
+function resRow(r){
+  const p = r.p||{};
+  const pickKo = r.pick_ko || (r.pick==='h'?'홈승':(r.pick==='d'?'무':'원정승'));
+  const market = (r.market_hit==null) ? '' : ` · 시장 ${r.market_hit?'적중':'실패'}`;
+  return `<div class="res">
+    <div class="l">
+      <div class="t">${esc(r.gw_label||'')}${r.gw_label?' · ':''}${esc(r.kickoff_kst||'')}${r.state==='lineup'?' · 선발 반영':''}</div>
+      <div class="m"><b>${esc(koName(r.home_team))}</b> ${fmt(r.home_goals)} : ${fmt(r.away_goals)} <b>${esc(koName(r.away_team))}</b> <span style="color:var(--ink3)">(${esc(r.actual_ko||'')})</span></div>
+      <div class="sub2">예측 ${esc(pickKo)} ${pct(p.h)}/${pct(p.d)}/${pct(p.a)} · 스코어 ${esc(r.predicted_score||'-')} → ${fmt(r.home_goals)}-${fmt(r.away_goals)} · log-loss ${f3(r.log_loss)}${market}</div>
+    </div>
+    <div class="r"><span class="hit ${r.hit?'y':'n'}">${r.hit?'O 적중':'X 실패'}</span></div>
+  </div>`;
+}
+
+function trackBlock(T){
+  if(!T) return '';
+  const L = T.live||{}, B = T.backtest||{}, P = T.pending||{}, MK = T.market||{}, BY = T.by_outcome||{};
+  const rows = T.results||[];
+  const nEv = L.evaluated||0;
+  const chip = nEv
+    ? `<span class="state lineup">실시간 ${nEv}경기 채점</span>`
+    : `<span class="state injury">${esc(((P.rounds&&P.rounds[0])?P.rounds[0].label:'') || '아직 채점 없음')} 시작 전</span>`;
+
+  const tile = (k,v,s) => `<div class="metric"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  const tiles = [
+    tile('채점 경기', `${nEv}경기`, nEv ? `적중 ${L.hits} · 실패 ${nEv-(L.hits||0)}` : '아직 없음'),
+    tile('적중률', f1(L.accuracy), nEv ? '최고 확률 선택 기준' : '결과 확정 후 자동 계산'),
+    tile('Log-loss', f3(L.log_loss), nEv ? `Brier ${f3(L.brier)}` : '낮을수록 좋음'),
+    tile('시장 Log-loss', MK.evaluated ? f3(MK.log_loss) : '—', MK.evaluated ? `시장 적중률 ${f1(MK.accuracy)}` : '배당 저장 경기 없음'),
+  ].join('');
+
+  const hint = T.hint ? `<div class="hintline">${esc(T.hint)}</div>`
+    : (P.label ? `<div class="hintline"><b>${esc(P.label)}</b> — 결과가 확정되면 자동으로 채점됩니다.</div>` : '');
+
+  const brk = nEv ? `<div class="break">${['h','d','a'].map(k=>{
+      const o = BY[k]||{}; return `${esc(o.label||k)} <b>${o.hits||0}/${o.picks||0}</b>${o.accuracy!=null?` (${f1(o.accuracy)})`:''}`;
+    }).join(' · ')}${L.score_exact!=null?` · 예상 스코어 일치 <b>${L.score_exact}</b>경기`:''}</div>` : '';
+
+  const mkt = MK.evaluated ? `<div class="mkt">시장(마감 배당) 대비 같은 ${MK.evaluated}경기 — 모델 <b>${f3(MK.model_log_loss)}</b> vs 시장 <b>${f3(MK.log_loss)}</b> `
+      + `<span style="color:var(--ink3)">(${(MK.model_log_loss-MK.log_loss>=0?'+':'')+(MK.model_log_loss-MK.log_loss).toFixed(3)} · 작을수록 우수)</span></div>`
+    : `<div class="mkt">시장 배당 비교 — <span style="color:var(--ink3)">채점된 경기가 쌓이면 모델과 시장(마감 배당)의 log-loss를 나란히 표시합니다.</span></div>`;
+
+  const base = `<div class="base">참고 백테스트(실시간 누적과 별개) — ${esc(B.label||'')} <b>log-loss ${f3(B.log_loss)}</b> · <b>적중률 ${f1(B.accuracy)}</b> · 시장 마감 <b>${f3(B.market_log_loss)}</b></div>`;
+
+  let list = '';
+  if(nEv){
+    list = `<details class="more" ${nEv<=10?'open':''}><summary><span>경기별 채점 내역 (${nEv}경기)</span><span>▾</span></summary>
+      ${rows.map(resRow).join('')}
+    </details>`;
+  } else {
+    list = `<div class="small">완료된 경기가 쌓이면 경기별 예측 확률·예상 스코어·실제 스코어·적중 여부가 여기에 표시됩니다.</div>`;
+  }
+
+  return `<section class="card">
+    <div class="card-top">
+      <div class="when"><span class="gw">Live</span>누적 적중도</div>
+      ${chip}
+    </div>
+    <div class="metrics">${tiles}</div>
+    ${hint}${brk}${mkt}${base}${list}
+  </section>`;
+}
+
+document.getElementById('track').innerHTML = trackBlock(D.track);
 const list = document.getElementById('list');
 list.innerHTML = (D.matches||[]).length ? D.matches.map(card).join('')
   : '<div class="empty">지금은 예측할 다음 라운드 경기가 없습니다. 라운드 일정이 잡히면 자동으로 채워집니다.</div>';

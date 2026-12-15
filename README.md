@@ -30,6 +30,22 @@
 4. **부상·선발 보정** — 팀 결손 전력 비중 `Σ(1-출전가능률)×선수 기여도 / Σ기여도` 와
    선발 XI 전력비를 λ 에 반영(리그 평균 대비, 제곱근 감쇠, 최대 ±15%).
 
+## 누적 적중도 (Live Track Record)
+
+킥오프 전 예측을 **고정 기록**해 두고, 경기가 끝나면 실제 결과로 채점한다.
+모델을 다시 학습시키거나 부상·선발 정보를 보정해도 지나간 경기의 예측은 바뀌지 않는다.
+
+| 파일 | 내용 |
+|---|---|
+| `data/predictions_archive.json` | 경기(`fixture_id`)별 킥오프 전 예측. `injury`(부상만 반영)·`lineup`(선발 XI 공개 후) 두 단계를 `stages` 에 따로 보존하고, 킥오프 시각이 지나면 `locked=true` 로 굳는다. 이후 실행은 이 항목을 건드리지 않는다. |
+| `data/predictions_results.json` | 끝난 경기의 실제 스코어와 채점 결과 — 승/무/패 적중, log-loss, Brier, 예상 스코어 일치, 시장(마감 배당) 대비 |
+
+- 기록 대상: 파이프라인이 예측한 라운드부터(2026-27 16R). 킥오프 전에 한 번도 기록되지 않은 경기는 사후에 채우지 않는다.
+- 채점 시점: FPL API 가 `finished` 로 표시하거나 킥오프 3시간이 지나 스코어가 확정된 뒤. 결과가 FPL 에 없으면 Football-Data 이력(킥오프 ±1일, 같은 홈/원정)으로 대조한다.
+- 적중 = 세 가지 중 **가장 높은 확률로 고른 결과**가 실제 결과와 일치. log-loss·Brier 는 세 확률 전체로 계산한다.
+- 대시보드에는 ① 실시간 누적(채점 경기·적중률·log-loss·Brier·시장 대비) ② 참고용 백테스트 기준선(2,040경기 OOS log-loss 0.9836 · 적중률 53.7%)을 **구분해서** 표시한다. 채점 경기가 0건이면 "16R 종료 후 자동 누적 시작" 안내와 현재 기록 중인 경기 수를 보여 준다.
+- 단위 테스트: `python3 -m unittest tests.test_track -v` (아카이브 락킹·단계 보존·채점·시장 비교·0건 상태)
+
 ## 폴더
 
 ```
@@ -37,11 +53,15 @@ pipeline/fetch.py     수집 (Football-Data · FPL · ClubElo · ESPN)
 pipeline/data.py      이력 갱신 · Elo(as-of) · 폼 피처
 pipeline/injuries.py  FPL 부상 집계 · ESPN 선발 XI · λ 보정
 pipeline/model.py     Dixon-Coles · LightGBM · 앙상블
+pipeline/track.py     예측 아카이브(킥오프 전 고정) · 종료 경기 채점 · 누적 적중도 요약
 pipeline/build_site.py 정적 대시보드 렌더
 pipeline/run.py       전체 실행
+tests/test_track.py   아카이브·채점 단위 테스트
 data/history.csv      끝난 경기 이력(2019-20~) — 결과/xG/Elo
 data/elo_eng.csv      ClubElo ENG 스냅샷
 data/latest.json      대시보드 데이터
+data/predictions_archive.json  킥오프 전 예측 아카이브(경기별·단계별)
+data/predictions_results.json  채점된 경기 결과·적중도
 index.html            대시보드(데이터 내장, 파일 하나로 열림)
 ```
 

@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-from . import build_site, config as C, data as D, fetch, injuries as INJ, model as M
+from . import build_site, config as C, data as D, fetch, injuries as INJ, model as M, track as TR
 
 KST = timezone(timedelta(hours=9))
 WEEKDAY = ["월", "화", "수", "목", "금", "토", "일"]
@@ -199,7 +199,9 @@ def main() -> int:
 
     # 6) 피처 · 모델
     if not len(up):
-        payload = _payload(hist, season, gw_name, gw_id, [], adj, st, form, lineups, markets, warnings, now)
+        track = _track([], fixtures, hist, season, gw_id, now, warnings)
+        payload = _payload(hist, season, gw_name, gw_id, [], adj, st, form, lineups, markets,
+                           warnings, now, track)
         _write(payload)
         return 0
 
@@ -232,7 +234,11 @@ def main() -> int:
         })
     matches.sort(key=lambda m: m["kickoff_utc"])
 
-    payload = _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, markets, warnings, now)
+    # 8) 킥오프 전 예측 아카이브 + 끝난 경기 채점(누적 적중도)
+    track = _track(matches, fixtures, hist, season, gw_id, now, warnings)
+
+    payload = _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, markets,
+                       warnings, now, track)
     _write(payload)
 
     for m in matches:
@@ -243,7 +249,18 @@ def main() -> int:
     return 0
 
 
-def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, markets, warnings, now) -> dict:
+def _track(matches, fixtures, hist, season, gw_id, now, warnings) -> dict | None:
+    """아카이브·채점이 실패해도 대시보드 생성은 계속한다."""
+    try:
+        return TR.run(matches, fixtures, hist, season, gw_id, now, log=log)
+    except Exception as e:  # noqa: BLE001
+        warnings.append(f"예측 아카이브·채점 실패({e}) — 이전 누적 기록 유지")
+        log("[경고]", warnings[-1])
+        return None
+
+
+def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, markets, warnings, now,
+             track=None) -> dict:
     cur_elo = D.current_elo(hist)
     teams = {}
     for name in set(hist[hist.season == season].home):
@@ -296,7 +313,7 @@ def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, mark
         "subtitle": subtitle, "tags": tags, "note": note, "footer": footer,
         "counts": {"history": int(len(hist)), "train": n_hist, "round": len(matches)},
         "sources": {"warnings": warnings},
-        "teams": teams, "matches": matches,
+        "teams": teams, "matches": matches, "track": track,
     }
 
 
