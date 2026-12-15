@@ -140,7 +140,7 @@ html[data-theme="dark"] .hit.n{color:#fca5a5;background:#2a1414;border-color:#5f
 }
 .small{font-size:11.5px;color:var(--ink3);padding:9px 0 2px;margin-top:8px;border-top:1px dashed var(--line);line-height:1.6}
 /* 용어 풀이 */
-details.gloss{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin-bottom:14px;font-size:12px;color:var(--ink2)}
+details.gloss{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin:18px 0 14px;font-size:12px;color:var(--ink2)}
 details.gloss>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:8px;color:var(--ink2);font-size:12.5px;font-weight:600}
 details.gloss>summary::-webkit-details-marker{display:none}
 details.gloss[open]>summary{margin-bottom:7px;color:var(--ink)}
@@ -188,6 +188,7 @@ ul.why-risk li{margin:2px 0}
   </header>
   <div class="strip" id="strip"></div>
   <div class="note" id="note"></div>
+  <main id="list"></main>
   <details class="gloss" id="gloss">
     <summary><span>📘 용어 풀이 — Elo · xG · λ · 모델 · 오차 점수</span><span>▾</span></summary>
     <dl>
@@ -212,7 +213,6 @@ ul.why-risk li{margin:2px 0}
     </dl>
   </details>
   <section id="track"></section>
-  <main id="list"></main>
   <footer id="foot"></footer>
 </div>
 <script id="payload" type="application/json">__DATA__</script>

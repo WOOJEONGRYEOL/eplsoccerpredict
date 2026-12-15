@@ -404,7 +404,8 @@ def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, mark
     note = (
         "<b>모델</b> = 0.4 × LightGBM + 0.6 × Dixon-Coles. Elo·최근 xG 폼·휴식일·시즌 성적에 "
         "FPL 부상(출전가능률×xGI)과 ESPN 선발 XI를 기대득점(λ)에 최대 ±15% 반영합니다."
-        " 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 시장 배당과의 차이를 볼 수 있습니다."
+        " 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 시장 배당과의 차이를 볼 수 있고,"
+        " 어려운 지표는 페이지 아래 <b>용어 풀이</b>에 한 줄씩 정리해 두었습니다."
         "<table>"
         "<tr><td>시장 배당(마감) log-loss</td><td>0.9616</td></tr>"
         "<tr><td>이 앙상블(2,040경기 워크포워드)</td><td>0.9836</td></tr>"
