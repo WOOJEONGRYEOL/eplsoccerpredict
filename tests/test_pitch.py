@@ -53,6 +53,7 @@ def xi_3421() -> list[dict]:
 PLAYER_RE = re.compile(r'<g class="pl"><title>(?P<name>[^<]*)</title>'
                        r'<circle cx="(?P<x>[-\d.]+)" cy="(?P<y>[-\d.]+)"')
 NAME_RE = re.compile(r'stroke-linejoin="round">(?P<label>[^<]*)</text></g>')
+NAME_TEXTS = re.compile(r'<text x="([-\d.]+)" y="([-\d.]+)"[^>]*>([^<]*)</text>')
 TITLE_RE = re.compile(r'<title>(?P<name>[^<]*) \((?P<pos>[^)]*)\)</title>')
 
 
@@ -62,10 +63,11 @@ def players(svg: str) -> list[dict]:
     for chunk in svg.split('<g class="pl">')[1:]:
         name = TITLE_RE.search(chunk)
         pos = PLAYER_RE.search('<g class="pl">' + chunk)
-        lab = NAME_RE.search(chunk)
+        texts = NAME_TEXTS.findall(chunk)
+        lab = texts[-1] if texts else ("", "", "")
         out.append({"name": name.group("name"), "pos": name.group("pos"),
                     "x": float(pos.group("x")), "y": float(pos.group("y")),
-                    "label": lab.group("label") if lab else ""})
+                    "label": lab[2], "label_x": float(lab[0] or 0), "label_y": float(lab[1] or 0)})
     return out
 
 
@@ -123,12 +125,15 @@ class SvgLayoutTest(unittest.TestCase):
     def setUp(self):
         self.svg = B.pitch_svg({"formation": "4-2-3-1", "xi": xi_4231()},
                                {"formation": "3-4-2-1", "xi": xi_3421()})
+        self.ps = {p["name"]: p for p in players(self.svg)}
 
     def test_svg_envelope(self):
         self.assertTrue(self.svg.startswith("<svg"))
-        self.assertIn('viewBox="0 0 380 600"', self.svg)
+        self.assertIn(f'viewBox="0 0 {B.VIEW_W:.0f} {B.VIEW_H:.0f}"', self.svg)
         self.assertIn('role="img"', self.svg)
         self.assertIn("clipPath", self.svg)              # 잔디 밖으로 줄무늬가 새지 않게
+        self.assertGreater(B.PW / B.PH, 1.45)             # 가로형 — 실제 그라운드 105:68 비율
+        self.assertAlmostEqual(B.PW / B.PH, 105 / 68, places=1)
 
     def test_twenty_two_markers(self):
         ps = players(self.svg)
@@ -147,25 +152,42 @@ class SvgLayoutTest(unittest.TestCase):
         self.assertEqual(labels["Morgan Gibbs-White"], "Gibbs-White")   # 11자까지는 그대로
         self.assertEqual(B._short_label({"short": "K. Dewsbury-Hall"}), "Dewsbury-H…")
 
-    def test_home_is_on_top_away_on_bottom(self):
-        ps = {p["name"]: p for p in players(self.svg)}
-        self.assertLess(ps["Robert Sanchez"]["y"], 60)          # 홈 GK 위쪽
-        self.assertGreater(ps["Matz Sels"]["y"], 540)           # 원정 GK 아래쪽
-        self.assertLess(ps["Levi Colwill"]["y"], ps["Cole Palmer"]["y"])   # 수비 < 공격
-        self.assertGreater(ps["Murillo"]["y"], ps["Morgan Gibbs-White"]["y"])
+    def test_home_attacks_right_from_left_goal(self):
+        """홈은 왼쪽 골문을 지키고 GK → 수비 → 공격 순으로 하프라인(오른쪽)으로 전진한다."""
+        ps = self.ps
+        self.assertLess(ps["Robert Sanchez"]["x"], B.PX + B.HALF * 0.2)
+        self.assertLess(ps["Robert Sanchez"]["x"], ps["Levi Colwill"]["x"])
+        self.assertLess(ps["Levi Colwill"]["x"], ps["Cole Palmer"]["x"])
+        self.assertLess(ps["Cole Palmer"]["x"], B.PX + B.HALF + 1)      # 하프라인을 넘지 않는다
 
-    def test_lines_are_horizontal(self):
-        ps = {p["name"]: p for p in players(self.svg)}
-        back_four = [ps[n]["y"] for n in ("Reece James", "Marc Cucurella", "Levi Colwill",
-                                         "Tosin Adarabioyo")]
-        self.assertEqual(len(set(round(y, 1) for y in back_four)), 1)
+    def test_away_attacks_left_from_right_goal(self):
+        """원정은 오른쪽 골문에서 홈을 마주 보고 왼쪽(하프라인)으로 전진한다."""
+        ps = self.ps
+        self.assertGreater(ps["Matz Sels"]["x"], B.PX + B.PW - B.HALF * 0.2)
+        self.assertGreater(ps["Matz Sels"]["x"], ps["Murillo"]["x"])
+        self.assertGreater(ps["Murillo"]["x"], ps["Morgan Gibbs-White"]["x"])
+        self.assertGreater(ps["Morgan Gibbs-White"]["x"], B.PX + B.HALF - 1)
+
+    def test_teams_face_each_other_across_halfway(self):
+        """두 팀 공격수 사이에 하프라인이 있고, 홈 공격진이 왼쪽·원정 공격진이 오른쪽."""
+        ps = self.ps
+        self.assertLess(ps["Nicolas Jackson"]["x"], ps["Liam Delap"]["x"])
+        self.assertGreater(ps["Nicolas Jackson"]["x"], B.PX)
+        self.assertLess(ps["Liam Delap"]["x"], B.PX + B.PW)
+
+    def test_lines_are_vertical(self):
+        """한 줄(예: 백4)은 골문과 나란한 세로줄 — x가 같다."""
+        xs = [self.ps[n]["x"] for n in ("Reece James", "Marc Cucurella", "Levi Colwill",
+                                        "Tosin Adarabioyo")]
+        self.assertEqual(len({round(x, 1) for x in xs}), 1)
+        xs_away = [self.ps[n]["x"] for n in ("Murillo", "Ousmane Diomande", "Jair Cunha")]
+        self.assertEqual(len({round(x, 1) for x in xs_away}), 1)
 
     def test_away_team_is_mirrored(self):
-        """원정 팀 왼쪽 수비수는 관중석 기준 오른쪽에 그려진다(같은 골문 쪽에서 본 배치)."""
-        ps = {p["name"]: p for p in players(self.svg)}
-        self.assertGreater(ps["Neco Williams"]["x"], ps["Daniel Muñoz"]["x"])   # LM vs RM
-        home_lb, home_rb = ps["Marc Cucurella"]["x"], ps["Reece James"]["x"]
-        self.assertLess(home_lb, home_rb)
+        """180° 돌려 놓는다 — 홈 왼쪽 수비수는 위쪽, 원정 왼쪽 수비수는 아래쪽에 그려진다."""
+        ps = self.ps
+        self.assertLess(ps["Marc Cucurella"]["y"], ps["Reece James"]["y"])   # 홈 LB 위
+        self.assertGreater(ps["Neco Williams"]["y"], ps["Daniel Muñoz"]["y"])  # 원정 LM 아래
 
     def test_all_markers_inside_pitch(self):
         for p in players(self.svg):
@@ -173,6 +195,26 @@ class SvgLayoutTest(unittest.TestCase):
             self.assertLess(p["x"], B.PX + B.PW - 8)
             self.assertGreater(p["y"], B.PY + 8)
             self.assertLess(p["y"], B.PY + B.PH - 8)
+
+    def test_labels_inside_pitch_and_never_overlap(self):
+        """가로형은 이름이 옆 줄과 나란히 놓이므로 겹치지 않게 자리를 비켜 놓아야 한다."""
+        ps = players(self.svg)
+        boxes = []
+        for p in ps:
+            w = 0.56 * B.NAME_FS * len(p["label"])
+            x = p["label_x"]
+            y = p["label_y"]
+            box = (x - w / 2, y - B.NAME_FS * 0.8, x + w / 2, y + B.NAME_FS * 0.25)
+            self.assertGreaterEqual(box[0], B.PX - 0.5, p["label"])
+            self.assertLessEqual(box[2], B.PX + B.PW + 0.5, p["label"])
+            self.assertGreaterEqual(box[1], B.PY, p["label"])
+            self.assertLessEqual(box[3], B.PY + B.PH, p["label"])
+            boxes.append((p["label"], box))
+        for i in range(len(boxes)):
+            for j in range(i + 1, len(boxes)):
+                a, b = boxes[i][1], boxes[j][1]
+                hit = not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
+                self.assertFalse(hit, f"이름 겹침: {boxes[i][0]} ↔ {boxes[j][0]}")
 
 
 class PitchBlockTest(unittest.TestCase):

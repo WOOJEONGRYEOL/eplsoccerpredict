@@ -109,7 +109,7 @@ details.more[open]>summary{color:var(--ink2);margin-bottom:8px}
 .pitchbox .ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0 1px 7px}
 .pitchbox .pt{font-size:12.5px;font-weight:700;color:var(--ink)}
 .pitchbox .ps{font-size:10.5px;color:var(--ink3);line-height:1.4}
-.pitchbox svg.pitch{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;border-radius:8px}
+.pitchbox svg.pitch{display:block;width:100%;max-width:720px;height:auto;margin:0 auto;border-radius:8px}
 .pitchbox svg.pitch text{pointer-events:none}
 .pitchbox .pf{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:10.5px;color:var(--ink2)}
 .pitchbox .pf b{color:var(--ink);font-weight:600}
@@ -827,12 +827,14 @@ if(reduceMQ.addEventListener){
 
 
 # ---------------------------------------------------------------- 그라운드 포메이션
-# 그라운드는 세로형 SVG 한 장. 위쪽 골문이 홈, 아래쪽 골문이 원정이다.
-VIEW_W, VIEW_H = 380.0, 600.0
-PX, PY, PW, PH = 10.0, 14.0, 360.0, 560.0   # 잔디 사각형
-HALF = PH / 2.0                              # 하프라인까지 = 280
-MARK_R = 10.5                                # 유니폼 원형 반지름
-NAME_DY = 20.0                               # 원형 아래(홈) 이름 기준선
+# 그라운드는 가로형 SVG 한 장. 왼쪽 골문이 홈, 오른쪽 골문이 원정 — 위쪽 팀 배치와 같은 결이다.
+VIEW_W, VIEW_H = 620.0, 414.0
+PX, PY, PW, PH = 10.0, 14.0, 600.0, 390.0    # 잔디 사각형(105m × 68m 비율)
+HALF = PW / 2.0                              # 하프라인까지 = 300
+MARK_R = 11.0                                # 유니폼 원형 반지름
+NAME_DY = 19.0                               # 원형 아래 이름 기준선
+JERSEY_FS, NAME_FS = 13.5, 14.0              # 등번호·이름 글자 크기(가로형은 칸이 좁아 키운다)
+GK_DEPTH = 0.10                              # 골키퍼가 골문에서 떨어진 정도(진영 대비)
 C_HOME, C_AWAY = "#2563eb", "#ea580c"        # 좌우 확률 막대와 같은 색(홈 파랑·원정 주황)
 
 # ESPN 포지션 약어 → 수비(1)에서 공격(4)까지의 깊이
@@ -947,7 +949,12 @@ def _line_depths(n: int) -> list[float]:
         return []
     if n == 1:
         return [0.60]
-    return [0.34 + (0.88 - 0.34) * i / (n - 1) for i in range(n)]
+    return [0.28 + (0.90 - 0.28) * i / (n - 1) for i in range(n)]
+
+
+def _boxes_hit(a: tuple[float, float, float, float], b: tuple[float, float, float, float]) -> bool:
+    """두 사각형(왼쪽·위·오른쪽·아래)이 겹치는지."""
+    return not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
 
 
 def _short_label(p: dict) -> str:
@@ -959,82 +966,106 @@ def _short_label(p: dict) -> str:
 
 
 def _pitch_markings(uid: str) -> str:
-    """잔디·하프라인·페널티박스·센터서클 — 실제 비율(68m×105m)에 맞춘 좌표."""
-    sx, sy = PW / 68.0, PH / 105.0                      # 1m 당 픽셀
-    cx, mid = PX + PW / 2, PY + HALF
-    pa_w, pa_h = 40.32 * sx, 16.5 * sy                  # 페널티 에리어 40.32m × 16.5m
-    ga_w, ga_h = 18.32 * sx, 5.5 * sy                   # 골 에리어 18.32m × 5.5m
-    spot = 11.0 * sy
-    circle = 9.15 * sx
-    goal_w = 7.32 * sx
-    stripe = PH / 10.0
+    """잔디·하프라인·페널티박스·센터서클 — 실제 비율(105m×68m)에 맞춘 가로형 좌표."""
+    sx, sy = PW / 105.0, PH / 68.0                      # 1m 당 픽셀
+    cx, mid = PX + PW / 2, PY + PH / 2
+    pa_x, pa_y = 16.5 * sx, 40.32 * sy                  # 페널티 에리어 16.5m × 40.32m
+    ga_x, ga_y = 5.5 * sx, 18.32 * sy                   # 골 에리어 5.5m × 18.32m
+    spot = 11.0 * sx
+    circle = 9.15 * (sx + sy) / 2                       # 센터서클 9.15m
+    goal_w = 7.32 * sy
+    cr = 1.0 * sx                                       # 코너 아크 반지름 1m
+    stripe = PW / 10.0                                  # 잔디 세로 줄무늬
     bands = "".join(
-        f'<rect x="{PX:.1f}" y="{PY + i * stripe:.1f}" width="{PW:.1f}" height="{stripe:.1f}" fill="{"#2f8552" if i % 2 else "#2b7a4b"}"/>'
+        f'<rect x="{PX + i * stripe:.1f}" y="{PY:.1f}" width="{stripe:.1f}" height="{PH:.1f}" fill="{"#2f8552" if i % 2 else "#2b7a4b"}"/>'
         for i in range(10))
     line = 'stroke="rgba(255,255,255,.62)" stroke-width="1.6" fill="none"'
     boxes = "".join(
-        f'<rect x="{cx - pa_w / 2:.1f}" y="{y:.1f}" width="{pa_w:.1f}" height="{pa_h:.1f}" {line}/>'
-        f'<rect x="{cx - ga_w / 2:.1f}" y="{y2:.1f}" width="{ga_w:.1f}" height="{ga_h:.1f}" {line}/>'
-        f'<circle cx="{cx:.1f}" cy="{y3:.1f}" r="2.2" fill="rgba(255,255,255,.75)"/>'
-        for y, y2, y3 in ((PY, PY, PY + spot), (PY + PH - pa_h, PY + PH - ga_h, PY + PH - spot)))
+        f'<rect x="{x:.1f}" y="{mid - pa_y / 2:.1f}" width="{pa_x:.1f}" height="{pa_y:.1f}" {line}/>'
+        f'<rect x="{x2:.1f}" y="{mid - ga_y / 2:.1f}" width="{ga_x:.1f}" height="{ga_y:.1f}" {line}/>'
+        f'<circle cx="{x3:.1f}" cy="{mid:.1f}" r="2.2" fill="rgba(255,255,255,.75)"/>'
+        for x, x2, x3 in ((PX, PX, PX + spot),
+                          (PX + PW - pa_x, PX + PW - ga_x, PX + PW - spot)))
     corners = "".join(
-        f'<path d="M {x:.1f} {y:.1f} a 5.3 5.3 0 0 1 {dx:.1f} {dy:.1f}" {line}/>'
-        for x, y, dx, dy in ((PX, PY, 5.3, 5.3), (PX + PW, PY, -5.3, 5.3),
-                             (PX, PY + PH, 5.3, -5.3), (PX + PW, PY + PH, -5.3, -5.3)))
+        f'<path d="M {x1:.1f} {y1:.1f} A {cr:.1f} {cr:.1f} 0 0 {sw} {x2:.1f} {y2:.1f}" {line}/>'
+        for x1, y1, x2, y2, sw in (
+            (PX + cr, PY, PX, PY + cr, 1),
+            (PX + PW - cr, PY, PX + PW, PY + cr, 0),
+            (PX, PY + PH - cr, PX + cr, PY + PH, 1),
+            (PX + PW, PY + PH - cr, PX + PW - cr, PY + PH, 0)))
+    goal_h = f'fill="rgba(255,255,255,.35)"'
     return (
         f'<clipPath id="clip{uid}"><rect x="{PX:.1f}" y="{PY:.1f}" width="{PW:.1f}" height="{PH:.1f}" rx="6"/></clipPath>'
         f'<g clip-path="url(#clip{uid})">'
         f'<rect x="{PX:.1f}" y="{PY:.1f}" width="{PW:.1f}" height="{PH:.1f}" fill="#2b7a4b"/>{bands}'
-        f'<line x1="{PX:.1f}" y1="{mid:.1f}" x2="{PX + PW:.1f}" y2="{mid:.1f}" {line}/>'
+        f'<line x1="{cx:.1f}" y1="{PY:.1f}" x2="{cx:.1f}" y2="{PY + PH:.1f}" {line}/>'
         f'<circle cx="{cx:.1f}" cy="{mid:.1f}" r="{circle:.1f}" {line}/>'
         f'<rect x="{PX:.1f}" y="{PY:.1f}" width="{PW:.1f}" height="{PH:.1f}" rx="6" {line}/>'
         f'{boxes}{corners}'
-        f'<rect x="{cx - goal_w / 2:.1f}" y="{PY - 8:.1f}" width="{goal_w:.1f}" height="8" fill="rgba(255,255,255,.35)"/>'
-        f'<rect x="{cx - goal_w / 2:.1f}" y="{PY + PH:.1f}" width="{goal_w:.1f}" height="8" fill="rgba(255,255,255,.35)"/>'
         f'</g>'
+        f'<rect x="{PX - 8:.1f}" y="{mid - goal_w / 2:.1f}" width="8" height="{goal_w:.1f}" {goal_h}/>'
+        f'<rect x="{PX + PW:.1f}" y="{mid - goal_w / 2:.1f}" width="8" height="{goal_w:.1f}" {goal_h}/>'
     )
 
 
-def _side_svg(gk: dict | None, lines: list[list[dict]], *, top: bool, color: str, uid: str) -> str:
-    """한 팀의 선수 11명을 유니폼 원형 + 이름으로 배치. top=True 면 위쪽 골문을 지킨다."""
-    marks = []
+def _side_svg(gk: dict | None, lines: list[list[dict]], *, home: bool, color: str,
+              boxes: list | None = None) -> str:
+    """한 팀의 선수 11명을 유니폼 원형 + 이름으로 배치.
 
-    def put(p: dict, depth: float, xf: float) -> None:
-        if not top:                       # 원정 팀은 좌우를 뒤집어 같은 골문 쪽에서 보이게
-            xf = 1.0 - xf
-        x = PX + xf * PW
-        y = PY + (depth * HALF if top else PH - depth * HALF)
+    home=True 면 왼쪽 골문을 지키고 하프라인 쪽(오른쪽)으로 전진한다. 원정은 오른쪽
+    골문에서 홈과 마주 보도록 180° 돌려(좌우·상하 모두 뒤집어) 같은 방식으로 놓는다.
+    """
+    marks: list[str] = []
+    boxes = boxes if boxes is not None else []             # 이미 놓은 이름 자리(양 팀 공유)
+
+    def put(p: dict, depth: float, lat: float) -> None:
+        x = PX + (depth * HALF if home else PW - depth * HALF)
+        y = PY + (lat * PH if home else (1.0 - lat) * PH)
+        label = _short_label(p)
+        w = 0.56 * NAME_FS * len(label)                       # 글자 폭 어림
+        lx = min(max(x, PX + 1 + w / 2), PX + PW - 1 - w / 2)  # 잔디 밖으로 나가면 안쪽으로
+        baseline = y + NAME_DY
+        for dy in (NAME_DY, -(NAME_DY - 4), NAME_DY + 15, -(NAME_DY - 4) - 15):
+            by = y + dy
+            box = (lx - w / 2 - 1.5, by - NAME_FS * 0.8, lx + w / 2 + 1.5, by + NAME_FS * 0.25)
+            if box[1] < PY + 1 or box[3] > PY + PH - 1:       # 잔디 위·아래로 넘침
+                continue
+            if any(_boxes_hit(box, b) for b in boxes):         # 옆 이름과 겹침
+                continue
+            baseline = by
+            boxes.append(box)
+            break
         jersey = str(p.get("jersey") or "").strip()
-        label_y = y + NAME_DY if top else y - (NAME_DY - 5)
         marks.append(
             f'<g class="pl"><title>{_esc(str(p.get("name") or ""))} ({_esc(str(p.get("pos") or ""))})</title>'
             f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{MARK_R}" fill="{color}" stroke="rgba(255,255,255,.92)" stroke-width="1.6"/>'
-            f'<text x="{x:.1f}" y="{y + 3.6:.1f}" text-anchor="middle" font-size="10.5" font-weight="700" '
+            f'<text x="{x:.1f}" y="{y + 4.6:.1f}" text-anchor="middle" font-size="{JERSEY_FS}" font-weight="700" '
             f'fill="#fff">{_esc(jersey)}</text>'
-            f'<text x="{x:.1f}" y="{label_y:.1f}" text-anchor="middle" font-size="10" fill="#fff" '
-            f'stroke="rgba(0,0,0,.45)" stroke-width="2.6" paint-order="stroke" '
-            f'stroke-linejoin="round">{_esc(_short_label(p))}</text></g>')
+            f'<text x="{lx:.1f}" y="{baseline:.1f}" text-anchor="middle" font-size="{NAME_FS}" fill="#fff" '
+            f'stroke="rgba(0,0,0,.5)" stroke-width="3.0" paint-order="stroke" '
+            f'stroke-linejoin="round">{_esc(label)}</text></g>')
 
     if gk:
-        put(gk, 0.09, 0.5)
+        put(gk, GK_DEPTH, 0.5)
+    depths = _line_depths(len(lines))
     for i, ln in enumerate(lines):
-        depth = _line_depths(len(lines))[i]
         k = len(ln)
-        spread = min(0.34, 0.11 * k) if k > 1 else 0.0
+        spread = min(0.32, 0.115 * k) if k > 1 else 0.0
         for j, p in enumerate(ln):
-            xf = 0.5 - spread + (2 * spread) * (j / (k - 1)) if k > 1 else 0.5
-            put(p, depth, xf)
+            lat = 0.5 - spread + (2 * spread) * (j / (k - 1)) if k > 1 else 0.5
+            put(p, depths[i], lat)
     return "".join(marks)
 
 
 def pitch_svg(home: dict | None, away: dict | None, uid: str = "pitch") -> str:
     """양 팀 선발 XI 를 초록 그라운드 위에 포메이션대로 배치한 SVG 한 장."""
     parts = [_pitch_markings(uid)]
-    for side, top, color, tag in ((home, True, C_HOME, "h"), (away, False, C_AWAY, "a")):
+    boxes: list = []
+    for side, is_home, color in ((home, True, C_HOME), (away, False, C_AWAY)):
         if not side:
             continue
         gk, lines = _lines(side.get("formation") or "", side.get("xi") or [])
-        parts.append(_side_svg(gk, lines, top=top, color=color, uid=f"{uid}{tag}"))
+        parts.append(_side_svg(gk, lines, home=is_home, color=color, boxes=boxes))
     head = (f'<svg class="pitch" viewBox="0 0 {VIEW_W:.0f} {VIEW_H:.0f}" role="img" '
             f'aria-label="양 팀 선발 포메이션 배치" xmlns="http://www.w3.org/2000/svg">')
     return head + "".join(parts) + "</svg>"
@@ -1057,7 +1088,7 @@ def pitch_block(match_id, home: dict | None, away: dict | None, *, home_name: st
                       f'<b>{_esc(str(form))}</b></span>')
     return ('<div class="pitchbox">'
             '<div class="ph"><span class="pt">🏟 그라운드 포메이션</span>'
-            '<span class="ps">등번호 · 이름 — 홈은 위쪽 골문, 원정은 아래쪽 골문을 지킵니다</span></div>'
+            '<span class="ps">등번호 · 이름 — 홈은 왼쪽 골문, 원정은 오른쪽 골문을 지킵니다</span></div>'
             + pitch_svg(home, away, uid=uni)
             + f'<div class="pf">{"".join(legend)}</div>'
             '</div>')
