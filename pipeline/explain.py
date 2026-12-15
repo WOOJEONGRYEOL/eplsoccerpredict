@@ -209,8 +209,8 @@ def score_explanation(p: dict, pick: str, scores: list[dict] | None, pred: dict,
     o = modal["o"]
     lh, la = lam["final"]["h"], lam["final"]["a"]
     lines = [
-        "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.4×LightGBM + "
-        "0.6×Dixon-Coles)에서 계산합니다.",
+        "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + "
+        "0.4×LightGBM)에서 계산합니다.",
         f"{modal['s']}({_pct(modal['p'])})는 {OUTCOME_KO[o]} 스코어 하나의 확률일 뿐이고, "
         f"{OUTCOME_KO[o]} 시나리오를 모두 합치면 {_pct(p[o])}로 "
         f"{OUTCOME_KO[pick]} {_pct(p[pick])}보다 낮습니다.",
@@ -283,7 +283,7 @@ def _models(pred: dict, home: str, away: str, meta: dict) -> dict:
         note += (f" 가장 크게 갈린 항목은 {OUTCOME_KO[gap_side]}입니다 — Dixon-Coles(득점 통계) "
                  f"{_pct(dc[gap_side])} vs LightGBM(AI 지표) {_pct(lg[gap_side])}, "
                  f"차이 {abs(gap) * 100:.0f}%p.")
-    note += (f" 앙상블(0.4×LightGBM + 0.6×Dixon-Coles)은 {OUTCOME_KO[best(bl)]} "
+    note += (f" 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 {OUTCOME_KO[best(bl)]} "
              f"{_pct(bl[best(bl)])}입니다.")
     return {"dc": dc, "lgbm": lg, "blend": bl, "note": note}
 
