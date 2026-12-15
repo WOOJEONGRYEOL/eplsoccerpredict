@@ -1,0 +1,188 @@
+"""모델: Dixon-Coles(시간감쇠) + LightGBM, 그리고 블렌드.
+
+- Dixon-Coles: 팀 공격/수비 강도로 기대득점(λ)과 스코어 분포를 만든다. 부상·선발 보정은 λ 에 곱한다.
+- LightGBM: Elo·xG 폼·휴식일·시즌 성적 등 32개 피처로 승/무/패 확률.
+- 최종 확률 = 0.4 × LightGBM + 0.6 × Dixon-Coles
+  (epl-model 6시즌 2,040경기 out-of-sample 에서 이 가중치가 log-loss 0.9836 으로 최소)
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+from scipy.optimize import minimize
+from scipy.stats import poisson
+
+from . import config as C
+from .data import FEATS
+
+
+def score_matrix(lh: float, la: float, rho: float, max_goals: int = 8) -> np.ndarray:
+    x = np.arange(max_goals + 1)
+    m = np.outer(poisson.pmf(x, lh), poisson.pmf(x, la))
+    m[0, 0] *= max(1e-9, 1.0 - lh * la * rho)
+    m[0, 1] *= max(1e-9, 1.0 + lh * rho)
+    m[1, 0] *= max(1e-9, 1.0 + la * rho)
+    m[1, 1] *= max(1e-9, 1.0 - rho)
+    return m / m.sum()
+
+
+def probs_from_matrix(m: np.ndarray) -> np.ndarray:
+    p = np.array([np.tril(m, -1).sum(), np.trace(m), np.triu(m, 1).sum()])
+    p = np.clip(p, 1e-9, None)
+    return p / p.sum()
+
+
+def top_scores(m: np.ndarray, k: int = 6) -> list[dict]:
+    idx = np.dstack(np.unravel_index(np.argsort(m.ravel())[::-1][:k], m.shape))[0]
+    return [{"s": f"{int(i)}-{int(j)}", "p": float(m[i, j])} for i, j in idx]
+
+
+class DixonColes:
+    def __init__(self, xi: float = C.XI):
+        self.xi = xi
+        self.teams: list[str] = []
+        self.idx: dict[str, int] = {}
+        self.attack = None
+        self.defence = None
+        self.gamma = 0.25
+        self.rho = -0.05
+
+    def fit(self, matches: pd.DataFrame, teams: list[str] | None = None) -> "DixonColes":
+        d = matches
+        if teams is not None:
+            d = d[d.home.isin(teams) & d.away.isin(teams)]
+        d = d[d.fthg.notna() & d.ftag.notna()]
+        self.teams = sorted(teams if teams is not None else set(d.home) | set(d.away))
+        self.idx = {t: i for i, t in enumerate(self.teams)}
+        d = d[d.home.isin(self.idx) & d.away.isin(self.idx)]
+        n = len(self.teams)
+        hi = d.home.map(self.idx).to_numpy()
+        ai = d.away.map(self.idx).to_numpy()
+        x = d.fthg.to_numpy().astype(float)
+        y = d.ftag.to_numpy().astype(float)
+        days = (d.date.max() - d.date).dt.days.to_numpy().astype(float)
+        w = np.exp(-self.xi * days)
+
+        def unpack(p):
+            return p[:n], p[n:2 * n], p[-2], p[-1]
+
+        def nll(p):
+            a, dd, gamma, rho = unpack(p)
+            lh = np.exp(a[hi] + dd[ai] + gamma)
+            la = np.exp(a[ai] + dd[hi])
+            ll = x * np.log(lh) - lh + y * np.log(la) - la
+            tau = np.ones_like(lh)
+            m00, m01 = (x == 0) & (y == 0), (x == 0) & (y == 1)
+            m10, m11 = (x == 1) & (y == 0), (x == 1) & (y == 1)
+            tau[m00] = 1.0 - lh[m00] * la[m00] * rho
+            tau[m01] = 1.0 + lh[m01] * rho
+            tau[m10] = 1.0 + la[m10] * rho
+            tau[m11] = 1.0 - rho
+            return -(w * (ll + np.log(np.clip(tau, 1e-10, None)))).sum()
+
+        def grad(p):
+            a, dd, gamma, rho = unpack(p)
+            lh = np.exp(a[hi] + dd[ai] + gamma)
+            la = np.exp(a[ai] + dd[hi])
+            m00, m01 = (x == 0) & (y == 0), (x == 0) & (y == 1)
+            m10, m11 = (x == 1) & (y == 0), (x == 1) & (y == 1)
+            dlh = x / lh - 1.0
+            dla = y / la - 1.0
+            dlh[m00] += -la[m00] * rho / np.clip(1 - lh[m00] * la[m00] * rho, 1e-10, None)
+            dla[m00] += -lh[m00] * rho / np.clip(1 - lh[m00] * la[m00] * rho, 1e-10, None)
+            dlh[m01] += rho / (1 + lh[m01] * rho)
+            dla[m10] += rho / (1 + la[m10] * rho)
+            drho = np.zeros_like(lh)
+            drho[m00] += -lh[m00] * la[m00] / np.clip(1 - lh[m00] * la[m00] * rho, 1e-10, None)
+            drho[m01] += lh[m01] / (1 + lh[m01] * rho)
+            drho[m10] += la[m10] / (1 + la[m10] * rho)
+            drho[m11] += -1.0 / (1 - rho)
+            ga = np.zeros(n)
+            gd = np.zeros(n)
+            np.add.at(ga, hi, -w * dlh * lh)
+            np.add.at(ga, ai, -w * dla * la)
+            np.add.at(gd, ai, -w * dlh * lh)
+            np.add.at(gd, hi, -w * dla * la)
+            gg = (-w * dlh * lh).sum()
+            gr = (-w * drho).sum()
+            return np.concatenate([ga, gd, [gg, gr]])
+
+        p0 = np.concatenate([np.zeros(n), np.full(n, -0.1), [0.25, -0.05]])
+        bounds = [(-3, 3)] * (2 * n) + [(0.0, 1.0), (-0.3, 0.3)]
+        res = minimize(nll, p0, jac=grad, method="L-BFGS-B", bounds=bounds,
+                       options={"maxiter": 500, "ftol": 1e-10})
+        a, dd, gamma, rho = unpack(res.x)
+        self.attack = a - a.mean()
+        self.defence = dd
+        self.gamma = float(gamma)
+        self.rho = float(rho)
+        return self
+
+    def goal_rates(self, home: str, away: str) -> tuple[float, float]:
+        i, j = self.idx[home], self.idx[away]
+        return (float(np.exp(self.attack[i] + self.defence[j] + self.gamma)),
+                float(np.exp(self.attack[j] + self.defence[i])))
+
+    def team_rates(self) -> pd.DataFrame:
+        """전체 팀의 경기당 득점·실점 기대값(중립 홈)."""
+        rows = []
+        for t in self.teams:
+            i = self.idx[t]
+            att = float(np.exp(self.attack[i]))
+            dfn = float(np.exp(self.defence[i]))
+            rows.append({"team": t, "attack": att, "defence": dfn})
+        return pd.DataFrame(rows)
+
+
+def train_lgbm(train: pd.DataFrame) -> "object":
+    import lightgbm as lgb
+
+    X = train[FEATS]
+    y = train["target"].astype(int)
+    age = (train["date"].max() - train["date"]).dt.days.to_numpy().astype(float)
+    w = np.exp(-age / 900.0)          # 최근 경기에 더 큰 가중치
+    clf = lgb.LGBMClassifier(
+        objective="multiclass", num_class=3, n_estimators=250, learning_rate=0.02,
+        num_leaves=4, min_child_samples=80, subsample=0.9, subsample_freq=1,
+        colsample_bytree=0.5, reg_lambda=5.0, random_state=0, n_jobs=2, verbose=-1,
+    )
+    clf.fit(X, y, sample_weight=w)
+    return clf
+
+
+def predict(lgbm, dc: DixonColes, up: pd.DataFrame, adj: dict[str, dict]) -> list[dict]:
+    """다가오는 경기별 확률·기대득점·스코어 분포."""
+    out = []
+    P_lgbm = lgbm.predict_proba(up[FEATS])
+    for k, (_, r) in enumerate(up.iterrows()):
+        h, a = r["home"], r["away"]
+        lh, la = dc.goal_rates(h, a)
+        mh = adj.get(h, {}).get("mult", 1.0)
+        ma = adj.get(a, {}).get("mult", 1.0)
+        lh_adj, la_adj = lh * mh, la * ma
+        mat = score_matrix(lh_adj, la_adj, dc.rho)
+        p_dc = probs_from_matrix(mat)
+        p_lg = np.clip(P_lgbm[k], 1e-9, None)
+        p_lg = p_lg / p_lg.sum()
+        p = C.BLEND_W * p_lg + (1 - C.BLEND_W) * p_dc
+        p = p / p.sum()
+        out.append({
+            "p": {"h": float(p[0]), "d": float(p[1]), "a": float(p[2])},
+            "p_dc": {"h": float(p_dc[0]), "d": float(p_dc[1]), "a": float(p_dc[2])},
+            "p_lgbm": {"h": float(p_lg[0]), "d": float(p_lg[1]), "a": float(p_lg[2])},
+            "lambda": {"h": float(lh_adj), "a": float(la_adj)},
+            "lambda_raw": {"h": float(lh), "a": float(la)},
+            "scores": top_scores(mat, 6),
+            "adj": {"home": float(mh), "away": float(ma),
+                    "basis": [adj.get(h, {}).get("why", ""), adj.get(a, {}).get("why", "")]},
+        })
+    return out
+
+
+def american_to_prob(ml: float | None) -> float | None:
+    if ml is None:
+        return None
+    ml = float(ml)
+    if ml == 0:
+        return None
+    return 100.0 / (ml + 100.0) if ml > 0 else -ml / (-ml + 100.0)

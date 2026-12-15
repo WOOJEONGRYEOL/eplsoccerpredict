@@ -1,0 +1,218 @@
+"""정적 대시보드(index.html) 생성 — 데이터를 그대로 박아 넣어 파일 하나로 열린다."""
+from __future__ import annotations
+
+import json
+
+TEMPLATE = r"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EPL 승부예측 · __TITLE_ROUND__</title>
+<meta name="theme-color" content="#0b1220">
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --ink:#111827; --ink2:#4b5563; --ink3:#8b93a5;
+  --line:#e5e8f0; --home:#2f6df6; --draw:#9aa4b8; --away:#f4772e;
+  --accent:#1f6feb; --chip:#eef2ff; --ok:#12a05a; --warn:#d97706; --bad:#dc2626;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1220; --card:#131c2e; --ink:#eef2ff; --ink2:#aab4c8; --ink3:#7d879b;
+    --line:#243049; --chip:#1b2740; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); }
+}
+html[data-theme="light"]{ --bg:#f4f6fb; --card:#ffffff; --ink:#111827; --ink2:#4b5563; --ink3:#8b93a5;
+  --line:#e5e8f0; --chip:#eef2ff; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06); }
+html[data-theme="dark"]{ --bg:#0b1220; --card:#131c2e; --ink:#eef2ff; --ink2:#aab4c8; --ink3:#7d879b;
+  --line:#243049; --chip:#1b2740; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35); }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;line-height:1.45}
+.wrap{max-width:860px;margin:0 auto;padding:20px 14px 56px}
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+h1{font-size:21px;margin:0;letter-spacing:-.02em}
+h1 .ball{margin-right:6px}
+.sub{color:var(--ink2);font-size:13px;margin-top:4px}
+.updated{color:var(--ink3);font-size:11.5px;margin-top:2px}
+.toggle{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:999px;
+  padding:7px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
+.strip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.tag{font-size:11.5px;color:var(--ink2);background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:4px 9px}
+.tag b{color:var(--ink);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;
+  box-shadow:var(--shadow);margin-bottom:12px}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.when{font-size:13px;font-weight:600;letter-spacing:-.01em}
+.when .gw{color:var(--ink3);font-weight:500;margin-right:6px}
+.state{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink2)}
+.state.lineup{color:#0b7a45;border-color:#a7e3c4;background:#e8f8ef}
+.state.injury{color:#95530a;border-color:#f3d3a8;background:#fdf3e6}
+html[data-theme="dark"] .state.lineup{color:#6ee7b7;border-color:#1f5f45;background:#0f2a20}
+html[data-theme="dark"] .state.injury{color:#fbbf72;border-color:#5d431f;background:#2a2011}
+@media (prefers-color-scheme: dark){
+  .state.lineup{color:#6ee7b7;border-color:#1f5f45;background:#0f2a20}
+  .state.injury{color:#fbbf72;border-color:#5d431f;background:#2a2011}
+}
+.teams{display:grid;grid-template-columns:1fr 44px 1fr;align-items:center;gap:4px}
+.team{display:flex;align-items:center;gap:8px;min-width:0}
+.team.away{flex-direction:row-reverse;text-align:right}
+.team img{width:28px;height:28px;object-fit:contain;flex:0 0 auto}
+.team .nm{font-size:15px;font-weight:650;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team .en{display:block;font-size:10.5px;color:var(--ink3);font-weight:500}
+.vs{text-align:center;color:var(--ink3);font-size:11px;font-weight:600}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:12px 0 6px;background:var(--chip)}
+.bar span{display:block;height:100%}
+.bar .h{background:linear-gradient(90deg,#2f6df6,#5b8dff)}
+.bar .d{background:var(--draw)}
+.bar .a{background:linear-gradient(90deg,#ffa166,#f4772e)}
+.pnums{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.pnums b{color:var(--ink);font-size:13px}
+.line{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:12px;color:var(--ink2)}
+.line b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.chip{font-size:11.5px;background:var(--chip);color:var(--ink2);border-radius:7px;padding:3px 7px;font-variant-numeric:tabular-nums}
+.chip b{color:var(--ink)}
+.market{margin-top:9px;font-size:12px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:8px}
+.market b{color:var(--ink)}
+details.more{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+details.more>summary{list-style:none;cursor:pointer;font-size:12px;color:var(--ink3);display:flex;justify-content:space-between}
+details.more>summary::-webkit-details-marker{display:none}
+details.more[open]>summary{color:var(--ink2);margin-bottom:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){ .cols{grid-template-columns:1fr} }
+.panel{background:var(--chip);border-radius:12px;padding:9px 10px}
+.panel h4{margin:0 0 6px;font-size:12.5px;display:flex;align-items:center;gap:6px}
+.panel h4 img{width:18px;height:18px}
+.kv{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink2);padding:1.5px 0}
+.kv b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.form{display:inline-flex;gap:3px;margin-left:4px}
+.form i{width:15px;height:15px;border-radius:4px;font-size:9.5px;font-style:normal;display:grid;place-items:center;
+  color:#fff;font-weight:700}
+.f-W{background:#12a05a}.f-D{background:#94a3b8}.f-L{background:#e05a5a}
+.abs{margin-top:7px;font-size:11.5px;color:var(--ink2)}
+.abs div{padding:1px 0}
+.abs .who{color:var(--ink)}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px}
+.dot.out{background:var(--bad)}.dot.doubt{background:var(--warn)}
+.xi{font-size:11.5px;color:var(--ink2);margin-top:6px;line-height:1.5}
+.xi .f{color:var(--ink);font-weight:600}
+footer{margin-top:22px;color:var(--ink3);font-size:11.5px;text-align:center;line-height:1.7}
+footer a{color:var(--accent);text-decoration:none}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:12.5px;color:var(--ink2)}
+.note b{color:var(--ink)}
+.note table{width:100%;border-collapse:collapse;margin-top:8px;font-size:11.5px}
+.note td{padding:2px 0;border-bottom:1px solid var(--line)}
+.note td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--ink2);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1><span class="ball">⚽</span>EPL 승부예측</h1>
+      <div class="sub" id="sub"></div>
+      <div class="updated" id="upd"></div>
+    </div>
+    <button class="toggle" id="theme" aria-label="테마 전환">◐</button>
+  </header>
+  <div class="strip" id="strip"></div>
+  <div class="note" id="note"></div>
+  <main id="list"></main>
+  <footer id="foot"></footer>
+</div>
+<script id="payload" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('payload').textContent);
+const W = 0.4;  /* LightGBM 비중 */
+const pct = x => (x*100).toFixed(0);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const badge = t => t.badge ? `<img src="${t.badge}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '';
+const formPills = f => `<span class="form">${(f||[]).map(x=>`<i class="f-${x}">${x}</i>`).join('')}</span>`;
+
+function teamPanel(t){
+  const inj = t.inj || {absences:[], missing_share:0};
+  const abs = (inj.absences||[]).map(a => {
+    const doubt = a.chance > 0;
+    const label = a.chance === 0 ? '결장' : (a.chance < 100 ? `의심 ${a.chance}%` : '의심');
+    return `<div><span class="dot ${doubt?'doubt':'out'}"></span><span class="who">${esc(a.name)}</span> · ${label}${a.pos?` · ${a.pos}`:''}</div>`;
+  }).join('');
+  const lineup = t.lineup ? `<div class="xi"><span class="f">${esc(t.lineup.formation||'')}</span> ${esc((t.lineup.xi||[]).map(x=>x.name.split(' ').slice(-1)[0]).join(', '))}</div>` : '';
+  return `<div class="panel">
+    <h4>${badge(t)}${esc(t.ko)} <span style="color:var(--ink3);font-weight:500">${esc(t.name)}</span>${formPills(t.form)}</h4>
+    <div class="kv"><span>Elo</span><b>${t.elo!=null?Math.round(t.elo):'-'}</b></div>
+    <div class="kv"><span>최근 5경기 xG</span><b>${t.xgf5!=null?t.xgf5.toFixed(2):'-'} / ${t.xga5!=null?t.xga5.toFixed(2):'-'}</b></div>
+    <div class="kv"><span>시즌 승점</span><b>${t.pts!=null?t.pts:'-'} <span style="color:var(--ink3)">(${t.rank?t.rank+'위':'-'})</span></b></div>
+    <div class="kv"><span>결손 전력</span><b>${(inj.missing_share*100).toFixed(0)}%${t.mult&&t.mult!==1?` · λ ×${t.mult.toFixed(2)}`:''}</b></div>
+    ${abs?`<div class="abs">${abs}</div>`:'<div class="abs" style="color:var(--ink3)">결장·의심 없음</div>'}
+    ${lineup}
+  </div>`;
+}
+
+function card(m){
+  const h = D.teams[m.home], a = D.teams[m.away];
+  const p = m.p;
+  const best = p.h>=p.d&&p.h>=p.a ? 'h' : (p.a>=p.d ? 'a' : 'd');
+  const scores = (m.scores||[]).slice(0,4).map(s=>`<span class="chip"><b>${s.s}</b> ${pct(s.p)}%</span>`).join('');
+  const market = m.market ? `<div class="market">시장 배당 기준 <b>${pct(m.market.h)}% · ${pct(m.market.d)}% · ${pct(m.market.a)}%</b> <span style="color:var(--ink3)">(DraftKings, 마진 제거)</span></div>` : '';
+  const state = m.state==='lineup' ? '<span class="state lineup">선발 XI 반영</span>'
+              : '<span class="state injury">부상 반영 · 선발 미공개</span>';
+  return `<article class="card">
+    <div class="card-top">
+      <div class="when"><span class="gw">${esc(m.gw||'')}</span>${esc(m.kst)}</div>
+      ${state}
+    </div>
+    <div class="teams">
+      <div class="team">${badge(h)}<span><span class="nm">${esc(h.ko)}</span><span class="en">${esc(h.name)}</span></span></div>
+      <div class="vs">vs</div>
+      <div class="team away">${badge(a)}<span><span class="nm">${esc(a.ko)}</span><span class="en">${esc(a.name)}</span></span></div>
+    </div>
+    <div class="bar"><span class="h" style="width:${(p.h*100).toFixed(1)}%"></span><span class="d" style="width:${(p.d*100).toFixed(1)}%"></span><span class="a" style="width:${(p.a*100).toFixed(1)}%"></span></div>
+    <div class="pnums"><span>홈승 <b>${pct(p.h)}%</b></span><span>무 <b>${pct(p.d)}%</b></span><span>원정승 <b>${pct(p.a)}%</b></span></div>
+    <div class="line">
+      <span>예상 스코어 <b>${(m.scores&&m.scores[0])?m.scores[0].s:'-'}</b></span>
+      <span>기대득점 <b>${m.lambda.h.toFixed(2)}</b> : <b>${m.lambda.a.toFixed(2)}</b></span>
+      <span>Dixon-Coles <b>${pct(m.p_dc.h)}/${pct(m.p_dc.d)}/${pct(m.p_dc.a)}</b></span>
+      <span>LightGBM <b>${pct(m.p_lgbm.h)}/${pct(m.p_lgbm.d)}/${pct(m.p_lgbm.a)}</b></span>
+    </div>
+    <div class="chips">${scores}</div>
+    ${market}
+    <details class="more"><summary><span>팀 정보 · 결장자 · 라인업</span><span>▾</span></summary>
+      <div class="cols">${teamPanel(h)}${teamPanel(a)}</div>
+    </details>
+  </article>`;
+}
+
+document.getElementById('sub').textContent = D.subtitle || '';
+document.getElementById('upd').textContent = '마지막 갱신 ' + D.updated_kst + ' (KST) · ' + (D.mode==='live'?'자동 갱신':'수동 빌드');
+document.getElementById('strip').innerHTML = (D.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+document.getElementById('note').innerHTML = D.note || '';
+const list = document.getElementById('list');
+list.innerHTML = (D.matches||[]).length ? D.matches.map(card).join('')
+  : '<div class="empty">지금은 예측할 다음 라운드 경기가 없습니다. 라운드 일정이 잡히면 자동으로 채워집니다.</div>';
+document.getElementById('foot').innerHTML = D.footer || '';
+
+/* 테마 토글 */
+const root = document.documentElement;
+const saved = (()=>{try{return localStorage.getItem('epl-theme')}catch(e){return null}})();
+if (saved) root.dataset.theme = saved;
+document.getElementById('theme').onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme==='dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  const next = dark ? 'light' : 'dark';
+  root.dataset.theme = next;
+  try{ localStorage.setItem('epl-theme', next); }catch(e){}
+};
+</script>
+</body>
+</html>
+"""
+
+
+def render(payload: dict) -> str:
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    title = f"{payload.get('gameweek', {}).get('name', '')} {payload.get('season', '')}".strip()
+    html = TEMPLATE.replace("__DATA__", data).replace("__TITLE_ROUND__", title)
+    return html

@@ -1,0 +1,2024 @@
+{
+ "generated_at": "2026-12-15T02:39:12Z",
+ "updated_kst": "2026-12-15 11:39",
+ "mode": "manual",
+ "season": "2026-27",
+ "gameweek": {
+  "id": 16,
+  "name": "Gameweek 16"
+ },
+ "subtitle": "2026-27 · Gameweek 16 · 10경기",
+ "tags": [
+  "<b>2,050</b>경기 학습",
+  "다음 라운드 <b>10</b>경기",
+  "FPL 부상 <b>20</b>팀 반영",
+  "ESPN 선발 <b>0</b>팀",
+  "ClubElo · xG 폼"
+ ],
+ "note": "<b>모델</b> = 0.4 × LightGBM + 0.6 × Dixon-Coles. Elo·최근 xG 폼·휴식일·시즌 성적에 FPL 부상(출전가능률×xGI)과 ESPN 선발 XI를 기대득점(λ)에 최대 ±15% 반영합니다.<table><tr><td>시장 배당(마감) log-loss</td><td>0.9616</td></tr><tr><td>이 앙상블(2,040경기 워크포워드)</td><td>0.9836</td></tr><tr><td>Dixon-Coles 단독</td><td>0.9913</td></tr><tr><td>LightGBM 단독(지표만)</td><td>0.9943</td></tr></table>",
+ "footer": "데이터: FPL 공식 API · ESPN · Football-Data.co.uk · ClubElo(미러) · 참고용 예측이며 결과를 보장하지 않습니다.<br><a href=\"https://github.com/WOOJEONGRYEOL/epl-forecast\">WOOJEONGRYEOL/epl-forecast</a> · GitHub Actions 자동 갱신",
+ "counts": {
+  "history": 2810,
+  "train": 2050,
+  "round": 10
+ },
+ "sources": {
+  "warnings": []
+ },
+ "teams": {
+  "Everton": {
+   "name": "Everton",
+   "ko": "에버턴",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t11.png",
+   "elo": 1770.36,
+   "form": [
+    "L",
+    "D",
+    "L",
+    "D",
+    "L"
+   ],
+   "xgf5": 1.4140449582875896,
+   "xga5": 2.076571396707108,
+   "pts": 18,
+   "rank": 13,
+   "inj": {
+    "missing_share": 0.11192790904512404,
+    "absences": [
+     {
+      "name": "Beto",
+      "pos": "FW",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Fiorentina permanently",
+      "weight": 0.0347
+     },
+     {
+      "name": "Patterson",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Torino permanently",
+      "weight": 0.0266
+     },
+     {
+      "name": "Aznou",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Malaga on loan for the rest of the season",
+      "weight": 0.0266
+     },
+     {
+      "name": "Nørgaard",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Achilles injury - Unknown return date",
+      "weight": 0.024
+     }
+    ],
+    "n_out": 4,
+    "n_doubt": 0
+   },
+   "mult": 1.0625631469406704,
+   "lineup": null
+  },
+  "Arsenal": {
+   "name": "Arsenal",
+   "ko": "아스널",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t3.png",
+   "elo": 2025.17,
+   "form": [
+    "D",
+    "D",
+    "D",
+    "D",
+    "W"
+   ],
+   "xgf5": 2.3963104594422378,
+   "xga5": 1.6361054638052983,
+   "pts": 34,
+   "rank": 1,
+   "inj": {
+    "missing_share": 0.19310466766488452,
+    "absences": [
+     {
+      "name": "Saka",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh injury - Expected back 27 Dec",
+      "weight": 0.0969
+     },
+     {
+      "name": "Martinelli",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Al Hilal permanently",
+      "weight": 0.0179
+     },
+     {
+      "name": "Nwaneri",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Borussia Dortmund on loan for the rest of the season",
+      "weight": 0.0179
+     },
+     {
+      "name": "Fábio Vieira",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Hamburger SV permanently",
+      "weight": 0.0179
+     },
+     {
+      "name": "Nelson",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "has departed the club as a free agent.",
+      "weight": 0.0179
+     }
+    ],
+    "n_out": 6,
+    "n_doubt": 1
+   },
+   "mult": 1.0128362573999556,
+   "lineup": null
+  },
+  "Liverpool": {
+   "name": "Liverpool",
+   "ko": "리버풀",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t14.png",
+   "elo": 1904.21,
+   "form": [
+    "W",
+    "D",
+    "W",
+    "L",
+    "D"
+   ],
+   "xgf5": 2.5324741491894533,
+   "xga5": 1.3635440139983361,
+   "pts": 26,
+   "rank": 4,
+   "inj": {
+    "missing_share": 0.16873923288355175,
+    "absences": [
+     {
+      "name": "Pecsi",
+      "pos": "GK",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined TSV Hartberg on loan for the rest of the season",
+      "weight": 0.0166
+     },
+     {
+      "name": "Jaros",
+      "pos": "GK",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0166
+     },
+     {
+      "name": "Bradley",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0166
+     },
+     {
+      "name": "Leoni",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0166
+     },
+     {
+      "name": "Ramsay",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined St Mirren on loan for the rest of the season",
+      "weight": 0.0166
+     }
+    ],
+    "n_out": 10,
+    "n_doubt": 1
+   },
+   "mult": 1.0280145938320666,
+   "lineup": null
+  },
+  "Hull": {
+   "name": "Hull",
+   "ko": "헐 시티",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t88.png",
+   "elo": 1660.25,
+   "form": [
+    "W",
+    "W",
+    "D",
+    "W",
+    "W"
+   ],
+   "xgf5": 1.600081877704185,
+   "xga5": 1.680669100614803,
+   "pts": 24,
+   "rank": 6,
+   "inj": {
+    "missing_share": 0.32634253386865236,
+    "absences": [
+     {
+      "name": "Millar",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Birmingham on loan for the rest of the season",
+      "weight": 0.0724
+     },
+     {
+      "name": "Iroegbunam",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0234
+     },
+     {
+      "name": "Cartwright",
+      "pos": "GK",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Grimsby Town on loan for the rest of the season",
+      "weight": 0.0193
+     },
+     {
+      "name": "Lo-Tutala",
+      "pos": "GK",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Colchester United on loan for the rest of the season",
+      "weight": 0.0193
+     },
+     {
+      "name": "Jacob",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Newport County on loan until January",
+      "weight": 0.0193
+     }
+    ],
+    "n_out": 14,
+    "n_doubt": 2
+   },
+   "mult": 0.9254441231920038,
+   "lineup": null
+  },
+  "Newcastle": {
+   "name": "Newcastle",
+   "ko": "뉴캐슬",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t4.png",
+   "elo": 1806.84,
+   "form": [
+    "D",
+    "W",
+    "W",
+    "L",
+    "W"
+   ],
+   "xgf5": 1.5688057921325238,
+   "xga5": 1.4356959483392542,
+   "pts": 22,
+   "rank": 10,
+   "inj": {
+    "missing_share": 0.1515864179940394,
+    "absences": [
+     {
+      "name": "Woltemade",
+      "pos": "FW",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Juventus on loan for the rest of the season",
+      "weight": 0.0235
+     },
+     {
+      "name": "Jaouen",
+      "pos": "GK",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0228
+     },
+     {
+      "name": "A.Murphy",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined FC Kaiserslautern on loan for the rest of the season",
+      "weight": 0.0228
+     },
+     {
+      "name": "Neave",
+      "pos": "FW",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Wolves on loan for the rest of the season",
+      "weight": 0.0228
+     },
+     {
+      "name": "Shahar",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "has joined Arouca on loan for the rest of the seaon.",
+      "weight": 0.0228
+     }
+    ],
+    "n_out": 6,
+    "n_doubt": 2
+   },
+   "mult": 1.038566821620453,
+   "lineup": null
+  },
+  "Brentford": {
+   "name": "Brentford",
+   "ko": "브렌트퍼드",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t94.png",
+   "elo": 1880.65,
+   "form": [
+    "W",
+    "W",
+    "D",
+    "D",
+    "W"
+   ],
+   "xgf5": 2.2651445788506206,
+   "xga5": 2.179594467497301,
+   "pts": 25,
+   "rank": 5,
+   "inj": {
+    "missing_share": 0.15462377868627747,
+    "absences": [
+     {
+      "name": "Wilson",
+      "pos": "FW",
+      "status": "i",
+      "chance": 0,
+      "news": "Ankle injury - Expected back 19 Dec",
+      "weight": 0.0544
+     },
+     {
+      "name": "Collins",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Expected back 19 Dec",
+      "weight": 0.0265
+     },
+     {
+      "name": "Schuster",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knock - Unknown return date",
+      "weight": 0.0253
+     },
+     {
+      "name": "Henry",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hip injury - Unknown return date",
+      "weight": 0.0168
+     },
+     {
+      "name": "Furo",
+      "pos": "FW",
+      "status": "d",
+      "chance": 25,
+      "news": "Foot injury - 25% chance of playing",
+      "weight": 0.0129
+     }
+    ],
+    "n_out": 5,
+    "n_doubt": 3
+   },
+   "mult": 1.036706095620229,
+   "lineup": null
+  },
+  "Tottenham": {
+   "name": "Tottenham",
+   "ko": "토트넘",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t6.png",
+   "elo": 1771.9,
+   "form": [
+    "W",
+    "W",
+    "D",
+    "D",
+    "L"
+   ],
+   "xgf5": 1.715657156431299,
+   "xga5": 0.981624816859458,
+   "pts": 20,
+   "rank": 12,
+   "inj": {
+    "missing_share": 0.27984937769520796,
+    "absences": [
+     {
+      "name": "Sávio",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0472
+     },
+     {
+      "name": "Moore",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined FC Köln on loan for the rest of the season",
+      "weight": 0.0382
+     },
+     {
+      "name": "Vicario",
+      "pos": "GK",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Juventus on loan for the rest of the season",
+      "weight": 0.0169
+     },
+     {
+      "name": "Romero",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Atletico Madrid permanently",
+      "weight": 0.0169
+     },
+     {
+      "name": "Spence",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Internazionale permanently",
+      "weight": 0.0169
+     }
+    ],
+    "n_out": 13,
+    "n_doubt": 3
+   },
+   "mult": 0.9568465786715266,
+   "lineup": null
+  },
+  "Chelsea": {
+   "name": "Chelsea",
+   "ko": "첼시",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t8.png",
+   "elo": 1831.5,
+   "form": [
+    "L",
+    "L",
+    "W",
+    "W",
+    "D"
+   ],
+   "xgf5": 1.7841258137738518,
+   "xga5": 1.9931855113411316,
+   "pts": 23,
+   "rank": 8,
+   "inj": {
+    "missing_share": 0.3339488435570255,
+    "absences": [
+     {
+      "name": "João Pedro",
+      "pos": "FW",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh injury - Unknown return date",
+      "weight": 0.0816
+     },
+     {
+      "name": "Emegha",
+      "pos": "FW",
+      "status": "d",
+      "chance": 50,
+      "news": "Hamstring injury - 50% chance of playing",
+      "weight": 0.0677
+     },
+     {
+      "name": "James",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0266
+     },
+     {
+      "name": "Jörgensen",
+      "pos": "GK",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined RC Strasbourg on loan for the rest of the season",
+      "weight": 0.0191
+     },
+     {
+      "name": "Chalobah",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Como permanently",
+      "weight": 0.0191
+     }
+    ],
+    "n_out": 11,
+    "n_doubt": 2
+   },
+   "mult": 0.9202046669504214,
+   "lineup": null
+  },
+  "Man United": {
+   "name": "Man United",
+   "ko": "맨체스터 유나이티드",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t1.png",
+   "elo": 1788.74,
+   "form": [
+    "L",
+    "L",
+    "L",
+    "W",
+    "L"
+   ],
+   "xgf5": 2.072606251293769,
+   "xga5": 2.554535457617658,
+   "pts": 11,
+   "rank": 19,
+   "inj": {
+    "missing_share": 0.17668711326394002,
+    "absences": [
+     {
+      "name": "Šeško",
+      "pos": "FW",
+      "status": "i",
+      "chance": 0,
+      "news": "Shin injury - Unknown return date",
+      "weight": 0.0391
+     },
+     {
+      "name": "Bayindir",
+      "pos": "GK",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Celta Vigo on loan for the rest of the season",
+      "weight": 0.0166
+     },
+     {
+      "name": "Fredricson",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Lausanne-Sport permanently",
+      "weight": 0.0166
+     },
+     {
+      "name": "Ugarte",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0166
+     },
+     {
+      "name": "Collyer",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined West Brom permanently",
+      "weight": 0.0166
+     }
+    ],
+    "n_out": 8,
+    "n_doubt": 3
+   },
+   "mult": 1.0230882449768448,
+   "lineup": null
+  },
+  "Brighton": {
+   "name": "Brighton",
+   "ko": "브라이턴",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t36.png",
+   "elo": 1864.05,
+   "form": [
+    "L",
+    "L",
+    "D",
+    "D",
+    "W"
+   ],
+   "xgf5": 1.9225788185459085,
+   "xga5": 1.4975443359704805,
+   "pts": 27,
+   "rank": 3,
+   "inj": {
+    "missing_share": 0.20148901166678634,
+    "absences": [
+     {
+      "name": "Yalcouyé",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0625
+     },
+     {
+      "name": "Yohanna",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Unspecified injury - Unknown return date",
+      "weight": 0.0172
+     },
+     {
+      "name": "Igor",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Burnley permanently",
+      "weight": 0.0156
+     },
+     {
+      "name": "Mitoma",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0156
+     },
+     {
+      "name": "Buonanotte",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Elche on loan for the rest of the season",
+      "weight": 0.0156
+     }
+    ],
+    "n_out": 10,
+    "n_doubt": 1
+   },
+   "mult": 1.0075603917767222,
+   "lineup": null
+  },
+  "Leeds": {
+   "name": "Leeds",
+   "ko": "리즈",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t2.png",
+   "elo": 1831.6,
+   "form": [
+    "W",
+    "W",
+    "L",
+    "W",
+    "D"
+   ],
+   "xgf5": 1.8365693686707723,
+   "xga5": 1.1527915200678216,
+   "pts": 24,
+   "rank": 7,
+   "inj": {
+    "missing_share": 0.21405105290497808,
+    "absences": [
+     {
+      "name": "Okafor",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh injury - Expected back 1 Jan",
+      "weight": 0.05
+     },
+     {
+      "name": "Perri",
+      "pos": "GK",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Torino on loan for the rest of the season",
+      "weight": 0.0247
+     },
+     {
+      "name": "Bornauw",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Hamburg SV on loan for the rest of the season",
+      "weight": 0.0247
+     },
+     {
+      "name": "Gnonto",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined ACF Fiorentina on loan for the rest of the season",
+      "weight": 0.0247
+     },
+     {
+      "name": "Harrison",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined New England Revolution permanently",
+      "weight": 0.0247
+     }
+    ],
+    "n_out": 8,
+    "n_doubt": 0
+   },
+   "mult": 0.9996035882118988,
+   "lineup": null
+  },
+  "Sunderland": {
+   "name": "Sunderland",
+   "ko": "선덜랜드",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t56.png",
+   "elo": 1701.08,
+   "form": [
+    "D",
+    "L",
+    "L",
+    "W",
+    "D"
+   ],
+   "xgf5": 1.1274110994148732,
+   "xga5": 1.866138558446821,
+   "pts": 13,
+   "rank": 17,
+   "inj": {
+    "missing_share": 0.3454384537510674,
+    "absences": [
+     {
+      "name": "E.Le Fée",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0898
+     },
+     {
+      "name": "Mundle",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0524
+     },
+     {
+      "name": "Xhaka",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Calf injury - Unknown return date",
+      "weight": 0.0381
+     },
+     {
+      "name": "Isidor",
+      "pos": "FW",
+      "status": "d",
+      "chance": 75,
+      "news": "Hamstring injury - 75% chance of playing",
+      "weight": 0.0233
+     },
+     {
+      "name": "Patterson",
+      "pos": "GK",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Wrexham permanently",
+      "weight": 0.0219
+     }
+    ],
+    "n_out": 9,
+    "n_doubt": 4
+   },
+   "mult": 0.9122332172663985,
+   "lineup": null
+  },
+  "Fulham": {
+   "name": "Fulham",
+   "ko": "풀럼",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t54.png",
+   "elo": 1761.03,
+   "form": [
+    "D",
+    "L",
+    "D",
+    "D",
+    "L"
+   ],
+   "xgf5": 1.5184935508401345,
+   "xga5": 1.8954861328431931,
+   "pts": 13,
+   "rank": 16,
+   "inj": {
+    "missing_share": 0.306329698007476,
+    "absences": [
+     {
+      "name": "Bobb",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Groin injury - Expected back 16 Jan",
+      "weight": 0.07
+     },
+     {
+      "name": "Larsson",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Muscular injury - Expected back 26 Dec",
+      "weight": 0.0624
+     },
+     {
+      "name": "King",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Ankle injury - Expected back 16 Jan",
+      "weight": 0.0527
+     },
+     {
+      "name": "Sessegnon",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh injury - Unknown return date",
+      "weight": 0.0349
+     },
+     {
+      "name": "Smith Rowe",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hip injury - Unknown return date",
+      "weight": 0.0238
+     }
+    ],
+    "n_out": 8,
+    "n_doubt": 0
+   },
+   "mult": 0.93908994159764,
+   "lineup": null
+  },
+  "Man City": {
+   "name": "Man City",
+   "ko": "맨체스터 시티",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t43.png",
+   "elo": 1966.97,
+   "form": [
+    "D",
+    "D",
+    "W",
+    "D",
+    "D"
+   ],
+   "xgf5": 2.066335188711413,
+   "xga5": 1.5493767783917032,
+   "pts": 28,
+   "rank": 2,
+   "inj": {
+    "missing_share": 0.12614267765571804,
+    "absences": [
+     {
+      "name": "Alleyne",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Burnley on loan for the rest of the season",
+      "weight": 0.017
+     },
+     {
+      "name": "Rodrigo",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Barcelona permanently",
+      "weight": 0.017
+     },
+     {
+      "name": "Reijnders",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Al Qadsiah permanently",
+      "weight": 0.017
+     },
+     {
+      "name": "Echeverri",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Benfica on loan for the rest of the season",
+      "weight": 0.017
+     },
+     {
+      "name": "Phillips",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Sheffield United on loan for the rest of the season",
+      "weight": 0.017
+     }
+    ],
+    "n_out": 7,
+    "n_doubt": 1
+   },
+   "mult": 1.0540249785523437,
+   "lineup": null
+  },
+  "Coventry": {
+   "name": "Coventry",
+   "ko": "코번트리",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t9.png",
+   "elo": 1633.35,
+   "form": [
+    "W",
+    "L",
+    "W",
+    "L",
+    "L"
+   ],
+   "xgf5": 1.514264491749983,
+   "xga5": 2.415771032971885,
+   "pts": 15,
+   "rank": 15,
+   "inj": {
+    "missing_share": 0.3066725054646004,
+    "absences": [
+     {
+      "name": "Awoniyi",
+      "pos": "FW",
+      "status": "i",
+      "chance": 0,
+      "news": "Ankle injury - Unknown return date",
+      "weight": 0.0875
+     },
+     {
+      "name": "Dovin",
+      "pos": "GK",
+      "status": "u",
+      "chance": 0,
+      "news": "not included in squad.",
+      "weight": 0.0219
+     },
+     {
+      "name": "Kitching",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Sheffield United on loan for the rest of the season",
+      "weight": 0.0219
+     },
+     {
+      "name": "Woolfenden",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0219
+     },
+     {
+      "name": "Brau",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Academico de Viseu on loan for the rest of the season",
+      "weight": 0.0219
+     }
+    ],
+    "n_out": 11,
+    "n_doubt": 0
+   },
+   "mult": 0.9388578667795526,
+   "lineup": null
+  },
+  "Ipswich": {
+   "name": "Ipswich",
+   "ko": "입스위치",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t40.png",
+   "elo": 1611.02,
+   "form": [
+    "L",
+    "D",
+    "L",
+    "L",
+    "L"
+   ],
+   "xgf5": 0.8375051401326041,
+   "xga5": 2.028723568385757,
+   "pts": 12,
+   "rank": 18,
+   "inj": {
+    "missing_share": 0.196439414616494,
+    "absences": [
+     {
+      "name": "Johnson",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Stoke City on loan for the rest of the season",
+      "weight": 0.022
+     },
+     {
+      "name": "Burns",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Leicester City permanently",
+      "weight": 0.022
+     },
+     {
+      "name": "Ogbene",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Lincoln City on loan until January",
+      "weight": 0.022
+     },
+     {
+      "name": "Hirst",
+      "pos": "FW",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Stoke City permanently",
+      "weight": 0.022
+     },
+     {
+      "name": "Szmodics",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Derby County on loan for the rest of the season",
+      "weight": 0.022
+     }
+    ],
+    "n_out": 10,
+    "n_doubt": 0
+   },
+   "mult": 1.0107411594275675,
+   "lineup": null
+  },
+  "Aston Villa": {
+   "name": "Aston Villa",
+   "ko": "아스톤 빌라",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t7.png",
+   "elo": 1868.2,
+   "form": [
+    "D",
+    "D",
+    "W",
+    "D",
+    "W"
+   ],
+   "xgf5": 2.2224982203263837,
+   "xga5": 1.0510537938066793,
+   "pts": 22,
+   "rank": 9,
+   "inj": {
+    "missing_share": 0.18937670401454393,
+    "absences": [
+     {
+      "name": "Garnacho",
+      "pos": "MF",
+      "status": "n",
+      "chance": 0,
+      "news": "Ineligible to face parent club - Expected back 21 Dec",
+      "weight": 0.0289
+     },
+     {
+      "name": "Digne",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Paris Saint-Germain permanently",
+      "weight": 0.0184
+     },
+     {
+      "name": "A.García",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Getafe on loan for the rest of the season",
+      "weight": 0.0184
+     },
+     {
+      "name": "Nedeljkovic",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Rangers on loan for the rest of the season",
+      "weight": 0.0184
+     },
+     {
+      "name": "Bailey",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Olympiakos permanently",
+      "weight": 0.0184
+     }
+    ],
+    "n_out": 9,
+    "n_doubt": 2
+   },
+   "mult": 1.0151732802157247,
+   "lineup": null
+  },
+  "Crystal Palace": {
+   "name": "Crystal Palace",
+   "ko": "크리스털 팰리스",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t31.png",
+   "elo": 1715.1,
+   "form": [
+    "L",
+    "L",
+    "L",
+    "D",
+    "W"
+   ],
+   "xgf5": 1.4625038990846388,
+   "xga5": 2.1690909849007243,
+   "pts": 11,
+   "rank": 20,
+   "inj": {
+    "missing_share": 0.16455166900021176,
+    "absences": [
+     {
+      "name": "Sosa",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined FC Cologne on loan for the rest of the season",
+      "weight": 0.0183
+     },
+     {
+      "name": "Devenny",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Stoke City permanently",
+      "weight": 0.0183
+     },
+     {
+      "name": "Esse",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Millwall on loan for the rest of the season",
+      "weight": 0.0183
+     },
+     {
+      "name": "M.França",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Alverca on loan for the rest of the season",
+      "weight": 0.0183
+     },
+     {
+      "name": "J.Rak-Sakyi",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "has joined  Kasimpasa on loan for the rest of the seaon.",
+      "weight": 0.0183
+     }
+    ],
+    "n_out": 9,
+    "n_doubt": 2
+   },
+   "mult": 1.0306007069989216,
+   "lineup": null
+  },
+  "Nott'm Forest": {
+   "name": "Nott'm Forest",
+   "ko": "노팅엄 포리스트",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t17.png",
+   "elo": 1735.24,
+   "form": [
+    "L",
+    "W",
+    "D",
+    "D",
+    "D"
+   ],
+   "xgf5": 1.80799878013636,
+   "xga5": 2.1491589817469663,
+   "pts": 15,
+   "rank": 14,
+   "inj": {
+    "missing_share": 0.23548660778868144,
+    "absences": [
+     {
+      "name": "McAtee",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Expected back 2 Jan",
+      "weight": 0.0503
+     },
+     {
+      "name": "Murillo",
+      "pos": "DF",
+      "status": "s",
+      "chance": 0,
+      "news": "Suspended until 27 Dec",
+      "weight": 0.0258
+     },
+     {
+      "name": "Morato",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined West Ham on loan for the rest of the season",
+      "weight": 0.0218
+     },
+     {
+      "name": "Savona",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0218
+     },
+     {
+      "name": "Abbott",
+      "pos": "DF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Southampton on loan for the rest of the season",
+      "weight": 0.0218
+     }
+    ],
+    "n_out": 9,
+    "n_doubt": 1
+   },
+   "mult": 0.9858780261860303,
+   "lineup": null
+  },
+  "Bournemouth": {
+   "name": "Bournemouth",
+   "ko": "본머스",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t91.png",
+   "elo": 1851.91,
+   "form": [
+    "W",
+    "W",
+    "D",
+    "L",
+    "L"
+   ],
+   "xgf5": 2.049772176139947,
+   "xga5": 2.0385199065461683,
+   "pts": 22,
+   "rank": 11,
+   "inj": {
+    "missing_share": 0.08576359720287219,
+    "absences": [
+     {
+      "name": "Dennis",
+      "pos": "GK",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined MK Dons permanently",
+      "weight": 0.0183
+     },
+     {
+      "name": "J.Araujo",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh injury - Unknown return date",
+      "weight": 0.0183
+     },
+     {
+      "name": "Enes Ünal",
+      "pos": "FW",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Getafe permanently",
+      "weight": 0.0183
+     },
+     {
+      "name": "Tóth.A",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0154
+     },
+     {
+      "name": "Sanchez",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Ankle injury - Unknown return date",
+      "weight": 0.0153
+     }
+    ],
+    "n_out": 5,
+    "n_doubt": 0
+   },
+   "mult": 1.0781021028344882,
+   "lineup": null
+  }
+ },
+ "matches": [
+  {
+   "id": 153,
+   "gw": "Gameweek 16",
+   "kickoff_utc": "2026-12-19T12:30Z",
+   "kst": "12.19 (토) 21:30",
+   "home": "Brentford",
+   "away": "Newcastle",
+   "p": {
+    "h": 0.43362114790094786,
+    "d": 0.2842338266159327,
+    "a": 0.2821450254831194
+   },
+   "p_dc": {
+    "h": 0.4619132396680917,
+    "d": 0.27309915387080047,
+    "a": 0.2649876064611078
+   },
+   "p_lgbm": {
+    "h": 0.39118301025023217,
+    "d": 0.3009358357336311,
+    "a": 0.3078811540161368
+   },
+   "lambda": {
+    "h": 1.5292204163512808,
+    "a": 1.1033566963501629
+   },
+   "scores": [
+    {
+     "s": "1-1",
+     "p": 0.13033254797655994
+    },
+    {
+     "s": "1-0",
+     "p": 0.10091883914914629
+    },
+    {
+     "s": "2-1",
+     "p": 0.09275288887905633
+    },
+    {
+     "s": "2-0",
+     "p": 0.0840642823720355
+    },
+    {
+     "s": "0-0",
+     "p": 0.08092056904395925
+    },
+    {
+     "s": "0-1",
+     "p": 0.0703011807136538
+    }
+   ],
+   "market": {
+    "h": 0.4863547098259634,
+    "d": 0.24988149251709896,
+    "a": 0.2637637976569378,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 1.036706095620229,
+    "away": 1.038566821620453,
+    "basis": [
+     "부상",
+     "부상"
+    ]
+   }
+  },
+  {
+   "id": 152,
+   "gw": "Gameweek 16",
+   "kickoff_utc": "2026-12-19T15:00Z",
+   "kst": "12.20 (일) 00:00",
+   "home": "Bournemouth",
+   "away": "Coventry",
+   "p": {
+    "h": 0.700266480446985,
+    "d": 0.2001784232645808,
+    "a": 0.09955509628843405
+   },
+   "p_dc": {
+    "h": 0.7407062699912375,
+    "d": 0.16544486003274253,
+    "a": 0.09384886997601999
+   },
+   "p_lgbm": {
+    "h": 0.6396067961306064,
+    "d": 0.2522787681123383,
+    "a": 0.10811443575705522
+   },
+   "lambda": {
+    "h": 2.5443392124614386,
+    "a": 0.8223584549123099
+   },
+   "scores": [
+    {
+     "s": "2-0",
+     "p": 0.11182535275341911
+    },
+    {
+     "s": "3-0",
+     "p": 0.0948405433192857
+    },
+    {
+     "s": "2-1",
+     "p": 0.09196052431032575
+    },
+    {
+     "s": "1-0",
+     "p": 0.08252327007833994
+    },
+    {
+     "s": "3-1",
+     "p": 0.07799292266709176
+    },
+    {
+     "s": "1-1",
+     "p": 0.07766439363069741
+    }
+   ],
+   "market": {
+    "h": 0.6864406779661016,
+    "d": 0.188135593220339,
+    "a": 0.12542372881355932,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 1.0781021028344882,
+    "away": 0.9388578667795526,
+    "basis": [
+     "부상",
+     "부상"
+    ]
+   }
+  },
+  {
+   "id": 156,
+   "gw": "Gameweek 16",
+   "kickoff_utc": "2026-12-19T15:00Z",
+   "kst": "12.20 (일) 00:00",
+   "home": "Leeds",
+   "away": "Fulham",
+   "p": {
+    "h": 0.46564265216819634,
+    "d": 0.3161070888555534,
+    "a": 0.21825025897625033
+   },
+   "p_dc": {
+    "h": 0.4391709017427272,
+    "d": 0.33203003427295036,
+    "a": 0.22879906398432245
+   },
+   "p_lgbm": {
+    "h": 0.5053502778064001,
+    "d": 0.2922226707294579,
+    "a": 0.20242705146414208
+   },
+   "lambda": {
+    "h": 1.1294727506894842,
+    "a": 0.7359700567949792
+   },
+   "scores": [
+    {
+     "s": "1-0",
+     "p": 0.16529884645585094
+    },
+    {
+     "s": "0-0",
+     "p": 0.16440340382910779
+    },
+    {
+     "s": "1-1",
+     "p": 0.13827741745034944
+    },
+    {
+     "s": "0-1",
+     "p": 0.10437356641730407
+    },
+    {
+     "s": "2-0",
+     "p": 0.09875778573946563
+    },
+    {
+     "s": "2-1",
+     "p": 0.0726827731796209
+    }
+   ],
+   "market": {
+    "h": 0.5249092708677003,
+    "d": 0.255361266908611,
+    "a": 0.21972946222368853,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 0.9996035882118988,
+    "away": 0.93908994159764,
+    "basis": [
+     "부상",
+     "부상"
+    ]
+   }
+  },
+  {
+   "id": 158,
+   "gw": "Gameweek 16",
+   "kickoff_utc": "2026-12-19T15:00Z",
+   "kst": "12.20 (일) 00:00",
+   "home": "Man City",
+   "away": "Hull",
+   "p": {
+    "h": 0.5369251679092852,
+    "d": 0.2876517222132772,
+    "a": 0.1754231098774376
+   },
+   "p_dc": {
+    "h": 0.5012108217529778,
+    "d": 0.2964575651524769,
+    "a": 0.20233161309454534
+   },
+   "p_lgbm": {
+    "h": 0.5904966871437465,
+    "d": 0.27444295780447764,
+    "a": 0.13506035505177594
+   },
+   "lambda": {
+    "h": 1.374072933791999,
+    "a": 0.7760196170745762
+   },
+   "scores": [
+    {
+     "s": "1-0",
+     "p": 0.15080498936700812
+    },
+    {
+     "s": "1-1",
+     "p": 0.133438412342175
+    },
+    {
+     "s": "0-0",
+     "p": 0.12571523793335426
+    },
+    {
+     "s": "2-0",
+     "p": 0.10995688368039985
+    },
+    {
+     "s": "2-1",
+     "p": 0.08532869876837762
+    },
+    {
+     "s": "0-1",
+     "p": 0.081146708560827
+    }
+   ],
+   "market": {
+    "h": 0.7654028436018957,
+    "d": 0.13507109004739334,
+    "a": 0.09952606635071089,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 1.0540249785523437,
+    "away": 0.9254441231920038,
+    "basis": [
+     "부상",
+     "부상"
+    ]
+   }
+  },
+  {
+   "id": 157,
+   "gw": "Gameweek 16",
+   "kickoff_utc": "2026-12-19T17:30Z",
+   "kst": "12.20 (일) 02:30",
+   "home": "Liverpool",
+   "away": "Tottenham",
+   "p": {
+    "h": 0.5709682256392823,
+    "d": 0.2604320010127649,
+    "a": 0.16859977334795279
+   },
+   "p_dc": {
+    "h": 0.5951235316364804,
+    "d": 0.24233385558378193,
+    "a": 0.16254261277973772
+   },
+   "p_lgbm": {
+    "h": 0.5347352666434853,
+    "d": 0.28757921915623946,
+    "a": 0.17768551420027537
+   },
+   "lambda": {
+    "h": 1.8122544929721345,
+    "a": 0.8430575075663294
+   },
+   "scores": [
+    {
+     "s": "1-0",
+     "p": 0.11938513810675846
+    },
+    {
+     "s": "2-0",
+     "p": 0.11541739450480859
+    },
+    {
+     "s": "1-1",
+     "p": 0.11537316573054164
+    },
+    {
+     "s": "2-1",
+     "p": 0.0973035009410237
+    },
+    {
+     "s": "0-0",
+     "p": 0.07827427921203117
+    },
+    {
+     "s": "3-0",
+     "p": 0.06972189725282556
+    }
+   ],
+   "market": {
+    "h": 0.49545105074320855,
+    "d": 0.24891081496668369,
+    "a": 0.2556381342901076,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 1.0280145938320666,
+    "away": 0.9568465786715266,
+    "basis": [
+     "부상",
+     "부상"
+    ]
+   }
+  },
+  {
+   "id": 154,
+   "gw": "Gameweek 16",
+   "kickoff_utc": "2026-12-20T14:00Z",
+   "kst": "12.20 (일) 23:00",
+   "home": "Brighton",
+   "away": "Ipswich",
+   "p": {
+    "h": 0.6980573873821252,
+    "d": 0.19411266363138363,
+    "a": 0.10782994898649123
+   },
+   "p_dc": {
+    "h": 0.6987193802145962,
+    "d": 0.19488350024852757,
+    "a": 0.1063971195368762
+   },
+   "p_lgbm": {
+    "h": 0.6970643981334185,
+    "d": 0.19295640870566771,
+    "a": 0.10997919316091379
+   },
+   "lambda": {
+    "h": 2.193745238856488,
+    "a": 0.745234311703636
+   },
+   "scores": [
+    {
+     "s": "2-0",
+     "p": 0.12739715290078066
+    },
+    {
+     "s": "1-0",
+     "p": 0.10970615018523304
+    },
+    {
+     "s": "2-1",
+     "p": 0.09494072955501613
+    },
+    {
+     "s": "3-0",
+     "p": 0.09315896587331988
+    },
+    {
+     "s": "1-1",
+     "p": 0.09299549312107232
+    },
+    {
+     "s": "3-1",
+     "p": 0.06942525781162605
+    }
+   ],
+   "market": {
+    "h": 0.7162980353391819,
+    "d": 0.17224762140121092,
+    "a": 0.11145434325960706,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 1.0075603917767222,
+    "away": 1.0107411594275675,
+    "basis": [
+     "부상",
+     "부상"
+    ]
+   }
+  },
+  {
+   "id": 159,
+   "gw": "Gameweek 16",
+   "kickoff_utc": "2026-12-20T14:00Z",
+   "kst": "12.20 (일) 23:00",
+   "home": "Nott'm Forest",
+   "away": "Everton",
+   "p": {
+    "h": 0.38402891999116795,
+    "d": 0.31374842349504317,
+    "a": 0.3022226565137889
+   },
+   "p_dc": {
+    "h": 0.3794386535755745,
+    "d": 0.3263931525356104,
+    "a": 0.29416819388881515
+   },
+   "p_lgbm": {
+    "h": 0.3909143196145582,
+    "d": 0.29478132993419237,
+    "a": 0.31430435045124944
+   },
+   "lambda": {
+    "h": 1.0853642306323992,
+    "a": 0.9221000354223908
+   },
+   "scores": [
+    {
+     "s": "1-1",
+     "p": 0.1444407124252457
+    },
+    {
+     "s": "0-0",
+     "p": 0.14433131529802204
+    },
+    {
+     "s": "1-0",
+     "p": 0.13579406922575166
+    },
+    {
+     "s": "0-1",
+     "p": 0.11386291456683684
+    },
+    {
+     "s": "2-0",
+     "p": 0.07912096211897554
+    },
+    {
+     "s": "2-1",
+     "p": 0.07295744197256099
+    }
+   ],
+   "market": {
+    "h": 0.4415051093496324,
+    "d": 0.28335402540349536,
+    "a": 0.27514086524687237,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 0.9858780261860303,
+    "away": 1.0625631469406704,
+    "basis": [
+     "부상",
+     "부상"
+    ]
+   }
+  },
+  {
+   "id": 160,
+   "gw": "Gameweek 16",
+   "kickoff_utc": "2026-12-20T14:00Z",
+   "kst": "12.20 (일) 23:00",
+   "home": "Sunderland",
+   "away": "Crystal Palace",
+   "p": {
+    "h": 0.4097208057416451,
+    "d": 0.29734160968237605,
+    "a": 0.29293758457597885
+   },
+   "p_dc": {
+    "h": 0.3477849609604626,
+    "d": 0.3347221853863875,
+    "a": 0.31749285365314994
+   },
+   "p_lgbm": {
+    "h": 0.5026245729134189,
+    "d": 0.2412707461263589,
+    "a": 0.25610468096022215
+   },
+   "lambda": {
+    "h": 0.9956968027061048,
+    "a": 0.938637377909556
+   },
+   "scores": [
+    {
+     "s": "0-0",
+     "p": 0.15456967857144055
+    },
+    {
+     "s": "1-1",
+     "p": 0.14511776885632258
+    },
+    {
+     "s": "1-0",
+     "p": 0.13384985125102083
+    },
+    {
+     "s": "0-1",
+     "p": 0.1256035823541396
+    },
+    {
+     "s": "2-0",
+     "p": 0.07163979467344508
+    },
+    {
+     "s": "2-1",
+     "p": 0.06724378902626148
+    }
+   ],
+   "market": {
+    "h": 0.411776367961935,
+    "d": 0.28271213322759714,
+    "a": 0.3055114988104679,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 0.9122332172663985,
+    "away": 1.0306007069989216,
+    "basis": [
+     "부상",
+     "부상"
+    ]
+   }
+  },
+  {
+   "id": 151,
+   "gw": "Gameweek 16",
+   "kickoff_utc": "2026-12-20T16:30Z",
+   "kst": "12.21 (월) 01:30",
+   "home": "Arsenal",
+   "away": "Man United",
+   "p": {
+    "h": 0.6834012254508687,
+    "d": 0.2100591811849495,
+    "a": 0.1065395933641819
+   },
+   "p_dc": {
+    "h": 0.6681859474001276,
+    "d": 0.21658054350969672,
+    "a": 0.11523350909017577
+   },
+   "p_lgbm": {
+    "h": 0.7062241425269803,
+    "d": 0.2002771376978287,
+    "a": 0.09349871977519107
+   },
+   "lambda": {
+    "h": 1.9758928271036624,
+    "a": 0.6974068801140794
+   },
+   "scores": [
+    {
+     "s": "2-0",
+     "p": 0.13476960102554894
+    },
+    {
+     "s": "1-0",
+     "p": 0.12933587074853614
+    },
+    {
+     "s": "1-1",
+     "p": 0.10221398344706767
+    },
+    {
+     "s": "2-1",
+     "p": 0.0939892469854473
+    },
+    {
+     "s": "3-0",
+     "p": 0.08876342932600152
+    },
+    {
+     "s": "0-0",
+     "p": 0.07611711433910698
+    }
+   ],
+   "market": {
+    "h": 0.6947069943289225,
+    "d": 0.17958412098298676,
+    "a": 0.12570888468809074,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 1.0128362573999556,
+    "away": 1.0230882449768448,
+    "basis": [
+     "부상",
+     "부상"
+    ]
+   }
+  },
+  {
+   "id": 155,
+   "gw": "Gameweek 16",
+   "kickoff_utc": "2026-12-21T20:00Z",
+   "kst": "12.22 (화) 05:00",
+   "home": "Chelsea",
+   "away": "Aston Villa",
+   "p": {
+    "h": 0.3646469457145036,
+    "d": 0.2757010780591527,
+    "a": 0.3596519762263437
+   },
+   "p_dc": {
+    "h": 0.3746561991224312,
+    "d": 0.2711807164194775,
+    "a": 0.3541630844580913
+   },
+   "p_lgbm": {
+    "h": 0.34963306560261215,
+    "d": 0.28248162051866554,
+    "a": 0.3678853138787224
+   },
+   "lambda": {
+    "h": 1.416362307175262,
+    "a": 1.3712552840313077
+   },
+   "scores": [
+    {
+     "s": "1-1",
+     "p": 0.12847689486471955
+    },
+    {
+     "s": "2-1",
+     "p": 0.08468448758680766
+    },
+    {
+     "s": "1-2",
+     "p": 0.08198753277364955
+    },
+    {
+     "s": "1-0",
+     "p": 0.07830832625494152
+    },
+    {
+     "s": "0-1",
+     "p": 0.07553110173503673
+    },
+    {
+     "s": "0-0",
+     "p": 0.07046630307592969
+    }
+   ],
+   "market": {
+    "h": 0.48238813971888467,
+    "d": 0.24462478328354076,
+    "a": 0.2729870769975745,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 0.9202046669504214,
+    "away": 1.0151732802157247,
+    "basis": [
+     "부상",
+     "부상"
+    ]
+   }
+  }
+ ]
+}
