@@ -138,7 +138,7 @@ html[data-theme="dark"] .hit.n{color:#fca5a5;background:#2a1414;border-color:#5f
   .hit.y{color:#6ee7b7;background:#0f2a20;border-color:#1f5f45}
   .hit.n{color:#fca5a5;background:#2a1414;border-color:#5f2323}
 }
-.small{font-size:11.5px;color:var(--ink3);padding:6px 0 2px;line-height:1.6}
+.small{font-size:11.5px;color:var(--ink3);padding:9px 0 2px;margin-top:8px;border-top:1px dashed var(--line);line-height:1.6}
 </style>
 </head>
 <body>
