@@ -427,8 +427,7 @@ def summarize(archive: dict, results: list[dict], now: datetime | None = None) -
 
     hint = ""
     if n == 0:
-        first = pending_rounds[0]["label"] if pending_rounds else "다음 라운드"
-        hint = (f"{first} 종료 후 자동 누적이 시작됩니다. "
+        hint = ("라운드가 끝나면 자동으로 채점이 시작됩니다. "
                 "지금은 킥오프 전 예측을 기록만 하고 있습니다." if pending_rounds
                 else "아직 기록된 예측이 없습니다. 다음 라운드 일정이 잡히면 자동으로 쌓입니다.")
 

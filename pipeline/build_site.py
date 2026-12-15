@@ -262,8 +262,11 @@ function trackBlock(T){
     tile('시장 Log-loss', MK.evaluated ? f3(MK.log_loss) : '—', MK.evaluated ? `시장 적중률 ${f1(MK.accuracy)}` : '채점 전'),
   ].join('');
 
-  const hint = T.hint ? `<div class="hintline">${esc(T.hint)}</div>`
-    : (P.label ? `<div class="hintline"><b>${esc(P.label)}</b> — 결과가 확정되면 자동으로 채점됩니다.</div>` : '');
+  const hintParts = [];
+  if(P.label) hintParts.push(`<b>${esc(P.label)}</b>`);
+  if(T.hint) hintParts.push(esc(T.hint));
+  else if(P.label) hintParts.push('결과가 확정되면 자동으로 채점됩니다.');
+  const hint = hintParts.length ? `<div class="hintline">${hintParts.join('<br>')}</div>` : '';
 
   const brk = nEv ? `<div class="break">${['h','d','a'].map(k=>{
       const o = BY[k]||{}; return `${esc(o.label||k)} <b>${o.hits||0}/${o.picks||0}</b>${o.accuracy!=null?` (${f1(o.accuracy)})`:''}`;
