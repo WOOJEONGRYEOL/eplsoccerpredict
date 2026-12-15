@@ -172,6 +172,7 @@ details.why[open]>summary{color:var(--ink2);margin-bottom:8px}
 .why-note b{color:var(--ink)}
 .why-mismatch{border:1px solid #f3d3a8;background:#fdf3e6;color:#7c4a06;border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.55;margin:8px 0 2px}
 .why-mismatch .wm-h{font-weight:700;margin-bottom:3px}
+.why-mismatch div+div{margin-top:3px}
 html[data-theme="dark"] .why-mismatch{background:#2a2011;border-color:#5d431f;color:#fbbf72}
 @media (prefers-color-scheme: dark){
   .why-mismatch{background:#2a2011;border-color:#5d431f;color:#fbbf72}
@@ -288,7 +289,7 @@ function whyBlock(m){
     </table>`;
   return `<details class="why"><summary><span>🔍 판단 근거 보기</span><span>▾</span></summary>
     <div class="why-lead">${esc(e.summary)}</div>
-    ${e.score && e.score.note ? `<div class="why-mismatch"><div class="wm-h">왜 승부 예측과 최빈 스코어가 다른가</div>${esc(e.score.note)}</div>` : ''}
+    ${(e.score && e.score.lines && e.score.lines.length) ? `<div class="why-mismatch"><div class="wm-h">왜 승부 예측과 최빈 스코어가 다른가</div>${e.score.lines.map(l=>`<div>${esc(l)}</div>`).join('')}</div>` : ''}
     <div class="why-h">1. 기대득점(λ) 분해</div>
     ${lam}
     <div class="why-note">리그 평균 기준에 공격 강도·상대 수비 강도·부상·선발 보정을 차례로 곱한 값이 최종 λ입니다. 클수록 그 팀의 득점 기대가 높습니다.</div>

@@ -199,21 +199,21 @@ def score_explanation(p: dict, pick: str, scores: list[dict] | None, pred: dict,
     """
     scores = scores or []
     if not scores:
-        return {"modal": None, "note": None, "short": None, "pick_score": None}
+        return {"modal": None, "note": None, "lines": [], "short": None, "pick_score": None}
     top = scores[0]
     modal = {"s": top.get("s"), "p": _n(top.get("p"), 0.0), "o": _score_outcome(top.get("s"))}
     pick_score = next((s.get("s") for s in scores if _score_outcome(s.get("s")) == pick), None)
     if modal["o"] is None or modal["o"] == pick:
-        return {"modal": modal, "note": None, "short": None, "pick_score": pick_score}
+        return {"modal": modal, "note": None, "lines": [], "short": None, "pick_score": pick_score}
 
     o = modal["o"]
     lh, la = lam["final"]["h"], lam["final"]["a"]
-    parts = [
+    lines = [
         "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.4×LightGBM + "
-        "0.6×Dixon-Coles)에서 계산합니다. "
+        "0.6×Dixon-Coles)에서 계산합니다.",
         f"{modal['s']}({_pct(modal['p'])})는 {OUTCOME_KO[o]} 스코어 하나의 확률일 뿐이고, "
         f"{OUTCOME_KO[o]} 시나리오를 모두 합치면 {_pct(p[o])}로 "
-        f"{OUTCOME_KO[pick]} {_pct(p[pick])}보다 낮습니다."
+        f"{OUTCOME_KO[pick]} {_pct(p[pick])}보다 낮습니다.",
     ]
     diff = abs(lh - la)
     near = [s for s in scores[1:5] if modal["p"] - _n(s.get("p"), 0.0) < 0.02]
@@ -221,28 +221,29 @@ def score_explanation(p: dict, pick: str, scores: list[dict] | None, pred: dict,
         lead = _ko(meta, home) if lh > la else _ko(meta, away)
         tie = " · ".join(f"{s['s']} {_pct(s['p'])}" for s in [top] + near[:2])
         if near:
-            parts.append(
+            lines.append(
                 f"기대득점(λ)은 {lh:.2f} : {la:.2f}로 {_i_ga(lead)} 앞서지만, 골은 한 개 단위로 끊어져 "
                 f"{tie}처럼 확률이 붙어 있어 단일 최빈값만 보면 {OUTCOME_KO[o]} 스코어가 1위가 됩니다."
             )
         else:
-            parts.append(
+            lines.append(
                 f"기대득점(λ)은 {lh:.2f} : {la:.2f}로 {_i_ga(lead)} 앞서지만, 골은 한 개 단위로 끊어져 "
                 f"{tie}가 단일 최고일 뿐이고 {OUTCOME_KO[o]} 시나리오 전체로는 확률이 낮습니다."
             )
     if pick_score:
-        parts.append(f"{OUTCOME_KO[pick]} 쪽에서 가장 높은 스코어는 {pick_score}입니다.")
+        lines.append(f"{OUTCOME_KO[pick]} 쪽에서 가장 높은 스코어는 {pick_score}입니다.")
     best_dc = max(SIDES, key=lambda s: pred["p_dc"][s])
     best_lg = max(SIDES, key=lambda s: pred["p_lgbm"][s])
     if best_dc != best_lg:
-        parts.append(
+        lines.append(
             f"모델도 갈렸습니다 — Dixon-Coles는 {OUTCOME_KO[best_dc]} {_pct(pred['p_dc'][best_dc])}, "
             f"LightGBM은 {OUTCOME_KO[best_lg]} {_pct(pred['p_lgbm'][best_lg])}로 봐서 "
             f"앙상블이 {OUTCOME_KO[pick]} {_pct(p[pick])}로 정해졌습니다."
         )
     short = (f"최빈 스코어 {modal['s']}은 단일 스코어 기준입니다 — "
              f"{OUTCOME_KO[o]} 전체 {_pct(p[o])} vs {OUTCOME_KO[pick]} {_pct(p[pick])}.")
-    return {"modal": modal, "note": " ".join(parts), "short": short, "pick_score": pick_score}
+    return {"modal": modal, "note": " ".join(lines), "lines": lines, "short": short,
+            "pick_score": pick_score}
 
 
 # ---------------------------------------------------------------- 4) 요약
