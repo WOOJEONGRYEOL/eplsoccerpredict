@@ -13,7 +13,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-from . import build_site, config as C, data as D, fetch, injuries as INJ, model as M, track as TR
+from . import build_site, config as C, data as D, explain as EX, fetch, injuries as INJ, model as M, track as TR
 
 KST = timezone(timedelta(hours=9))
 WEEKDAY = ["월", "화", "수", "목", "금", "토", "일"]
@@ -124,34 +124,64 @@ def main() -> int:
             .to_csv(C.HISTORY, index=False)
         log(f"[이력] {hist_before} → {len(hist)}경기 저장")
 
-    # 3) FPL: 일정 + 부상
-    boot = fetch.fpl_bootstrap()
-    fixtures = fetch.fpl_fixtures()
-    fpl_teams = {t["id"]: t for t in boot["teams"]}
-    players, _ = INJ.players_by_team(boot)
-    fd_of_fpl = {tid: C.FPL2FD.get(t["name"], t["name"]) for tid, t in fpl_teams.items()}
-    players_by_fd = {fd_of_fpl[tid]: plist for tid, plist in players.items()}
+    # 3) FPL: 일정 + 부상  (403 등 실패 → 저장 캐시 → data/latest.json 순서로 대체)
+    boot: dict | None = None
+    fixtures: list[dict] = []
+    try:
+        boot = fetch.fpl_bootstrap()
+        fixtures = fetch.fpl_fixtures()
+        fstat = fetch.fpl_status()
+        if fstat.get("source") == "cache":
+            warnings.append(f"FPL API 실패({fstat.get('error')}) — {fstat.get('fetched_at')} 캐시로 계산")
+            log("[경고]", warnings[-1])
+        else:
+            log("[FPL] bootstrap-static · fixtures 수신")
+    except Exception as e:  # noqa: BLE001
+        boot, fixtures = None, []
+        warnings.append(f"FPL API 실패({e}) — data/latest.json 의 부상·일정으로 대체")
+        log("[경고]", warnings[-1])
 
-    upcoming_fx = [f for f in fixtures if f.get("event") and not f.get("started") and f.get("kickoff_time")]
-    if not upcoming_fx:
-        log("[중단] 예정된 경기가 없습니다.")
-        upcoming_fx = []
-        gw_id = None
+    prev: dict | None = None
+    if boot is None:
+        prev = _load_prev()
+        if prev is None:
+            log("[중단] FPL 응답도 저장된 latest.json 도 없어 예측할 수 없습니다.")
+            return 1
+
+    if boot is not None:
+        fpl_teams = {t["id"]: t for t in boot["teams"]}
+        players, _ = INJ.players_by_team(boot)
+        fd_of_fpl = {tid: C.FPL2FD.get(t["name"], t["name"]) for tid, t in fpl_teams.items()}
+        players_by_fd = {fd_of_fpl[tid]: plist for tid, plist in players.items()}
+
+        upcoming_fx = [f for f in fixtures if f.get("event") and not f.get("started") and f.get("kickoff_time")]
+        if not upcoming_fx:
+            log("[중단] 예정된 경기가 없습니다.")
+            upcoming_fx = []
+            gw_id = None
+        else:
+            gw_id = min(f["event"] for f in upcoming_fx)
+            upcoming_fx = [f for f in upcoming_fx if f["event"] == gw_id]
+        gw_name = ""
+        for e in boot["events"]:
+            if e["id"] == gw_id:
+                gw_name = e["name"]
+
+        rows = [{
+            "fpl_id": f["id"],
+            "kickoff": datetime.fromisoformat(f["kickoff_time"].replace("Z", "+00:00")).astimezone(timezone.utc).replace(tzinfo=None),
+            "home": fd_of_fpl[f["team_h"]],
+            "away": fd_of_fpl[f["team_a"]],
+        } for f in upcoming_fx]
     else:
-        gw_id = min(f["event"] for f in upcoming_fx)
-        upcoming_fx = [f for f in upcoming_fx if f["event"] == gw_id]
-    gw_name = ""
-    for e in boot["events"]:
-        if e["id"] == gw_id:
-            gw_name = e["name"]
-    log(f"[일정] {gw_name or '다음 라운드'} {len(upcoming_fx)}경기")
+        ctx = _stored_context(prev, now)
+        if ctx is None:
+            log("[중단] 저장된 latest.json 에서 예정 경기를 찾지 못했습니다.")
+            return 1
+        rows, gw_id, gw_name = ctx["rows"], ctx["gw_id"], ctx["gw_name"]
+        fpl_teams, players, players_by_fd, fixtures = {}, {}, {}, []
+    log(f"[일정] {gw_name or '다음 라운드'} {len(rows)}경기")
 
-    rows = [{
-        "fpl_id": f["id"],
-        "kickoff": datetime.fromisoformat(f["kickoff_time"].replace("Z", "+00:00")).astimezone(timezone.utc).replace(tzinfo=None),
-        "home": fd_of_fpl[f["team_h"]],
-        "away": fd_of_fpl[f["team_a"]],
-    } for f in upcoming_fx]
     up = pd.DataFrame(rows)
     if len(up):
         up["date"] = up["kickoff"].dt.normalize()
@@ -180,22 +210,28 @@ def main() -> int:
     # 5) 부상·선발 -> λ 배수
     st = standings(hist, season)
     form = recent_form(hist)
-    av_all = {fd_of_fpl[tid]: INJ.team_availability(players[tid]) for tid in fpl_teams}
-    ratios = {fd_of_fpl[tid]: INJ.lineup_ratio(lineups[fd_of_fpl[tid]], players[tid])
-              for tid in fpl_teams if fd_of_fpl[tid] in lineups}
-    base_missing = float(np.mean([v["missing_share"] for v in av_all.values()]))
-    base_ratio = float(np.mean(list(ratios.values()))) if ratios else 0.965
-    adj: dict[str, dict] = {}
-    for tid, t in fpl_teams.items():
-        fdname = fd_of_fpl[tid]
-        av = av_all[fdname]
-        lu = lineups.get(fdname)
-        ratio = ratios.get(fdname)
-        mult, why = INJ.attack_multiplier(av["missing_share"], ratio, base_missing, base_ratio)
-        adj[fdname] = {**av, "mult": mult, "why": why,
-                       "lineup": lu, "lineup_ratio": ratio,
-                       "fpl_name": t["name"], "code": t["code"]}
-    log(f"[보정] 리그 평균 결손 {base_missing*100:.1f}% · 선발 비율 {base_ratio:.3f}")
+    if boot is not None:
+        av_all = {fd_of_fpl[tid]: INJ.team_availability(players[tid]) for tid in fpl_teams}
+        ratios = {fd_of_fpl[tid]: INJ.lineup_ratio(lineups[fd_of_fpl[tid]], players[tid])
+                  for tid in fpl_teams if fd_of_fpl[tid] in lineups}
+        base_missing = float(np.mean([v["missing_share"] for v in av_all.values()]))
+        base_ratio = float(np.mean(list(ratios.values()))) if ratios else 0.965
+        adj: dict[str, dict] = {}
+        for tid, t in fpl_teams.items():
+            fdname = fd_of_fpl[tid]
+            av = av_all[fdname]
+            lu = lineups.get(fdname)
+            ratio = ratios.get(fdname)
+            mult, why = INJ.attack_multiplier(av["missing_share"], ratio, base_missing, base_ratio)
+            adj[fdname] = {**av, "mult": mult, "why": why,
+                           "lineup": lu, "lineup_ratio": ratio,
+                           "fpl_name": t["name"], "code": t["code"]}
+        log(f"[보정] 리그 평균 결손 {base_missing*100:.1f}% · 선발 비율 {base_ratio:.3f}")
+    else:
+        # FPL 이 죽어 있으면 마지막으로 계산해 둔 부상 보정(latest.json)을 그대로 쓴다.
+        # 선발 XI 비율은 FPL 선수 xGI 가 있어야 계산되므로 이 모드에서는 반영하지 않는다.
+        adj = _stored_adj(prev)
+        log(f"[보정] 저장된 부상 정보 {len(adj)}팀 재사용 (선발 보정 없음)")
 
     # 6) 피처 · 모델
     if not len(up):
@@ -213,6 +249,11 @@ def main() -> int:
     log(f"[모델] DC 학습 완료 (rho={dc.rho:.3f}, 홈어드밴티지={dc.gamma:.3f})")
 
     # 7) 페이로드
+    meta = {}
+    for name in set(up["home"]) | set(up["away"]):
+        meta[name] = {"ko": C.KO_NAME.get(name, name), "elo": cur_elo.get(name),
+                      "form": form.get(name, []),
+                      "pts": st.get(name, {}).get("pts"), "rank": st.get(name, {}).get("rank")}
     matches = []
     for i, r in upf.iterrows():
         pr = preds[i]
@@ -221,6 +262,7 @@ def main() -> int:
         ko = up.iloc[i]["kickoff"] + timedelta(hours=9)
         h, a = r["home"], r["away"]
         lineup_ok = adj.get(h, {}).get("lineup") and adj.get(a, {}).get("lineup")
+        state = "lineup" if lineup_ok else "injury"
         matches.append({
             "id": fpl_id, "gw": (gw_name.replace("Gameweek ", "") + "R") if gw_name else "",
             "kickoff_utc": up.iloc[i]["kickoff"].strftime("%Y-%m-%dT%H:%MZ"),
@@ -229,8 +271,10 @@ def main() -> int:
             "p": pr["p"], "p_dc": pr["p_dc"], "p_lgbm": pr["p_lgbm"],
             "lambda": pr["lambda"], "scores": pr["scores"],
             "market": mkt if mkt else None,
-            "state": "lineup" if lineup_ok else "injury",
+            "state": state,
             "adj": pr["adj"],
+            "explain": EX.match_explanation(h, a, r, pr, dc, adj, market=mkt, meta=meta,
+                                            state=state),
         })
     matches.sort(key=lambda m: m["kickoff_utc"])
 
@@ -247,6 +291,77 @@ def main() -> int:
             f"H {p['h']*100:.0f}% D {p['d']*100:.0f}% A {p['a']*100:.0f}%  "
             f"xG {m['lambda']['h']:.2f}-{m['lambda']['a']:.2f}  [{m['state']}]")
     return 0
+
+
+def _load_prev() -> dict | None:
+    """직전에 생성한 data/latest.json — FPL 이 죽었을 때의 대체 데이터 원본."""
+    try:
+        with open(C.LATEST_JSON, encoding="utf-8") as f:
+            prev = json.load(f)
+    except (OSError, ValueError):
+        return None
+    return prev if isinstance(prev, dict) else None
+
+
+def _parse_utc(value) -> datetime | None:
+    try:
+        d = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def _badge_code(url) -> str:
+    """배지 URL(.../badges/70/t43.png)에서 FPL 팀 코드를 되살린다."""
+    s = str(url or "")
+    if "/t" in s and s.endswith(".png"):
+        return s.rsplit("/t", 1)[1][:-4]
+    return ""
+
+
+def _stored_context(prev: dict, now: datetime) -> dict | None:
+    """저장된 latest.json 으로 '아직 안 끝난 경기' 목록과 라운드 정보를 복원한다."""
+    rows: list[dict] = []
+    gw_label = ""
+    for m in prev.get("matches") or []:
+        ko = _parse_utc(m.get("kickoff_utc"))
+        if ko is None or ko <= now:
+            continue
+        for k in ("id", "home", "away"):
+            if not m.get(k):
+                break
+        else:
+            rows.append({"fpl_id": m["id"],
+                         "kickoff": ko.astimezone(timezone.utc).replace(tzinfo=None),
+                         "home": m["home"], "away": m["away"]})
+            gw_label = gw_label or (m.get("gw") or "")
+    if not rows:
+        return None
+    rows.sort(key=lambda r: r["kickoff"])
+    gameweek = prev.get("gameweek") or {}
+    gw_name = gameweek.get("name") or ""
+    if not gw_name and gw_label:
+        gw_name = f"Gameweek {gw_label.rstrip('R')}"
+    return {"rows": rows, "gw_id": gameweek.get("id"), "gw_name": gw_name}
+
+
+def _stored_adj(prev: dict) -> dict[str, dict]:
+    """저장된 팀별 부상·결손·λ 배수를 그대로 옮긴다(선발 보정은 없음)."""
+    adj: dict[str, dict] = {}
+    for name, t in (prev.get("teams") or {}).items():
+        inj = t.get("inj") or {}
+        adj[name] = {
+            "missing_share": float(inj.get("missing_share") or 0.0),
+            "absences": inj.get("absences") or [],
+            "n_out": inj.get("n_out") or 0,
+            "n_doubt": inj.get("n_doubt") or 0,
+            "mult": float(t.get("mult") or 1.0),
+            "why": "부상(저장값)",
+            "lineup": None, "lineup_ratio": None,
+            "fpl_name": t.get("name") or name,
+            "code": _badge_code(t.get("badge")),
+        }
+    return adj
 
 
 def _track(matches, fixtures, hist, season, gw_id, now, warnings) -> dict | None:
@@ -289,6 +404,7 @@ def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, mark
     note = (
         "<b>모델</b> = 0.4 × LightGBM + 0.6 × Dixon-Coles. Elo·최근 xG 폼·휴식일·시즌 성적에 "
         "FPL 부상(출전가능률×xGI)과 ESPN 선발 XI를 기대득점(λ)에 최대 ±15% 반영합니다."
+        " 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 시장 배당과의 차이를 볼 수 있습니다."
         "<table>"
         "<tr><td>시장 배당(마감) log-loss</td><td>0.9616</td></tr>"
         "<tr><td>이 앙상블(2,040경기 워크포워드)</td><td>0.9836</td></tr>"

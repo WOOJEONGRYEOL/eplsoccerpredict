@@ -16,6 +16,13 @@
 | ESPN 공개 API | 경기 1시간 전 선발 XI·포메이션, DraftKings 참고 배당 | 선발 공개 시 '선발 반영' 2차 업데이트 |
 | ClubElo 미러 | 일자별 Elo(클럽) | api.clubelo.com 직접 접속 불가 → 미러 사용, 2026-09-01 이후는 동일 규칙으로 연장 |
 
+### 소스 장애 대비
+
+- **FPL** 이 `403 Forbidden` 등으로 막히면 ① `data/cache/fpl_*.json`(마지막 성공 응답) →
+  ② `data/latest.json` 의 부상·일정 정보 순서로 대체해 `publish.sh` 가 중단되지 않는다.
+  대체한 실행은 부제에 `일부 소스 대체` 로 표시되고, 선발 XI 비율 보정만 빠진다.
+  (ESPN 선발·배당은 정상 수집)
+
 ## 모델
 
 1. **Dixon-Coles**(시간감쇠 xi=0.0018, 반감기 약 385일) — 팀 공격/수비 강도로
@@ -46,20 +53,43 @@
 - 대시보드에는 ① 실시간 누적(채점 경기·적중률·log-loss·Brier·시장 대비) ② 참고용 백테스트 기준선(2,040경기 OOS log-loss 0.9836 · 적중률 53.7%)을 **구분해서** 표시한다. 채점 경기가 0건이면 "16R 종료 후 자동 누적 시작" 안내와 현재 기록 중인 경기 수를 보여 준다.
 - 단위 테스트: `python3 -m unittest tests.test_track -v` (아카이브 락킹·단계 보존·채점·시장 비교·0건 상태)
 
+## 판단 근거 펼보기 · 용어 풀이
+
+각 경기 카드의 **🔍 판단 근거 보기** 를 펼치면 그 경기 확률이 나온 이유를 네 단계로 보여 준다.
+(기본은 접힌 상태 — 카드 목록은 그대로 깔끔하게)
+
+1. **기대득점(λ) 분해** — `λ = 리그 평균 기준 × 공격 강도 × 상대 수비 강도 × 부상·선발 보정`.
+   Dixon-Coles 의 λ 를 구성 항으로 정확히 나눈 값이라, 항을 다 곱하면 카드에 표시된 λ 와 같다
+   (단위 테스트 `tests/test_explain.py` 가 검산).
+2. **모델 내부 비교** — Dixon-Coles / LightGBM / 앙상블(0.4·LightGBM + 0.6·Dixon-Coles)의
+   홈·무·원정 확률을 나란히 놓고, 가장 크게 갈린 항목과 %p 차이를 문장으로 적는다.
+3. **시장 배당과의 차이** — DraftKings 마진 제거 확률과 모델 확률의 격차(%p)와, 그 방향을 만든
+   실제 지표(Elo·최근 5경기 xG·승점·휴식일·결손·폼)를 함께 보여 준다.
+4. **변수·리스크** — 주요 결장자(전력 기여도가 있는 선수만), 휴식일 부담, 선발 XI 미공개 시
+   킥오프 70분 전 자동 갱신에서 다시 계산된다는 안내.
+
+상단 **📘 용어 풀이** 카드를 펼치면 Elo·xG/xGA·λ·Dixon-Coles·LightGBM·log-loss/Brier·
+시장 배당(마진 제거)·xGI·결손 전력을 한 줄씩 풀어 둔다. 카드 안의 Elo·xG·결손 전력에는
+호버 툴팁도 붙어 있다.
+
 ## 폴더
 
 ```
-pipeline/fetch.py     수집 (Football-Data · FPL · ClubElo · ESPN)
+pipeline/fetch.py     수집 (Football-Data · FPL · ClubElo · ESPN) — FPL 실패 시 캐시 대체
 pipeline/data.py      이력 갱신 · Elo(as-of) · 폼 피처
 pipeline/injuries.py  FPL 부상 집계 · ESPN 선발 XI · λ 보정
 pipeline/model.py     Dixon-Coles · LightGBM · 앙상블
+pipeline/explain.py   경기별 판단 근거(λ 분해·모델 비교·시장 비교·리스크) 문장 생성
 pipeline/track.py     예측 아카이브(킥오프 전 고정) · 종료 경기 채점 · 누적 적중도 요약
-pipeline/build_site.py 정적 대시보드 렌더
-pipeline/run.py       전체 실행
+pipeline/build_site.py 정적 대시보드 렌더 (판단 근거·용어 풀이 포함)
+pipeline/run.py       전체 실행 — FPL 이 죽으면 latest.json 으로 폴백
 tests/test_track.py   아카이브·채점 단위 테스트
+tests/test_explain.py 판단 근거(λ 분해·시장 비교·리스크 문장) 테스트
+tests/test_fetch_cache.py  FPL 403 캐시 폴백 · latest.json 폴백 테스트
 data/history.csv      끝난 경기 이력(2019-20~) — 결과/xG/Elo
 data/elo_eng.csv      ClubElo ENG 스냅샷
 data/latest.json      대시보드 데이터
+data/cache/           FPL 마지막 성공 응답 캐시(저장소에는 올리지 않음)
 data/predictions_archive.json  킥오프 전 예측 아카이브(경기별·단계별)
 data/predictions_results.json  채점된 경기 결과·적중도
 index.html            대시보드(데이터 내장, 파일 하나로 열림)

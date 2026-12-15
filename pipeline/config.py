@@ -13,6 +13,10 @@ ELO = os.path.join(DATA, "elo_eng.csv")
 CALIB = os.path.join(DATA, "xg_calibration.json")
 LATEST_JSON = os.path.join(DATA, "latest.json")
 INDEX_HTML = os.path.join(BASE, "index.html")
+# 외부 API 실패(403 등) 시 되돌아갈 마지막 성공 응답 캐시 — 저장소에는 올리지 않는다.
+CACHE = os.path.join(DATA, "cache")
+FPL_BOOT_CACHE = os.path.join(CACHE, "fpl_bootstrap.json")
+FPL_FIX_CACHE = os.path.join(CACHE, "fpl_fixtures.json")
 
 # FPL API 팀명 -> Football-Data 표기
 FPL2FD = {

@@ -139,6 +139,41 @@ html[data-theme="dark"] .hit.n{color:#fca5a5;background:#2a1414;border-color:#5f
   .hit.n{color:#fca5a5;background:#2a1414;border-color:#5f2323}
 }
 .small{font-size:11.5px;color:var(--ink3);padding:9px 0 2px;margin-top:8px;border-top:1px dashed var(--line);line-height:1.6}
+/* 용어 풀이 */
+details.gloss{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin-bottom:14px;font-size:12px;color:var(--ink2)}
+details.gloss>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:8px;color:var(--ink2);font-size:12.5px;font-weight:600}
+details.gloss>summary::-webkit-details-marker{display:none}
+details.gloss[open]>summary{margin-bottom:7px;color:var(--ink)}
+.gloss dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:11.5px;line-height:1.55}
+.gloss dt{font-weight:700;color:var(--ink);white-space:nowrap}
+.gloss dd{margin:0}
+.gloss b{color:var(--ink)}
+@media (max-width:560px){
+  .gloss dl{grid-template-columns:1fr;gap:0}
+  .gloss dt{margin-top:7px}
+  .gloss dt:first-child{margin-top:0}
+}
+/* 판단 근거 펼보기 */
+details.why{border-top:1px dashed var(--line);padding-top:9px;margin-top:10px}
+details.why>summary{list-style:none;cursor:pointer;font-size:12px;color:var(--ink3);display:flex;justify-content:space-between}
+details.why>summary::-webkit-details-marker{display:none}
+details.why[open]>summary{color:var(--ink2);margin-bottom:8px}
+.why-lead{background:var(--chip);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--ink);line-height:1.55}
+.why-h{font-size:11px;font-weight:700;color:var(--ink3);margin:12px 0 4px;letter-spacing:.02em}
+.why-t{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
+.why-t th{font-weight:600;color:var(--ink3);text-align:right;padding:0 0 3px}
+.why-t th:first-child{text-align:left}
+.why-t td{padding:3px 0;border-top:1px solid var(--line);text-align:right;color:var(--ink2)}
+.why-t td:first-child{text-align:left;color:var(--ink2)}
+.why-t td b{color:var(--ink);font-weight:700}
+.why-t tr.tot td{border-top:1px solid var(--ink3);font-weight:700;color:var(--ink)}
+.why-t .pc{color:var(--ink3);font-size:10px;margin-left:2px}
+.why-note{font-size:11.5px;color:var(--ink2);line-height:1.55;margin-top:5px}
+.why-note b{color:var(--ink)}
+.why-up{color:var(--ok)!important;font-weight:700}
+.why-down{color:var(--bad)!important;font-weight:700}
+ul.why-risk{margin:2px 0 0;padding-left:15px;font-size:11.5px;color:var(--ink2);line-height:1.6}
+ul.why-risk li{margin:2px 0}
 </style>
 </head>
 <body>
@@ -153,6 +188,29 @@ html[data-theme="dark"] .hit.n{color:#fca5a5;background:#2a1414;border-color:#5f
   </header>
   <div class="strip" id="strip"></div>
   <div class="note" id="note"></div>
+  <details class="gloss" id="gloss">
+    <summary><span>📘 용어 풀이 — Elo · xG · λ · 모델 · 오차 점수</span><span>▾</span></summary>
+    <dl>
+      <dt>Elo</dt>
+      <dd>팀의 상대 전력을 나타내는 점수. 높을수록 강팀이고, 홈 경기에는 홈 이점(약 +70점)을 더해 비교합니다.</dd>
+      <dt>xG / xGA</dt>
+      <dd>기대득점 / 기대실점. 슈팅 위치·상황으로 계산한 '들어갈 만한 골' 수치라서, 실제 골보다 팀의 공격·수비 실력을 잘 보여 줍니다.</dd>
+      <dt>λ (기대득점)</dt>
+      <dd>이 경기에서 각 팀이 넣을 것으로 예상되는 평균 골 수. Dixon-Coles가 산출하고 부상·선발 보정을 곱해 최종값을 냅니다.</dd>
+      <dt>Dixon-Coles</dt>
+      <dd>팀별 득점·실점 분포(통계 모델)로 스코어 확률을 내는 예측 모델. 앙상블에서 60% 비중입니다.</dd>
+      <dt>LightGBM</dt>
+      <dd>Elo·xG 폼·휴식일 등 30여 개 경기 지표를 학습한 머신러닝 모델. 앙상블에서 40% 비중입니다.</dd>
+      <dt>Log-loss / Brier</dt>
+      <dd>예측 확률이 실제 결과에 얼마나 가까웠는지 재는 오차 점수. <b>낮을수록</b> 정확합니다.</dd>
+      <dt>시장 배당(마진 제거)</dt>
+      <dd>북메이커 배당(예: DraftKings)에서 수수료(마진)를 빼고 환산한 시장의 예상 확률. 모델과 나란히 놓고 어느 쪽을 더 높게 보는지 확인합니다.</dd>
+      <dt>xGI</dt>
+      <dd>선수의 공격 기여도(골+도움 기대값). FPL 데이터에서는 <b>출전가능률 × xGI</b>로 부상 결장 시 전력 손실을 계산합니다.</dd>
+      <dt>결손 전력</dt>
+      <dd>부상·출전 불가 선수의 기여도를 합산한 비율. 이 값으로 기대득점(λ)을 최대 ±15% 보정합니다.</dd>
+    </dl>
+  </details>
   <section id="track"></section>
   <main id="list"></main>
   <footer id="foot"></footer>
@@ -176,13 +234,63 @@ function teamPanel(t){
   const lineup = t.lineup ? `<div class="xi"><span class="f">${esc(t.lineup.formation||'')}</span> ${esc((t.lineup.xi||[]).map(x=>x.name.split(' ').slice(-1)[0]).join(', '))}</div>` : '';
   return `<div class="panel">
     <h4>${badge(t)}${esc(t.ko)} <span style="color:var(--ink3);font-weight:500">${esc(t.name)}</span>${formPills(t.form)}</h4>
-    <div class="kv"><span>Elo</span><b>${t.elo!=null?Math.round(t.elo):'-'}</b></div>
-    <div class="kv"><span>최근 5경기 xG</span><b>${t.xgf5!=null?t.xgf5.toFixed(2):'-'} / ${t.xga5!=null?t.xga5.toFixed(2):'-'}</b></div>
+    <div class="kv"><span title="상대 전력 점수 — 높을수록 강팀, 홈은 +70점 가산">Elo</span><b>${t.elo!=null?Math.round(t.elo):'-'}</b></div>
+    <div class="kv"><span title="기대득점 / 기대실점 — 슈팅 상황으로 계산한 '들어갈 만한 골'">최근 5경기 xG</span><b>${t.xgf5!=null?t.xgf5.toFixed(2):'-'} / ${t.xga5!=null?t.xga5.toFixed(2):'-'}</b></div>
     <div class="kv"><span>시즌 승점</span><b>${t.pts!=null?t.pts:'-'} <span style="color:var(--ink3)">(${t.rank?t.rank+'위':'-'})</span></b></div>
-    <div class="kv"><span>결손 전력</span><b>${(inj.missing_share*100).toFixed(0)}%${t.mult&&t.mult!==1?` · λ ×${t.mult.toFixed(2)}`:''}</b></div>
+    <div class="kv"><span title="부상·출전 불가 선수의 기여도 비율(λ 최대 ±15% 보정)">결손 전력</span><b>${(inj.missing_share*100).toFixed(0)}%${t.mult&&t.mult!==1?` · λ ×${t.mult.toFixed(2)}`:''}</b></div>
     ${abs?`<div class="abs">${abs}</div>`:'<div class="abs" style="color:var(--ink3)">결장·의심 없음</div>'}
     ${lineup}
   </div>`;
+}
+
+/* ------------------------------------------------ 판단 근거 펼보기 */
+const K3 = ['h','d','a'];
+const bestKey = q => K3.reduce((a,k)=> q[k]>q[a] ? k : a, 'h');
+
+function whyBlock(m){
+  const e = m.explain;
+  if(!e) return '';
+  const pcv = v => (v*100).toFixed(0)+'%';
+  const fac = v => `×${v.toFixed(2)}<span class="pc">${(v>=1?'+':'')}${((v-1)*100).toFixed(0)}%</span>`;
+  const L = e.lam, M = e.models, MK = e.market;
+  const probRow = (label, q) => {
+    const b = bestKey(q);
+    return `<tr><td>${label}</td>${K3.map(k=>`<td>${k===b?`<b>${pcv(q[k])}</b>`:pcv(q[k])}</td>`).join('')}</tr>`;
+  };
+  const mktTable = MK.available ? `<table class="why-t">
+      <tr><th></th><th>홈</th><th>무</th><th>원정</th></tr>
+      ${probRow('모델', MK.model)}${probRow('시장', MK.market)}
+      <tr><td>차이</td>${K3.map(k=>{
+        const d = MK.edge[k]*100;
+        return `<td class="${d>=1.5?'why-up':(d<=-1.5?'why-down':'')}">${d>0?'+':''}${d.toFixed(0)}%p</td>`;
+      }).join('')}</tr>
+    </table>` : '';
+  const lam = `<table class="why-t">
+      <tr><th></th><th>홈</th><th>원정</th></tr>
+      <tr><td>리그 평균 기준</td><td>${L.base.h.toFixed(2)}</td><td>${L.base.a.toFixed(2)}</td></tr>
+      <tr><td>공격 강도</td><td>${fac(L.att.h)}</td><td>${fac(L.att.a)}</td></tr>
+      <tr><td>상대 수비 강도</td><td>${fac(L.dfn.h)}</td><td>${fac(L.dfn.a)}</td></tr>
+      <tr><td>부상·선발 보정</td><td>${fac(L.adj.h)}</td><td>${fac(L.adj.a)}</td></tr>
+      <tr class="tot"><td>최종 λ</td><td>${L.final.h.toFixed(2)}</td><td>${L.final.a.toFixed(2)}</td></tr>
+    </table>`;
+  return `<details class="why"><summary><span>🔍 판단 근거 보기</span><span>▾</span></summary>
+    <div class="why-lead">${esc(e.summary)}</div>
+    <div class="why-h">1. 기대득점(λ) 분해</div>
+    ${lam}
+    <div class="why-note">리그 평균 기준에 공격 강도·상대 수비 강도·부상·선발 보정을 차례로 곱한 값이 최종 λ입니다. 클수록 그 팀의 득점 기대가 높습니다.</div>
+    <div class="why-h">2. 모델 내부 비교</div>
+    <table class="why-t">
+      <tr><th></th><th>홈</th><th>무</th><th>원정</th></tr>
+      ${probRow('Dixon-Coles', M.dc)}${probRow('LightGBM', M.lgbm)}${probRow('앙상블', M.blend)}
+    </table>
+    <div class="why-note">${esc(M.note)}</div>
+    <div class="why-h">3. 시장 배당과의 차이</div>
+    ${mktTable}${MK.available ? '' : `<div class="why-note">${esc(MK.note)}</div>`}
+    ${MK.available ? `<div class="why-note">${esc(MK.note)}${MK.book?` <span style="color:var(--ink3)">(${esc(MK.book)})</span>`:''}</div>` : ''}
+    <div class="why-h">4. 변수·리스크</div>
+    <ul class="why-risk">${(e.risks||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+    <div class="why-note" style="color:var(--ink3)">Dixon-Coles 홈 이점 +${L.params.gamma.toFixed(2)} · 저득점 보정 ρ ${L.params.rho.toFixed(3)} · ${L.params.teams}팀 적합</div>
+  </details>`;
 }
 
 function card(m){
@@ -207,12 +315,13 @@ function card(m){
     <div class="pnums"><span>홈승 <b>${pct(p.h)}%</b></span><span>무 <b>${pct(p.d)}%</b></span><span>원정승 <b>${pct(p.a)}%</b></span></div>
     <div class="line">
       <span>예상 스코어 <b>${(m.scores&&m.scores[0])?m.scores[0].s:'-'}</b></span>
-      <span>기대득점 <b>${m.lambda.h.toFixed(2)}</b> : <b>${m.lambda.a.toFixed(2)}</b></span>
+      <span>기대득점(λ) <b>${m.lambda.h.toFixed(2)}</b> : <b>${m.lambda.a.toFixed(2)}</b></span>
       <span>Dixon-Coles <b>${pct(m.p_dc.h)}/${pct(m.p_dc.d)}/${pct(m.p_dc.a)}</b></span>
       <span>LightGBM <b>${pct(m.p_lgbm.h)}/${pct(m.p_lgbm.d)}/${pct(m.p_lgbm.a)}</b></span>
     </div>
     <div class="chips">${scores}</div>
     ${market}
+    ${whyBlock(m)}
     <details class="more"><summary><span>팀 정보 · 결장자 · 라인업</span><span>▾</span></summary>
       <div class="cols">${teamPanel(h)}${teamPanel(a)}</div>
     </details>

@@ -10,10 +10,14 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import time
 import urllib.request
+from datetime import datetime, timezone
 
 import pandas as pd
+
+from . import config as C
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/125.0 Safari/537.36")
@@ -26,6 +30,41 @@ ELO_URL = "https://raw.githubusercontent.com/xgabora/Club-Football-Match-Data/ma
 
 class SourceError(RuntimeError):
     pass
+
+
+# 마지막 FPL 요청 결과 — run.py 가 '실시간/캐시/실패'를 로그·경고에 남긴다.
+FPL_STATUS: dict = {"source": None, "fetched_at": None, "error": None}
+
+
+def fpl_status() -> dict:
+    return dict(FPL_STATUS)
+
+
+def _now_iso() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+
+
+def _read_cache(path: str) -> dict | None:
+    """저장된 마지막 성공 응답. 없거나 깨졌으면 None."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            obj = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(obj, dict) or "data" not in obj:
+        return None
+    return obj
+
+
+def _write_cache(path: str, data) -> None:
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump({"fetched_at": _now_iso(), "data": data}, f, ensure_ascii=False)
+        os.replace(tmp, path)
+    except OSError:
+        pass          # 캐시는 보조 수단 — 실패해도 파이프라인은 계속한다.
 
 
 def get(url: str, tries: int = 3, timeout: int = 45) -> str:
@@ -68,12 +107,29 @@ def fd_results(code: str) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------- FPL
+def _fpl_json(endpoint: str, cache_path: str):
+    """FPL 응답을 받아 캐시에 남기고, 실패(403·타임아웃 등)하면 마지막 캐시로 대체한다."""
+    url = f"{FPL_API}/{endpoint}/"
+    try:
+        data = json.loads(get(url))
+    except Exception as e:  # noqa: BLE001
+        cached = _read_cache(cache_path)
+        if cached is None:
+            FPL_STATUS.update(source="fail", fetched_at=None, error=str(e))
+            raise SourceError(f"FPL {endpoint} 수집 실패({e}) — 캐시 없음") from e
+        FPL_STATUS.update(source="cache", fetched_at=cached.get("fetched_at"), error=str(e))
+        return cached["data"]
+    _write_cache(cache_path, data)
+    FPL_STATUS.update(source="live", fetched_at=_now_iso(), error=None)
+    return data
+
+
 def fpl_bootstrap() -> dict:
-    return json.loads(get(f"{FPL_API}/bootstrap-static/"))
+    return _fpl_json("bootstrap-static", C.FPL_BOOT_CACHE)
 
 
 def fpl_fixtures() -> list[dict]:
-    return json.loads(get(f"{FPL_API}/fixtures/"))
+    return _fpl_json("fixtures", C.FPL_FIX_CACHE)
 
 
 # ---------------------------------------------------------------- ClubElo
