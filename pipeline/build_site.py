@@ -282,6 +282,49 @@ html[data-theme="dark"] .why-mismatch{background:#2a2011;border-color:#5d431f;co
 .why-down{color:var(--bad)!important;font-weight:700}
 ul.why-risk{margin:2px 0 0;padding-left:15px;font-size:11.5px;color:var(--ink2);line-height:1.6}
 ul.why-risk li{margin:2px 0}
+/* 판단 근거 — 계산 과정 한 줄식 & 단계별 출현 */
+.why-stage{display:block}
+.calc{margin:2px 0 10px;padding:8px 9px;border:1px dashed var(--line);border-radius:11px;background:var(--card)}
+.calc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px 8px;flex-wrap:wrap}
+.calc-h{font-size:11.5px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;gap:1px}
+.calc-hs{font-size:10.5px;font-weight:500;color:var(--ink3);line-height:1.45}
+.calc-replay{font:inherit;font-size:10.5px;font-weight:600;color:var(--ink2);background:var(--chip);
+  border:1px solid var(--line);border-radius:999px;padding:3px 9px;cursor:pointer;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.calc-replay:hover{color:var(--accent);border-color:var(--accent)}
+.calc-replay:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.calc-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin-top:8px}
+.calc-lbl{font-size:10.5px;font-weight:700;color:var(--ink2);min-width:56px;line-height:1.3}
+.calc-chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.ctok{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:1px;
+  padding:3px 7px;border-radius:9px;background:var(--chip);border:1px solid var(--line);line-height:1.15}
+.ctok b{font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.ctok i{font-style:normal;font-size:9px;color:var(--ink3);white-space:nowrap}
+.ctok-final{background:var(--accent);border-color:var(--accent);box-shadow:0 2px 9px rgba(31,111,235,.32)}
+.ctok-final b{color:#fff}
+.ctok-final i{color:rgba(255,255,255,.9)}
+.ctok-final::after{content:"";position:absolute;inset:-1px;border-radius:9px;border:2px solid var(--accent);
+  opacity:0;pointer-events:none}
+.cop{font-size:11.5px;font-weight:600;color:var(--ink3)}
+@keyframes ctokIn{
+  0%{opacity:0;transform:translateY(8px) scale(.9)}
+  55%{opacity:1;transform:translateY(-1px) scale(1.08)}
+  80%{transform:translateY(0) scale(.985)}
+  100%{opacity:1;transform:none}
+}
+@keyframes copIn{0%{opacity:0}100%{opacity:1}}
+@keyframes ctokRing{0%{opacity:.6;transform:scale(.92)}100%{opacity:0;transform:scale(1.45)}}
+@keyframes stageIn{0%{opacity:0;transform:translateY(9px)}100%{opacity:1;transform:none}}
+/* .play는 펼 때 JS가 붙인다 — 없으면 애니메이션 없이 전부 보인다 */
+details.why.play .ctok{animation:ctokIn .44s cubic-bezier(.2,.85,.3,1) both}
+details.why.play .cop{animation:copIn .26s linear both}
+details.why.play .ctok-final::after{animation:ctokRing .9s ease-out both;animation-delay:inherit}
+details.why.play .why-stage{animation:stageIn .42s cubic-bezier(.2,.85,.3,1) both}
+@media (prefers-reduced-motion: reduce){
+  details.why.play .ctok,details.why.play .cop,details.why.play .why-stage,
+  details.why.play .ctok-final::after{animation:none!important;opacity:1!important;transform:none!important}
+  .calc-replay{display:none}
+}
 </style>
 </head>
 <body>
@@ -397,7 +440,42 @@ function teamPanel(t){
 const K3 = ['h','d','a'];
 const bestKey = q => K3.reduce((a,k)=> q[k]>q[a] ? k : a, 'h');
 
-function whyBlock(m){
+/* 한 줄 계산식 빌더 — 리그 평균 → ×공격 → ×상대 수비 → ×보정 → =최종 λ
+   토큰마다 data-step을 두고 왼쪽부터 순서대로 출현시킨다(홈·원정 같은 단계는 같이). */
+function calcChain(side, ko, L){
+  const items = [
+    {op:'', v:L.base[side], label:'리그 평균'},
+    {op:'×', v:L.att[side], label:'공격', mult:true},
+    {op:'×', v:L.dfn[side], label:'상대 수비', mult:true},
+    {op:'×', v:L.adj[side], label:'보정', mult:true},
+    {op:'=', v:L.final[side], label:'최종 λ', fin:true},
+  ];
+  const cells = items.map((it, i) => {
+    let tag = it.label;
+    if(it.mult){
+      const d = (it.v - 1) * 100;
+      tag = Math.abs(d) < 0.5 ? `${it.label} ±0%` : `${it.label} ${d>0?'+':''}${d.toFixed(0)}%`;
+    }
+    const op = it.op ? `<span class="cop" data-step="${i}">${it.op}</span>` : '';
+    const cls = it.fin ? 'ctok ctok-final' : 'ctok';
+    return `${op}<span class="${cls}" data-step="${i}"><b>${it.v.toFixed(2)}</b><i>${esc(tag)}</i></span>`;
+  }).join('');
+  return `<div class="calc-row"><span class="calc-lbl">${side==='h'?'홈':'원정'} · ${esc(ko)}</span>`
+       + `<span class="calc-chain">${cells}</span></div>`;
+}
+
+function calcBlock(h, a, L){
+  return `<div class="calc">
+      <div class="calc-top why-stage" data-stage="0">
+        <span class="calc-h">계산 과정 — 한 줄씩 따라가기<span class="calc-hs">리그 평균에 공격·상대 수비·부상 보정을 차례로 곱하면 최종 λ가 됩니다</span></span>
+        <button type="button" class="calc-replay">↻ 계산 과정 다시 보기</button>
+      </div>
+      ${calcChain('h', h.ko, L)}
+      ${calcChain('a', a.ko, L)}
+    </div>`;
+}
+
+function whyBlock(m, h, a){
   const e = m.explain;
   if(!e) return '';
   const pcv = v => (v*100).toFixed(0)+'%';
@@ -428,25 +506,39 @@ function whyBlock(m){
       <tr><td>부상·선발 보정</td><td>${fac(L.adj.h)}</td><td>${fac(L.adj.a)}</td></tr>
       <tr class="tot"><td>최종 λ</td><td>${L.final.h.toFixed(2)}</td><td>${L.final.a.toFixed(2)}</td></tr>
     </table>`;
+  const mismatch = (e.score && e.score.lines && e.score.lines.length)
+    ? `<div class="why-mismatch"><div class="wm-h">왜 승부 예측과 최빈 스코어가 다른가</div>${e.score.lines.map(l=>`<div>${esc(l)}</div>`).join('')}</div>`
+    : '';
   return `<details class="why"><summary><span>🔍 판단 근거 보기</span><span>▾</span></summary>
-    <div class="why-lead">${esc(e.summary)}</div>
-    ${(e.score && e.score.lines && e.score.lines.length) ? `<div class="why-mismatch"><div class="wm-h">왜 승부 예측과 최빈 스코어가 다른가</div>${e.score.lines.map(l=>`<div>${esc(l)}</div>`).join('')}</div>` : ''}
-    <div class="why-h">1. 기대득점(λ) 분해</div>
-    ${lam}
-    <div class="why-note">리그 평균 기준에 공격 강도·상대 수비 강도·부상·선발 보정을 차례로 곱한 값이 최종 λ입니다. 클수록 그 팀의 득점 기대가 높습니다.</div>
-    <div class="why-h">2. 모델 내부 비교</div>
-    <table class="why-t">
-      <tr><th></th><th>홈</th><th>무</th><th>원정</th></tr>
-      ${probRow('Dixon-Coles<span class="mo2">(득점 통계 모델)</span>', M.dc)}${probRow('LightGBM<span class="mo2">(AI 지표 모델)</span>', M.lgbm)}${probRow('앙상블<span class="mo2">(60% DC + 40% AI)</span>', M.blend)}
-    </table>
-    <div class="why-note">${esc(M.note)}</div>
-    <div class="why-h">3. 시장 배당과의 차이</div>
-    ${mktTable}${MK.available ? '' : `<div class="why-note">${esc(MK.note)}</div>`}
-    ${MK.available ? `<div class="why-note">${esc(MK.note)}${MK.book?` <span style="color:var(--ink3)">(${esc(MK.book)})</span>`:''}</div>` : ''}
-    <div class="why-h">4. 변수·리스크</div>
-    <ul class="why-risk">${(e.risks||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
-    <div class="why-note" style="color:var(--ink3)">‘출전 가능 %’는 FPL이 매긴 다음 경기 출전 가능 확률입니다(낮을수록 결장 가능성이 큼). ‘결장’은 출전이 불가능한 선수입니다.</div>
-    <div class="why-note" style="color:var(--ink3)">Dixon-Coles 홈 이점 +${L.params.gamma.toFixed(2)} · 저득점 보정 ρ ${L.params.rho.toFixed(3)} · ${L.params.teams}팀 적합</div>
+    ${calcBlock(h, a, L)}
+    <div class="why-stage" data-stage="1">
+      <div class="why-lead">${esc(e.summary)}</div>
+      ${mismatch}
+    </div>
+    <section class="why-stage" data-stage="2">
+      <div class="why-h">1. 기대득점(λ) 분해</div>
+      ${lam}
+      <div class="why-note">리그 평균 기준에 공격 강도·상대 수비 강도·부상·선발 보정을 차례로 곱한 값이 최종 λ입니다. 클수록 그 팀의 득점 기대가 높습니다.</div>
+    </section>
+    <section class="why-stage" data-stage="3">
+      <div class="why-h">2. 모델 내부 비교</div>
+      <table class="why-t">
+        <tr><th></th><th>홈</th><th>무</th><th>원정</th></tr>
+        ${probRow('Dixon-Coles<span class="mo2">(득점 통계 모델)</span>', M.dc)}${probRow('LightGBM<span class="mo2">(AI 지표 모델)</span>', M.lgbm)}${probRow('앙상블<span class="mo2">(60% DC + 40% AI)</span>', M.blend)}
+      </table>
+      <div class="why-note">${esc(M.note)}</div>
+    </section>
+    <section class="why-stage" data-stage="4">
+      <div class="why-h">3. 시장 배당과의 차이</div>
+      ${mktTable}${MK.available ? '' : `<div class="why-note">${esc(MK.note)}</div>`}
+      ${MK.available ? `<div class="why-note">${esc(MK.note)}${MK.book?` <span style="color:var(--ink3)">(${esc(MK.book)})</span>`:''}</div>` : ''}
+    </section>
+    <section class="why-stage" data-stage="5">
+      <div class="why-h">4. 변수·리스크</div>
+      <ul class="why-risk">${(e.risks||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+      <div class="why-note" style="color:var(--ink3)">‘출전 가능 %’는 FPL이 매긴 다음 경기 출전 가능 확률입니다(낮을수록 결장 가능성이 큼). ‘결장’은 출전이 불가능한 선수입니다.</div>
+      <div class="why-note" style="color:var(--ink3)">Dixon-Coles 홈 이점 +${L.params.gamma.toFixed(2)} · 저득점 보정 ρ ${L.params.rho.toFixed(3)} · ${L.params.teams}팀 적합</div>
+    </section>
   </details>`;
 }
 
@@ -482,7 +574,7 @@ function card(m){
     <div class="chips">${scores}</div>
     ${S.short ? `<div class="scorehint">${esc(S.short)}</div>` : ''}
     ${market}
-    ${whyBlock(m)}
+    ${whyBlock(m, h, a)}
     <details class="more"><summary><span>팀 정보 · 결장자 · 라인업</span><span>▾</span></summary>
       <div class="cols">${teamPanel(h)}${teamPanel(a)}</div>
     </details>
@@ -659,6 +751,52 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if(e.key === 'Escape') tipClose(); });
 window.addEventListener('resize', tipClose);
 window.addEventListener('orientationchange', tipClose);
+
+/* ------------------------------------------------ 판단 근거 단계별 출현 애니메이션 */
+/* 근거를 펼 때/다시 볼 때: 수식 토큰을 왼쪽부터(165ms 간격), 이어서 아래 블록을(120ms 간격). */
+const TOK_MS = 165;
+const STAGE_MS = 120;
+const STAGE_LEAD = 260;
+const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function playWhy(det){
+  const toks = [...det.querySelectorAll('.ctok, .cop')];
+  const stages = [...det.querySelectorAll('.why-stage')];
+  det.classList.remove('play');
+  toks.forEach(el => { el.style.animationDelay = ''; });
+  stages.forEach(el => { el.style.animationDelay = ''; });
+  if(!det.open || reduceMQ.matches) return;  /* 줄인 동작 설정이면 전부 즉시 표시 */
+  void det.offsetWidth;                      /* 리플로우로 같은 애니메이션 다시 재생 */
+  toks.forEach(el => {
+    const step = Number(el.getAttribute('data-step')) || 0;
+    el.style.animationDelay = (step * TOK_MS) + 'ms';
+  });
+  const lastStep = toks.reduce((n, el) => Math.max(n, Number(el.getAttribute('data-step')) || 0), 0);
+  const base = (lastStep + 1) * TOK_MS + STAGE_LEAD;
+  stages.forEach(el => {
+    const ord = Number(el.getAttribute('data-stage')) || 0;
+    el.style.animationDelay = (base + ord * STAGE_MS) + 'ms';
+  });
+  det.classList.add('play');
+}
+
+document.querySelectorAll('details.why').forEach(det => {
+  det.addEventListener('toggle', () => playWhy(det));
+});
+
+document.addEventListener('click', e => {
+  const btn = (e.target && e.target.closest) ? e.target.closest('.calc-replay') : null;
+  if(!btn) return;
+  e.preventDefault();
+  const det = btn.closest('details.why');
+  if(det) playWhy(det);
+});
+
+if(reduceMQ.addEventListener){
+  reduceMQ.addEventListener('change', () => {
+    document.querySelectorAll('details.why[open]').forEach(det => playWhy(det));
+  });
+}
 </script>
 </body>
 </html>

@@ -194,6 +194,67 @@ class LiveScaleTest(unittest.TestCase):
         self.assertNotIn("' + '", t)
 
 
+class WhyAnimationTest(unittest.TestCase):
+    """판단 근거 — 계산 과정 수식이 단계별로 출현하는 애니메이션."""
+
+    def setUp(self):
+        self.t = build_site.TEMPLATE
+
+    def test_calc_chain_is_one_line_builder(self):
+        """리그 평균 → ×공격 → ×상대 수비 → ×보정 → =최종 λ 토큰 체인."""
+        self.assertIn("function calcChain", self.t)
+        self.assertIn("label:'리그 평균'", self.t)
+        self.assertIn("label:'공격', mult:true", self.t)
+        self.assertIn("label:'상대 수비', mult:true", self.t)
+        self.assertIn("label:'보정', mult:true", self.t)
+        self.assertIn("label:'최종 λ', fin:true", self.t)
+
+    def test_tokens_carry_step_and_final_is_highlighted(self):
+        self.assertIn('class="cop" data-step="${i}"', self.t)
+        self.assertIn('data-step="${i}"><b>${it.v.toFixed(2)}</b>', self.t)
+        self.assertIn("ctok ctok-final", self.t)
+        self.assertIn(".ctok-final{background:var(--accent)", self.t)
+
+    def test_home_and_away_rows_in_calc_block(self):
+        self.assertIn("function calcBlock", self.t)
+        self.assertIn("${calcChain('h', h.ko, L)}", self.t)
+        self.assertIn("${calcChain('a', a.ko, L)}", self.t)
+        self.assertIn("↻ 계산 과정 다시 보기", self.t)
+        self.assertIn("${calcBlock(h, a, L)}", self.t)
+
+    def test_why_blocks_are_staged_in_order(self):
+        """1~4번 블록이 data-stage 순서대로 감싸져 있다."""
+        for n in range(6):
+            self.assertIn(f'data-stage="{n}"', self.t)
+        self.assertIn('<section class="why-stage" data-stage="2">', self.t)
+        self.assertIn('<div class="why-h">4. 변수·리스크</div>', self.t)
+
+    def test_timing_gaps_and_toggle_replay(self):
+        self.assertIn("const TOK_MS = 165", self.t)
+        self.assertIn("const STAGE_MS = 120", self.t)
+        self.assertIn("addEventListener('toggle'", self.t)
+        self.assertIn("function playWhy(det)", self.t)
+        self.assertIn("closest('.calc-replay')", self.t)
+        self.assertIn("classList.remove('play')", self.t)
+
+    def test_animation_only_when_playing(self):
+        """JS가 .play를 붙였을 때만 재생 — 없으면 전부 즉시 표시."""
+        for rule in ("@keyframes ctokIn", "@keyframes copIn", "@keyframes ctokRing",
+                     "@keyframes stageIn", "details.why.play .ctok{",
+                     "details.why.play .why-stage{"):
+            self.assertIn(rule, self.t)
+        self.assertIn("translateY(8px) scale(.9)", self.t)   # 살짝 떠오르며
+        self.assertIn("scale(1.08)", self.t)                 # 강조 펄스
+
+    def test_reduced_motion_shows_everything_at_once(self):
+        self.assertIn("@media (prefers-reduced-motion: reduce)", self.t)
+        self.assertIn("animation:none!important", self.t)
+        self.assertIn("reduceMQ.matches", self.t)
+
+    def test_replay_button_hidden_for_reduced_motion(self):
+        self.assertIn(".calc-replay{display:none}", self.t)
+
+
 class RenderTest(unittest.TestCase):
     def test_render_keeps_explanations(self):
         html = build_site.render({"gameweek": {"name": "Gameweek 16"}, "season": "2026-27",
@@ -201,6 +262,7 @@ class RenderTest(unittest.TestCase):
         self.assertIn("베팅 사이트가 아닙니다", html)
         self.assertIn("Dixon-Coles", html)
         self.assertIn("Gameweek 16 2026-27", html)
+        self.assertIn("판단 근거 단계별 출현 애니메이션", html)
 
 
 if __name__ == "__main__":
