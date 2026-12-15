@@ -219,7 +219,7 @@ def main() -> int:
         h, a = r["home"], r["away"]
         lineup_ok = adj.get(h, {}).get("lineup") and adj.get(a, {}).get("lineup")
         matches.append({
-            "id": fpl_id, "gw": gw_name,
+            "id": fpl_id, "gw": (gw_name.replace("Gameweek ", "") + "R") if gw_name else "",
             "kickoff_utc": up.iloc[i]["kickoff"].strftime("%Y-%m-%dT%H:%MZ"),
             "kst": f"{ko.month}.{ko.day} ({WEEKDAY[ko.weekday()]}) {ko:%H:%M}",
             "home": h, "away": a,
