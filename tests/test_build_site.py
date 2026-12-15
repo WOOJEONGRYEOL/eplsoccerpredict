@@ -255,6 +255,47 @@ class WhyAnimationTest(unittest.TestCase):
         self.assertIn(".calc-replay{display:none}", self.t)
 
 
+class LayoutOrderTest(unittest.TestCase):
+    """페이지 순서 — 헤더 → 경기 카드 → 용어 풀이 → 누적 적중도 → 모델 설명 → 푸터.
+
+    모델 설명·공식·Log-loss 성적표 박스는 접어 둔 참고 자료라, 페이지를 열자마자
+    경기 카드가 먼저 보이도록 누적 적중도 아래·푸터 바로 위에 둔다.
+    """
+
+    def setUp(self):
+        self.t = build_site.TEMPLATE
+
+    def _idx(self, needle):
+        self.assertIn(needle, self.t)
+        return self.t.index(needle)
+
+    def test_match_list_comes_before_model_note(self):
+        self.assertLess(self._idx('<main id="list"></main>'),
+                        self._idx('<div class="note" id="models">'))
+
+    def test_full_page_order(self):
+        order = [
+            '<header class="top">',
+            '<div class="strip" id="strip"></div>',
+            '<main id="list"></main>',
+            '<details class="gloss" id="gloss">',
+            '<section id="track"></section>',
+            '<div class="note" id="models">',
+            '<footer id="foot"></footer>',
+        ]
+        positions = [self._idx(s) for s in order]
+        self.assertEqual(positions, sorted(positions), "페이지 블록 순서가 어긋났다")
+
+    def test_note_box_keeps_its_contents(self):
+        """옮긴 박스에 모델 설명·공식·성적표가 그대로 들어 있다."""
+        start = self._idx('<div class="note" id="models">')
+        end = self._idx('<footer id="foot"></footer>')
+        note = self.t[start:end]
+        self.assertIn("우리가 직접 돌리는 두 가지 예측 모델", note)
+        self.assertIn("모델 원리·공식 &amp; 출처", note)
+        self.assertIn('<div id="note" class="notebody"></div>', note)
+
+
 class RenderTest(unittest.TestCase):
     def test_render_keeps_explanations(self):
         html = build_site.render({"gameweek": {"name": "Gameweek 16"}, "season": "2026-27",
@@ -263,6 +304,9 @@ class RenderTest(unittest.TestCase):
         self.assertIn("Dixon-Coles", html)
         self.assertIn("Gameweek 16 2026-27", html)
         self.assertIn("판단 근거 단계별 출현 애니메이션", html)
+        # 경기 카드가 모델 설명 박스보다 먼저 온다(첫 화면에 카드가 바로 보이게)
+        self.assertLess(html.index('<main id="list"></main>'),
+                        html.index('<div class="note" id="models">'))
 
 
 if __name__ == "__main__":
