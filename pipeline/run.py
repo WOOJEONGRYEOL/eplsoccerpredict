@@ -308,8 +308,23 @@ def _last5(hist: pd.DataFrame, team: str, col: str):
     return float(np.mean(vals)) if vals else None
 
 
+def _comparable(payload: dict) -> dict:
+    """시각 필드만 다른 경우는 '변경 없음'으로 본다(불필요한 커밋·배포 방지)."""
+    d = {k: v for k, v in payload.items() if k not in ("generated_at", "updated_kst")}
+    return d
+
+
 def _write(payload: dict) -> None:
     os.makedirs(os.path.dirname(C.LATEST_JSON), exist_ok=True)
+    if os.path.exists(C.LATEST_JSON) and os.path.exists(C.INDEX_HTML):
+        try:
+            with open(C.LATEST_JSON, encoding="utf-8") as f:
+                prev = json.load(f)
+            if _comparable(prev) == _comparable(payload):
+                log("[출력] 내용 변화 없음 — 기존 페이지 유지")
+                return
+        except (OSError, ValueError):
+            pass
     with open(C.LATEST_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
     with open(C.INDEX_HTML, "w", encoding="utf-8") as f:

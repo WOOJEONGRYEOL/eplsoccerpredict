@@ -52,17 +52,27 @@ pip install -r requirements.txt
 python -m pipeline.run
 ```
 
-## 자동 갱신 (워크플로 정의는 `deploy/update.yml`)
+## 갱신 (한 명령)
 
-> 현재 저장소에는 `.github/workflows/` 파일이 아직 올라가 있지 않다.
-> Pickle의 GitHub 연결에 **Workflows 쓰기 권한이 없어** push가 거부되기 때문이다
-> (`refusing to allow a GitHub App to create or update workflow ... without workflows` permission`).
-> `deploy/update.yml` 을 `.github/workflows/update.yml` 로 옮겨 커밋하면 그대로 동작한다.
-> (현재 페이지는 `gh-pages` 브랜치 기준 legacy Pages 빌드로 서비스 중이며, 갱신은 수동/파이프라인 실행으로 반영된다.)
+```bash
+sh publish.sh              # 수집 → 예측 → index.html 재생성 → main·gh-pages push
+sh publish.sh --dry-run    # 파이프라인만 (push 없이 확인)
+```
 
-`.github/workflows/update.yml` (= `deploy/update.yml`)
+`publish.sh` 는 `python3 -m pipeline.run` 실행 후 변경분을 커밋하고
+`main`(소스·이력)과 `gh-pages`(GitHub Pages legacy 빌드 소스)에 함께 push한다.
+push 충돌 시 `git pull --rebase -X theirs` 로 최대 5회 재시도한다.
+`gh-pages` 가 갱신되면 GitHub Pages 가 자동으로 다시 배포한다.
 
-- 매일 06:00 KST
-- 토·일 19:00~08:30 KST, 일·월 09:00~12:30 KST, 수·목 20:00~07:30 KST **30분 간격**
-- `concurrency` 로 실행 직렬화, `git pull --rebase -X theirs` 5회 재시도로 `fetch first` 충돌 방지
-- 커밋 후 같은 실행에서 GitHub Pages 배포(`actions/deploy-pages`)
+### 정기 갱신 (Pickle 예약 작업)
+
+GitHub Actions 대신 **Pickle 예약 작업**이 위 명령을 돌린다.
+Pickle의 GitHub 연결에 Workflows 쓰기 권한이 없어 `.github/workflows/` 파일은
+올릴 수 없었고, 대신 저장소 쓰기 권한만으로 동작하는 이 방식을 쓴다.
+(원한다면 저장소 설정에서 워크플로를 직접 추가해 GitHub Actions 로 되돌릴 수 있다.
+정의는 git 이력 `c7d4ee8` 의 `deploy/update.yml` 에 있다.)
+
+- 실행 시점: 30분 간격 검사(`check.sh`)로
+  · 매일 06:00 KST 정기 갱신
+  · 각 경기 **킥오프 70분 전 ~ 종료 후 90분** 구간(선발 XI 공개·결과 반영)
+- 실행 내용: `sh /workspace/epl-forecast/publish.sh`
