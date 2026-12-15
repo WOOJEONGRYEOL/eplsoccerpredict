@@ -190,6 +190,8 @@ class LiveScaleTest(unittest.TestCase):
         self.assertIn("찍기 1.10", t)
         self.assertIn("현실 최고치 0.96", t)
         self.assertIn("시장 마감 배당(현실 최고치)", t)
+        # 템플릿 문자열이 그대로 화면에 새지 않도록(연결 연산자가 문자로 찍히는 일 방지)
+        self.assertNotIn("' + '", t)
 
 
 class RenderTest(unittest.TestCase):

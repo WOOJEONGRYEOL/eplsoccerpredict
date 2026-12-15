@@ -533,9 +533,7 @@ function trackBlock(T){
   ].join('');
 
   /* Log-loss 눈금 — 숫자의 기준선을 한 줄로 붙인다. */
-  const scaleLine = `<div class="metric-scale">Log-loss 눈금 — <b>1.10</b> 아무렇게나 찍기(33%씩)'
-    + ' · <b>0.98</b> 우리 앙상블 · <b>0.96</b> 시장 마감 배당(현실 최고치) · <b>0.00</b> 전부 맞힘(이론상). '
-    + '<b>낮을수록 정확</b>합니다.</div>`;
+  const scaleLine = `<div class="metric-scale">Log-loss 눈금 — <b>1.10</b> 아무렇게나 찍기(33%씩) · <b>0.98</b> 우리 앙상블 · <b>0.96</b> 시장 마감 배당(현실 최고치) · <b>0.00</b> 전부 맞힘(이론상). <b>낮을수록 정확</b>합니다.</div>`;
 
   const hintParts = [];
   if(P.label) hintParts.push(`<b>${esc(P.label)}</b>`);
