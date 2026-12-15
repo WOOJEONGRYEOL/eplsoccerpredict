@@ -289,7 +289,7 @@ def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, mark
     return {
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "updated_kst": upd.strftime("%Y-%m-%d %H:%M"),
-        "mode": "auto" if os.environ.get("GITHUB_ACTIONS") else "manual",
+        "mode": "auto" if (os.environ.get("GITHUB_ACTIONS") or os.environ.get("EPL_AUTO")) else "manual",
         "season": season, "gameweek": {"id": gw_id, "name": gw_name},
         "subtitle": subtitle, "tags": tags, "note": note, "footer": footer,
         "counts": {"history": int(len(hist)), "train": n_hist, "round": len(matches)},
