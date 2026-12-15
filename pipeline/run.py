@@ -4,6 +4,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -287,6 +288,7 @@ def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, mark
     if warnings:
         subtitle += " · 일부 소스 대체"
     return {
+        "build": hashlib.sha1(build_site.TEMPLATE.encode("utf-8")).hexdigest()[:10],
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "updated_kst": upd.strftime("%Y-%m-%d %H:%M"),
         "mode": "auto" if (os.environ.get("GITHUB_ACTIONS") or os.environ.get("EPL_AUTO")) else "manual",
