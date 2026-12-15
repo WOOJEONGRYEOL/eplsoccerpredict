@@ -275,13 +275,13 @@ def _models(pred: dict, home: str, away: str, meta: dict) -> dict:
 
     gap_side = max(SIDES, key=lambda s: abs(dc[s] - lg[s]))
     gap = dc[gap_side] - lg[gap_side]
-    note = (f"Dixon-Coles는 {OUTCOME_KO[best(dc)]} {_pct(dc[best(dc)])}, "
-            f"LightGBM은 {OUTCOME_KO[best(lg)]} {_pct(lg[best(lg)])}로 봤습니다.")
+    note = (f"Dixon-Coles(득점 통계 모델)는 {OUTCOME_KO[best(dc)]} {_pct(dc[best(dc)])}, "
+            f"LightGBM(AI 지표 모델)은 {OUTCOME_KO[best(lg)]} {_pct(lg[best(lg)])}로 봤습니다.")
     if abs(gap) < 0.03:
         note += f" 가장 크게 갈린 값도 {abs(gap) * 100:.0f}%p 차이라 두 모델이 사실상 같은 판단입니다."
     else:
-        note += (f" 가장 크게 갈린 항목은 {OUTCOME_KO[gap_side]}입니다 — Dixon-Coles "
-                 f"{_pct(dc[gap_side])} vs LightGBM {_pct(lg[gap_side])}, "
+        note += (f" 가장 크게 갈린 항목은 {OUTCOME_KO[gap_side]}입니다 — Dixon-Coles(득점 통계) "
+                 f"{_pct(dc[gap_side])} vs LightGBM(AI 지표) {_pct(lg[gap_side])}, "
                  f"차이 {abs(gap) * 100:.0f}%p.")
     note += (f" 앙상블(0.4×LightGBM + 0.6×Dixon-Coles)은 {OUTCOME_KO[best(bl)]} "
              f"{_pct(bl[best(bl)])}입니다.")
@@ -337,7 +337,8 @@ def _risks(home: str, away: str, adj: dict, feat, meta: dict, state: str) -> lis
             if _n(x.get("weight"), 0.0) < 0.005:      # 전력 기여가 없는 선수는 빼고 본다
                 continue
             ch = _n(x.get("chance"), 0)
-            lbl = "결장" if ch == 0 else f"의심 {ch:.0f}%"
+            # FPL chance_of_playing_next_round = '출전 가능 확률'. '의심' 같은 모호한 말 대신 그대로 적는다.
+            lbl = f"출전 가능 {ch:.0f}%" if ch > 0 else "결장"
             pos = f"{x['pos']}·" if x.get("pos") else ""
             names.append(f"{x.get('name')}({pos}{lbl})")
             if len(names) >= 3:

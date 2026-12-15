@@ -401,23 +401,8 @@ def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, mark
         f"ESPN 선발 <b>{len(lineups)}</b>팀",
         "ClubElo · xG 폼",
     ]
-    note = (
-        "<b>모델</b> = 0.4 × LightGBM + 0.6 × Dixon-Coles. Elo·최근 xG 폼·휴식일·시즌 성적에 "
-        "FPL 부상(출전가능률×xGI)과 ESPN 선발 XI를 기대득점(λ)에 최대 ±15% 반영합니다."
-        " 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 시장 배당과의 차이를 볼 수 있고,"
-        " 어려운 지표는 페이지 아래 <b>용어 풀이</b>에 한 줄씩 정리해 두었습니다."
-        "<table>"
-        "<tr><td>시장 배당(마감) log-loss</td><td>0.9616</td></tr>"
-        "<tr><td>이 앙상블(2,040경기 워크포워드)</td><td>0.9836</td></tr>"
-        "<tr><td>Dixon-Coles 단독</td><td>0.9913</td></tr>"
-        "<tr><td>LightGBM 단독(지표만)</td><td>0.9943</td></tr>"
-        "</table>"
-    )
-    license_note = ("데이터: FPL 공식 API · ESPN · Football-Data.co.uk · ClubElo(미러) · "
-                    "참고용 예측이며 결과를 보장하지 않습니다.")
-    footer = (f'{license_note}<br>'
-              f'<a href="https://github.com/WOOJEONGRYEOL/eplsoccerpredict">WOOJEONGRYEOL/eplsoccerpredict</a>'
-              f' · 모델·데이터 설명은 저장소 README')
+    note = model_note()
+    footer = footer_html()
     subtitle = f"{season} · {gw_name or '다음 라운드'} · {len(matches)}경기"
     if warnings:
         subtitle += " · 일부 소스 대체"
@@ -432,6 +417,49 @@ def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, mark
         "sources": {"warnings": warnings},
         "teams": teams, "matches": matches, "track": track,
     }
+
+
+def footer_html() -> str:
+    """하단 데이터 출처 — 어느 사이트에서 무엇을 가져왔는지 링크와 역할까지 적는다."""
+    rows = [
+        ("Football-Data.co.uk", "https://www.football-data.co.uk/englandm.php",
+         "과거 경기 결과 · xG · 배당 이력"),
+        ("Fantasy Premier League", "https://fantasy.premierleague.com/",
+         "부상 · 출전가능률 · xGI · 일정 (공식 API)"),
+        ("ESPN EPL", "https://www.espn.com/soccer/league/_/name/eng.1",
+         "선발 XI · 실시간 배당(DraftKings) · 경기 결과"),
+        ("ClubElo", "http://clubelo.com/",
+         "구단별 Elo 전력 점수"),
+    ]
+    cards = "".join(
+        f'<div><a href="{u}" target="_blank" rel="noopener">{n}</a><span>{d}</span></div>'
+        for n, u, d in rows)
+    return ('<div class="srch">📚 데이터 출처 — 이 페이지의 예측에 쓴 자료</div>'
+            f'<div class="src">{cards}</div>'
+            '<div class="lic">참고용 예측이며 결과를 보장하지 않습니다.</div>'
+            '<div class="repo"><a href="https://github.com/WOOJEONGRYEOL/eplsoccerpredict" '
+            'target="_blank" rel="noopener">WOOJEONGRYEOL/eplsoccerpredict</a>'
+            ' · 모델·데이터 설명은 저장소 README</div>')
+
+
+def model_note() -> str:
+    """상단 모델 요약 박스의 본문 — 두 모델의 앙상블·보정·백테스트 표.
+
+    모델 이름 옆 설명은 카드·판단 근거의 표기와 같은 말을 쓴다(베팅 사이트 오해 방지).
+    """
+    return (
+        "<b>적용</b> — 두 모델의 확률을 위 공식대로 합치고, FPL 부상(출전가능률×xGI)과 ESPN 선발 XI를 "
+        "Dixon-Coles의 기대득점(λ)에 최대 ±15% 반영합니다."
+        " 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 두 모델의 비중, "
+        "베팅 업체 배당과의 차이를 볼 수 있고,"
+        " 어려운 지표는 페이지 아래 <b>용어 풀이</b>에 한 줄씩 정리해 두었습니다."
+        "<table>"
+        "<tr><td>Dixon-Coles(득점 통계) 단독</td><td>0.9913</td></tr>"
+        "<tr><td>LightGBM(AI 지표) 단독</td><td>0.9943</td></tr>"
+        "<tr><td>이 앙상블(2,040경기 워크포워드)</td><td>0.9836</td></tr>"
+        "<tr><td>시장 배당(마감, 베팅 업체)</td><td>0.9616</td></tr>"
+        "</table>"
+    )
 
 
 def _last5(hist: pd.DataFrame, team: str, col: str):

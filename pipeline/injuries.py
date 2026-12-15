@@ -1,6 +1,6 @@
 """FPL 부상·출전가능률 + ESPN 선발 라인업 반영.
 
-- FPL bootstrap: 선수별 status('a' 가용, 'd' 의심, 'i' 부상, 's' 정지, 'u' 미등록),
+- FPL bootstrap: 선수별 status('a' 가용, 'd' 출전 불확실, 'i' 부상, 's' 정지, 'u' 미등록),
   chance_of_playing_next_round, news, 시즌 누적 expected_goal_involvements(xGI)
   → 팀별 '결손 전력 비중' = Σ (1-출전가능률) × 선수 기여도 / Σ 기여도
 - ESPN summary: 경기 ~1시간 전 공개되는 선발 11명·포메이션
@@ -22,7 +22,7 @@ def _norm(s: str) -> str:
     s = unicodedata.normalize("NFKD", str(s or ""))
     s = "".join(c for c in s if not unicodedata.combining(c))
     return "".join(ch for ch in s.lower() if ch.isalnum())
-STATUS_KO = {"a": "가용", "d": "의심", "i": "부상", "s": "정지", "u": "결장", "n": "미등록"}
+STATUS_KO = {"a": "가용", "d": "출전 불확실", "i": "부상", "s": "정지", "u": "결장", "n": "미등록"}
 
 
 def _num(v, default=0.0) -> float:

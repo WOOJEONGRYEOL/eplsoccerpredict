@@ -94,17 +94,58 @@ details.more[open]>summary{color:var(--ink2);margin-bottom:8px}
 .abs{margin-top:7px;font-size:11.5px;color:var(--ink2)}
 .abs div{padding:1px 0}
 .abs .who{color:var(--ink)}
+.abs .absh{margin-top:4px;color:var(--ink3);font-size:10.5px;line-height:1.45;border-top:1px dashed var(--line);padding-top:4px}
+.abs .absh b{color:var(--ink2)}
 .dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px}
 .dot.out{background:var(--bad)}.dot.doubt{background:var(--warn)}
 .xi{font-size:11.5px;color:var(--ink2);margin-top:6px;line-height:1.5}
 .xi .f{color:var(--ink);font-weight:600}
 footer{margin-top:22px;color:var(--ink3);font-size:11.5px;text-align:center;line-height:1.7}
 footer a{color:var(--accent);text-decoration:none}
+/* 하단 데이터 출처 */
+footer .srch{font-size:11.5px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+footer .src{display:grid;grid-template-columns:1fr 1fr;gap:6px 9px;text-align:left;max-width:620px;margin:0 auto 10px}
+@media (max-width:560px){ footer .src{grid-template-columns:1fr} }
+footer .src>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 9px;line-height:1.45}
+footer .src a{display:block;font-size:11.5px;font-weight:650}
+footer .src span{display:block;font-size:10.5px;color:var(--ink3);margin-top:1px}
+footer .lic{font-size:11px}
+footer .repo{font-size:10.5px;margin-top:4px}
 .note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:12.5px;color:var(--ink2)}
 .note b{color:var(--ink)}
 .note table{width:100%;border-collapse:collapse;margin-top:8px;font-size:11.5px}
 .note td{padding:2px 0;border-bottom:1px solid var(--line)}
 .note td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+/* 상단 모델 요약 — 우리가 돌리는 두 모델 vs 베팅 업체 배당 */
+.note .mh{font-size:12.5px;color:var(--ink);font-weight:600;line-height:1.5}
+.note .mrow{font-size:11.5px;color:var(--ink2);line-height:1.6;padding:6px 0 0;margin-top:6px;border-top:1px solid var(--line)}
+.note .mrow .mtag{display:inline-block;font-weight:700;color:var(--ink);margin-right:6px;white-space:nowrap}
+.note .mrow .mkind{display:inline-block;font-size:10px;color:var(--ink3);border:1px solid var(--line);border-radius:5px;
+  padding:0 5px;margin-right:5px;vertical-align:1px;white-space:nowrap}
+.note .mrow .mkind.self{border-color:#c7d7ff;color:#2f5bd0;background:#f2f6ff}
+html[data-theme="dark"] .note .mrow .mkind.self{border-color:#2b4a86;color:#9db8ff;background:#16233b}
+@media (prefers-color-scheme: dark){
+  .note .mrow .mkind.self{border-color:#2b4a86;color:#9db8ff;background:#16233b}
+}
+.note .notebody{margin-top:7px}.note .notebody table{margin-top:6px}
+/* 모델 원리·공식 & 출처 */
+details.howto{margin-top:9px;border-top:1px solid var(--line);padding-top:8px}
+details.howto>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:8px;
+  font-size:12px;color:var(--ink2);font-weight:600}
+details.howto>summary::-webkit-details-marker{display:none}
+details.howto[open]>summary{color:var(--ink);margin-bottom:6px}
+.ht-sec{padding:7px 0;border-top:1px dashed var(--line)}
+.ht-sec:first-of-type{border-top:0;padding-top:2px}
+.ht-h{font-size:11.5px;font-weight:700;color:var(--ink)}
+.ht-h .ht-k{font-size:10px;font-weight:500;color:var(--ink3);border:1px solid var(--line);border-radius:5px;
+  padding:0 5px;margin-left:4px;vertical-align:1px}
+.ht-f{font-size:11px;color:var(--ink);background:var(--chip);border-radius:7px;padding:4px 7px;margin-top:4px;
+  line-height:1.7;font-variant-numeric:tabular-nums;overflow-x:auto}
+.ht-t{font-size:11px;color:var(--ink2);line-height:1.6;margin-top:4px}
+.ht-t b{color:var(--ink)}
+.ht-src{font-size:10.5px;color:var(--ink3);line-height:1.6;margin-top:3px}
+.ht-src a{color:var(--accent);text-decoration:none}
+.ht-note{font-size:10.5px;color:var(--ink3);margin-top:7px;border-top:1px solid var(--line);padding-top:6px}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--ink2);font-size:13px}
 /* 누적 적중도 */
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -179,6 +220,8 @@ html[data-theme="dark"] .why-mismatch{background:#2a2011;border-color:#5d431f;co
 }
 .scorehint{font-size:11px;color:var(--ink2);background:var(--chip);border-radius:8px;padding:5px 8px;line-height:1.5;margin-top:8px}
 .mo{display:inline-block;font-size:10px;color:var(--ink3);border:1px solid var(--line);border-radius:5px;padding:0 4px;margin-left:4px;vertical-align:1px}
+.mt{font-size:10.5px;color:var(--ink3);margin-left:3px;white-space:nowrap}
+.mo2{font-size:10px;color:var(--ink3);font-weight:400;margin-left:4px}
 .why-up{color:var(--ok)!important;font-weight:700}
 .why-down{color:var(--bad)!important;font-weight:700}
 ul.why-risk{margin:2px 0 0;padding-left:15px;font-size:11.5px;color:var(--ink2);line-height:1.6}
@@ -196,10 +239,43 @@ ul.why-risk li{margin:2px 0}
     <button class="toggle" id="theme" aria-label="테마 전환">◐</button>
   </header>
   <div class="strip" id="strip"></div>
-  <div class="note" id="note"></div>
+  <div class="note" id="models">
+    <div class="mh">이 페이지의 예측은 <b>우리가 직접 돌리는 두 가지 예측 모델</b>로 만듭니다 — <b>베팅 사이트가 아닙니다</b>.</div>
+    <div class="mrow"><span class="mtag">Dixon-Coles</span><span class="mkind self">우리 모델 · 득점 통계</span>양 팀의 공격·수비 강도(λ)로 0-0, 1-0 같은 <b>스코어별 확률</b>을 계산하는 축구 통계 모델입니다. 앙상블 비중 60%.</div>
+    <div class="mrow"><span class="mtag">LightGBM</span><span class="mkind self">우리 모델 · AI</span>Elo·최근 xG·휴식일·시즌 승점 등 32개 경기 지표를 과거 2,000여 경기에서 학습해 <b>승·무·패 확률</b>을 내는 AI(머신러닝) 모델입니다. 앙상블 비중 40%.</div>
+    <div class="mrow"><span class="mtag">시장 배당</span><span class="mkind">베팅 업체</span>DraftKings 같은 <b>실제 북메이커(베팅 업체)</b>가 매긴 배당으로, 우리 모델과 나란히 놓고 비교하는 참고값입니다.</div>
+    <details class="howto" id="howto">
+      <summary><span>⚙️ 모델 원리·공식 &amp; 출처</span><span>▾</span></summary>
+      <div class="ht-sec">
+        <div class="ht-h">Dixon-Coles <span class="ht-k">득점 통계 모델</span></div>
+        <div class="ht-f">λ<sub>홈</sub> = exp(홈 공격력 + 원정 수비력 + 홈 이점 γ) · λ<sub>원정</sub> = exp(원정 공격력 + 홈 수비력)</div>
+        <div class="ht-f">P(X=i, Y=j) = τ(i, j; λ<sub>홈</sub>, λ<sub>원정</sub>, ρ) · Poisson(i; λ<sub>홈</sub>) · Poisson(j; λ<sub>원정</sub>)</div>
+        <div class="ht-t">τ는 0-0·1-0·0-1·1-1 네 스코어에만 붙는 저득점 보정 계수(ρ)입니다. 학습할 때는 최근 경기에 큰 가중치 <b>exp(−ξ·경과일)</b>를 주고(<b>ξ = 0.0018</b>, 반감기 약 385일), 여기에 부상·선발 보정(최대 ±15%)을 곱해 최종 λ를 냅니다.</div>
+        <div class="ht-src">참고 — Dixon &amp; Coles (1997), <i>Modelling Association Football Scores and Inefficiencies in the Football Betting Market</i>, JRSS-C · <a href="https://doi.org/10.1111/1467-9876.00065" target="_blank" rel="noopener">doi:10.1111/1467-9876.00065</a></div>
+      </div>
+      <div class="ht-sec">
+        <div class="ht-h">LightGBM <span class="ht-k">AI 지표 모델</span></div>
+        <div class="ht-f">F(x) = Σ<sub>m</sub> η · h<sub>m</sub>(x) &nbsp;→&nbsp; softmax &nbsp;→&nbsp; 승 · 무 · 패 확률</div>
+        <div class="ht-t">그래디언트 부스팅 결정 트리(GBDT) 250그루(학습률 0.02)를 <b>32개 지표</b>로 학습합니다 — Elo(경기 전)와 Elo 차이, 최근 5·10경기 xG·xGA·득실·승점, 홈/원정 분리 폼, 휴식일, 시즌 승점, xG 매치업. 최근 경기에 큰 가중치(반감기 900일)를 주고, 마지막 softmax로 세 확률을 뽑습니다. 시장 배당은 <b>학습에 넣지 않고</b> 아래 3번처럼 비교 기준으로만 씁니다.</div>
+        <div class="ht-src">참고 — LightGBM 공식 문서 · <a href="https://lightgbm.readthedocs.io/" target="_blank" rel="noopener">lightgbm.readthedocs.io</a></div>
+      </div>
+      <div class="ht-sec">
+        <div class="ht-h">최종 앙상블</div>
+        <div class="ht-f">P<sub>최종</sub> = 0.6 × P<sub>Dixon-Coles</sub> + 0.4 × P<sub>LightGBM</sub></div>
+        <div class="ht-t">6시즌 2,040경기 워크포워드 검증에서 이 가중치가 log-loss <b>0.9836</b> 으로 가장 좋았습니다(낮을수록 정확).</div>
+      </div>
+      <div class="ht-sec">
+        <div class="ht-h">데이터 출처</div>
+        <div class="ht-t">결과·xG 이력은 Football-Data, 일정·부상·선수 xGI는 FPL, 선발 XI와 배당은 ESPN, 팀 전력(Elo)은 ClubElo에서 가져옵니다.</div>
+        <div class="ht-src"><a href="https://www.football-data.co.uk/englandm.php" target="_blank" rel="noopener">Football-Data</a> · <a href="https://fantasy.premierleague.com/" target="_blank" rel="noopener">Fantasy Premier League</a> · <a href="https://www.espn.com/soccer/league/_/name/eng.1" target="_blank" rel="noopener">ESPN EPL</a> · <a href="http://clubelo.com/" target="_blank" rel="noopener">ClubElo</a></div>
+      </div>
+      <div class="ht-note">공식으로 계산한 값은 모두 카드의 <b>판단 근거 보기</b>에서 항별로 확인할 수 있습니다(λ 분해·모델 비교·시장 차이).</div>
+    </details>
+    <div id="note" class="notebody"></div>
+  </div>
   <main id="list"></main>
   <details class="gloss" id="gloss">
-    <summary><span>📘 용어 풀이 — Elo · xG · λ · 모델 · 오차 점수</span><span>▾</span></summary>
+    <summary><span>📘 용어 풀이 — Elo · xG · λ · 우리 모델(Dixon-Coles·LightGBM·앙상블) · 출전 가능 % · 오차 점수</span><span>▾</span></summary>
     <dl>
       <dt>Elo</dt>
       <dd>팀의 상대 전력을 나타내는 점수. 높을수록 강팀이고, 홈 경기에는 홈 이점(약 +70점)을 더해 비교합니다.</dd>
@@ -210,17 +286,21 @@ ul.why-risk li{margin:2px 0}
       <dt>최빈 스코어</dt>
       <dd>Dixon-Coles가 만든 스코어 확률표에서 확률이 가장 높은 <b>한 가지 스코어</b>(예: 1-1). 승무패 확률(앙상블)과는 따로 계산해서 방향이 다를 수 있습니다.</dd>
       <dt>Dixon-Coles</dt>
-      <dd>팀별 득점·실점 분포(통계 모델)로 스코어 확률을 내는 예측 모델. 앙상블에서 60% 비중입니다.</dd>
+      <dd><b>베팅 사이트가 아니라 우리가 직접 돌리는 자체 예측 모델</b>입니다. <b>득점 통계 모델</b>로, 팀별 공격·수비 강도로 기대득점(λ)을 구하고(<b>λ<sub>홈</sub> = exp(공격력<sub>홈</sub> + 수비력<sub>원정</sub> + 홈 이점 γ)</b>, <b>λ<sub>원정</sub> = exp(공격력<sub>원정</sub> + 수비력<sub>홈</sub>)</b>) 포아송 분포에 저득점 보정(ρ)을 더해 0-0·1-0 같은 <b>스코어별 확률표</b>를 만듭니다. 앙상블에서 60% 비중입니다.</dd>
       <dt>LightGBM</dt>
-      <dd>Elo·xG 폼·휴식일 등 30여 개 경기 지표를 학습한 머신러닝 모델. 앙상블에서 40% 비중입니다.</dd>
+      <dd><b>역시 베팅 사이트가 아닌 자체 AI 예측 모델</b>입니다. Elo·최근 xG·휴식일·시즌 승점 등 32개 경기 지표를 과거 2,000여 경기에서 학습한 <b>그래디언트 부스팅 결정 트리(GBDT) 250그루</b>에 소프트맥스를 적용해 승·무·패 확률을 내는 <b>머신러닝(AI) 모델</b>. 앙상블에서 40% 비중입니다.</dd>
+      <dt>앙상블</dt>
+      <dd>두 모델 확률의 가중 평균 — <b>P<sub>최종</sub> = 0.6 × Dixon-Coles + 0.4 × LightGBM</b>. 서로 다른 방식(득점 통계·AI)의 오차가 겹치지 않게 섞어 단독 모델보다 오차 점수(log-loss)가 낮습니다.</dd>
       <dt>Log-loss / Brier</dt>
       <dd>예측 확률이 실제 결과에 얼마나 가까웠는지 재는 오차 점수. <b>낮을수록</b> 정확합니다.</dd>
       <dt>시장 배당(마진 제거)</dt>
-      <dd>북메이커 배당(예: DraftKings)에서 수수료(마진)를 빼고 환산한 시장의 예상 확률. 모델과 나란히 놓고 어느 쪽을 더 높게 보는지 확인합니다.</dd>
+      <dd>DraftKings 같은 <b>실제 북메이커(베팅 업체)</b>가 매긴 배당에서 수수료(마진)를 빼고 환산한 시장의 예상 확률. 우리 모델 예측이 아니라, 위 두 모델과 나란히 놓고 어느 쪽을 더 높게 보는지 확인하는 비교용 값입니다.</dd>
       <dt>xGI</dt>
       <dd>선수의 공격 기여도(골+도움 기대값). FPL 데이터에서는 <b>출전가능률 × xGI</b>로 부상 결장 시 전력 손실을 계산합니다.</dd>
       <dt>결손 전력</dt>
       <dd>부상·출전 불가 선수의 기여도를 합산한 비율. 이 값으로 기대득점(λ)을 최대 ±15% 보정합니다.</dd>
+      <dt>출전 가능 %</dt>
+      <dd>FPL이 매긴 <b>다음 경기 출전 가능 확률</b>(chance_of_playing_next_round). <b>출전 가능 75%</b>는 4번 중 3번 정도 뛸 수 있다는 뜻이고, <b>결장</b>은 출전이 불가능한 선수입니다. 결손 전력에는 (1−출전가능률)×선수 기여도로 들어갑니다.</dd>
     </dl>
   </details>
   <section id="track"></section>
@@ -237,10 +317,11 @@ const formPills = f => `<span class="form">${(f||[]).map(x=>`<i class="f-${x}">$
 
 function teamPanel(t){
   const inj = t.inj || {absences:[], missing_share:0};
+  const anyDoubt = (inj.absences||[]).some(a => a.chance > 0);
   const abs = (inj.absences||[]).map(a => {
     const doubt = a.chance > 0;
-    const label = a.chance === 0 ? '결장' : (a.chance < 100 ? `의심 ${a.chance}%` : '의심');
-    return `<div><span class="dot ${doubt?'doubt':'out'}"></span><span class="who">${esc(a.name)}</span> · ${label}${a.pos?` · ${a.pos}`:''}</div>`;
+    const label = doubt ? `출전 가능 ${a.chance}%` : '결장 확정';
+    return `<div><span class="dot ${doubt?'doubt':'out'}"></span><span class="who">${esc(a.name)}</span> · ${a.pos?`${a.pos} · `:''}${label}</div>`;
   }).join('');
   const lineup = t.lineup ? `<div class="xi"><span class="f">${esc(t.lineup.formation||'')}</span> ${esc((t.lineup.xi||[]).map(x=>x.name.split(' ').slice(-1)[0]).join(', '))}</div>` : '';
   return `<div class="panel">
@@ -249,7 +330,7 @@ function teamPanel(t){
     <div class="kv"><span title="기대득점 / 기대실점 — 슈팅 상황으로 계산한 '들어갈 만한 골'">최근 5경기 xG</span><b>${t.xgf5!=null?t.xgf5.toFixed(2):'-'} / ${t.xga5!=null?t.xga5.toFixed(2):'-'}</b></div>
     <div class="kv"><span>시즌 승점</span><b>${t.pts!=null?t.pts:'-'} <span style="color:var(--ink3)">(${t.rank?t.rank+'위':'-'})</span></b></div>
     <div class="kv"><span title="부상·출전 불가 선수의 기여도 비율(λ 최대 ±15% 보정)">결손 전력</span><b>${(inj.missing_share*100).toFixed(0)}%${t.mult&&t.mult!==1?` · λ ×${t.mult.toFixed(2)}`:''}</b></div>
-    ${abs?`<div class="abs">${abs}</div>`:'<div class="abs" style="color:var(--ink3)">결장·의심 없음</div>'}
+    ${abs?`<div class="abs">${abs}${anyDoubt?'<div class="absh">%는 FPL이 매긴 다음 경기 <b>출전 가능 확률</b> — 낮을수록 결장 가능성이 큽니다.</div>':''}</div>`:'<div class="abs" style="color:var(--ink3)">결장·출전 불확실 선수 없음</div>'}
     ${lineup}
   </div>`;
 }
@@ -298,7 +379,7 @@ function whyBlock(m){
     <div class="why-h">2. 모델 내부 비교</div>
     <table class="why-t">
       <tr><th></th><th>홈</th><th>무</th><th>원정</th></tr>
-      ${probRow('Dixon-Coles', M.dc)}${probRow('LightGBM', M.lgbm)}${probRow('앙상블', M.blend)}
+      ${probRow('Dixon-Coles<span class="mo2">(득점 통계 모델)</span>', M.dc)}${probRow('LightGBM<span class="mo2">(AI 지표 모델)</span>', M.lgbm)}${probRow('앙상블<span class="mo2">(60% DC + 40% AI)</span>', M.blend)}
     </table>
     <div class="why-note">${esc(M.note)}</div>
     <div class="why-h">3. 시장 배당과의 차이</div>
@@ -306,6 +387,7 @@ function whyBlock(m){
     ${MK.available ? `<div class="why-note">${esc(MK.note)}${MK.book?` <span style="color:var(--ink3)">(${esc(MK.book)})</span>`:''}</div>` : ''}
     <div class="why-h">4. 변수·리스크</div>
     <ul class="why-risk">${(e.risks||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+    <div class="why-note" style="color:var(--ink3)">‘출전 가능 %’는 FPL이 매긴 다음 경기 출전 가능 확률입니다(낮을수록 결장 가능성이 큼). ‘결장’은 출전이 불가능한 선수입니다.</div>
     <div class="why-note" style="color:var(--ink3)">Dixon-Coles 홈 이점 +${L.params.gamma.toFixed(2)} · 저득점 보정 ρ ${L.params.rho.toFixed(3)} · ${L.params.teams}팀 적합</div>
   </details>`;
 }
@@ -318,7 +400,7 @@ function card(m){
   const moTag = (S.modal && S.modal.o) ? `<span class="mo">${S.modal.o==='h'?'홈':(S.modal.o==='d'?'무':'원정')}</span>` : '';
   const best = p.h>=p.d&&p.h>=p.a ? 'h' : (p.a>=p.d ? 'a' : 'd');
   const scores = (m.scores||[]).slice(0,4).map(s=>`<span class="chip"><b>${s.s}</b> ${pct(s.p)}%</span>`).join('');
-  const market = m.market ? `<div class="market">시장 배당 기준 <b>${pct(m.market.h)}% · ${pct(m.market.d)}% · ${pct(m.market.a)}%</b> <span style="color:var(--ink3)">(DraftKings, 마진 제거)</span></div>` : '';
+  const market = m.market ? `<div class="market">시장 배당 기준 <b>${pct(m.market.h)}% · ${pct(m.market.d)}% · ${pct(m.market.a)}%</b> <span style="color:var(--ink3)">(DraftKings = 실제 베팅 업체 배당, 마진 제거)</span></div>` : '';
   const state = m.state==='lineup' ? '<span class="state lineup">선발 XI 반영</span>'
               : '<span class="state injury">부상 반영 · 선발 미공개</span>';
   return `<article class="card">
@@ -336,8 +418,8 @@ function card(m){
     <div class="line">
       <span title="Dixon-Coles 득점 분포의 단일 최빈 스코어 — 승부 확률(앙상블)과 계산이 다릅니다">최빈 스코어 <b>${sc?sc.s:'-'}</b>${moTag}</span>
       <span>기대득점(λ) <b>${m.lambda.h.toFixed(2)}</b> : <b>${m.lambda.a.toFixed(2)}</b></span>
-      <span>Dixon-Coles <b>${pct(m.p_dc.h)}/${pct(m.p_dc.d)}/${pct(m.p_dc.a)}</b></span>
-      <span>LightGBM <b>${pct(m.p_lgbm.h)}/${pct(m.p_lgbm.d)}/${pct(m.p_lgbm.a)}</b></span>
+      <span title="Dixon-Coles — 베팅 사이트가 아닌 우리 득점 통계 모델: 공격·수비 강도(λ)로 스코어별 확률을 계산합니다(앙상블 60%)">Dixon-Coles<span class="mt">(득점통계)</span> <b>${pct(m.p_dc.h)}/${pct(m.p_dc.d)}/${pct(m.p_dc.a)}</b></span>
+      <span title="LightGBM — 베팅 사이트가 아닌 우리 AI 머신러닝 모델: 경기 지표 32개를 학습해 승무패를 예측합니다(앙상블 40%)">LightGBM<span class="mt">(AI모델)</span> <b>${pct(m.p_lgbm.h)}/${pct(m.p_lgbm.d)}/${pct(m.p_lgbm.a)}</b></span>
     </div>
     <div class="chips">${scores}</div>
     ${S.short ? `<div class="scorehint">${esc(S.short)}</div>` : ''}

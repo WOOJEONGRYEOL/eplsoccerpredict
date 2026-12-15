@@ -178,6 +178,21 @@ class SummaryAndRiskTest(unittest.TestCase):
         self.assertNotIn("벤치", risk)          # 기여도가 없는 결장자는 나열하지 않는다
         self.assertIn("선발 XI 미공개", risk)
 
+    def test_risks_say_chance_of_playing_not_doubt(self):
+        """FPL chance_of_playing_next_round 는 '출전 가능 확률' — '의심 50%' 같은 모호한 표기를 쓰지 않는다."""
+        adj = {"Home": {"missing_share": 0.04,
+                        "absences": [{"name": "주전", "pos": "FW", "chance": 50, "weight": 0.03}],
+                        "n_out": 0, "n_doubt": 1, "mult": 1.0},
+               "Away": {"missing_share": 0.02,
+                        "absences": [{"name": "결장선수", "pos": "DF", "chance": 75, "weight": 0.02}],
+                        "n_out": 1, "n_doubt": 1, "mult": 1.0}}
+        r = EX.match_explanation("Home", "Away", FEAT, make_pred(), make_dc(), adj,
+                                 MARKET, META, "injury")
+        risk = " ".join(r["risks"])
+        self.assertIn("출전 가능 50%", risk)
+        self.assertIn("출전 가능 75%", risk)
+        self.assertNotIn("의심", risk)
+
     def test_lineup_state_replaces_pending_note(self):
         r = EX.match_explanation("Home", "Away", FEAT, make_pred(), make_dc(), ADJ,
                                  MARKET, META, "lineup")
