@@ -170,6 +170,14 @@ details.why[open]>summary{color:var(--ink2);margin-bottom:8px}
 .why-t .pc{color:var(--ink3);font-size:10px;margin-left:2px}
 .why-note{font-size:11.5px;color:var(--ink2);line-height:1.55;margin-top:5px}
 .why-note b{color:var(--ink)}
+.why-mismatch{border:1px solid #f3d3a8;background:#fdf3e6;color:#7c4a06;border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.55;margin:8px 0 2px}
+.why-mismatch .wm-h{font-weight:700;margin-bottom:3px}
+html[data-theme="dark"] .why-mismatch{background:#2a2011;border-color:#5d431f;color:#fbbf72}
+@media (prefers-color-scheme: dark){
+  .why-mismatch{background:#2a2011;border-color:#5d431f;color:#fbbf72}
+}
+.scorehint{font-size:11px;color:var(--ink2);background:var(--chip);border-radius:8px;padding:5px 8px;line-height:1.5;margin-top:8px}
+.mo{display:inline-block;font-size:10px;color:var(--ink3);border:1px solid var(--line);border-radius:5px;padding:0 4px;margin-left:4px;vertical-align:1px}
 .why-up{color:var(--ok)!important;font-weight:700}
 .why-down{color:var(--bad)!important;font-weight:700}
 ul.why-risk{margin:2px 0 0;padding-left:15px;font-size:11.5px;color:var(--ink2);line-height:1.6}
@@ -280,6 +288,7 @@ function whyBlock(m){
     </table>`;
   return `<details class="why"><summary><span>🔍 판단 근거 보기</span><span>▾</span></summary>
     <div class="why-lead">${esc(e.summary)}</div>
+    ${e.score && e.score.note ? `<div class="why-mismatch"><div class="wm-h">왜 승부 예측과 최빈 스코어가 다른가</div>${esc(e.score.note)}</div>` : ''}
     <div class="why-h">1. 기대득점(λ) 분해</div>
     ${lam}
     <div class="why-note">리그 평균 기준에 공격 강도·상대 수비 강도·부상·선발 보정을 차례로 곱한 값이 최종 λ입니다. 클수록 그 팀의 득점 기대가 높습니다.</div>
@@ -301,6 +310,9 @@ function whyBlock(m){
 function card(m){
   const h = D.teams[m.home], a = D.teams[m.away];
   const p = m.p;
+  const sc = m.scores && m.scores[0] ? m.scores[0] : null;
+  const S = m.explain && m.explain.score ? m.explain.score : {};
+  const moTag = (S.modal && S.modal.o) ? `<span class="mo">${S.modal.o==='h'?'홈':(S.modal.o==='d'?'무':'원정')}</span>` : '';
   const best = p.h>=p.d&&p.h>=p.a ? 'h' : (p.a>=p.d ? 'a' : 'd');
   const scores = (m.scores||[]).slice(0,4).map(s=>`<span class="chip"><b>${s.s}</b> ${pct(s.p)}%</span>`).join('');
   const market = m.market ? `<div class="market">시장 배당 기준 <b>${pct(m.market.h)}% · ${pct(m.market.d)}% · ${pct(m.market.a)}%</b> <span style="color:var(--ink3)">(DraftKings, 마진 제거)</span></div>` : '';
@@ -319,12 +331,13 @@ function card(m){
     <div class="bar"><span class="h" style="width:${(p.h*100).toFixed(1)}%"></span><span class="d" style="width:${(p.d*100).toFixed(1)}%"></span><span class="a" style="width:${(p.a*100).toFixed(1)}%"></span></div>
     <div class="pnums"><span>홈승 <b>${pct(p.h)}%</b></span><span>무 <b>${pct(p.d)}%</b></span><span>원정승 <b>${pct(p.a)}%</b></span></div>
     <div class="line">
-      <span>예상 스코어 <b>${(m.scores&&m.scores[0])?m.scores[0].s:'-'}</b></span>
+      <span title="Dixon-Coles 득점 분포의 단일 최빈 스코어 — 승부 확률(앙상블)과 계산이 다릅니다">최빈 스코어 <b>${sc?sc.s:'-'}</b>${moTag}</span>
       <span>기대득점(λ) <b>${m.lambda.h.toFixed(2)}</b> : <b>${m.lambda.a.toFixed(2)}</b></span>
       <span>Dixon-Coles <b>${pct(m.p_dc.h)}/${pct(m.p_dc.d)}/${pct(m.p_dc.a)}</b></span>
       <span>LightGBM <b>${pct(m.p_lgbm.h)}/${pct(m.p_lgbm.d)}/${pct(m.p_lgbm.a)}</b></span>
     </div>
     <div class="chips">${scores}</div>
+    ${S.short ? `<div class="scorehint">${esc(S.short)}</div>` : ''}
     ${market}
     ${whyBlock(m)}
     <details class="more"><summary><span>팀 정보 · 결장자 · 라인업</span><span>▾</span></summary>

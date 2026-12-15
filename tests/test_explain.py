@@ -111,6 +111,50 @@ class ModelAndMarketTest(unittest.TestCase):
         self.assertIn("사실상 같은", r["market"]["note"])
 
 
+class ScoreMismatchTest(unittest.TestCase):
+    """최빈 스코어(단일)와 승무패(앙상블)가 어긋날 때의 설명."""
+
+    def _pred(self, lambda_h, lambda_a):
+        pred = make_pred()
+        pred["lambda"] = {"h": lambda_h, "a": lambda_a}
+        return pred
+
+    def test_mismatch_explained_first(self):
+        pred = self._pred(2.10, 1.01)
+        lam = EX.lambda_split(make_dc(), "Home", "Away", {"adj": {"home": 1.0, "away": 1.0}})
+        r = EX.score_explanation(pred["p"], "h",
+                                 [{"s": "1-1", "p": 0.10}, {"s": "2-1", "p": 0.10},
+                                  {"s": "2-0", "p": 0.10}], pred, lam,
+                                 "Home", "Away", META)
+        self.assertEqual(r["modal"]["o"], "d")
+        self.assertIn("Dixon-Coles", r["note"])
+        self.assertIn("앙상블", r["note"])
+        self.assertIn("무승부", r["note"])
+        self.assertEqual(r["pick_score"], "2-1")        # 홈승 쪽 최빈 스코어
+        self.assertIn("홈승", r["short"])
+
+    def test_no_note_when_modal_matches_pick(self):
+        pred = self._pred(2.10, 1.01)
+        lam = EX.lambda_split(make_dc(), "Home", "Away", {"adj": {"home": 1.0, "away": 1.0}})
+        r = EX.score_explanation(pred["p"], "h", [{"s": "2-0", "p": 0.12}], pred, lam,
+                                 "Home", "Away", META)
+        self.assertIsNone(r["note"])
+        self.assertIsNone(r["short"])
+
+    def test_korean_particle_follows_team_name(self):
+        self.assertEqual(EX._i_ga("브렌트퍼드"), "브렌트퍼드가")
+        self.assertEqual(EX._i_ga("리버풀"), "리버풀이")
+        self.assertEqual(EX._i_ga("맨체스터 시티"), "맨체스터 시티가")
+
+    def test_explanation_includes_score_block(self):
+        scores = [{"s": "1-1", "p": 0.10}, {"s": "2-1", "p": 0.10}]
+        r = EX.match_explanation("Home", "Away", FEAT, make_pred(), make_dc(), ADJ, MARKET, META,
+                                 "injury", scores=scores)
+        self.assertIn("score", r)
+        self.assertIn("note", r["score"])
+        self.assertIn("pick_score", r["score"])
+
+
 class SummaryAndRiskTest(unittest.TestCase):
     def test_summary_leads_with_pick_and_evidence(self):
         r = EX.match_explanation("Home", "Away", FEAT, make_pred(), make_dc(), ADJ,

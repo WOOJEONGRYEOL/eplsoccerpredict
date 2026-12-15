@@ -274,7 +274,7 @@ def main() -> int:
             "state": state,
             "adj": pr["adj"],
             "explain": EX.match_explanation(h, a, r, pr, dc, adj, market=mkt, meta=meta,
-                                            state=state),
+                                            state=state, scores=pr["scores"]),
         })
     matches.sort(key=lambda m: m["kickoff_utc"])
 

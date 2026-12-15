@@ -47,6 +47,18 @@ def _rank_txt(rank) -> str:
     return f"({r:.0f}위)" if r is not None else ""
 
 
+def _has_batchim(word: str) -> bool:
+    """한글 받침 유무 — 조사(이/가, 은/는) 선택에 쓴다."""
+    if not word:
+        return False
+    ch = word[-1]
+    return "가" <= ch <= "힣" and (ord(ch) - 0xAC00) % 28 != 0
+
+
+def _i_ga(word: str) -> str:
+    return f"{word}{'이' if _has_batchim(word) else '가'}"
+
+
 def _form_txt(form) -> str:
     """['W','D','L',...] -> '2승1무2패'"""
     if not form:
@@ -165,7 +177,75 @@ def _against(drv: list[dict], side: str) -> list[dict]:
     return sorted([d for d in drv if (d["v"] > 0) != (side == "h")], key=lambda d: -abs(d["v"]))
 
 
-# ---------------------------------------------------------------- 3) 요약
+# ---------------------------------------------------------------- 3) 최빈 스코어 vs 승무패
+OUTCOME_TAG = {"h": "홈", "d": "무", "a": "원정"}
+
+
+def _score_outcome(s) -> str | None:
+    """'2-1' -> 'h', '1-1' -> 'd'"""
+    try:
+        hg, ag = [int(x) for x in str(s).split("-")[:2]]
+    except (TypeError, ValueError):
+        return None
+    return "h" if hg > ag else ("d" if hg == ag else "a")
+
+
+def score_explanation(p: dict, pick: str, scores: list[dict] | None, pred: dict,
+                      lam: dict, home: str, away: str, meta: dict) -> dict:
+    """최빈 스코어(Dixon-Coles 단일)와 승무패 확률(앙상블)이 어긋나는 이유.
+
+    스코어 분포는 Dixon-Coles 득점행렬에서, 승무패는 0.4·LightGBM + 0.6·Dixon-Coles
+    앙상블에서 나오므로 두 값이 다른 방향을 가리킬 수 있다.
+    """
+    scores = scores or []
+    if not scores:
+        return {"modal": None, "note": None, "short": None, "pick_score": None}
+    top = scores[0]
+    modal = {"s": top.get("s"), "p": _n(top.get("p"), 0.0), "o": _score_outcome(top.get("s"))}
+    pick_score = next((s.get("s") for s in scores if _score_outcome(s.get("s")) == pick), None)
+    if modal["o"] is None or modal["o"] == pick:
+        return {"modal": modal, "note": None, "short": None, "pick_score": pick_score}
+
+    o = modal["o"]
+    lh, la = lam["final"]["h"], lam["final"]["a"]
+    parts = [
+        "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.4×LightGBM + "
+        "0.6×Dixon-Coles)에서 계산합니다. "
+        f"{modal['s']}({_pct(modal['p'])})는 {OUTCOME_KO[o]} 스코어 하나의 확률일 뿐이고, "
+        f"{OUTCOME_KO[o]} 시나리오를 모두 합치면 {_pct(p[o])}로 "
+        f"{OUTCOME_KO[pick]} {_pct(p[pick])}보다 낮습니다."
+    ]
+    diff = abs(lh - la)
+    near = [s for s in scores[1:5] if modal["p"] - _n(s.get("p"), 0.0) < 0.02]
+    if diff >= 0.35:
+        lead = _ko(meta, home) if lh > la else _ko(meta, away)
+        tie = " · ".join(f"{s['s']} {_pct(s['p'])}" for s in [top] + near[:2])
+        if near:
+            parts.append(
+                f"기대득점(λ)은 {lh:.2f} : {la:.2f}로 {_i_ga(lead)} 앞서지만, 골은 한 개 단위로 끊어져 "
+                f"{tie}처럼 확률이 붙어 있어 단일 최빈값만 보면 {OUTCOME_KO[o]} 스코어가 1위가 됩니다."
+            )
+        else:
+            parts.append(
+                f"기대득점(λ)은 {lh:.2f} : {la:.2f}로 {_i_ga(lead)} 앞서지만, 골은 한 개 단위로 끊어져 "
+                f"{tie}가 단일 최고일 뿐이고 {OUTCOME_KO[o]} 시나리오 전체로는 확률이 낮습니다."
+            )
+    if pick_score:
+        parts.append(f"{OUTCOME_KO[pick]} 쪽에서 가장 높은 스코어는 {pick_score}입니다.")
+    best_dc = max(SIDES, key=lambda s: pred["p_dc"][s])
+    best_lg = max(SIDES, key=lambda s: pred["p_lgbm"][s])
+    if best_dc != best_lg:
+        parts.append(
+            f"모델도 갈렸습니다 — Dixon-Coles는 {OUTCOME_KO[best_dc]} {_pct(pred['p_dc'][best_dc])}, "
+            f"LightGBM은 {OUTCOME_KO[best_lg]} {_pct(pred['p_lgbm'][best_lg])}로 봐서 "
+            f"앙상블이 {OUTCOME_KO[pick]} {_pct(p[pick])}로 정해졌습니다."
+        )
+    short = (f"최빈 스코어 {modal['s']}은 단일 스코어 기준입니다 — "
+             f"{OUTCOME_KO[o]} 전체 {_pct(p[o])} vs {OUTCOME_KO[pick]} {_pct(p[pick])}.")
+    return {"modal": modal, "note": " ".join(parts), "short": short, "pick_score": pick_score}
+
+
+# ---------------------------------------------------------------- 4) 요약
 def _summary(p: dict, pick: str, drv: list[dict], home: str, away: str, meta: dict) -> str:
     if pick == "d":
         close = sorted(drv, key=lambda d: abs(d["v"]))[:2]
@@ -279,17 +359,19 @@ def _risks(home: str, away: str, adj: dict, feat, meta: dict, state: str) -> lis
 # ---------------------------------------------------------------- 공개 API
 def match_explanation(home: str, away: str, feat, pred: dict, dc, adj: dict | None = None,
                       market: dict | None = None, meta: dict | None = None,
-                      state: str = "injury") -> dict:
-    """경기 하나의 판단 근거(요약·λ 분해·모델 비교·시장 비교·리스크)."""
+                      state: str = "injury", scores: list[dict] | None = None) -> dict:
+    """경기 하나의 판단 근거(요약·최빈 스코어 해설·λ 분해·모델 비교·시장 비교·리스크)."""
     meta = meta or {}
     adj = adj or {}
     p = pred["p"]
     pick = max(SIDES, key=lambda k: p[k])
     drv = _drivers(home, away, feat, meta, adj)
+    lam = lambda_split(dc, home, away, pred, adj)
     return {
         "pick": pick,
         "summary": _summary(p, pick, drv, home, away, meta),
-        "lam": lambda_split(dc, home, away, pred, adj),
+        "score": score_explanation(p, pick, scores, pred, lam, home, away, meta),
+        "lam": lam,
         "models": _models(pred, home, away, meta),
         "market": _market(p, market, drv, home, away, meta),
         "risks": _risks(home, away, adj, feat, meta, state),
