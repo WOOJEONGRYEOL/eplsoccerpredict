@@ -1,25 +1,24 @@
 name: EPL 대시보드 자동 갱신 (수집→예측→배포)
 
 # KST = UTC+9. EPL 킥오프는 보통 KST 20:00~다음날 07:00 사이에 몰린다.
-#  · 매일 06:00 KST        — 밤 경기 결과·부상 정보 반영
-#  · 금·토 저녁~일 아침    — 30분 간격. 킥오프 1시간 전 ESPN 선발 XI 가 뜨면
-#                            다음 실행에서 자동으로 '선발 반영' 2차 업데이트가 된다
-#  · 화·수(주중 라운드)     — 30분 간격
+#  · 매일 06:00 KST          — 밤 경기 결과·부상 정보 반영
+#  · 토·일 19:00~08:30 KST   — 30분 간격. 킥오프 1시간 전 ESPN 선발 XI 가 뜨면
+#                              다음 실행에서 '선발 반영' 2차 업데이트가 자동으로 된다
+#  · 일·월 09:00~12:30 KST   — 30분 간격
+#  · 수·목 20:00~07:30 KST   — 30분 간격(주중 라운드)
 # GitHub cron 은 5~20분 지연될 수 있어 30분 간격으로 돌려 한 번은 제때 잡는다.
 on:
   schedule:
     - cron: "0 21 * * *"           # 매일 06:00 KST
     - cron: "*/30 10-23 * * 5,6"   # 토·일 19:00~08:30 KST
     - cron: "*/30 0-3 * * 0,1"     # 일·월 09:00~12:30 KST
-    - cron: "*/30 11-22 * * 2,3"   # 수·목 20:00~07:30 KST (주중 라운드)
+    - cron: "*/30 11-22 * * 2,3"   # 수·목 20:00~07:30 KST
   workflow_dispatch: {}
 
 permissions:
-  contents: write      # 갱신 결과 커밋
-  pages: write         # GitHub Pages 배포
-  id-token: write      # deploy-pages OIDC
+  contents: write      # 갱신 결과 커밋(pages 는 gh-pages 브랜치 legacy 빌드가 자동 수행)
 
-# 갱신 실행끼리 겹치면 순차 처리(커밋 충돌 방지). 배포는 cancel-in-progress 없이 최신 것만.
+# 갱신 실행끼리 겹치면 순차 처리 — 커밋 충돌 방지
 concurrency:
   group: epl-forecast-update
   cancel-in-progress: false
@@ -27,9 +26,6 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: 저장소 체크아웃 (rebase 위해 전체 이력)
         uses: actions/checkout@v4
@@ -48,12 +44,14 @@ jobs:
       - name: 의존성 설치
         run: pip install -r requirements.txt
 
-      # 1) 최신 결과·xG(Football-Data) + Elo(ClubElo 미러) → history.csv
+      # 1) Football-Data 최신 결과·xG → data/history.csv
       # 2) FPL 부상·출전가능률, ESPN 선발 XI·배당 → 피처
       # 3) LightGBM + Dixon-Coles 예측 → index.html / data/latest.json
       - name: 파이프라인 실행 (수집 · 예측 · 대시보드 생성)
         run: python -m pipeline.run
 
+      # main(소스·이력)과 gh-pages(사이트) 브랜치에 함께 반영한다.
+      # gh-pages 는 GitHub Pages legacy 빌드 소스라, push 되면 자동으로 다시 배포된다.
       - name: 결과 커밋 & 푸시 (fetch first 충돌 방지 재시도)
         run: |
           git config user.name "epl-forecast-bot"
@@ -61,22 +59,15 @@ jobs:
           git add data/history.csv data/elo_eng.csv data/latest.json index.html
           if git diff --cached --quiet; then
             echo "변경 없음 — 커밋 생략"
-            exit 0
+          else
+            git commit -m "chore: EPL 승부예측 갱신 ($(date -u +%Y-%m-%dT%H:%MZ))"
           fi
-          git commit -m "chore: EPL 승부예측 갱신 ($(date -u +%Y-%m-%dT%H:%MZ))"
           for i in 1 2 3 4 5; do
             echo "push 시도 $i"
-            if git pull --rebase --autostash -X theirs origin main && git push origin HEAD:main; then
-              echo "push 성공"; break
+            if git pull --rebase --autostash -X theirs origin main \
+               && git push origin HEAD:main HEAD:gh-pages; then
+              echo "push 성공"; exit 0
             fi
             echo "충돌/경합 — 재시도"; sleep $((i * 4))
           done
-
-      - name: 사이트 아티팩트 업로드
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: "."
-
-      - name: GitHub Pages 배포
-        id: deployment
-        uses: actions/deploy-pages@v4
+          echo "push 실패"; exit 1
