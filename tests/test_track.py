@@ -195,7 +195,7 @@ class EmptyStateTest(unittest.TestCase):
         self.assertIsNone(s["live"]["log_loss"])
         self.assertEqual(s["pending"]["unlocked"], 10)
         self.assertEqual(s["pending"]["label"], "16R 10경기 예측 기록 중")
-        self.assertIn("16R", s["hint"])
+        self.assertIn("자동으로 채점", s["hint"])
         self.assertEqual(s["backtest"]["log_loss"], 0.9836)
         self.assertEqual(s["backtest"]["accuracy"], 0.537)
         self.assertEqual(s["results"], [])
