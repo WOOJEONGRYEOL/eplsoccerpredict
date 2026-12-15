@@ -251,7 +251,11 @@ function whyBlock(m){
   const e = m.explain;
   if(!e) return '';
   const pcv = v => (v*100).toFixed(0)+'%';
-  const fac = v => `×${v.toFixed(2)}<span class="pc">${(v>=1?'+':'')}${((v-1)*100).toFixed(0)}%</span>`;
+  const fac = v => {
+    const d = (v-1)*100;
+    const tag = Math.abs(d) < 0.5 ? '±0%' : `${d>0?'+':''}${d.toFixed(0)}%`;
+    return `×${v.toFixed(2)}<span class="pc">${tag}</span>`;
+  };
   const L = e.lam, M = e.models, MK = e.market;
   const probRow = (label, q) => {
     const b = bestKey(q);
@@ -262,7 +266,8 @@ function whyBlock(m){
       ${probRow('모델', MK.model)}${probRow('시장', MK.market)}
       <tr><td>차이</td>${K3.map(k=>{
         const d = MK.edge[k]*100;
-        return `<td class="${d>=1.5?'why-up':(d<=-1.5?'why-down':'')}">${d>0?'+':''}${d.toFixed(0)}%p</td>`;
+        const t = Math.abs(d) < 0.5 ? '0%p' : `${d>0?'+':''}${d.toFixed(0)}%p`;
+        return `<td class="${d>=1.5?'why-up':(d<=-1.5?'why-down':'')}">${t}</td>`;
       }).join('')}</tr>
     </table>` : '';
   const lam = `<table class="why-t">
