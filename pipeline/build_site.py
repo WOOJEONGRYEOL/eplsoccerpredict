@@ -186,7 +186,7 @@ function card(m){
 }
 
 document.getElementById('sub').textContent = D.subtitle || '';
-document.getElementById('upd').textContent = '마지막 갱신 ' + D.updated_kst + ' (KST) · ' + (D.mode==='live'?'자동 갱신':'수동 빌드');
+document.getElementById('upd').textContent = '마지막 갱신 ' + D.updated_kst + ' (KST) · ' + (D.mode==='auto'?'자동 갱신':'수동 빌드');
 document.getElementById('strip').innerHTML = (D.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
 document.getElementById('note').innerHTML = D.note || '';
 const list = document.getElementById('list');
