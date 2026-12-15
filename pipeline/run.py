@@ -281,8 +281,8 @@ def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, mark
     license_note = ("데이터: FPL 공식 API · ESPN · Football-Data.co.uk · ClubElo(미러) · "
                     "참고용 예측이며 결과를 보장하지 않습니다.")
     footer = (f'{license_note}<br>'
-              f'<a href="https://github.com/WOOJEONGRYEOL/eplsoccerpredict">WOOJEONGRYEOL/eplsoccerpredict</a> · '
-              f'GitHub Actions 자동 갱신')
+              f'<a href="https://github.com/WOOJEONGRYEOL/eplsoccerpredict">WOOJEONGRYEOL/eplsoccerpredict</a>'
+              f' · 모델·데이터 설명은 저장소 README')
     subtitle = f"{season} · {gw_name or '다음 라운드'} · {len(matches)}경기"
     if warnings:
         subtitle += " · 일부 소스 대체"
