@@ -52,9 +52,15 @@ pip install -r requirements.txt
 python -m pipeline.run
 ```
 
-## 자동 갱신
+## 자동 갱신 (워크플로 정의는 `deploy/update.yml`)
 
-`.github/workflows/update.yml`
+> 현재 저장소에는 `.github/workflows/` 파일이 아직 올라가 있지 않다.
+> Pickle의 GitHub 연결에 **Workflows 쓰기 권한이 없어** push가 거부되기 때문이다
+> (`refusing to allow a GitHub App to create or update workflow ... without workflows` permission`).
+> `deploy/update.yml` 을 `.github/workflows/update.yml` 로 옮겨 커밋하면 그대로 동작한다.
+> (현재 페이지는 `gh-pages` 브랜치 기준 legacy Pages 빌드로 서비스 중이며, 갱신은 수동/파이프라인 실행으로 반영된다.)
+
+`.github/workflows/update.yml` (= `deploy/update.yml`)
 
 - 매일 06:00 KST
 - 토·일 19:00~08:30 KST, 일·월 09:00~12:30 KST, 수·목 20:00~07:30 KST **30분 간격**
