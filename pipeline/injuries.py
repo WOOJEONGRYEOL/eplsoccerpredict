@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import unicodedata
 from dataclasses import dataclass
 
 import numpy as np
@@ -15,6 +16,12 @@ import numpy as np
 from . import config as C
 
 POS = {1: "GK", 2: "DF", 3: "MF", 4: "FW"}
+
+
+def _norm(s: str) -> str:
+    s = unicodedata.normalize("NFKD", str(s or ""))
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return "".join(ch for ch in s.lower() if ch.isalnum())
 STATUS_KO = {"a": "가용", "d": "의심", "i": "부상", "s": "정지", "u": "결장", "n": "미등록"}
 
 
@@ -47,8 +54,8 @@ def players_by_team(boot: dict) -> tuple[dict[int, list[Player]], dict[int, dict
         last_name = (e.get("second_name") or e.get("web_name") or "").strip()
         xgi = _num(e.get("expected_goal_involvements"))
         mins = int(_num(e.get("minutes")))
-        # 기여도: 시즌 xGI + 출전시간 가중(수비수·GK 도 반영), 90분당으로 정규화
-        strength = (xgi + 0.12) / ((mins + 90) / 90.0)
+        # 기여도: 시즌 xGI + 출전시간 가중(수비수·GK 도 반영) — 시즌 누적 기여도
+        strength = xgi + 0.05 * (mins / 90.0)
         status = e.get("status") or "a"
         chance = e.get("chance_of_playing_next_round")
         if chance is None:
@@ -95,19 +102,27 @@ def espn_lineup(summary: dict, players_by_fd: dict[str, list[Player]]) -> dict |
         if side_name is None or len(starters) != 11:
             continue
         fd_name = C.ESPN2FD.get(side_name, side_name)
-        by_last = {}
-        for p in players_by_fd.get(fd_name, []):
-            by_last.setdefault(p.last.lower(), p)
+        squad = players_by_fd.get(fd_name, [])
+        by_name = {}
+        for p in squad:
+            for key in {_norm(t) for t in p.last.split()} | {_norm(p.name), _norm(p.last)}:
+                if key:
+                    by_name.setdefault(key, p)
+        played = [p.strength for p in squad if p.minutes > 0]
+        default = float(np.mean(played)) if played else 0.3
         xi = []
         strength = 0.0
         for s in starters:
             full = ((s.get("athlete") or {}).get("displayName") or "").strip()
-            last = full.split()[-1].lower() if full else ""
-            p = by_last.get(last)
+            p = None
+            for tok in reversed(full.split()):
+                p = by_name.get(_norm(tok))
+                if p:
+                    break
             pos = (s.get("position") or {}).get("abbreviation") or (p.pos if p else "?")
             xi.append({"name": full, "pos": pos,
                        "xgi90": round(p.strength, 3) if p else None})
-            strength += p.strength if p else 0.12
+            strength += p.strength if p else default
         res[side_name] = {"formation": r.get("formation") or "", "xi": xi,
                           "strength": strength}
     if len(res) != 2:

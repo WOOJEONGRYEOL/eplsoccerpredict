@@ -3,7 +3,7 @@
 프리미어리그 20개 팀의 **다음 라운드 승/무/패 확률·기대득점·스코어 분포**를
 해외 공개 지표로 계산해 매 30분~1일 간격으로 자동 갱신하는 GitHub Pages 대시보드.
 
-- 대시보드: <https://woojeongryeol.github.io/epl-forecast/>
+- 대시보드: <https://woojeongryeol.github.io/eplsoccerpredict/>
 - 기반 모델·백테스트: `/workspace/epl-model` (6시즌 2,040경기 워크포워드 검증)
 
 ## 무엇을 반영하나
