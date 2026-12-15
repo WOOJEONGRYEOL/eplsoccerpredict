@@ -228,6 +228,7 @@ document.getElementById('note').innerHTML = D.note || '';
 const koName = n => (D.teams && D.teams[n] && D.teams[n].ko) ? D.teams[n].ko : n;
 const f1 = v => v==null ? '—' : (v*100).toFixed(1)+'%';
 const f3 = v => v==null ? '—' : Number(v).toFixed(3);
+const f4 = v => v==null ? '—' : Number(v).toFixed(4);
 const fmt = v => (v==null || isNaN(v)) ? '—' : v;
 
 function resRow(r){
@@ -258,7 +259,7 @@ function trackBlock(T){
     tile('채점 경기', `${nEv}경기`, nEv ? `적중 ${L.hits} · 실패 ${nEv-(L.hits||0)}` : '아직 없음'),
     tile('적중률', f1(L.accuracy), nEv ? '최고 확률 선택 기준' : '결과 확정 후 자동 계산'),
     tile('Log-loss', f3(L.log_loss), nEv ? `Brier ${f3(L.brier)}` : '낮을수록 좋음'),
-    tile('시장 Log-loss', MK.evaluated ? f3(MK.log_loss) : '—', MK.evaluated ? `시장 적중률 ${f1(MK.accuracy)}` : '배당 저장 경기 없음'),
+    tile('시장 Log-loss', MK.evaluated ? f3(MK.log_loss) : '—', MK.evaluated ? `시장 적중률 ${f1(MK.accuracy)}` : '채점 전'),
   ].join('');
 
   const hint = T.hint ? `<div class="hintline">${esc(T.hint)}</div>`
@@ -272,7 +273,7 @@ function trackBlock(T){
       + `<span style="color:var(--ink3)">(${(MK.model_log_loss-MK.log_loss>=0?'+':'')+(MK.model_log_loss-MK.log_loss).toFixed(3)} · 작을수록 우수)</span></div>`
     : `<div class="mkt">시장 배당 비교 — <span style="color:var(--ink3)">채점된 경기가 쌓이면 모델과 시장(마감 배당)의 log-loss를 나란히 표시합니다.</span></div>`;
 
-  const base = `<div class="base">참고 백테스트(실시간 누적과 별개) — ${esc(B.label||'')} <b>log-loss ${f3(B.log_loss)}</b> · <b>적중률 ${f1(B.accuracy)}</b> · 시장 마감 <b>${f3(B.market_log_loss)}</b></div>`;
+  const base = `<div class="base">참고 백테스트(실시간 누적과 별개) — ${esc(B.label||'')} <b>log-loss ${f4(B.log_loss)}</b> · <b>적중률 ${f1(B.accuracy)}</b> · 시장 마감 <b>${f4(B.market_log_loss)}</b></div>`;
 
   let list = '';
   if(nEv){
