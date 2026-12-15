@@ -109,7 +109,7 @@ details.more[open]>summary{color:var(--ink2);margin-bottom:8px}
 .pitchbox .ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0 1px 7px}
 .pitchbox .pt{font-size:12.5px;font-weight:700;color:var(--ink)}
 .pitchbox .ps{font-size:10.5px;color:var(--ink3);line-height:1.4}
-.pitchbox svg.pitch{display:block;width:100%;max-width:430px;height:auto;margin:0 auto;border-radius:8px}
+.pitchbox svg.pitch{display:block;width:100%;max-width:460px;height:auto;margin:0 auto;border-radius:8px}
 .pitchbox svg.pitch text{pointer-events:none}
 .pitchbox .pf{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:10.5px;color:var(--ink2)}
 .pitchbox .pf b{color:var(--ink);font-weight:600}
@@ -1011,8 +1011,8 @@ def _side_svg(gk: dict | None, lines: list[list[dict]], *, top: bool, color: str
             f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{MARK_R}" fill="{color}" stroke="rgba(255,255,255,.92)" stroke-width="1.6"/>'
             f'<text x="{x:.1f}" y="{y + 3.6:.1f}" text-anchor="middle" font-size="10.5" font-weight="700" '
             f'fill="#fff">{_esc(jersey)}</text>'
-            f'<text x="{x:.1f}" y="{label_y:.1f}" text-anchor="middle" font-size="9.5" fill="#fff" '
-            f'stroke="rgba(0,0,0,.42)" stroke-width="2.4" paint-order="stroke" '
+            f'<text x="{x:.1f}" y="{label_y:.1f}" text-anchor="middle" font-size="10" fill="#fff" '
+            f'stroke="rgba(0,0,0,.45)" stroke-width="2.6" paint-order="stroke" '
             f'stroke-linejoin="round">{_esc(_short_label(p))}</text></g>')
 
     if gk:
