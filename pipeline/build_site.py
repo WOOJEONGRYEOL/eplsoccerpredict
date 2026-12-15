@@ -116,6 +116,40 @@ footer .repo{font-size:10.5px;margin-top:4px}
 .note table{width:100%;border-collapse:collapse;margin-top:8px;font-size:11.5px}
 .note td{padding:2px 0;border-bottom:1px solid var(--line)}
 .note td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+/* 백테스트 비교표 — 3열(모델·오차·적중률) + 쉬운 기준선 설명 */
+.note .bt-lead{font-size:11.5px;color:var(--ink2);line-height:1.6;margin-top:9px;background:var(--chip);
+  border-radius:9px;padding:7px 9px}
+.note .bt-lead b{color:var(--ink)}
+.note table.bt{margin-top:7px}
+.note .bt th{font-size:10.5px;font-weight:700;color:var(--ink3);text-align:right;padding:0 0 5px;
+  border-bottom:1px solid var(--line);line-height:1.35}
+.note .bt th:first-child{text-align:left}
+.note .bt td{font-size:11.5px}
+.note .bt td:first-child{text-align:left;padding-right:8px}
+.note .bt td:nth-child(2),.note .bt td:nth-child(3){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note .bt tr.ours td{background:var(--chip);color:var(--ink);font-weight:700}
+.note .bt tr.ref td{color:var(--ink3);font-size:10.5px;border-bottom:0}
+/* Log-loss 눈금 — 숫자가 어느 정도인지 한눈에 */
+.note .scale{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px}
+.note .sc-h{font-size:11px;font-weight:700;color:var(--ink2);margin-bottom:2px}
+.note .scale ul{list-style:none;margin:4px 0 0;padding:0}
+.note .scale li{position:relative;padding:3px 6px 3px 16px;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.note .scale li:before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;
+  background:var(--card);border:2px solid var(--ink3);box-sizing:border-box}
+.note .scale li:after{content:"";position:absolute;left:4px;top:20px;bottom:-1px;width:1px;background:var(--line)}
+.note .scale li:last-child:after{display:none}
+.note .scale li .v{display:inline-block;min-width:34px;font-weight:700;color:var(--ink);
+  font-variant-numeric:tabular-nums}
+.note .scale li em{font-style:normal;color:var(--ink3);font-size:10.5px}
+.note .scale li.worst:before{border-color:var(--bad)}
+.note .scale li.ours:before{border-color:var(--accent)}
+.note .scale li.best:before{border-color:var(--ok)}
+.note .scale li.ours{background:var(--chip);border-radius:8px;color:var(--ink2)}
+.note .sc-note{font-size:10.5px;color:var(--ink3);margin-top:5px;line-height:1.5}
+/* 누적 적중도 — Log-loss 기준선 한 줄 */
+.metric-scale{font-size:11px;color:var(--ink2);background:var(--chip);border-radius:9px;padding:7px 9px;
+  margin-top:9px;line-height:1.55}
+.metric-scale b{color:var(--ink)}
 /* 상단 모델 요약 — 우리가 돌리는 두 모델 vs 베팅 업체 배당 */
 .note .mh{font-size:12.5px;color:var(--ink);font-weight:600;line-height:1.5}
 .note .mrow{font-size:11.5px;color:var(--ink2);line-height:1.6;padding:6px 0 0;margin-top:6px;border-top:1px solid var(--line)}
@@ -128,6 +162,8 @@ html[data-theme="dark"] .note .mrow .mkind.self{border-color:#2b4a86;color:#9db8
   .note .mrow .mkind.self{border-color:#2b4a86;color:#9db8ff;background:#16233b}
 }
 .note .notebody{margin-top:7px}.note .notebody table{margin-top:6px}
+.note .mh2{font-size:11.5px;color:var(--ink2);line-height:1.6;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.note .mh2 b{color:var(--ink)}
 /* 모델 원리·공식 & 출처 */
 details.howto{margin-top:9px;border-top:1px solid var(--line);padding-top:8px}
 details.howto>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:8px;
@@ -145,6 +181,9 @@ details.howto[open]>summary{color:var(--ink);margin-bottom:6px}
 .ht-t b{color:var(--ink)}
 .ht-src{font-size:10.5px;color:var(--ink3);line-height:1.6;margin-top:3px}
 .ht-src a{color:var(--accent);text-decoration:none}
+.ht-src .ht-ring{display:block;font-size:10px;color:var(--ink3);margin-top:2px}
+.ht-lead{font-size:11.5px;color:var(--ink2);line-height:1.6;background:var(--chip);border-radius:9px;padding:7px 9px;margin:7px 0 2px}
+.ht-lead b{color:var(--ink)}
 .ht-note{font-size:10.5px;color:var(--ink3);margin-top:7px;border-top:1px solid var(--line);padding-top:6px}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--ink2);font-size:13px}
 /* 누적 적중도 */
@@ -222,6 +261,23 @@ html[data-theme="dark"] .why-mismatch{background:#2a2011;border-color:#5d431f;co
 .mo{display:inline-block;font-size:10px;color:var(--ink3);border:1px solid var(--line);border-radius:5px;padding:0 4px;margin-left:4px;vertical-align:1px}
 .mt{font-size:10.5px;color:var(--ink3);margin-left:3px;white-space:nowrap}
 .mo2{font-size:10px;color:var(--ink3);font-weight:400;margin-left:4px}
+/* 용어 설명 — title 호버 대신 탭·클릭·키보드로 여는 팝오버 */
+.term-tip{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;display:inline;
+  text-align:left;line-height:inherit;border-bottom:1px dotted var(--ink3);
+  -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.term-tip .ti{display:inline-grid;place-items:center;width:13px;height:13px;margin-left:3px;
+  border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink3);
+  font-size:9px;font-weight:700;line-height:1;vertical-align:1px;-webkit-user-select:none;user-select:none}
+.term-tip:hover{border-bottom-color:var(--accent);color:var(--ink)}
+.term-tip[aria-expanded="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.term-tip[aria-expanded="true"] .ti{border-color:var(--accent);color:var(--accent);background:var(--chip)}
+.term-tip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.term-pop{position:absolute;z-index:999;max-width:min(330px,calc(100vw - 20px));background:var(--card);
+  border:1px solid var(--line);border-radius:11px;box-shadow:0 6px 22px rgba(16,24,40,.2);
+  padding:8px 10px;font-size:12px;line-height:1.55;color:var(--ink2)}
+.term-pop[hidden]{display:none}
+.term-pop .tp-h{display:block;font-weight:700;color:var(--ink);font-size:12px;margin-bottom:2px}
+.term-pop b{color:var(--ink)}
 .why-up{color:var(--ok)!important;font-weight:700}
 .why-down{color:var(--bad)!important;font-weight:700}
 ul.why-risk{margin:2px 0 0;padding-left:15px;font-size:11.5px;color:var(--ink2);line-height:1.6}
@@ -241,33 +297,35 @@ ul.why-risk li{margin:2px 0}
   <div class="strip" id="strip"></div>
   <div class="note" id="models">
     <div class="mh">이 페이지의 예측은 <b>우리가 직접 돌리는 두 가지 예측 모델</b>로 만듭니다 — <b>베팅 사이트가 아닙니다</b>.</div>
+    <div class="mh2">이 값은 <b>외부 예측 사이트에서 결과값을 가져온 게 아닙니다</b> — <b>논문 공식과 오픈소스 알고리즘을 코드로 직접 구현</b>하고, 과거 <b><span class="n-train">2,050</span>경기</b>로 학습해 <b>매번 새로 계산</b>하는 <b>자체 모델</b>입니다. 카드에서 점선이 깔린 용어를 <b>탭(클릭)</b>하면 설명이 바로 뜹니다.</div>
     <div class="mrow"><span class="mtag">Dixon-Coles</span><span class="mkind self">우리 모델 · 득점 통계</span>양 팀의 공격·수비 강도(λ)로 0-0, 1-0 같은 <b>스코어별 확률</b>을 계산하는 축구 통계 모델입니다. 앙상블 비중 60%.</div>
     <div class="mrow"><span class="mtag">LightGBM</span><span class="mkind self">우리 모델 · AI</span>Elo·최근 xG·휴식일·시즌 승점 등 32개 경기 지표를 과거 2,000여 경기에서 학습해 <b>승·무·패 확률</b>을 내는 AI(머신러닝) 모델입니다. 앙상블 비중 40%.</div>
     <div class="mrow"><span class="mtag">시장 배당</span><span class="mkind">베팅 업체</span>DraftKings 같은 <b>실제 북메이커(베팅 업체)</b>가 매긴 배당으로, 우리 모델과 나란히 놓고 비교하는 참고값입니다.</div>
     <details class="howto" id="howto">
       <summary><span>⚙️ 모델 원리·공식 &amp; 출처</span><span>▾</span></summary>
+      <div class="ht-lead">결론부터 — 예측값은 <b>외부 예측 사이트에서 가져온 값이 아닙니다</b>. Dixon-Coles <b>논문 공식</b>과 LightGBM <b>오픈소스</b>를 코드로 직접 구현하고, 과거 <b><span class="n-train">2,050</span>경기</b>로 학습해 경기가 있는 날마다 <b>새로 계산</b>합니다. 아래 링크는 <b>참고 논문·라이브러리 공식 문서</b>일 뿐, 예측값을 가져오는 사이트가 아닙니다.</div>
       <div class="ht-sec">
         <div class="ht-h">Dixon-Coles <span class="ht-k">득점 통계 모델</span></div>
         <div class="ht-f">λ<sub>홈</sub> = exp(홈 공격력 + 원정 수비력 + 홈 이점 γ) · λ<sub>원정</sub> = exp(원정 공격력 + 홈 수비력)</div>
         <div class="ht-f">P(X=i, Y=j) = τ(i, j; λ<sub>홈</sub>, λ<sub>원정</sub>, ρ) · Poisson(i; λ<sub>홈</sub>) · Poisson(j; λ<sub>원정</sub>)</div>
         <div class="ht-t">τ는 0-0·1-0·0-1·1-1 네 스코어에만 붙는 저득점 보정 계수(ρ)입니다. 학습할 때는 최근 경기에 큰 가중치 <b>exp(−ξ·경과일)</b>를 주고(<b>ξ = 0.0018</b>, 반감기 약 385일), 여기에 부상·선발 보정(최대 ±15%)을 곱해 최종 λ를 냅니다.</div>
-        <div class="ht-src">참고 — Dixon &amp; Coles (1997), <i>Modelling Association Football Scores and Inefficiencies in the Football Betting Market</i>, JRSS-C · <a href="https://doi.org/10.1111/1467-9876.00065" target="_blank" rel="noopener">doi:10.1111/1467-9876.00065</a></div>
+        <div class="ht-src">참고 — Dixon &amp; Coles (1997), <i>Modelling Association Football Scores and Inefficiencies in the Football Betting Market</i>, JRSS-C · <a href="https://doi.org/10.1111/1467-9876.00065" target="_blank" rel="noopener">doi:10.1111/1467-9876.00065</a> <span class="ht-ring">(예측값을 가져오는 사이트가 아니라 참고 논문·라이브러리 공식 문서 — 이 공식을 우리가 코드로 구현)</span></div>
       </div>
       <div class="ht-sec">
         <div class="ht-h">LightGBM <span class="ht-k">AI 지표 모델</span></div>
         <div class="ht-f">F(x) = Σ<sub>m</sub> η · h<sub>m</sub>(x) &nbsp;→&nbsp; softmax &nbsp;→&nbsp; 승 · 무 · 패 확률</div>
         <div class="ht-t">그래디언트 부스팅 결정 트리(GBDT) 250그루(학습률 0.02)를 <b>32개 지표</b>로 학습합니다 — Elo(경기 전)와 Elo 차이, 최근 5·10경기 xG·xGA·득실·승점, 홈/원정 분리 폼, 휴식일, 시즌 승점, xG 매치업. 최근 경기에 큰 가중치(반감기 900일)를 주고, 마지막 softmax로 세 확률을 뽑습니다. 시장 배당은 <b>학습에 넣지 않고</b> 아래 3번처럼 비교 기준으로만 씁니다.</div>
-        <div class="ht-src">참고 — LightGBM 공식 문서 · <a href="https://lightgbm.readthedocs.io/" target="_blank" rel="noopener">lightgbm.readthedocs.io</a></div>
+        <div class="ht-src">참고 — LightGBM 공식 문서 · <a href="https://lightgbm.readthedocs.io/" target="_blank" rel="noopener">lightgbm.readthedocs.io</a> <span class="ht-ring">(예측값을 가져오는 사이트가 아니라 참고 논문·라이브러리 공식 문서 — 이 라이브러리를 우리가 직접 학습)</span></div>
       </div>
       <div class="ht-sec">
         <div class="ht-h">최종 앙상블</div>
         <div class="ht-f">P<sub>최종</sub> = 0.6 × P<sub>Dixon-Coles</sub> + 0.4 × P<sub>LightGBM</sub></div>
-        <div class="ht-t">6시즌 2,040경기 워크포워드 검증에서 이 가중치가 log-loss <b>0.9836</b> 으로 가장 좋았습니다(낮을수록 정확).</div>
+        <div class="ht-t">과거 <b>2,040경기</b>를, 결과를 보기 전에 미리 예측해 채점한 실전형 테스트에서 이 가중치의 오차(Log-loss)가 <b>0.9836</b>으로 가장 작았습니다 — <b>낮을수록 정확</b>하고, 세 확률을 1/3씩 찍으면 1.099입니다. 표와 눈금은 위 <b>적용</b> 문단 아래에 있습니다.</div>
       </div>
       <div class="ht-sec">
         <div class="ht-h">데이터 출처</div>
         <div class="ht-t">결과·xG 이력은 Football-Data, 일정·부상·선수 xGI는 FPL, 선발 XI와 배당은 ESPN, 팀 전력(Elo)은 ClubElo에서 가져옵니다.</div>
-        <div class="ht-src"><a href="https://www.football-data.co.uk/englandm.php" target="_blank" rel="noopener">Football-Data</a> · <a href="https://fantasy.premierleague.com/" target="_blank" rel="noopener">Fantasy Premier League</a> · <a href="https://www.espn.com/soccer/league/_/name/eng.1" target="_blank" rel="noopener">ESPN EPL</a> · <a href="http://clubelo.com/" target="_blank" rel="noopener">ClubElo</a></div>
+        <div class="ht-src"><a href="https://www.football-data.co.uk/englandm.php" target="_blank" rel="noopener">Football-Data</a> · <a href="https://fantasy.premierleague.com/" target="_blank" rel="noopener">Fantasy Premier League</a> · <a href="https://www.espn.com/soccer/league/_/name/eng.1" target="_blank" rel="noopener">ESPN EPL</a> · <a href="http://clubelo.com/" target="_blank" rel="noopener">ClubElo</a> <span class="ht-ring">(이 사이트들은 예측값을 주는 곳이 아니라 경기 결과·xG·부상 같은 원본 데이터 출처입니다)</span></div>
       </div>
       <div class="ht-note">공식으로 계산한 값은 모두 카드의 <b>판단 근거 보기</b>에서 항별로 확인할 수 있습니다(λ 분해·모델 비교·시장 차이).</div>
     </details>
@@ -292,7 +350,7 @@ ul.why-risk li{margin:2px 0}
       <dt>앙상블</dt>
       <dd>두 모델 확률의 가중 평균 — <b>P<sub>최종</sub> = 0.6 × Dixon-Coles + 0.4 × LightGBM</b>. 서로 다른 방식(득점 통계·AI)의 오차가 겹치지 않게 섞어 단독 모델보다 오차 점수(log-loss)가 낮습니다.</dd>
       <dt>Log-loss / Brier</dt>
-      <dd>예측 확률이 실제 결과에 얼마나 가까웠는지 재는 오차 점수. <b>낮을수록</b> 정확합니다.</dd>
+      <dd>예측 확률이 실제 결과에 얼마나 가까웠는지 재는 오차 점수. <b>낮을수록</b> 정확합니다. 눈금 — 아무렇게나 찍기(33%씩) <b>1.10</b> · 우리 앙상블 <b>0.98</b> · 베팅 시장 마감 배당 <b>0.96</b>(현실 최고치) · <b>0.00</b>은 전부 맞혔을 때(이론상).</dd>
       <dt>시장 배당(마진 제거)</dt>
       <dd>DraftKings 같은 <b>실제 북메이커(베팅 업체)</b>가 매긴 배당에서 수수료(마진)를 빼고 환산한 시장의 예상 확률. 우리 모델 예측이 아니라, 위 두 모델과 나란히 놓고 어느 쪽을 더 높게 보는지 확인하는 비교용 값입니다.</dd>
       <dt>xGI</dt>
@@ -326,10 +384,10 @@ function teamPanel(t){
   const lineup = t.lineup ? `<div class="xi"><span class="f">${esc(t.lineup.formation||'')}</span> ${esc((t.lineup.xi||[]).map(x=>x.name.split(' ').slice(-1)[0]).join(', '))}</div>` : '';
   return `<div class="panel">
     <h4>${badge(t)}${esc(t.ko)} <span style="color:var(--ink3);font-weight:500">${esc(t.name)}</span>${formPills(t.form)}</h4>
-    <div class="kv"><span title="상대 전력 점수 — 높을수록 강팀, 홈은 +70점 가산">Elo</span><b>${t.elo!=null?Math.round(t.elo):'-'}</b></div>
-    <div class="kv"><span title="기대득점 / 기대실점 — 슈팅 상황으로 계산한 '들어갈 만한 골'">최근 5경기 xG</span><b>${t.xgf5!=null?t.xgf5.toFixed(2):'-'} / ${t.xga5!=null?t.xga5.toFixed(2):'-'}</b></div>
+    <div class="kv"><span><button type="button" class="term-tip" aria-expanded="false" data-term="Elo" data-tip="상대 전력 점수 — 높을수록 강팀입니다. 홈 경기는 홈 이점(약 +70점)을 더해 비교합니다.">Elo<span class="ti" aria-hidden="true">?</span></button></span><b>${t.elo!=null?Math.round(t.elo):'-'}</b></div>
+    <div class="kv"><span><button type="button" class="term-tip" aria-expanded="false" data-term="최근 5경기 xG" data-tip="기대득점 / 기대실점 — 슈팅 위치·상황으로 계산한 '들어갈 만한 골' 수치입니다. 실제 골보다 팀의 공격·수비 실력을 잘 보여 줍니다.">최근 5경기 xG<span class="ti" aria-hidden="true">?</span></button></span><b>${t.xgf5!=null?t.xgf5.toFixed(2):'-'} / ${t.xga5!=null?t.xga5.toFixed(2):'-'}</b></div>
     <div class="kv"><span>시즌 승점</span><b>${t.pts!=null?t.pts:'-'} <span style="color:var(--ink3)">(${t.rank?t.rank+'위':'-'})</span></b></div>
-    <div class="kv"><span title="부상·출전 불가 선수의 기여도 비율(λ 최대 ±15% 보정)">결손 전력</span><b>${(inj.missing_share*100).toFixed(0)}%${t.mult&&t.mult!==1?` · λ ×${t.mult.toFixed(2)}`:''}</b></div>
+    <div class="kv"><span><button type="button" class="term-tip" aria-expanded="false" data-term="결손 전력" data-tip="부상·출전 불가 선수의 기여도(xGI)를 합산한 비율입니다. 이 값으로 기대득점(λ)을 최대 ±15% 보정합니다.">결손 전력<span class="ti" aria-hidden="true">?</span></button></span><b>${(inj.missing_share*100).toFixed(0)}%${t.mult&&t.mult!==1?` · λ ×${t.mult.toFixed(2)}`:''}</b></div>
     ${abs?`<div class="abs">${abs}${anyDoubt?'<div class="absh">%는 FPL이 매긴 다음 경기 <b>출전 가능 확률</b> — 낮을수록 결장 가능성이 큽니다.</div>':''}</div>`:'<div class="abs" style="color:var(--ink3)">결장·출전 불확실 선수 없음</div>'}
     ${lineup}
   </div>`;
@@ -400,7 +458,7 @@ function card(m){
   const moTag = (S.modal && S.modal.o) ? `<span class="mo">${S.modal.o==='h'?'홈':(S.modal.o==='d'?'무':'원정')}</span>` : '';
   const best = p.h>=p.d&&p.h>=p.a ? 'h' : (p.a>=p.d ? 'a' : 'd');
   const scores = (m.scores||[]).slice(0,4).map(s=>`<span class="chip"><b>${s.s}</b> ${pct(s.p)}%</span>`).join('');
-  const market = m.market ? `<div class="market">시장 배당 기준 <b>${pct(m.market.h)}% · ${pct(m.market.d)}% · ${pct(m.market.a)}%</b> <span style="color:var(--ink3)">(DraftKings = 실제 베팅 업체 배당, 마진 제거)</span></div>` : '';
+  const market = m.market ? `<div class="market"><button type="button" class="term-tip" aria-expanded="false" data-term="시장 배당" data-tip="DraftKings 같은 실제 북메이커(베팅 업체)가 매긴 배당에서 수수료(마진)를 빼고 환산한 <b>시장의 예상 확률</b>입니다. 우리 모델 예측이 아니라 나란히 놓고 비교하는 참고값입니다.">시장 배당 기준<span class="ti" aria-hidden="true">?</span></button> <b>${pct(m.market.h)}% · ${pct(m.market.d)}% · ${pct(m.market.a)}%</b> <span style="color:var(--ink3)">(DraftKings = 실제 베팅 업체 배당, 마진 제거)</span></div>` : '';
   const state = m.state==='lineup' ? '<span class="state lineup">선발 XI 반영</span>'
               : '<span class="state injury">부상 반영 · 선발 미공개</span>';
   return `<article class="card">
@@ -416,10 +474,10 @@ function card(m){
     <div class="bar"><span class="h" style="width:${(p.h*100).toFixed(1)}%"></span><span class="d" style="width:${(p.d*100).toFixed(1)}%"></span><span class="a" style="width:${(p.a*100).toFixed(1)}%"></span></div>
     <div class="pnums"><span>홈승 <b>${pct(p.h)}%</b></span><span>무 <b>${pct(p.d)}%</b></span><span>원정승 <b>${pct(p.a)}%</b></span></div>
     <div class="line">
-      <span title="Dixon-Coles 득점 분포의 단일 최빈 스코어 — 승부 확률(앙상블)과 계산이 다릅니다">최빈 스코어 <b>${sc?sc.s:'-'}</b>${moTag}</span>
-      <span>기대득점(λ) <b>${m.lambda.h.toFixed(2)}</b> : <b>${m.lambda.a.toFixed(2)}</b></span>
-      <span title="Dixon-Coles — 베팅 사이트가 아닌 우리 득점 통계 모델: 공격·수비 강도(λ)로 스코어별 확률을 계산합니다(앙상블 60%)">Dixon-Coles<span class="mt">(득점통계)</span> <b>${pct(m.p_dc.h)}/${pct(m.p_dc.d)}/${pct(m.p_dc.a)}</b></span>
-      <span title="LightGBM — 베팅 사이트가 아닌 우리 AI 머신러닝 모델: 경기 지표 32개를 학습해 승무패를 예측합니다(앙상블 40%)">LightGBM<span class="mt">(AI모델)</span> <b>${pct(m.p_lgbm.h)}/${pct(m.p_lgbm.d)}/${pct(m.p_lgbm.a)}</b></span>
+      <span><button type="button" class="term-tip" aria-expanded="false" data-term="최빈 스코어" data-tip="Dixon-Coles 득점 분포에서 확률이 가장 높은 <b>단일 스코어</b>입니다. 승무패 확률(앙상블)과는 계산이 달라 방향이 다를 수 있습니다.">최빈 스코어<span class="ti" aria-hidden="true">?</span></button> <b>${sc?sc.s:'-'}</b>${moTag}</span>
+      <span><button type="button" class="term-tip" aria-expanded="false" data-term="기대득점(λ)" data-tip="이 경기에서 각 팀이 넣을 것으로 예상되는 평균 골 수입니다. Dixon-Coles가 산출하고 부상·선발 보정을 곱해 최종값을 냅니다.">기대득점(λ)<span class="ti" aria-hidden="true">?</span></button> <b>${m.lambda.h.toFixed(2)}</b> : <b>${m.lambda.a.toFixed(2)}</b></span>
+      <span><button type="button" class="term-tip" aria-expanded="false" data-term="Dixon-Coles" data-tip="<b>베팅 사이트가 아닌 우리 득점 통계 모델</b>입니다. 공격·수비 강도(λ)로 스코어별 확률을 계산하고, 이를 합쳐 승무패 확률도 냅니다(앙상블 60%).">Dixon-Coles<span class="mt">(득점통계)</span><span class="ti" aria-hidden="true">?</span></button> <b>${pct(m.p_dc.h)}/${pct(m.p_dc.d)}/${pct(m.p_dc.a)}</b></span>
+      <span><button type="button" class="term-tip" aria-expanded="false" data-term="LightGBM" data-tip="<b>베팅 사이트가 아닌 우리 AI(머신러닝) 모델</b>입니다. Elo·최근 xG·휴식일 등 32개 경기 지표를 과거 경기에서 학습해 승무패 확률을 냅니다(앙상블 40%).">LightGBM<span class="mt">(AI모델)</span><span class="ti" aria-hidden="true">?</span></button> <b>${pct(m.p_lgbm.h)}/${pct(m.p_lgbm.d)}/${pct(m.p_lgbm.a)}</b></span>
     </div>
     <div class="chips">${scores}</div>
     ${S.short ? `<div class="scorehint">${esc(S.short)}</div>` : ''}
@@ -470,9 +528,14 @@ function trackBlock(T){
   const tiles = [
     tile('채점 경기', `${nEv}경기`, nEv ? `적중 ${L.hits} · 실패 ${nEv-(L.hits||0)}` : '아직 없음'),
     tile('적중률', f1(L.accuracy), nEv ? '최고 확률 선택 기준' : '결과 확정 후 자동 계산'),
-    tile('Log-loss', f3(L.log_loss), nEv ? `Brier ${f3(L.brier)}` : '낮을수록 좋음'),
-    tile('시장 Log-loss', MK.evaluated ? f3(MK.log_loss) : '—', MK.evaluated ? `시장 적중률 ${f1(MK.accuracy)}` : '채점 전'),
+    tile('Log-loss', f3(L.log_loss), nEv ? `Brier ${f3(L.brier)}` : '낮을수록 정확 · 찍기 1.10'),
+    tile('시장 Log-loss', MK.evaluated ? f3(MK.log_loss) : '—', MK.evaluated ? `시장 적중률 ${f1(MK.accuracy)}` : '채점 전 · 현실 최고치 0.96'),
   ].join('');
+
+  /* Log-loss 눈금 — 숫자의 기준선을 한 줄로 붙인다. */
+  const scaleLine = `<div class="metric-scale">Log-loss 눈금 — <b>1.10</b> 아무렇게나 찍기(33%씩)'
+    + ' · <b>0.98</b> 우리 앙상블 · <b>0.96</b> 시장 마감 배당(현실 최고치) · <b>0.00</b> 전부 맞힘(이론상). '
+    + '<b>낮을수록 정확</b>합니다.</div>`;
 
   const hintParts = [];
   if(P.label) hintParts.push(`<b>${esc(P.label)}</b>`);
@@ -505,6 +568,7 @@ function trackBlock(T){
       ${chip}
     </div>
     <div class="metrics">${tiles}</div>
+    ${scaleLine}
     ${hint}${brk}${mkt}${base}${list}
   </section>`;
 }
@@ -526,6 +590,77 @@ document.getElementById('theme').onclick = () => {
   root.dataset.theme = next;
   try{ localStorage.setItem('epl-theme', next); }catch(e){}
 };
+
+/* ------------------------------------------------ 학습 경기 수 & 용어 설명 팝오버 */
+/* 상단 문구의 '과거 N경기 학습'은 payload의 실제 학습 경기 수로 채운다(없으면 템플릿 기본값). */
+const nTrain = (D.counts && D.counts.train) ? Number(D.counts.train) : null;
+if(nTrain && nTrain > 0){
+  document.querySelectorAll('.n-train').forEach(el => { el.textContent = nTrain.toLocaleString('en-US'); });
+}
+
+/* title 호버가 안 되는 터치 화면에서 용어를 탭하면 바로 설명이 뜨도록.
+   데스크톱에서도 클릭·키보드(Enter/Space)로 같은 방식으로 열리고, 다시 탭하거나 바깥을 탭하거나 Esc로 닫힌다. */
+const tipPop = document.createElement('div');
+tipPop.className = 'term-pop';
+tipPop.setAttribute('role', 'tooltip');
+tipPop.hidden = true;
+document.body.appendChild(tipPop);
+let tipOpen = null;
+
+function tipClose(){
+  if(!tipOpen) return;
+  tipOpen.setAttribute('aria-expanded', 'false');
+  tipOpen = null;
+  tipPop.hidden = true;
+}
+
+/* 버튼 바로 아래(화면 밖으로 나가면 위)에 붙이고, 좌우는 화면 안으로 밀어 넣는다. */
+function tipPlace(btn){
+  const r = btn.getBoundingClientRect();
+  const sx = window.pageXOffset || 0, sy = window.pageYOffset || 0;
+  tipPop.style.visibility = 'hidden';
+  tipPop.style.left = '0px';
+  tipPop.style.top = '0px';
+  const pw = tipPop.offsetWidth, ph = tipPop.offsetHeight;
+  const vw = document.documentElement.clientWidth || window.innerWidth;
+  let left = r.left + sx + (r.width - pw) / 2;
+  left = Math.max(sx + 10, Math.min(left, sx + vw - pw - 10));
+  let top = r.bottom + sy + 6;
+  if(r.bottom + ph + 14 > window.innerHeight && r.top - ph - 8 > 0) top = r.top + sy - ph - 8;
+  tipPop.style.left = Math.round(left) + 'px';
+  tipPop.style.top = Math.round(top) + 'px';
+  tipPop.style.visibility = '';
+}
+
+function tipOpenFor(btn){
+  tipClose();
+  const term = btn.getAttribute('data-term') || '';
+  tipPop.textContent = '';
+  if(term){
+    const h = document.createElement('span');
+    h.className = 'tp-h';
+    h.textContent = term;
+    tipPop.appendChild(h);
+  }
+  const body = document.createElement('span');
+  body.innerHTML = btn.getAttribute('data-tip') || '';
+  tipPop.appendChild(body);
+  tipPop.hidden = false;
+  btn.setAttribute('aria-expanded', 'true');
+  tipOpen = btn;
+  tipPlace(btn);
+}
+
+document.addEventListener('click', e => {
+  const btn = (e.target && e.target.closest) ? e.target.closest('.term-tip') : null;
+  if(!btn){ tipClose(); return; }
+  e.preventDefault();
+  if(tipOpen === btn){ tipClose(); return; }
+  tipOpenFor(btn);
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape') tipClose(); });
+window.addEventListener('resize', tipClose);
+window.addEventListener('orientationchange', tipClose);
 </script>
 </body>
 </html>

@@ -73,6 +73,60 @@ class TemplateExplainTest(unittest.TestCase):
         self.assertIn("<dt>출전 가능 %</dt>", self.t)
         self.assertIn("<dt>앙상블</dt>", self.t)
 
+    def test_no_jargon_walk_forward(self):
+        """전문 용어 '워크포워드'는 화면 문구에서 '실전형 테스트' 같은 쉬운 말로 바꿨다."""
+        self.assertNotIn("워크포워드", self.t)
+        self.assertIn("실전형 테스트", self.t)
+
+
+class TermTipTest(unittest.TestCase):
+    """용어 설명 — title 호버 대신 탭·클릭·키보드로 여는 팝오버(모바일 대응)."""
+
+    def setUp(self):
+        self.t = build_site.TEMPLATE
+
+    def test_terms_are_tap_buttons(self):
+        for term in ("Elo", "최근 5경기 xG", "결손 전력", "최빈 스코어", "기대득점(λ)",
+                     "Dixon-Coles", "LightGBM", "시장 배당"):
+            self.assertIn(f'data-term="{term}"', self.t)
+        self.assertIn('class="term-tip"', self.t)
+
+    def test_tips_use_data_tip_not_hover_only_title(self):
+        self.assertIn('data-tip="상대 전력 점수', self.t)
+        self.assertNotIn('title="상대 전력 점수', self.t)
+        self.assertNotIn('title="부상·출전 불가', self.t)
+        self.assertNotIn('title="Dixon-Coles —', self.t)
+
+    def test_popover_script_and_style(self):
+        self.assertIn("term-pop", self.t)
+        self.assertIn("term-tip", self.t)
+        self.assertIn("aria-expanded", self.t)
+        self.assertIn("closest('.term-tip')", self.t)
+        self.assertIn("Escape", self.t)
+
+    def test_glossary_card_still_there(self):
+        self.assertIn('details class="gloss"', self.t)
+
+
+class SelfImplementationTest(unittest.TestCase):
+    """상단 문구 — 외부 예측 사이트에서 값을 가져오는 것이 아니라 자체 구현·학습이라는 점."""
+
+    def setUp(self):
+        self.t = build_site.TEMPLATE
+
+    def test_top_box_says_self_implemented(self):
+        self.assertIn("외부 예측 사이트에서 결과값을 가져온 게 아닙니다", self.t)
+        self.assertIn("논문 공식과 오픈소스 알고리즘을 코드로 직접 구현", self.t)
+        self.assertIn("매번 새로 계산", self.t)
+        self.assertIn('class="n-train"', self.t)   # 실제 학습 경기 수로 채움
+
+    def test_howto_lead_says_not_prediction_site(self):
+        self.assertIn("예측값은 <b>외부 예측 사이트에서 가져온 값이 아닙니다</b>", self.t)
+
+    def test_reference_links_marked_as_not_prediction_sites(self):
+        self.assertIn("예측값을 가져오는 사이트가 아니라 참고 논문·라이브러리 공식 문서", self.t)
+        self.assertIn("원본 데이터 출처", self.t)
+
 
 class FooterTest(unittest.TestCase):
     """하단 데이터 출처 — 링크 + 역할 설명."""
@@ -96,6 +150,46 @@ class NoteTest(unittest.TestCase):
         self.assertIn("LightGBM(AI 지표)", note)
         self.assertIn("앙상블", note)
         self.assertIn("시장 배당", note)
+
+    def test_backtest_table_is_readable(self):
+        """숫자를 모르는 사람도 읽을 수 있게 — 열 제목·기준선 설명·적중률을 함께 적는다."""
+        note = model_note()
+        self.assertIn("모델 / 비교 대상", note)
+        self.assertIn("낮을수록 정확", note)
+        self.assertIn("실제 적중률", note)
+        self.assertIn("사후에 몰래 보지 않고", note)
+        self.assertIn("동전 던지기", note)
+        self.assertIn("1.099", note)
+        self.assertNotIn("워크포워드", note)
+        for acc in ("52.3%", "53.2%", "53.7%", "55.3%"):
+            self.assertIn(acc, note)
+
+    def test_backtest_numbers_match_report(self):
+        """/workspace/epl-model/backtest_report.md — 6시즌 2,040경기 수치 그대로."""
+        note = model_note()
+        for v in ("0.9913", "0.9943", "0.9836", "0.9616", "1.0986"):
+            self.assertIn(v, note)
+
+    def test_logloss_scale_is_explained(self):
+        """점수가 얼마나 낮아야 정확한지 — 4단계 눈금으로 기준선을 보여 준다."""
+        note = model_note()
+        self.assertIn("Log-loss 눈금", note)
+        self.assertIn("꼴찌 기준", note)
+        self.assertIn("현실 최고치", note)
+        self.assertIn("이론상", note)
+        for v in ("1.10", "0.98", "0.96", "0.00"):
+            self.assertIn(f'<span class="v">{v}</span>', note)
+
+
+class LiveScaleTest(unittest.TestCase):
+    """하단 Live 누적 적중도도 같은 Log-loss 눈금을 짧게 붙인다."""
+
+    def test_track_has_logloss_scale_line(self):
+        t = build_site.TEMPLATE
+        self.assertIn("metric-scale", t)
+        self.assertIn("찍기 1.10", t)
+        self.assertIn("현실 최고치 0.96", t)
+        self.assertIn("시장 마감 배당(현실 최고치)", t)
 
 
 class RenderTest(unittest.TestCase):
