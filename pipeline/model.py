@@ -112,10 +112,13 @@ class DixonColes:
         res = minimize(nll, p0, jac=grad, method="L-BFGS-B", bounds=bounds,
                        options={"maxiter": 500, "ftol": 1e-10})
         a, dd, gamma, rho = unpack(res.x)
-        self.attack = a - a.mean()
-        self.defence = dd
+        # 식별 제약: attack 평균을 0으로 옮기되, λ 수준이 바뀌지 않도록 defence 에 같은 값을 더한다.
+        m = float(a.mean())
+        self.attack = a - m
+        self.defence = dd + m
         self.gamma = float(gamma)
         self.rho = float(rho)
+        self.shift = m          # 식별 제약으로 옮긴 attack 평균(λ 수준 보정에 쓰임)
         return self
 
     def goal_rates(self, home: str, away: str) -> tuple[float, float]:
