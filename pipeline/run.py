@@ -374,6 +374,23 @@ def _track(matches, fixtures, hist, season, gw_id, now, warnings) -> dict | None
         return None
 
 
+def _lineup_payload(side: dict | None) -> dict | None:
+    """선발 XI 를 대시보드 페이로드 모양으로 — 그라운드 배치에 쓰는 등번호·자리·짧은 이름까지 옮긴다."""
+    if not side:
+        return None
+    xi = []
+    for p in side.get("xi") or []:
+        xi.append({
+            "name": p.get("name", ""),
+            "pos": p.get("pos", ""),
+            "jersey": p.get("jersey") or "",
+            "place": p.get("place"),
+            "short": p.get("short") or "",
+            "xgi90": p.get("xgi90"),
+        })
+    return {"formation": side.get("formation", ""), "xi": xi}
+
+
 def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, markets, warnings, now,
              track=None) -> dict:
     cur_elo = D.current_elo(hist)
@@ -389,8 +406,7 @@ def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, mark
             "inj": {"missing_share": a.get("missing_share", 0), "absences": a.get("absences", []),
                     "n_out": a.get("n_out", 0), "n_doubt": a.get("n_doubt", 0)},
             "mult": a.get("mult", 1.0),
-            "lineup": ({"formation": a["lineup"].get("formation", ""), "xi": a["lineup"].get("xi", [])}
-                       if a.get("lineup") else None),
+            "lineup": _lineup_payload(a.get("lineup")),
         }
     upd = now.astimezone(KST)
     n_hist = int(hist.season.isin(C.TRAIN_SEASONS).sum())

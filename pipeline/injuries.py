@@ -91,8 +91,39 @@ def team_availability(players: list[Player]) -> dict:
     }
 
 
+def _int_or_none(value) -> int | None:
+    """ESPN 이 문자열('5')로 주는 formationPlace 를 정수로. 없거나 이상하면 None."""
+    try:
+        n = int(str(value).strip())
+    except (TypeError, ValueError):
+        return None
+    return n if 1 <= n <= 11 else None
+
+
+def _jersey(value) -> str:
+    """등번호 — ESPN 은 '1' 같은 문자열로 준다. 등번호가 없으면 빈 문자열."""
+    s = str(value if value is not None else "").strip()
+    return s if s else ""
+
+
+def _short_name(athlete: dict, full: str) -> str:
+    """그라운드에 적을 짧은 이름 — shortName('B. Verbruggen'), 없으면 성, 그다음 마지막 토막."""
+    for key in ("shortName", "lastName"):
+        v = str(athlete.get(key) or "").strip()
+        if v:
+            return v
+    parts = [t for t in full.split() if t]
+    return parts[-1] if parts else full
+
+
 def espn_lineup(summary: dict, players_by_fd: dict[str, list[Player]]) -> dict | None:
-    """ESPN summary 에서 선발 11명·포메이션. 미공개면 None."""
+    """ESPN summary 에서 선발 11명·포메이션. 미공개면 None.
+
+    선수마다 그라운드 배치에 필요한 것을 함께 남긴다.
+      name  전체 이름         pos   ESPN 포지션 약어(G·LB·CD-L·AM·F …)
+      jersey 등번호           place formationPlace(1~11, 없으면 None)
+      short 그라운드에 적을 짧은 이름
+    """
     rosters = summary.get("rosters") or []
     res = {}
     for r in rosters:
@@ -113,7 +144,8 @@ def espn_lineup(summary: dict, players_by_fd: dict[str, list[Player]]) -> dict |
         xi = []
         strength = 0.0
         for s in starters:
-            full = ((s.get("athlete") or {}).get("displayName") or "").strip()
+            athlete = s.get("athlete") or {}
+            full = (athlete.get("displayName") or "").strip()
             p = None
             for tok in reversed(full.split()):
                 p = by_name.get(_norm(tok))
@@ -121,6 +153,9 @@ def espn_lineup(summary: dict, players_by_fd: dict[str, list[Player]]) -> dict |
                     break
             pos = (s.get("position") or {}).get("abbreviation") or (p.pos if p else "?")
             xi.append({"name": full, "pos": pos,
+                       "jersey": _jersey(s.get("jersey", athlete.get("jersey"))),
+                       "place": _int_or_none(s.get("formationPlace")),
+                       "short": _short_name(athlete, full),
                        "xgi90": round(p.strength, 3) if p else None})
             strength += p.strength if p else default
         res[side_name] = {"formation": r.get("formation") or "", "xi": xi,

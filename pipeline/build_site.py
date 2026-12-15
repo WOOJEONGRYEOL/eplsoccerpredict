@@ -1,7 +1,11 @@
-"""정적 대시보드(index.html) 생성 — 데이터를 그대로 박아 넣어 파일 하나로 열린다."""
+"""정적 대시보드(index.html) 생성 — 데이터를 그대로 박아 넣어 파일 하나로 열린다.
+
+선발 XI 가 공개되면 카드 안에 초록 그라운드 위 포메이션 배치(pitch_svg)를 그린다.
+"""
 from __future__ import annotations
 
 import json
+from html import escape as _esc
 
 TEMPLATE = r"""<!doctype html>
 <html lang="ko">
@@ -100,6 +104,17 @@ details.more[open]>summary{color:var(--ink2);margin-bottom:8px}
 .dot.out{background:var(--bad)}.dot.doubt{background:var(--warn)}
 .xi{font-size:11.5px;color:var(--ink2);margin-top:6px;line-height:1.5}
 .xi .f{color:var(--ink);font-weight:600}
+/* 그라운드 포메이션 배치 — 선발 XI 공개 시 카드 안에 그린다 */
+.pitchbox{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 9px 10px}
+.pitchbox .ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0 1px 7px}
+.pitchbox .pt{font-size:12.5px;font-weight:700;color:var(--ink)}
+.pitchbox .ps{font-size:10.5px;color:var(--ink3);line-height:1.4}
+.pitchbox svg.pitch{display:block;width:100%;max-width:430px;height:auto;margin:0 auto;border-radius:8px}
+.pitchbox svg.pitch text{pointer-events:none}
+.pitchbox .pf{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:10.5px;color:var(--ink2)}
+.pitchbox .pf b{color:var(--ink);font-weight:600}
+.pitchbox .dotk{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.lineup-note{font-size:11.5px;color:var(--ink2);margin-top:10px;background:var(--chip);border-radius:10px;padding:8px 10px;line-height:1.55}
 footer{margin-top:22px;color:var(--ink3);font-size:11.5px;text-align:center;line-height:1.7}
 footer a{color:var(--accent);text-decoration:none}
 /* 하단 데이터 출처 */
@@ -407,9 +422,13 @@ details.why.play .why-stage{animation:stageIn .42s cubic-bezier(.2,.85,.3,1) bot
   <section id="track"></section>
   <footer id="foot"></footer>
 </div>
+<script id="pitches" type="application/json">__PITCHES__</script>
 <script id="payload" type="application/json">__DATA__</script>
 <script>
 const D = JSON.parse(document.getElementById('payload').textContent);
+/* 팀별 그라운드 포메이션 SVG — 서버(build_site)가 선발 XI 가 있는 경기만 골라 미리 그려 둔다. */
+const PITCH = (() => { const el = document.getElementById('pitches');
+  try { return el && el.textContent ? JSON.parse(el.textContent) : {}; } catch(e) { return {}; } })();
 const W = 0.4;  /* LightGBM 비중 */
 const pct = x => (x*100).toFixed(0);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -424,7 +443,7 @@ function teamPanel(t){
     const label = doubt ? `출전 가능 ${a.chance}%` : '결장 확정';
     return `<div><span class="dot ${doubt?'doubt':'out'}"></span><span class="who">${esc(a.name)}</span> · ${a.pos?`${a.pos} · `:''}${label}</div>`;
   }).join('');
-  const lineup = t.lineup ? `<div class="xi"><span class="f">${esc(t.lineup.formation||'')}</span> ${esc((t.lineup.xi||[]).map(x=>x.name.split(' ').slice(-1)[0]).join(', '))}</div>` : '';
+  const lineup = t.lineup ? `<div class="xi"><span class="f">${esc(t.lineup.formation||'')}</span> 선발 ${(t.lineup.xi||[]).length}명 배치</div>` : '';
   return `<div class="panel">
     <h4>${badge(t)}${esc(t.ko)} <span style="color:var(--ink3);font-weight:500">${esc(t.name)}</span>${formPills(t.form)}</h4>
     <div class="kv"><span><button type="button" class="term-tip" aria-expanded="false" data-term="Elo" data-tip="상대 전력 점수 — 높을수록 강팀입니다. 홈 경기는 홈 이점(약 +70점)을 더해 비교합니다.">Elo<span class="ti" aria-hidden="true">?</span></button></span><b>${t.elo!=null?Math.round(t.elo):'-'}</b></div>
@@ -435,6 +454,9 @@ function teamPanel(t){
     ${lineup}
   </div>`;
 }
+
+/* 선발 XI 가 있으면 그라운드 배치(서버가 그린 SVG)를, 아직 없으면 한 줄 안내를 넣는다. */
+const pitchBox = m => PITCH[m.id] || '<div class="lineup-note">선발 XI 공개 시(킥오프 약 70분 전) 그라운드 포메이션 배치가 여기에 자동 표시됩니다.</div>';
 
 /* ------------------------------------------------ 판단 근거 펼보기 */
 const K3 = ['h','d','a'];
@@ -577,6 +599,7 @@ function card(m){
     ${whyBlock(m, h, a)}
     <details class="more"><summary><span>팀 정보 · 결장자 · 라인업</span><span>▾</span></summary>
       <div class="cols">${teamPanel(h)}${teamPanel(a)}</div>
+      ${pitchBox(m)}
     </details>
   </article>`;
 }
@@ -803,8 +826,258 @@ if(reduceMQ.addEventListener){
 """
 
 
+# ---------------------------------------------------------------- 그라운드 포메이션
+# 그라운드는 세로형 SVG 한 장. 위쪽 골문이 홈, 아래쪽 골문이 원정이다.
+VIEW_W, VIEW_H = 380.0, 600.0
+PX, PY, PW, PH = 10.0, 14.0, 360.0, 560.0   # 잔디 사각형
+HALF = PH / 2.0                              # 하프라인까지 = 280
+MARK_R = 10.5                                # 유니폼 원형 반지름
+NAME_DY = 20.0                               # 원형 아래(홈) 이름 기준선
+C_HOME, C_AWAY = "#2563eb", "#ea580c"        # 좌우 확률 막대와 같은 색(홈 파랑·원정 주황)
+
+# ESPN 포지션 약어 → 수비(1)에서 공격(4)까지의 깊이
+_D_DF = {"B", "D", "DF", "DEF", "CD", "CB", "SW", "FB"}
+_D_WB = {"WB", "LWB", "RWB"}
+_D_MF = {"M", "MF", "MID", "DM", "CDM", "CM", "RM", "LM", "WM"}
+_D_AM = {"AM", "CAM", "SS", "CF", "S"}      # 처진 공격수·세컨드 스트라이커
+_D_FW = {"F", "FW", "ST"}
+_D_WING = {"W", "LW", "RW", "IF", "WF"}
+
+
+def _pos_layout(pos: str, place: int | None) -> tuple[float, float]:
+    """포지션 약어 → (깊이, 좌우). 깊이 0=골키퍼, 1=수비 … 4=최전방. 좌우 0=왼쪽, 0.5=중앙, 1=오른쪽."""
+    s = (pos or "").strip().upper().replace(" ", "").replace("_", "-")
+    if s in {"G", "GK", "GOALKEEPER"}:
+        return 0.0, 0.5
+    lat = 0.5
+    if s.endswith("-L"):
+        lat, s = 0.3, s[:-2]
+    elif s.endswith("-R"):
+        lat, s = 0.7, s[:-2]
+    elif s.startswith("L"):
+        lat, s = 0.0, s[1:]
+    elif s.startswith("R"):
+        lat, s = 1.0, s[1:]
+    s = s.strip("-")
+    if s in _D_DF:
+        depth = 1.0
+    elif s in _D_WB:
+        depth = 1.5
+    elif s in _D_MF:
+        depth = 2.0
+    elif s in _D_AM:
+        depth = 3.0
+    elif s in _D_FW:
+        depth = 4.0
+    elif s in _D_WING:
+        depth = 3.5
+    else:
+        # 모르는 약어 — formationPlace(2~11)를 수비~공격 사이로 펼쳐 자리만 잡는다
+        depth = 1.0 + 3.0 * ((place - 2) / 9.0) if place and place > 1 else 2.0
+    return depth, lat
+
+
+def _formation_rows(formation: str) -> list[int]:
+    """'4-2-3-1' → [4, 2, 3, 1]. 형태가 이상하면 빈 목록(폴백으로 넘긴다)."""
+    s = (formation or "").replace(" ", "").replace("–", "-").replace("—", "-")
+    try:
+        rows = [int(p) for p in s.split("-") if p]
+    except ValueError:
+        return []
+    if not 2 <= len(rows) <= 5 or any(r < 1 for r in rows) or sum(rows) != 10:
+        return []
+    return rows
+
+
+def _scale_rows(rows: list[int], n: int) -> list[int]:
+    """선수 수가 포메이션 합과 다를 때(퇴장 등) 비율을 유지하며 맞춘다."""
+    if not rows or n <= 0:
+        return []
+    total = sum(rows)
+    if total == n:
+        return list(rows)
+    out = [max(1, round(r * n / total)) for r in rows]
+    while sum(out) > n and max(out) > 1:
+        out[out.index(max(out))] -= 1
+    while sum(out) < n:
+        out[out.index(min(out))] += 1
+    return out
+
+
+def _three_line_rows(players: list[dict]) -> list[int]:
+    """포메이션 문자열이 없을 때 — 깊이로 수비·미드필드·공격 세 줄."""
+    def band(p):
+        d = p["_depth"]
+        return 0 if d < 1.5 else (1 if d < 3.25 else 2)
+    rows = [sum(1 for p in players if band(p) == b) for b in range(3)]
+    return [r for r in rows if r] or [len(players)]
+
+
+def _lines(formation: str, xi: list[dict]) -> tuple[dict | None, list[list[dict]]]:
+    """선발 XI → (골키퍼, 수비→공격 줄 목록). 각 줄은 왼쪽→오른쪽 순서."""
+    players = []
+    for p in xi or []:
+        depth, lat = _pos_layout(p.get("pos") or "", p.get("place"))
+        players.append({**p, "_depth": depth, "_lat": lat})
+    # 골키퍼: 포지션이 G/GK 이거나 formationPlace 1
+    gk_idx = next((i for i, p in enumerate(players) if p["_depth"] == 0.0), None)
+    if gk_idx is None:
+        gk_idx = next((i for i, p in enumerate(players) if p.get("place") == 1), None)
+    gk = {**players[gk_idx], "_depth": 0.0} if gk_idx is not None else None
+    outfield = [p for i, p in enumerate(players) if i != gk_idx]
+    if not outfield:
+        return gk, []
+    outfield.sort(key=lambda p: (p["_depth"], p.get("place") or 99))
+    rows = _formation_rows(formation) or _three_line_rows(outfield)
+    rows = _scale_rows(rows, len(outfield))
+    lines, i = [], 0
+    for r in rows:
+        lines.append(outfield[i:i + r])
+        i += r
+    if i < len(outfield):
+        lines[-1].extend(outfield[i:])
+    for ln in lines:
+        ln.sort(key=lambda p: (p["_lat"], p.get("place") or 99))
+    return gk, [ln for ln in lines if ln]
+
+
+def _line_depths(n: int) -> list[float]:
+    """한 팀의 진영(0=자기 골문 ~ 1=하프라인) 안에서 줄마다 놓을 깊이."""
+    if n <= 0:
+        return []
+    if n == 1:
+        return [0.60]
+    return [0.34 + (0.88 - 0.34) * i / (n - 1) for i in range(n)]
+
+
+def _short_label(p: dict) -> str:
+    """그라운드에 적을 이름 — 짧은 이름의 성. 너무 길면 자른다."""
+    short = str(p.get("short") or p.get("name") or "").strip()
+    parts = short.split()
+    name = parts[-1] if parts else short
+    return name if len(name) <= 11 else name[:10] + "…"
+
+
+def _pitch_markings(uid: str) -> str:
+    """잔디·하프라인·페널티박스·센터서클 — 실제 비율(68m×105m)에 맞춘 좌표."""
+    sx, sy = PW / 68.0, PH / 105.0                      # 1m 당 픽셀
+    cx, mid = PX + PW / 2, PY + HALF
+    pa_w, pa_h = 40.32 * sx, 16.5 * sy                  # 페널티 에리어 40.32m × 16.5m
+    ga_w, ga_h = 18.32 * sx, 5.5 * sy                   # 골 에리어 18.32m × 5.5m
+    spot = 11.0 * sy
+    circle = 9.15 * sx
+    goal_w = 7.32 * sx
+    stripe = PH / 10.0
+    bands = "".join(
+        f'<rect x="{PX:.1f}" y="{PY + i * stripe:.1f}" width="{PW:.1f}" height="{stripe:.1f}" fill="{"#2f8552" if i % 2 else "#2b7a4b"}"/>'
+        for i in range(10))
+    line = 'stroke="rgba(255,255,255,.62)" stroke-width="1.6" fill="none"'
+    boxes = "".join(
+        f'<rect x="{cx - pa_w / 2:.1f}" y="{y:.1f}" width="{pa_w:.1f}" height="{pa_h:.1f}" {line}/>'
+        f'<rect x="{cx - ga_w / 2:.1f}" y="{y2:.1f}" width="{ga_w:.1f}" height="{ga_h:.1f}" {line}/>'
+        f'<circle cx="{cx:.1f}" cy="{y3:.1f}" r="2.2" fill="rgba(255,255,255,.75)"/>'
+        for y, y2, y3 in ((PY, PY, PY + spot), (PY + PH - pa_h, PY + PH - ga_h, PY + PH - spot)))
+    corners = "".join(
+        f'<path d="M {x:.1f} {y:.1f} a 5.3 5.3 0 0 1 {dx:.1f} {dy:.1f}" {line}/>'
+        for x, y, dx, dy in ((PX, PY, 5.3, 5.3), (PX + PW, PY, -5.3, 5.3),
+                             (PX, PY + PH, 5.3, -5.3), (PX + PW, PY + PH, -5.3, -5.3)))
+    return (
+        f'<clipPath id="clip{uid}"><rect x="{PX:.1f}" y="{PY:.1f}" width="{PW:.1f}" height="{PH:.1f}" rx="6"/></clipPath>'
+        f'<g clip-path="url(#clip{uid})">'
+        f'<rect x="{PX:.1f}" y="{PY:.1f}" width="{PW:.1f}" height="{PH:.1f}" fill="#2b7a4b"/>{bands}'
+        f'<line x1="{PX:.1f}" y1="{mid:.1f}" x2="{PX + PW:.1f}" y2="{mid:.1f}" {line}/>'
+        f'<circle cx="{cx:.1f}" cy="{mid:.1f}" r="{circle:.1f}" {line}/>'
+        f'<rect x="{PX:.1f}" y="{PY:.1f}" width="{PW:.1f}" height="{PH:.1f}" rx="6" {line}/>'
+        f'{boxes}{corners}'
+        f'<rect x="{cx - goal_w / 2:.1f}" y="{PY - 8:.1f}" width="{goal_w:.1f}" height="8" fill="rgba(255,255,255,.35)"/>'
+        f'<rect x="{cx - goal_w / 2:.1f}" y="{PY + PH:.1f}" width="{goal_w:.1f}" height="8" fill="rgba(255,255,255,.35)"/>'
+        f'</g>'
+    )
+
+
+def _side_svg(gk: dict | None, lines: list[list[dict]], *, top: bool, color: str, uid: str) -> str:
+    """한 팀의 선수 11명을 유니폼 원형 + 이름으로 배치. top=True 면 위쪽 골문을 지킨다."""
+    marks = []
+
+    def put(p: dict, depth: float, xf: float) -> None:
+        if not top:                       # 원정 팀은 좌우를 뒤집어 같은 골문 쪽에서 보이게
+            xf = 1.0 - xf
+        x = PX + xf * PW
+        y = PY + (depth * HALF if top else PH - depth * HALF)
+        jersey = str(p.get("jersey") or "").strip()
+        label_y = y + NAME_DY if top else y - (NAME_DY - 5)
+        marks.append(
+            f'<g class="pl"><title>{_esc(str(p.get("name") or ""))} ({_esc(str(p.get("pos") or ""))})</title>'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{MARK_R}" fill="{color}" stroke="rgba(255,255,255,.92)" stroke-width="1.6"/>'
+            f'<text x="{x:.1f}" y="{y + 3.6:.1f}" text-anchor="middle" font-size="10.5" font-weight="700" '
+            f'fill="#fff">{_esc(jersey)}</text>'
+            f'<text x="{x:.1f}" y="{label_y:.1f}" text-anchor="middle" font-size="9.5" fill="#fff" '
+            f'stroke="rgba(0,0,0,.42)" stroke-width="2.4" paint-order="stroke" '
+            f'stroke-linejoin="round">{_esc(_short_label(p))}</text></g>')
+
+    if gk:
+        put(gk, 0.09, 0.5)
+    for i, ln in enumerate(lines):
+        depth = _line_depths(len(lines))[i]
+        k = len(ln)
+        spread = min(0.34, 0.11 * k) if k > 1 else 0.0
+        for j, p in enumerate(ln):
+            xf = 0.5 - spread + (2 * spread) * (j / (k - 1)) if k > 1 else 0.5
+            put(p, depth, xf)
+    return "".join(marks)
+
+
+def pitch_svg(home: dict | None, away: dict | None, uid: str = "pitch") -> str:
+    """양 팀 선발 XI 를 초록 그라운드 위에 포메이션대로 배치한 SVG 한 장."""
+    parts = [_pitch_markings(uid)]
+    for side, top, color, tag in ((home, True, C_HOME, "h"), (away, False, C_AWAY, "a")):
+        if not side:
+            continue
+        gk, lines = _lines(side.get("formation") or "", side.get("xi") or [])
+        parts.append(_side_svg(gk, lines, top=top, color=color, uid=f"{uid}{tag}"))
+    head = (f'<svg class="pitch" viewBox="0 0 {VIEW_W:.0f} {VIEW_H:.0f}" role="img" '
+            f'aria-label="양 팀 선발 포메이션 배치" xmlns="http://www.w3.org/2000/svg">')
+    return head + "".join(parts) + "</svg>"
+
+
+def pitch_block(match_id, home: dict | None, away: dict | None, *, home_name: str = "홈",
+                away_name: str = "원정") -> str:
+    """카드의 '팀 정보 · 결장자 · 라인업' 안에 들어갈 그라운드 블록(제목·SVG·범례).
+
+    선발이 아직 없으면 그 자리에 한 줄 안내만 넣는다.
+    """
+    if not home and not away:
+        return ('<div class="lineup-note">선발 XI 공개 시(킥오프 약 70분 전) '
+                '그라운드 포메이션 배치가 여기에 자동 표시됩니다.</div>')
+    uni = f"m{int(match_id)}" if str(match_id).isdigit() else "m0"
+    legend = []
+    for side, name, color in ((home, home_name, C_HOME), (away, away_name, C_AWAY)):
+        form = (side or {}).get("formation") or "포메이션 미상"
+        legend.append(f'<span><i class="dotk" style="background:{color}"></i>{_esc(name)} '
+                      f'<b>{_esc(str(form))}</b></span>')
+    return ('<div class="pitchbox">'
+            '<div class="ph"><span class="pt">🏟 그라운드 포메이션</span>'
+            '<span class="ps">등번호 · 이름 — 홈은 위쪽 골문, 원정은 아래쪽 골문을 지킵니다</span></div>'
+            + pitch_svg(home, away, uid=uni)
+            + f'<div class="pf">{"".join(legend)}</div>'
+            '</div>')
+
+
 def render(payload: dict) -> str:
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     title = f"{payload.get('gameweek', {}).get('name', '')} {payload.get('season', '')}".strip()
-    html = TEMPLATE.replace("__DATA__", data).replace("__TITLE_ROUND__", title)
+    teams = payload.get("teams") or {}
+    pitches = {}
+    for m in payload.get("matches") or []:
+        h = (teams.get(m.get("home")) or {}).get("lineup")
+        a = (teams.get(m.get("away")) or {}).get("lineup")
+        if not h and not a:
+            continue
+        pitches[str(m.get("id"))] = pitch_block(
+            m.get("id"), h, a,
+            home_name=(teams.get(m.get("home")) or {}).get("ko") or str(m.get("home")),
+            away_name=(teams.get(m.get("away")) or {}).get("ko") or str(m.get("away")))
+    html = (TEMPLATE.replace("__DATA__", data)
+            .replace("__PITCHES__", json.dumps(pitches, ensure_ascii=False))
+            .replace("__TITLE_ROUND__", title))
     return html
