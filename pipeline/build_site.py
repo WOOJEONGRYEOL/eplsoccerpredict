@@ -12,7 +12,18 @@ TEMPLATE = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>축구 승부예측 · __TITLE_ROUND__</title>
+<title>유럽 3대 축구 리그 승부 예측</title>
+<meta name="description" content="EPL(잉글랜드) · 라리가(스페인) · 세리에 A(이탈리아) — 유럽 3대 축구 리그 다음 경기의 승·무·패 확률과 예상 스코어를 Dixon-Coles·LightGBM 자체 모델로 계산해 보여 줍니다.">
+<link rel="canonical" href="https://woojeongryeol.github.io/eplsoccerpredict/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="유럽 3대 축구 리그 승부 예측">
+<meta property="og:title" content="유럽 3대 축구 리그 승부 예측">
+<meta property="og:description" content="EPL · 라리가 · 세리에 A — 유럽 3대 축구 리그 다음 경기의 승·무·패 확률과 예상 스코어를 직접 돌리는 자체 모델(Dixon-Coles · LightGBM)로 계산해 보여 줍니다.">
+<meta property="og:url" content="https://woojeongryeol.github.io/eplsoccerpredict/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="유럽 3대 축구 리그 승부 예측">
+<meta name="twitter:description" content="EPL · 라리가 · 세리에 A — 유럽 3대 축구 리그 다음 경기의 승·무·패 확률과 예상 스코어.">
 <meta name="theme-color" content="#0b1220">
 <style>
 :root{
@@ -354,7 +365,7 @@ details.why.play .why-stage{animation:stageIn .42s cubic-bezier(.2,.85,.3,1) bot
 <div class="wrap">
   <header class="top">
     <div>
-      <h1><span class="ball">⚽</span>축구 승부예측</h1>
+      <h1><span class="ball">⚽</span>유럽 3대 축구 리그 승부 예측</h1>
       <div class="sub" id="sub"></div>
       <div class="updated" id="upd"></div>
     </div>
@@ -712,7 +723,7 @@ function renderTabs(){
 function renderPage(){
   D = ALL.leagues[ACTIVE];
   const lg = D.league || {};
-  document.title = '축구 승부예측 · ' + (D.gameweek && D.gameweek.name ? D.gameweek.name + ' ' : '') + (D.season || '');
+  document.title = '유럽 3대 축구 리그 승부 예측 · ' + (D.gameweek && D.gameweek.name ? D.gameweek.name + ' ' : '') + (D.season || '');
   document.getElementById('sub').textContent = (lg.ko ? lg.ko + ' · ' : '') + (D.subtitle || '');
   document.getElementById('upd').textContent = '마지막 갱신 ' + D.updated_kst + ' (KST) · ' + (D.mode==='auto'?'자동 갱신':'수동 빌드');
   document.getElementById('strip').innerHTML = (D.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
@@ -1165,13 +1176,10 @@ def render_multi(payloads: dict[str, dict]) -> str:
     order = [c for c in ("eng.1", "esp.1", "ita.1") if c in payloads]
     order += [c for c in payloads if c not in order]
     leagues = {c: payloads[c] for c in order}
-    first = leagues[order[0]] if order else {}
-    title = f"{first.get('gameweek', {}).get('name', '')} {first.get('season', '')}".strip()
     data = json.dumps({"leagues": leagues, "order": order}, ensure_ascii=False, separators=(",", ":"))
     pitches = {c: _league_pitches(leagues[c]) for c in order}
     return (TEMPLATE.replace("__DATA__", data)
-            .replace("__PITCHES__", json.dumps(pitches, ensure_ascii=False))
-            .replace("__TITLE_ROUND__", title))
+            .replace("__PITCHES__", json.dumps(pitches, ensure_ascii=False)))
 
 
 def render(payload: dict) -> str:
@@ -1179,8 +1187,6 @@ def render(payload: dict) -> str:
     if isinstance(payload, dict) and "leagues" in payload:
         return render_multi(payload["leagues"])
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-    title = f"{payload.get('gameweek', {}).get('name', '')} {payload.get('season', '')}".strip()
     pitches = _league_pitches(payload)
     return (TEMPLATE.replace("__DATA__", data)
-            .replace("__PITCHES__", json.dumps(pitches, ensure_ascii=False))
-            .replace("__TITLE_ROUND__", title))
+            .replace("__PITCHES__", json.dumps(pitches, ensure_ascii=False)))

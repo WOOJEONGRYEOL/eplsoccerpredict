@@ -296,13 +296,55 @@ class LayoutOrderTest(unittest.TestCase):
         self.assertIn('<div id="note" class="notebody"></div>', note)
 
 
+class SiteTitleTest(unittest.TestCase):
+    """사이트 이름 — 탭 제목·링크 미리보기(og/twitter)·상단 h1 모두 '유럽 3대 축구 리그 승부 예측'."""
+
+    def setUp(self):
+        self.t = build_site.TEMPLATE
+
+    def test_html_title(self):
+        self.assertIn("<title>유럽 3대 축구 리그 승부 예측</title>", self.t)
+
+    def test_open_graph_and_twitter(self):
+        self.assertIn('<meta property="og:title" content="유럽 3대 축구 리그 승부 예측">', self.t)
+        self.assertIn('<meta property="og:site_name" content="유럽 3대 축구 리그 승부 예측">', self.t)
+        self.assertIn('<meta property="og:url" content="https://woojeongryeol.github.io/eplsoccerpredict/">', self.t)
+        self.assertIn('<meta property="og:type" content="website">', self.t)
+        self.assertIn('<meta name="twitter:card" content="summary">', self.t)
+        self.assertIn('<meta name="twitter:title" content="유럽 3대 축구 리그 승부 예측">', self.t)
+
+    def test_share_descriptions_name_three_leagues(self):
+        for tag in ('<meta name="description" content="',
+                    '<meta property="og:description" content="',
+                    '<meta name="twitter:description" content="'):
+            start = self.t.index(tag)
+            desc = self.t[start:self.t.index('">', start)]
+            for league in ("EPL", "라리가", "세리에 A"):
+                self.assertIn(league, desc)
+            self.assertNotIn("__", desc)   # 템플릿 자리표시자가 새지 않는다
+
+    def test_h1_matches_title(self):
+        self.assertIn('<h1><span class="ball">⚽</span>유럽 3대 축구 리그 승부 예측</h1>', self.t)
+
+    def test_old_name_gone(self):
+        self.assertNotIn("축구 승부예측", self.t)
+        self.assertNotIn("__TITLE_ROUND__", self.t)
+
+    def test_runtime_title_keeps_round(self):
+        """탭 제목은 새 이름에 라운드·시즌을 붙여 JS가 갱신한다."""
+        self.assertIn("document.title = '유럽 3대 축구 리그 승부 예측 · '", self.t)
+
+
 class RenderTest(unittest.TestCase):
     def test_render_keeps_explanations(self):
         html = build_site.render({"gameweek": {"name": "Gameweek 16"}, "season": "2026-27",
                                   "teams": {}, "matches": []})
         self.assertIn("베팅 사이트가 아닙니다", html)
         self.assertIn("Dixon-Coles", html)
-        self.assertIn("Gameweek 16 2026-27", html)
+        self.assertIn("<title>유럽 3대 축구 리그 승부 예측</title>", html)
+        self.assertIn('<meta property="og:title" content="유럽 3대 축구 리그 승부 예측">', html)
+        self.assertIn("Gameweek 16", html)
+        self.assertIn("2026-27", html)
         self.assertIn("판단 근거 단계별 출현 애니메이션", html)
         # 경기 카드가 모델 설명 박스보다 먼저 온다(첫 화면에 카드가 바로 보이게)
         self.assertLess(html.index('<main id="list"></main>'),
