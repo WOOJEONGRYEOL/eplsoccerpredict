@@ -16,14 +16,63 @@ import pandas as pd
 from . import config as C
 
 
-# ---------------------------------------------------------------- 이력
-def load_history() -> pd.DataFrame:
-    h = pd.read_csv(C.HISTORY)
+# 라리가·세리에 A 는 2025-26 이전 시즌에 Opta xG 컬럼이 없다 — 2026-27 의 실제 HxG/AxG 로
+# 맞춘 슈팅 기반 추정식(유효슈팅 0.22, 그 외 슈팅 0.07). 2026-27 은 실제 HxG/AxG 를 그대로 쓴다.
+XG_SOT, XG_OTHER = 0.22, 0.07
+STAT_COLS = ("hst", "ast", "hs", "as", "hc", "ac", "odds_h", "odds_d", "odds_a")
+
+
+def _history_path(league: str | None) -> str:
+    if not league or league == "eng.1":
+        return C.HISTORY
+    meta = C.LEAGUES.get(league)
+    return os.path.join(C.DATA, meta["history"]) if meta else C.HISTORY
+
+
+def load_history(path: str | None = None) -> pd.DataFrame:
+    h = pd.read_csv(path or C.HISTORY)
     h["date"] = pd.to_datetime(h["date"])
     h["kickoff"] = pd.to_datetime(h["kickoff"], errors="coerce").fillna(h["date"])
-    for c in ("fthg", "ftag", "xg_h", "xg_a", "elo_h", "elo_a"):
-        h[c] = pd.to_numeric(h[c], errors="coerce")
+    for c in ("fthg", "ftag", "xg_h", "xg_a", "elo_h", "elo_a") + STAT_COLS:
+        if c in h.columns:
+            h[c] = pd.to_numeric(h[c], errors="coerce")
     return h.sort_values(["kickoff", "home"]).reset_index(drop=True)
+
+
+def proxy_xg(sot, shots) -> float:
+    """슈팅·유효슈팅에서 추정한 기대득점(라리가·세리에 A 과거 시즌용)."""
+    try:
+        s = float(sot)
+        sh = float(shots) if shots is not None and not pd.isna(shots) else s
+    except (TypeError, ValueError):
+        return np.nan
+    if pd.isna(s):
+        return np.nan
+    other = max(sh - s, 0.0)
+    return float(max(0.05, XG_SOT * s + XG_OTHER * other))
+
+
+def fd_row(r, league: str) -> dict | None:
+    """Football-Data 한 행 -> history 행(리그별)."""
+    if pd.isna(r.get("FTHG")) or pd.isna(r.get("FTAG")):
+        return None
+    row = {
+        "season": _season_of(r["date"]), "date": r["date"], "kickoff": r["kickoff"],
+        "home": r["HomeTeam"], "away": r["AwayTeam"],
+        "fthg": int(r["FTHG"]), "ftag": int(r["FTAG"]),
+        "elo_h": np.nan, "elo_a": np.nan,
+    }
+    if league == "eng.1":
+        return row
+    xh = r.get("HxG")
+    xa = r.get("AxG")
+    row["xg_h"] = float(max(0.05, xh)) if pd.notna(xh) else proxy_xg(r.get("HST"), r.get("HS"))
+    row["xg_a"] = float(max(0.05, xa)) if pd.notna(xa) else proxy_xg(r.get("AST"), r.get("AS"))
+    for col, src in (("hst", "HST"), ("ast", "AST"), ("hs", "HS"), ("as", "AS"),
+                     ("hc", "HC"), ("ac", "AC"), ("odds_h", "AvgH"), ("odds_d", "AvgD"),
+                     ("odds_a", "AvgA")):
+        row[col] = float(r[src]) if pd.notna(r.get(src)) else np.nan
+    return row
 
 
 def _season_of(day: pd.Timestamp) -> str:
@@ -31,30 +80,61 @@ def _season_of(day: pd.Timestamp) -> str:
     return f"{y}-{(y + 1) % 100:02d}"
 
 
-def update_history(hist: pd.DataFrame, fd: pd.DataFrame, calib: dict) -> tuple[pd.DataFrame, list[dict]]:
-    """Football-Data 결과 중 history 에 없는 경기를 추가한다(xG 는 Opta→Understat 스케일 보정)."""
+def backfill_history(league: str, frames: list[pd.DataFrame], calib: dict) -> pd.DataFrame:
+    """여러 시즌 Football-Data CSV -> history DataFrame(라리가·세리에 A 최초 구축용)."""
+    rows = []
+    seen = set()
+    for fd in frames:
+        for _, r in fd.iterrows():
+            key = (r["date"].strftime("%Y-%m-%d"), r["HomeTeam"], r["AwayTeam"])
+            if key in seen:
+                continue
+            row = fd_row(r, league)
+            if row is None:
+                continue
+            seen.add(key)
+            rows.append(row)
+    out = pd.DataFrame(rows)
+    return out.sort_values(["kickoff", "home"]).reset_index(drop=True)
+
+
+def update_history(hist: pd.DataFrame, fd: pd.DataFrame, calib: dict,
+                   league: str = "eng.1") -> tuple[pd.DataFrame, list[dict]]:
+    """Football-Data 결과 중 history 에 없는 경기를 추가한다.
+
+    EPL 은 xG 를 Opta→Understat 스케일로 보정하고, 라리가·세리에 A 는 실제 xG 가 있는
+    2026-27 외에는 슈팅·유효슈팅 기반 추정 xG 를 쓴다.
+    """
     known = set(zip(hist["date"].dt.strftime("%Y-%m-%d"), hist["home"], hist["away"]))
     sh, ih = calib["h"]["slope"], calib["h"]["intercept"]
     sa, ia = calib["a"]["slope"], calib["a"]["intercept"]
     new_rows: list[dict] = []
     for _, r in fd.iterrows():
-        if pd.isna(r["FTHG"]) or pd.isna(r["FTAG"]):
-            continue
         key = (r["date"].strftime("%Y-%m-%d"), r["HomeTeam"], r["AwayTeam"])
         if key in known:
             continue
-        xg_h = max(0.05, ih + sh * r["HxG"]) if pd.notna(r["HxG"]) else np.nan
-        xg_a = max(0.05, ia + sa * r["AxG"]) if pd.notna(r["AxG"]) else np.nan
-        new_rows.append({
-            "season": _season_of(r["date"]), "date": r["date"], "kickoff": r["kickoff"],
-            "home": r["HomeTeam"], "away": r["AwayTeam"],
-            "fthg": int(r["FTHG"]), "ftag": int(r["FTAG"]),
-            "xg_h": xg_h, "xg_a": xg_a, "elo_h": np.nan, "elo_a": np.nan,
-        })
+        if league == "eng.1":
+            if pd.isna(r["FTHG"]) or pd.isna(r["FTAG"]):
+                continue
+            xg_h = max(0.05, ih + sh * r["HxG"]) if pd.notna(r["HxG"]) else np.nan
+            xg_a = max(0.05, ia + sa * r["AxG"]) if pd.notna(r["AxG"]) else np.nan
+            new_rows.append({
+                "season": _season_of(r["date"]), "date": r["date"], "kickoff": r["kickoff"],
+                "home": r["HomeTeam"], "away": r["AwayTeam"],
+                "fthg": int(r["FTHG"]), "ftag": int(r["FTAG"]),
+                "xg_h": xg_h, "xg_a": xg_a, "elo_h": np.nan, "elo_a": np.nan,
+            })
+        else:
+            row = fd_row(r, league)
+            if row is not None:
+                new_rows.append(row)
     if not new_rows:
         return hist, []
     add = pd.DataFrame(new_rows)
     out = pd.concat([hist, add], ignore_index=True)
+    for c in list(add.columns):
+        if c not in out.columns:
+            out[c] = np.nan
     out = out.sort_values(["kickoff", "home"]).reset_index(drop=True)
     return out, new_rows
 
@@ -148,21 +228,33 @@ FEATS = [
     "h_season_matches", "a_season_matches",
     "att_home", "att_away",
 ]
+# 라리가·세리에 A 는 슈팅(유효슈팅)·코너 최근 5경기 피처를 더한다.
+FEATS_ESP = FEATS + ["h_sot_5", "a_sot_5", "h_cor_5", "a_cor_5"]
+
+
+def feats_for(league: str | None) -> list[str]:
+    return FEATS if (not league or league == "eng.1") else FEATS_ESP
 
 
 def _team_long(df: pd.DataFrame) -> pd.DataFrame:
     common = ["date", "kickoff", "season", "mid"]
+    hst = df["hst"] if "hst" in df else pd.Series(np.nan, index=df.index)
+    ast = df["ast"] if "ast" in df else pd.Series(np.nan, index=df.index)
+    hc = df["hc"] if "hc" in df else pd.Series(np.nan, index=df.index)
+    ac = df["ac"] if "ac" in df else pd.Series(np.nan, index=df.index)
     home = pd.DataFrame({
         **{c: df[c] for c in common},
         "team": df["home"], "opp": df["away"], "is_home": 1,
         "gf": df["fthg"], "ga": df["ftag"], "xgf": df["xg_h"], "xga": df["xg_a"],
         "elo": df["elo_h"], "elo_opp": df["elo_a"],
+        "sot": hst, "cor": hc,
     })
     away = pd.DataFrame({
         **{c: df[c] for c in common},
         "team": df["away"], "opp": df["home"], "is_home": 0,
         "gf": df["ftag"], "ga": df["fthg"], "xgf": df["xg_a"], "xga": df["xg_h"],
         "elo": df["elo_a"], "elo_opp": df["elo_h"],
+        "sot": ast, "cor": ac,
     })
     lg = pd.concat([home, away], ignore_index=True)
     lg["pts"] = np.select([lg.gf > lg.ga, lg.gf == lg.ga], [3, 1], 0)
@@ -185,6 +277,10 @@ def _rolling(lg: pd.DataFrame) -> pd.DataFrame:
     for c, w in (("xgf", 5), ("xga", 5)):
         out[f"venue_{c}_{w}"] = (lg[c].astype(float).groupby(key, sort=False)
                                  .transform(lambda x: x.shift(1).rolling(w, min_periods=1).mean()))
+    # 슈팅(유효슈팅)·코너 최근 5경기 — 라리가·세리에 A 추가 피처
+    for c in ("sot", "cor"):
+        out[f"{c}_5"] = (lg[c].astype(float).groupby(lg["team"], sort=False).transform(
+            lambda x: x.shift(1).rolling(5, min_periods=1).mean()))
     prev = lg.groupby("team", sort=False)["kickoff"].shift(1)
     out["rest_days"] = ((lg["kickoff"] - prev).dt.total_seconds() / 86400.0).clip(upper=60)
 
@@ -236,10 +332,11 @@ def build_features(hist: pd.DataFrame, upcoming: pd.DataFrame) -> tuple[pd.DataF
     m["away"] = away["team"].values
     m["fthg"] = home["gf"].values
     m["ftag"] = away["gf"].values
-    m["_up"] = df.set_index("mid")["_up"].reindex(m.index).values
+    m["_up"] = df.set_index("mid")["_up"].reindex(m.index).fillna(False).astype(bool).values
 
     for c in ("xgf_5", "xga_5", "xgf_10", "xga_10", "gf_5", "ga_5", "pts_5", "pts_10",
-              "venue_xgf_5", "venue_xga_5", "rest_days", "season_ppg", "season_matches"):
+              "venue_xgf_5", "venue_xga_5", "rest_days", "season_ppg", "season_matches",
+              "sot_5", "cor_5"):
         m[f"h_{c}"] = home[c].values
         m[f"a_{c}"] = away[c].values
     m["h_home_xgf_5"] = m.pop("h_venue_xgf_5")

@@ -12,7 +12,7 @@ TEMPLATE = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>EPL 승부예측 · __TITLE_ROUND__</title>
+<title>축구 승부예측 · __TITLE_ROUND__</title>
 <meta name="theme-color" content="#0b1220">
 <style>
 :root{
@@ -34,7 +34,15 @@ body{margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
   -webkit-text-size-adjust:100%;line-height:1.45}
 .wrap{max-width:860px;margin:0 auto;padding:20px 14px 56px}
-header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.tabs{display:flex;gap:6px;margin:2px 0 4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;font:inherit;font-size:13px;font-weight:650;color:var(--ink2);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 9px rgba(31,111,235,.28)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gloss-src{font-size:11px;color:var(--ink3);line-height:1.55;margin-top:8px;border-top:1px dashed var(--line);padding-top:7px}
 h1{font-size:21px;margin:0;letter-spacing:-.02em}
 h1 .ball{margin-right:6px}
 .sub{color:var(--ink2);font-size:13px;margin-top:4px}
@@ -346,12 +354,13 @@ details.why.play .why-stage{animation:stageIn .42s cubic-bezier(.2,.85,.3,1) bot
 <div class="wrap">
   <header class="top">
     <div>
-      <h1><span class="ball">⚽</span>EPL 승부예측</h1>
+      <h1><span class="ball">⚽</span>축구 승부예측</h1>
       <div class="sub" id="sub"></div>
       <div class="updated" id="upd"></div>
     </div>
     <button class="toggle" id="theme" aria-label="테마 전환">◐</button>
   </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="리그 선택"></nav>
   <div class="strip" id="strip"></div>
   <main id="list"></main>
   <details class="gloss" id="gloss">
@@ -382,6 +391,7 @@ details.why.play .why-stage{animation:stageIn .42s cubic-bezier(.2,.85,.3,1) bot
       <dt>출전 가능 %</dt>
       <dd>FPL이 매긴 <b>다음 경기 출전 가능 확률</b>(chance_of_playing_next_round). <b>출전 가능 75%</b>는 4번 중 3번 정도 뛸 수 있다는 뜻이고, <b>결장</b>은 출전이 불가능한 선수입니다. 결손 전력에는 (1−출전가능률)×선수 기여도로 들어갑니다.</dd>
     </dl>
+    <div class="gloss-src" id="gloss-src"></div>
   </details>
   <section id="track"></section>
   <div class="note" id="models">
@@ -409,12 +419,12 @@ details.why.play .why-stage{animation:stageIn .42s cubic-bezier(.2,.85,.3,1) bot
       <div class="ht-sec">
         <div class="ht-h">최종 앙상블</div>
         <div class="ht-f">P<sub>최종</sub> = 0.6 × P<sub>Dixon-Coles</sub> + 0.4 × P<sub>LightGBM</sub></div>
-        <div class="ht-t">과거 <b>2,040경기</b>를, 결과를 보기 전에 미리 예측해 채점한 실전형 테스트에서 이 가중치의 오차(Log-loss)가 <b>0.9836</b>으로 가장 작았습니다 — <b>낮을수록 정확</b>하고, 세 확률을 1/3씩 찍으면 1.099입니다. 표와 눈금은 위 <b>적용</b> 문단 아래에 있습니다.</div>
+        <div class="ht-t" id="ht-ens">과거 <b>2,040경기</b>를, 결과를 보기 전에 미리 예측해 채점한 실전형 테스트에서 이 가중치의 오차(Log-loss)가 <b>0.9836</b>으로 가장 작았습니다 — <b>낮을수록 정확</b>하고, 세 확률을 1/3씩 찍으면 1.099입니다. 표와 눈금은 위 <b>적용</b> 문단 아래에 있습니다.</div>
       </div>
       <div class="ht-sec">
         <div class="ht-h">데이터 출처</div>
-        <div class="ht-t">결과·xG 이력은 Football-Data, 일정·부상·선수 xGI는 FPL, 선발 XI와 배당은 ESPN, 팀 전력(Elo)은 ClubElo에서 가져옵니다.</div>
-        <div class="ht-src"><a href="https://www.football-data.co.uk/englandm.php" target="_blank" rel="noopener">Football-Data</a> · <a href="https://fantasy.premierleague.com/" target="_blank" rel="noopener">Fantasy Premier League</a> · <a href="https://www.espn.com/soccer/league/_/name/eng.1" target="_blank" rel="noopener">ESPN EPL</a> · <a href="http://clubelo.com/" target="_blank" rel="noopener">ClubElo</a> <span class="ht-ring">(이 사이트들은 예측값을 주는 곳이 아니라 경기 결과·xG·부상 같은 원본 데이터 출처입니다)</span></div>
+        <div class="ht-t" id="ht-text">결과·xG 이력은 Football-Data, 일정·부상·선수 xGI는 FPL, 선발 XI와 배당은 ESPN, 팀 전력(Elo)은 ClubElo에서 가져옵니다.</div>
+        <div class="ht-src" id="ht-src"><a href="https://www.football-data.co.uk/englandm.php" target="_blank" rel="noopener">Football-Data</a> · <a href="https://fantasy.premierleague.com/" target="_blank" rel="noopener">Fantasy Premier League</a> · <a href="https://www.espn.com/soccer/league/_/name/eng.1" target="_blank" rel="noopener">ESPN EPL</a> · <a href="http://clubelo.com/" target="_blank" rel="noopener">ClubElo</a> <span class="ht-ring">(이 사이트들은 예측값을 주는 곳이 아니라 경기 결과·xG·부상 같은 원본 데이터 출처입니다)</span></div>
       </div>
       <div class="ht-note">공식으로 계산한 값은 모두 카드의 <b>판단 근거 보기</b>에서 항별로 확인할 수 있습니다(λ 분해·모델 비교·시장 차이).</div>
     </details>
@@ -425,7 +435,13 @@ details.why.play .why-stage{animation:stageIn .42s cubic-bezier(.2,.85,.3,1) bot
 <script id="pitches" type="application/json">__PITCHES__</script>
 <script id="payload" type="application/json">__DATA__</script>
 <script>
-const D = JSON.parse(document.getElementById('payload').textContent);
+const RAW = JSON.parse(document.getElementById('payload').textContent);
+/* 리그별 페이로드 묶음 — 예전 단일 페이로드도 EPL 하나로 그대로 연다. */
+const ALL = (RAW && RAW.leagues) ? RAW : {leagues: {'eng.1': RAW}, order: ['eng.1']};
+const ORDER = (ALL.order || Object.keys(ALL.leagues));
+let ACTIVE = ORDER[0];
+try{ const lv = localStorage.getItem('epl-league'); if(lv && ALL.leagues[lv]) ACTIVE = lv; }catch(e){}
+let D = ALL.leagues[ACTIVE];
 /* 팀별 그라운드 포메이션 SVG — 서버(build_site)가 선발 XI 가 있는 경기만 골라 미리 그려 둔다. */
 const PITCH = (() => { const el = document.getElementById('pitches');
   try { return el && el.textContent ? JSON.parse(el.textContent) : {}; } catch(e) { return {}; } })();
@@ -443,6 +459,7 @@ function teamPanel(t){
     const label = doubt ? `출전 가능 ${a.chance}%` : '결장 확정';
     return `<div><span class="dot ${doubt?'doubt':'out'}"></span><span class="who">${esc(a.name)}</span> · ${a.pos?`${a.pos} · `:''}${label}</div>`;
   }).join('');
+  const injNote = inj.note || '%는 FPL이 매긴 다음 경기 <b>출전 가능 확률</b> — 낮을수록 결장 가능성이 큽니다.';
   const lineup = t.lineup ? `<div class="xi"><span class="f">${esc(t.lineup.formation||'')}</span> 선발 ${(t.lineup.xi||[]).length}명 배치</div>` : '';
   return `<div class="panel">
     <h4>${badge(t)}${esc(t.ko)} <span style="color:var(--ink3);font-weight:500">${esc(t.name)}</span>${formPills(t.form)}</h4>
@@ -450,13 +467,13 @@ function teamPanel(t){
     <div class="kv"><span><button type="button" class="term-tip" aria-expanded="false" data-term="최근 5경기 xG" data-tip="기대득점 / 기대실점 — 슈팅 위치·상황으로 계산한 '들어갈 만한 골' 수치입니다. 실제 골보다 팀의 공격·수비 실력을 잘 보여 줍니다.">최근 5경기 xG<span class="ti" aria-hidden="true">?</span></button></span><b>${t.xgf5!=null?t.xgf5.toFixed(2):'-'} / ${t.xga5!=null?t.xga5.toFixed(2):'-'}</b></div>
     <div class="kv"><span>시즌 승점</span><b>${t.pts!=null?t.pts:'-'} <span style="color:var(--ink3)">(${t.rank?t.rank+'위':'-'})</span></b></div>
     <div class="kv"><span><button type="button" class="term-tip" aria-expanded="false" data-term="결손 전력" data-tip="부상·출전 불가 선수의 기여도(xGI)를 합산한 비율입니다. 이 값으로 기대득점(λ)을 최대 ±15% 보정합니다.">결손 전력<span class="ti" aria-hidden="true">?</span></button></span><b>${(inj.missing_share*100).toFixed(0)}%${t.mult&&t.mult!==1?` · λ ×${t.mult.toFixed(2)}`:''}</b></div>
-    ${abs?`<div class="abs">${abs}${anyDoubt?'<div class="absh">%는 FPL이 매긴 다음 경기 <b>출전 가능 확률</b> — 낮을수록 결장 가능성이 큽니다.</div>':''}</div>`:'<div class="abs" style="color:var(--ink3)">결장·출전 불확실 선수 없음</div>'}
+    ${abs?`<div class="abs">${abs}${anyDoubt?`<div class="absh">${injNote}</div>`:''}</div>`:'<div class="abs" style="color:var(--ink3)">결장·출전 불확실 선수 없음</div>'}
     ${lineup}
   </div>`;
 }
 
 /* 선발 XI 가 있으면 그라운드 배치(서버가 그린 SVG)를, 아직 없으면 한 줄 안내를 넣는다. */
-const pitchBox = m => PITCH[m.id] || '<div class="lineup-note">선발 XI 공개 시(킥오프 약 70분 전) 그라운드 포메이션 배치가 여기에 자동 표시됩니다.</div>';
+const pitchBox = m => PITCH[m.id] || (PITCH[ACTIVE] && PITCH[ACTIVE][m.id]) || '<div class="lineup-note">선발 XI 공개 시(킥오프 약 70분 전) 그라운드 포메이션 배치가 여기에 자동 표시됩니다.</div>';
 
 /* ------------------------------------------------ 판단 근거 펼보기 */
 const K3 = ['h','d','a'];
@@ -558,7 +575,7 @@ function whyBlock(m, h, a){
     <section class="why-stage" data-stage="5">
       <div class="why-h">4. 변수·리스크</div>
       <ul class="why-risk">${(e.risks||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
-      <div class="why-note" style="color:var(--ink3)">‘출전 가능 %’는 FPL이 매긴 다음 경기 출전 가능 확률입니다(낮을수록 결장 가능성이 큼). ‘결장’은 출전이 불가능한 선수입니다.</div>
+      <div class="why-note" style="color:var(--ink3)">${esc(D.gloss_source || "‘출전 가능 %’는 FPL이 매긴 다음 경기 출전 가능 확률입니다(낮을수록 결장 가능성이 큼). ‘결장’은 출전이 불가능한 선수입니다.")}</div>
       <div class="why-note" style="color:var(--ink3)">Dixon-Coles 홈 이점 +${L.params.gamma.toFixed(2)} · 저득점 보정 ρ ${L.params.rho.toFixed(3)} · ${L.params.teams}팀 적합</div>
     </section>
   </details>`;
@@ -603,11 +620,6 @@ function card(m){
     </details>
   </article>`;
 }
-
-document.getElementById('sub').textContent = D.subtitle || '';
-document.getElementById('upd').textContent = '마지막 갱신 ' + D.updated_kst + ' (KST) · ' + (D.mode==='auto'?'자동 갱신':'수동 빌드');
-document.getElementById('strip').innerHTML = (D.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
-document.getElementById('note').innerHTML = D.note || '';
 
 /* ---------------------------------------------------------------- 누적 적중도 */
 const koName = n => (D.teams && D.teams[n] && D.teams[n].ko) ? D.teams[n].ko : n;
@@ -686,11 +698,57 @@ function trackBlock(T){
   </section>`;
 }
 
-document.getElementById('track').innerHTML = trackBlock(D.track);
-const list = document.getElementById('list');
-list.innerHTML = (D.matches||[]).length ? D.matches.map(card).join('')
-  : '<div class="empty">지금은 예측할 다음 라운드 경기가 없습니다. 라운드 일정이 잡히면 자동으로 채워집니다.</div>';
-document.getElementById('foot').innerHTML = D.footer || '';
+/* ------------------------------------------------ 리그 탭 렌더링 */
+function renderTabs(){
+  const nav = document.getElementById('tabs');
+  if(!nav) return;
+  nav.innerHTML = ORDER.map(code => {
+    const L = ALL.leagues[code] || {}; const lg = L.league || {};
+    const nm = lg.ko || lg.name || code;
+    return `<button type="button" class="tab${code===ACTIVE?' on':''}" role="tab" aria-selected="${code===ACTIVE}" data-lg="${esc(code)}">${esc(nm)}</button>`;
+  }).join('');
+}
+
+function renderPage(){
+  D = ALL.leagues[ACTIVE];
+  const lg = D.league || {};
+  document.title = '축구 승부예측 · ' + (D.gameweek && D.gameweek.name ? D.gameweek.name + ' ' : '') + (D.season || '');
+  document.getElementById('sub').textContent = (lg.ko ? lg.ko + ' · ' : '') + (D.subtitle || '');
+  document.getElementById('upd').textContent = '마지막 갱신 ' + D.updated_kst + ' (KST) · ' + (D.mode==='auto'?'자동 갱신':'수동 빌드');
+  document.getElementById('strip').innerHTML = (D.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+  document.getElementById('note').innerHTML = D.note || '';
+  document.getElementById('track').innerHTML = trackBlock(D.track);
+  const list = document.getElementById('list');
+  list.innerHTML = (D.matches||[]).length ? D.matches.map(card).join('')
+    : '<div class="empty">지금은 예측할 다음 라운드 경기가 없습니다. 라운드 일정이 잡히면 자동으로 채워집니다.</div>';
+  document.getElementById('foot').innerHTML = D.footer || '';
+  const gs = document.getElementById('gloss-src');
+  if(gs) gs.textContent = D.gloss_source || '';
+  const H = D.howto || {};
+  if(H.ens){ const e = document.getElementById('ht-ens'); if(e) e.innerHTML = H.ens; }
+  if(H.src){ const e = document.getElementById('ht-src'); if(e) e.innerHTML = H.src; }
+  if(H.text){ const e = document.getElementById('ht-text'); if(e) e.textContent = H.text; }
+  const nTrain = (D.counts && D.counts.train) ? Number(D.counts.train) : null;
+  if(nTrain && nTrain > 0){
+    document.querySelectorAll('.n-train').forEach(el => { el.textContent = nTrain.toLocaleString('en-US'); });
+  }
+  document.querySelectorAll('details.why').forEach(det => {
+    det.addEventListener('toggle', () => playWhy(det));
+  });
+  renderTabs();
+}
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const btn = (e.target && e.target.closest) ? e.target.closest('.tab') : null;
+  if(!btn) return;
+  const code = btn.getAttribute('data-lg');
+  if(!code || code === ACTIVE || !ALL.leagues[code]) return;
+  ACTIVE = code;
+  tipClose();
+  renderPage();
+  try{ localStorage.setItem('epl-league', code); }catch(err){}
+});
+renderPage();
 
 /* 테마 토글 */
 const root = document.documentElement;
@@ -704,12 +762,7 @@ document.getElementById('theme').onclick = () => {
   try{ localStorage.setItem('epl-theme', next); }catch(e){}
 };
 
-/* ------------------------------------------------ 학습 경기 수 & 용어 설명 팝오버 */
-/* 상단 문구의 '과거 N경기 학습'은 payload의 실제 학습 경기 수로 채운다(없으면 템플릿 기본값). */
-const nTrain = (D.counts && D.counts.train) ? Number(D.counts.train) : null;
-if(nTrain && nTrain > 0){
-  document.querySelectorAll('.n-train').forEach(el => { el.textContent = nTrain.toLocaleString('en-US'); });
-}
+/* ------------------------------------------------ 용어 설명 팝오버 */
 
 /* title 호버가 안 되는 터치 화면에서 용어를 탭하면 바로 설명이 뜨도록.
    데스크톱에서도 클릭·키보드(Enter/Space)로 같은 방식으로 열리고, 다시 탭하거나 바깥을 탭하거나 Esc로 닫힌다. */
@@ -803,9 +856,7 @@ function playWhy(det){
   det.classList.add('play');
 }
 
-document.querySelectorAll('details.why').forEach(det => {
-  det.addEventListener('toggle', () => playWhy(det));
-});
+/* details.why 토글 리스너는 renderPage() 가 카드를 새로 그릴 때마다 붙인다. */
 
 document.addEventListener('click', e => {
   const btn = (e.target && e.target.closest) ? e.target.closest('.calc-replay') : null;
@@ -1094,9 +1145,7 @@ def pitch_block(match_id, home: dict | None, away: dict | None, *, home_name: st
             '</div>')
 
 
-def render(payload: dict) -> str:
-    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-    title = f"{payload.get('gameweek', {}).get('name', '')} {payload.get('season', '')}".strip()
+def _league_pitches(payload: dict) -> dict:
     teams = payload.get("teams") or {}
     pitches = {}
     for m in payload.get("matches") or []:
@@ -1108,7 +1157,30 @@ def render(payload: dict) -> str:
             m.get("id"), h, a,
             home_name=(teams.get(m.get("home")) or {}).get("ko") or str(m.get("home")),
             away_name=(teams.get(m.get("away")) or {}).get("ko") or str(m.get("away")))
-    html = (TEMPLATE.replace("__DATA__", data)
+    return pitches
+
+
+def render_multi(payloads: dict[str, dict]) -> str:
+    """리그별 페이로드를 탭으로 묶은 index.html 한 장."""
+    order = [c for c in ("eng.1", "esp.1", "ita.1") if c in payloads]
+    order += [c for c in payloads if c not in order]
+    leagues = {c: payloads[c] for c in order}
+    first = leagues[order[0]] if order else {}
+    title = f"{first.get('gameweek', {}).get('name', '')} {first.get('season', '')}".strip()
+    data = json.dumps({"leagues": leagues, "order": order}, ensure_ascii=False, separators=(",", ":"))
+    pitches = {c: _league_pitches(leagues[c]) for c in order}
+    return (TEMPLATE.replace("__DATA__", data)
             .replace("__PITCHES__", json.dumps(pitches, ensure_ascii=False))
             .replace("__TITLE_ROUND__", title))
-    return html
+
+
+def render(payload: dict) -> str:
+    """단일(EPL) 페이로드로 페이지를 만든다(기존 호출·테스트 호환 — 구조는 예전 그대로)."""
+    if isinstance(payload, dict) and "leagues" in payload:
+        return render_multi(payload["leagues"])
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    title = f"{payload.get('gameweek', {}).get('name', '')} {payload.get('season', '')}".strip()
+    pitches = _league_pitches(payload)
+    return (TEMPLATE.replace("__DATA__", data)
+            .replace("__PITCHES__", json.dumps(pitches, ensure_ascii=False))
+            .replace("__TITLE_ROUND__", title))

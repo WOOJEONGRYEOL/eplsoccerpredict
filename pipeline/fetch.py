@@ -1,19 +1,23 @@
 """외부 데이터 수집 (API 키 불필요).
 
 소스
-- Football-Data.co.uk E0.csv  : 결과·xG(Opta)·배당
-- FPL 공식 API                 : 팀/선수 상태(부상·출전가능률·xGI), 경기 일정
-- ClubElo 미러(xgabora)        : 일자별 Elo  (api.clubelo.com 직접 접속은 막혀 있음)
-- ESPN 공개 API                : 경기 1시간 전 선발 XI·포메이션, 참고 배당
+- Football-Data.co.uk E0/SP1/I1.csv : 결과·슈팅·코너·배당(최신 시즌은 xG 포함)
+- FPL 공식 API (EPL)                 : 팀/선수 상태(부상·출전가능률·xGI), 경기 일정
+- ClubElo 미러(xgabora)              : 일자별 Elo (ENG·ESP·ITA 등 국가별 필터)
+- ESPN 공개 API                     : 일정·선발 XI·포메이션, 참고 배당
+- SportsGambler (라리가·세리에 A)    : 부상·징계 목록(포지션·경기/골/도움·결장 사유·복귀일)
 """
 from __future__ import annotations
 
 import io
 import json
 import os
+import re
 import time
+import unicodedata
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from html import unescape
 
 import pandas as pd
 
@@ -23,9 +27,13 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/125.0 Safari/537.36")
 
 FPL_API = "https://fantasy.premierleague.com/api"
-ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1"
-FD_URL = "https://www.football-data.co.uk/mmz4281/{code}/E0.csv"
+ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/{league}"
+ESPN_CORE = "https://sports.core.api.espn.com/v2/sports/soccer/leagues/{league}/events"
+FD_URL = "https://www.football-data.co.uk/mmz4281/{code}/{slug}.csv"
 ELO_URL = "https://raw.githubusercontent.com/xgabora/Club-Football-Match-Data/main/data/EloRatings.csv"
+
+# Football-Data 팀명 -> ClubElo 팀명 (다른 이름만)
+CLUBELO_ALIAS = {"Nott'm Forest": "Nottm Forest", "Coventry": "Coventry", "Hull": "Hull"}
 
 
 class SourceError(RuntimeError):
@@ -34,10 +42,16 @@ class SourceError(RuntimeError):
 
 # 마지막 FPL 요청 결과 — run.py 가 '실시간/캐시/실패'를 로그·경고에 남긴다.
 FPL_STATUS: dict = {"source": None, "fetched_at": None, "error": None}
+# SportsGambler 요청 결과(리그별)
+SG_STATUS: dict[str, dict] = {}
 
 
 def fpl_status() -> dict:
     return dict(FPL_STATUS)
+
+
+def sg_status(league: str) -> dict:
+    return dict(SG_STATUS.get(league, {"source": None, "fetched_at": None, "error": None}))
 
 
 def _now_iso() -> str:
@@ -86,24 +100,33 @@ def season_code(start_year: int) -> str:
 
 
 # ---------------------------------------------------------------- Football-Data
-def fd_results(code: str) -> pd.DataFrame:
-    txt = get(FD_URL.format(code=code)).lstrip("\ufeff")
+def fd_results(code: str, slug: str = "E0") -> pd.DataFrame:
+    """Football-Data 한 시즌 CSV. 결과·xG(있으면)·슈팅·코너·평균 배당을 함께 돌려준다."""
+    txt = get(FD_URL.format(code=code, slug=slug)).lstrip("\ufeff")
     df = pd.read_csv(io.StringIO(txt))
     df.columns = [c.strip() for c in df.columns]
     need = ["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG"]
     for c in need:
         if c not in df.columns:
             raise SourceError(f"Football-Data 컬럼 누락: {c}")
-    df["Time"] = df.get("Time", pd.Series(["00:00"] * len(df))).fillna("00:00").astype(str)
+    df["Time"] = df.get("Time", pd.Series([""] * len(df))).fillna("").astype(str)
     df["date"] = pd.to_datetime(df["Date"], dayfirst=True, errors="coerce")
     df = df[df["date"].notna()].copy()
+    df["Time"] = df["Time"].replace("", "00:00")
     df["kickoff"] = pd.to_datetime(df["date"].dt.strftime("%Y-%m-%d") + " " + df["Time"],
                                    errors="coerce").fillna(df["date"])
-    for c in ("HxG", "AxG"):
+    for c in ("HxG", "AxG", "HST", "AST", "HS", "AS", "HC", "AC", "AvgH", "AvgD", "AvgA",
+              "B365H", "B365D", "B365A"):
         df[c] = pd.to_numeric(df.get(c), errors="coerce")
     df["FTHG"] = pd.to_numeric(df["FTHG"], errors="coerce")
     df["FTAG"] = pd.to_numeric(df["FTAG"], errors="coerce")
-    return df[["date", "kickoff", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "HxG", "AxG"]]
+    out = df[["date", "kickoff", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "HxG", "AxG",
+              "HST", "AST", "HS", "AS", "HC", "AC", "AvgH", "AvgD", "AvgA",
+              "B365H", "B365D", "B365A"]].copy()
+    # 배당은 마감 평균(Avg)이 없으면 Bet365 로 대신한다(오래된 시즌).
+    for k, alt in (("AvgH", "B365H"), ("AvgD", "B365D"), ("AvgA", "B365A")):
+        out[k] = out[k].where(out[k].notna(), out[alt])
+    return out
 
 
 # ---------------------------------------------------------------- FPL
@@ -133,27 +156,193 @@ def fpl_fixtures() -> list[dict]:
 
 
 # ---------------------------------------------------------------- ClubElo
-def clubelo() -> pd.DataFrame:
+def clubelo(country: str = "ENG") -> pd.DataFrame:
     txt = get(ELO_URL, timeout=90).lstrip("\ufeff")
     df = pd.read_csv(io.StringIO(txt))
     df.columns = [c.strip('"') for c in df.columns]
-    df = df[df["country"] == "ENG"][["date", "club", "elo"]].copy()
-    df["club"] = df["club"].replace({"Nottm Forest": "Nott'm Forest"})
+    df = df[df["country"] == country][["date", "club", "elo"]].copy()
+    df["club"] = df["club"].replace(CLUBELO_ALIAS)
     df["date"] = pd.to_datetime(df["date"])
     return df.sort_values(["club", "date"]).reset_index(drop=True)
 
 
 # ---------------------------------------------------------------- ESPN
-def espn_scoreboard(date_str: str) -> list[dict]:
+def espn_scoreboard(date_str: str, league: str = "eng.1") -> list[dict]:
     try:
-        d = json.loads(get(f"{ESPN}/scoreboard?dates={date_str}"))
+        d = json.loads(get(ESPN_BASE.format(league=league) + f"/scoreboard?dates={date_str}"))
     except Exception:  # noqa: BLE001
         return []
     return d.get("events", []) or []
 
 
-def espn_summary(event_id: str) -> dict:
+def espn_summary(event_id: str, league: str = "eng.1") -> dict:
     try:
-        return json.loads(get(f"{ESPN}/summary?event={event_id}"))
+        return json.loads(get(ESPN_BASE.format(league=league) + f"/summary?event={event_id}"))
     except Exception:  # noqa: BLE001
         return {}
+
+
+def _parse_espn_event(ev: dict, league: str) -> dict | None:
+    """ESPN scoreboard 이벤트 -> 표준 경기 정보. 팀명은 Football-Data 표기로 바꾼다."""
+    mp = C.LEAGUES[league]["espn2fd"]
+    try:
+        comp = ev["competitions"][0]
+        sides: dict[str, dict] = {}
+        for c in comp["competitors"]:
+            nm = (c.get("team") or {}).get("displayName") or ""
+            ha = c.get("homeAway")
+            if not nm or ha not in ("home", "away"):
+                continue
+            sides[ha] = {
+                "fd": mp.get(nm, nm), "espn": nm,
+                "logo": (c.get("team") or {}).get("logo") or "",
+                "form": c.get("form") or "",
+                "score": c.get("score"),
+                "winner": bool(c.get("winner")),
+            }
+        if "home" not in sides or "away" not in sides:
+            return None
+        st = ((ev.get("status") or {}).get("type") or {})
+        return {
+            "id": str(ev.get("id")),
+            "kickoff_utc": ev.get("date"),
+            "home": sides["home"]["fd"], "away": sides["away"]["fd"],
+            "home_logo": sides["home"]["logo"], "away_logo": sides["away"]["logo"],
+            "home_espn": sides["home"]["espn"], "away_espn": sides["away"]["espn"],
+            "state": st.get("state") or "pre",
+            "completed": bool(st.get("completed")),
+            "home_score": sides["home"].get("score"), "away_score": sides["away"].get("score"),
+            "short": ev.get("shortName") or ev.get("name") or "",
+        }
+    except (KeyError, IndexError, TypeError):
+        return None
+
+
+def espn_upcoming_round(league: str, now: datetime, horizon_days: int = 12,
+                        size: int = 10) -> list[dict]:
+    """지금 이후 가장 가까운 라운드(기본 10경기) 일정을 ESPN 스코어보드에서 모은다."""
+    days = [(now + timedelta(days=d)).strftime("%Y%m%d") for d in range(0, horizon_days + 1)]
+    events: dict[str, dict] = {}
+    for day in days:
+        for ev in espn_scoreboard(day, league):
+            p = _parse_espn_event(ev, league)
+            if not p:
+                continue
+            try:
+                ko = datetime.fromisoformat(p["kickoff_utc"].replace("Z", "+00:00"))
+            except (TypeError, ValueError):
+                continue
+            if ko < now or p["state"] != "pre":
+                continue
+            events[p["id"]] = p
+    out = sorted(events.values(), key=lambda x: x["kickoff_utc"])
+    return out[:size]
+
+
+def espn_results(league: str, now: datetime, days_back: int = 3) -> list[dict]:
+    """최근 며칠 사이 끝난 ESPN 경기 — FPL fixtures 모양(id·kickoff_time·스코어·finished)으로."""
+    days = [(now - timedelta(days=d)).strftime("%Y%m%d") for d in range(0, days_back + 1)]
+    seen: dict[str, dict] = {}
+    for day in days:
+        for ev in espn_scoreboard(day, league):
+            p = _parse_espn_event(ev, league)
+            if not p or p["id"] in seen:
+                continue
+            if p["state"] == "post" and p["home_score"] not in (None, "") and p["away_score"] not in (None, ""):
+                try:
+                    seen[p["id"]] = {
+                        "id": int(p["id"]),
+                        "kickoff_time": p["kickoff_utc"],
+                        "team_h_score": int(float(p["home_score"])),
+                        "team_a_score": int(float(p["away_score"])),
+                        "finished": True, "started": True,
+                    }
+                except (TypeError, ValueError):
+                    continue
+    return list(seen.values())
+
+
+# ---------------------------------------------------------------- SportsGambler
+def _sg_text(s: str) -> str:
+    s = re.sub(r"<[^>]+>", " ", s or "")
+    s = unescape(s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def parse_sportsgambler(html: str, league: str) -> dict[str, list[dict]]:
+    """SportsGambler 부상 페이지 -> {Football-Data 팀명: [선수...]}.
+
+    inj-type 클래스로 상태를 가른다 — injury-plus=부상(결장), redcard=징계(결장),
+    injury-questionmark=출전 의심. 경기·골·도움은 올 시즌 누적값이다.
+    """
+    mp = C.LEAGUES[league].get("sg2fd") or {}
+    out: dict[str, list[dict]] = {}
+    blocks = re.split(r'<div class="injury-block">', html)[1:]
+    for b in blocks:
+        m = re.search(r'<h3 class="injuries-title"[^>]*>\s*<a[^>]*>(.*?)</a>', b, re.S)
+        if not m:
+            continue
+        team_raw = _sg_text(m.group(1))
+        team = mp.get(team_raw, team_raw)
+        rows = re.split(r'<div class="inj-row">', b)[1:]
+        players: list[dict] = []
+        for r in rows:
+            cls = re.search(r'<span class="inj-type ([^"]*)"', r)
+            name = re.search(r'<span class="inj-player">(.*?)</span>', r, re.S)
+            if not cls or not name:
+                continue
+            def col(key: str) -> str:
+                mm = re.search(rf'<span class="inj-{key} h-sm">(.*?)</span>', r, re.S)
+                return _sg_text(mm.group(1)) if mm else ""
+            typ = cls.group(1)
+            info = col("info")
+            ret = col("return")
+            if typ == "redcard":
+                status, chance = "s", 0
+            elif typ == "injury-questionmark":
+                status, chance = "d", 50
+            else:
+                status, chance = "i", 0
+            def num(v: str) -> float:
+                try:
+                    return float(str(v).replace("-", "0") or 0)
+                except ValueError:
+                    return 0.0
+            players.append({
+                "name": _sg_text(name.group(1)),
+                "pos": col("position") or "?",
+                "status": status,
+                "chance": chance,
+                "info": info,
+                "return": "" if ret in ("", "-") else ret,
+                "matches": int(num(col("game"))),
+                "goals": int(num(col("goals"))),
+                "assists": int(num(col("assist"))),
+                "news": (info + (f" · 복귀 {ret}" if ret not in ("", "-") else ""))[:70],
+            })
+        if players:
+            out.setdefault(team, []).extend(players)
+            out[team] = players      # 같은 팀 블록이 두 번 나오면 마지막 것으로
+    return out
+
+
+def sportsgambler_injuries(league: str) -> dict[str, list[dict]]:
+    """SportsGambler 부상·징계 목록. 실패하면 마지막 성공 캐시로 대체한다."""
+    meta = C.LEAGUES[league]
+    url = meta.get("sg_url")
+    cache_path = os.path.join(C.CACHE, f"sg_{league.replace('.', '')}.json")
+    try:
+        html = get(url, timeout=45)
+        teams = parse_sportsgambler(html, league)
+        if not teams:
+            raise SourceError("SportsGambler 파싱 결과 0팀")
+        _write_cache(cache_path, teams)
+        SG_STATUS[league] = {"source": "live", "fetched_at": _now_iso(), "error": None}
+        return teams
+    except Exception as e:  # noqa: BLE001
+        cached = _read_cache(cache_path)
+        if cached is None:
+            SG_STATUS[league] = {"source": "fail", "fetched_at": None, "error": str(e)}
+            raise SourceError(f"SportsGambler 수집 실패({e}) — 캐시 없음") from e
+        SG_STATUS[league] = {"source": "cache", "fetched_at": cached.get("fetched_at"), "error": str(e)}
+        return cached["data"]

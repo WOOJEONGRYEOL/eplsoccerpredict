@@ -1,6 +1,10 @@
 """파이프라인 실행: 수집 → 이력 갱신 → 피처 → 모델 → 대시보드.
 
     python -m pipeline.run
+
+EPL(eng.1)은 기존 소스(FPL·ESPN·ClubElo)를 그대로 쓰고, 라리가(esp.1)·세리에 A(ita.1)는
+Football-Data(SP1/I1)·ESPN·ClubElo·SportsGambler 로 같은 구조를 계산한다.
+세 리그의 페이로드를 각각 저장하고 index.html 하나에 탭으로 묶는다.
 """
 from __future__ import annotations
 
@@ -52,18 +56,19 @@ def recent_form(hist: pd.DataFrame, n: int = 5) -> dict[str, list[str]]:
 
 
 # ---------------------------------------------------------------- ESPN
-def espn_index(kickoffs: list[datetime]) -> dict[tuple, str]:
+def espn_index(kickoffs: list[datetime], league: str = "eng.1") -> dict[tuple, str]:
     """(홈팀FD, 원정팀FD, 날짜) -> ESPN event id"""
+    mp = C.LEAGUES[league]["espn2fd"]
     idx: dict[tuple, str] = {}
     days = sorted({k.strftime("%Y%m%d") for k in kickoffs})
     for day in days:
-        for ev in fetch.espn_scoreboard(day):
+        for ev in fetch.espn_scoreboard(day, league):
             try:
                 comp = ev["competitions"][0]
                 names = {}
                 for c in comp["competitors"]:
                     nm = c["team"]["displayName"]
-                    names[c["homeAway"]] = C.ESPN2FD.get(nm, nm)
+                    names[c["homeAway"]] = mp.get(nm, nm)
                 if "home" in names and "away" in names:
                     idx[(names["home"], names["away"], day)] = ev["id"]
             except Exception:  # noqa: BLE001
@@ -91,6 +96,33 @@ def market_prob(summary: dict) -> dict | None:
 # ---------------------------------------------------------------- 메인
 def main() -> int:
     now = datetime.now(timezone.utc)
+    payloads: dict[str, dict] = {}
+    for league in C.LEAGUE_ORDER:
+        try:
+            if league == "eng.1":
+                payload = run_epl(now)
+            else:
+                payload = run_other(league, now)
+            payloads[league] = payload
+        except Exception as e:  # noqa: BLE001
+            log(f"[실패:{league}] {type(e).__name__}: {e}")
+            prev = _load_prev(league)
+            if prev is None:
+                if league == "eng.1":
+                    return 1
+                continue
+            payloads[league] = prev
+    if "eng.1" not in payloads:
+        return 1
+    html = build_site.render_multi(payloads)
+    with open(C.INDEX_HTML, "w", encoding="utf-8") as f:
+        f.write(html)
+    log(f"[출력] {C.INDEX_HTML} · 리그 {', '.join(payloads)}")
+    return 0
+
+
+# ---------------------------------------------------------------- EPL (기존 경로)
+def run_epl(now: datetime) -> dict:
     warnings: list[str] = []
 
     # 1) 이력
@@ -228,8 +260,6 @@ def main() -> int:
                            "fpl_name": t["name"], "code": t["code"]}
         log(f"[보정] 리그 평균 결손 {base_missing*100:.1f}% · 선발 비율 {base_ratio:.3f}")
     else:
-        # FPL 이 죽어 있으면 마지막으로 계산해 둔 부상 보정(latest.json)을 그대로 쓴다.
-        # 선발 XI 비율은 FPL 선수 xGI 가 있어야 계산되므로 이 모드에서는 반영하지 않는다.
         adj = _stored_adj(prev)
         log(f"[보정] 저장된 부상 정보 {len(adj)}팀 재사용 (선발 보정 없음)")
 
@@ -239,7 +269,7 @@ def main() -> int:
         payload = _payload(hist, season, gw_name, gw_id, [], adj, st, form, lineups, markets,
                            warnings, now, track)
         _write(payload)
-        return 0
+        return payload
 
     train, upf = D.build_features(hist, up)
     log(f"[피처] 학습 {len(train)}경기 · 예측 {len(upf)}경기")
@@ -290,13 +320,289 @@ def main() -> int:
         log(f"  {m['kst']}  {m['home']:>14s} vs {m['away']:<14s} "
             f"H {p['h']*100:.0f}% D {p['d']*100:.0f}% A {p['a']*100:.0f}%  "
             f"xG {m['lambda']['h']:.2f}-{m['lambda']['a']:.2f}  [{m['state']}]")
-    return 0
+    return payload
 
 
-def _load_prev() -> dict | None:
-    """직전에 생성한 data/latest.json — FPL 이 죽었을 때의 대체 데이터 원본."""
+# ---------------------------------------------------------------- 라리가 · 세리에 A
+def _team_totals(hist: pd.DataFrame, season: str) -> tuple[dict[str, int], dict[str, int]]:
+    """시즌 팀별 경기 수·득점(결손 전력 분모용)."""
+    m: dict[str, int] = {}
+    g: dict[str, int] = {}
+    for r in hist[hist.season == season].itertuples():
+        m[r.home] = m.get(r.home, 0) + 1
+        m[r.away] = m.get(r.away, 0) + 1
+        g[r.home] = g.get(r.home, 0) + int(r.fthg)
+        g[r.away] = g.get(r.away, 0) + int(r.ftag)
+    return m, g
+
+
+def _round_no(st: dict[str, dict]) -> int:
+    played = [v["p"] for v in st.values() if v["p"]]
+    if not played:
+        return 1
+    return int(round(float(np.median(played)))) + 1
+
+
+def run_other(league: str, now: datetime) -> dict:
+    meta = C.LEAGUES[league]
+    warnings: list[str] = []
+    hist_path = os.path.join(C.DATA, meta["history"])
+    elo_path = os.path.join(C.DATA, meta["elo"])
+    calib = json.load(open(C.CALIB))
+
+    # 1) 이력 갱신
+    hist = D.load_history(hist_path)
+    hist_before = len(hist)
+    season = hist["season"].max()
+    start_year = int(season[:4])
     try:
-        with open(C.LATEST_JSON, encoding="utf-8") as f:
+        fd = fetch.fd_results(fetch.season_code(start_year), meta["fd"])
+        hist, added = D.update_history(hist, fd, calib, league=league)
+        log(f"[결과:{league}] Football-Data {meta['fd']} {len(fd)}경기 · 신규 {len(added)}경기")
+    except Exception as e:  # noqa: BLE001
+        added = []
+        warnings.append(f"Football-Data 수집 실패({e}) — 저장된 이력으로 계산")
+        log("[경고]", warnings[-1])
+
+    # 2) Elo (ClubElo 국가별)
+    try:
+        elo = fetch.clubelo(meta["country"])
+        elo.to_csv(elo_path, index=False)
+        log(f"[Elo:{league}] ClubElo {elo.date.min().date()}~{elo.date.max().date()} ({elo.club.nunique()}개 클럽)")
+    except Exception as e:  # noqa: BLE001
+        warnings.append(f"ClubElo 수집 실패({e}) — 저장된 스냅샷 사용")
+        elo = pd.read_csv(elo_path, parse_dates=["date"])
+        log("[경고]", warnings[-1])
+    hist = D.attach_elo(hist, elo)
+    cur_elo = D.current_elo(hist)
+    if len(hist) != hist_before:
+        hist.drop(columns=[c for c in ("elo_h_post", "elo_a_post") if c in hist], errors="ignore") \
+            .to_csv(hist_path, index=False)
+        log(f"[이력:{league}] {hist_before} → {len(hist)}경기 저장")
+
+    # 3) ESPN 일정(다음 라운드) + 로고
+    events = fetch.espn_upcoming_round(league, now, horizon_days=12, size=10)
+    prev = _load_prev(league)
+    logos: dict[str, str] = {}
+    if events:
+        rows = []
+        for ev in events:
+            try:
+                ko = datetime.fromisoformat(ev["kickoff_utc"].replace("Z", "+00:00")).astimezone(timezone.utc).replace(tzinfo=None)
+            except (TypeError, ValueError):
+                continue
+            rows.append({"fixture_id": ev["id"], "kickoff": ko, "home": ev["home"], "away": ev["away"]})
+            if ev.get("home_logo"):
+                logos[ev["home"]] = ev["home_logo"]
+            if ev.get("away_logo"):
+                logos[ev["away"]] = ev["away_logo"]
+    else:
+        rows = []
+        warnings.append("ESPN 일정 응답이 비어 저장된 일정으로 대체")
+        if prev:
+            for m in prev.get("matches") or []:
+                ko = _parse_utc(m.get("kickoff_utc"))
+                if ko is None or ko <= now:
+                    continue
+                rows.append({"fixture_id": m.get("id"),
+                             "kickoff": ko.astimezone(timezone.utc).replace(tzinfo=None),
+                             "home": m.get("home"), "away": m.get("away")})
+        # 로고는 이전 페이로드 teams 에서 복원
+        for name, t in (prev or {}).get("teams", {}).items():
+            if t.get("badge"):
+                logos[name] = t["badge"]
+    rows.sort(key=lambda r: r["kickoff"])
+    st = standings(hist, season)
+    rno = _round_no(st)
+    gw_name = f"{rno}라운드"
+    gw_id = rno
+    log(f"[일정:{league}] {gw_name} {len(rows)}경기")
+
+    # 4) 부상·징계(SportsGambler) + ESPN 선발 XI·배당
+    try:
+        sg = fetch.sportsgambler_injuries(league)
+        sstat = fetch.sg_status(league)
+        if sstat.get("source") == "cache":
+            warnings.append(f"SportsGambler 실패({sstat.get('error')}) — {sstat.get('fetched_at')} 캐시로 계산")
+            log("[경고]", warnings[-1])
+    except Exception as e:  # noqa: BLE001
+        sg = {}
+        warnings.append(f"SportsGambler 수집 실패({e}) — 부상 보정 없이 계산")
+        log("[경고]", warnings[-1])
+
+    lineups: dict[str, dict] = {}
+    markets: dict[int, dict | None] = {}
+    for r in rows:
+        fid = int(r["fixture_id"]) if str(r["fixture_id"]).isdigit() else r["fixture_id"]
+        summary = fetch.espn_summary(str(r["fixture_id"]), league)
+        markets[fid] = market_prob(summary)
+        lu = INJ.espn_lineup(summary, {}, meta["espn2fd"])
+        if lu:
+            lineups.update(lu)
+    log(f"[ESPN:{league}] 선발 XI 공개 {len(lineups)}팀 · 배당 {sum(1 for v in markets.values() if v)}경기")
+
+    # 5) 부상·징계 -> λ 배수
+    form = recent_form(hist)
+    tm, tg = _team_totals(hist, season)
+    season_teams = sorted(set(hist[hist.season == season].home) | set(hist[hist.season == season].away))
+    av_all = {t: INJ.sg_team_availability(sg.get(t, []), tm.get(t, 0), tg.get(t, 0))
+              for t in season_teams}
+    base_missing = float(np.mean([v["missing_share"] for v in av_all.values()])) if av_all else 0.10
+    adj: dict[str, dict] = {}
+    for t in season_teams:
+        av = av_all[t]
+        mult, _why = INJ.attack_multiplier(av["missing_share"], None, base_missing, 0.965)
+        adj[t] = {**av, "mult": mult, "why": "부상·징계",
+                  "lineup": lineups.get(t), "lineup_ratio": None}
+    flagged = sum(1 for v in av_all.values() if v["n_out"] or v["n_doubt"])
+    log(f"[보정:{league}] 리그 평균 결손 {base_missing*100:.1f}% · 결장·의심 {flagged}팀")
+
+    # 6) 피처 · 모델
+    up = pd.DataFrame([{"fpl_id": r["fixture_id"], "kickoff": r["kickoff"],
+                        "home": r["home"], "away": r["away"]} for r in rows])
+    if not len(up):
+        bt = _load_backtest(league)
+        track = _track([], [], hist, season, gw_id, now, warnings, league=league, backtest=bt)
+        payload = _other_payload(league, hist, season, gw_name, gw_id, [], adj, st, form, lineups,
+                                 markets, warnings, now, track, logos)
+        _write_league(league, payload)
+        return payload
+    up["date"] = up["kickoff"].dt.normalize()
+    up["elo_h"] = up["home"].map(cur_elo)
+    up["elo_a"] = up["away"].map(cur_elo)
+
+    train, upf = D.build_features(hist, up)
+    feats = D.feats_for(league)
+    log(f"[피처:{league}] 학습 {len(train)}경기 · 예측 {len(upf)}경기 · 피처 {len(feats)}")
+    lgbm = M.train_lgbm(train[train.season.isin(C.TRAIN_SEASONS)], feats=feats)
+    dc = M.DixonColes().fit(train, teams=season_teams)
+    preds = M.predict(lgbm, dc, upf, adj, feats=feats)
+    log(f"[모델:{league}] DC 학습 완료 (rho={dc.rho:.3f}, 홈어드밴티지={dc.gamma:.3f})")
+
+    # 7) 페이로드
+    meta_team = {}
+    for name in set(up["home"]) | set(up["away"]):
+        meta_team[name] = {"ko": C.KO_NAME.get(name, name), "elo": cur_elo.get(name),
+                           "form": form.get(name, []),
+                           "pts": st.get(name, {}).get("pts"), "rank": st.get(name, {}).get("rank")}
+    matches = []
+    for i, r in upf.iterrows():
+        pr = preds[i]
+        fid = up.iloc[i]["fpl_id"]
+        fid = int(fid) if str(fid).isdigit() else fid
+        mkt = markets.get(fid)
+        ko = up.iloc[i]["kickoff"] + timedelta(hours=9)
+        h, a = r["home"], r["away"]
+        lineup_ok = adj.get(h, {}).get("lineup") and adj.get(a, {}).get("lineup")
+        state = "lineup" if lineup_ok else "injury"
+        matches.append({
+            "id": fid, "gw": f"{gw_id}R",
+            "kickoff_utc": up.iloc[i]["kickoff"].strftime("%Y-%m-%dT%H:%MZ"),
+            "kst": f"{ko.month}.{ko.day} ({WEEKDAY[ko.weekday()]}) {ko:%H:%M}",
+            "home": h, "away": a,
+            "p": pr["p"], "p_dc": pr["p_dc"], "p_lgbm": pr["p_lgbm"],
+            "lambda": pr["lambda"], "scores": pr["scores"],
+            "market": mkt if mkt else None,
+            "state": state,
+            "adj": pr["adj"],
+            "explain": EX.match_explanation(h, a, r, pr, dc, adj, market=mkt, meta=meta_team,
+                                            state=state, scores=pr["scores"]),
+        })
+    matches.sort(key=lambda m: m["kickoff_utc"])
+
+    # 8) 아카이브·채점 (+ ESPN 최근 결과)
+    try:
+        espn_fx = fetch.espn_results(league, now, days_back=3)
+    except Exception:  # noqa: BLE001
+        espn_fx = []
+    bt = _load_backtest(league)
+    track = _track(matches, espn_fx, hist, season, gw_id, now, warnings, league=league, backtest=bt)
+
+    payload = _other_payload(league, hist, season, gw_name, gw_id, matches, adj, st, form, lineups,
+                             markets, warnings, now, track, logos)
+    _write_league(league, payload)
+    for m in matches:
+        p = m["p"]
+        log(f"  {m['kst']}  {m['home']:>14s} vs {m['away']:<14s} "
+            f"H {p['h']*100:.0f}% D {p['d']*100:.0f}% A {p['a']*100:.0f}%  "
+            f"xG {m['lambda']['h']:.2f}-{m['lambda']['a']:.2f}  [{m['state']}]")
+    return payload
+
+
+def _load_backtest(league: str) -> dict | None:
+    meta = C.LEAGUES.get(league) or {}
+    fn = meta.get("backtest")
+    if not fn:
+        return None
+    path = os.path.join(C.DATA, fn)
+    try:
+        with open(path, encoding="utf-8") as f:
+            bt = json.load(f)
+        return bt if isinstance(bt, dict) and bt.get("log_loss") else None
+    except (OSError, ValueError):
+        return None
+
+
+def _other_payload(league, hist, season, gw_name, gw_id, matches, adj, st, form, lineups, markets,
+                   warnings, now, track, logos) -> dict:
+    meta = C.LEAGUES[league]
+    cur_elo = D.current_elo(hist)
+    season_teams = sorted(set(hist[hist.season == season].home) | set(hist[hist.season == season].away))
+    teams = {}
+    inj_note = ("출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. "
+                "% 표시는 의심 선수의 출전 가능 확률입니다.")
+    for name in season_teams:
+        a = adj.get(name, {})
+        teams[name] = {
+            "name": name, "ko": C.KO_NAME.get(name, name), "badge": logos.get(name, ""),
+            "elo": cur_elo.get(name), "form": form.get(name, []),
+            "xgf5": _last5(hist, name, "xgf"), "xga5": _last5(hist, name, "xga"),
+            "pts": st.get(name, {}).get("pts"), "rank": st.get(name, {}).get("rank"),
+            "inj": {"missing_share": a.get("missing_share", 0), "absences": a.get("absences", []),
+                    "n_out": a.get("n_out", 0), "n_doubt": a.get("n_doubt", 0), "note": inj_note},
+            "mult": a.get("mult", 1.0),
+            "lineup": _lineup_payload(a.get("lineup")),
+        }
+    upd = now.astimezone(KST)
+    n_hist = int(hist.season.isin(C.TRAIN_SEASONS).sum())
+    flagged = sum(1 for t in teams.values() if t["inj"]["n_out"] or t["inj"]["n_doubt"])
+    tags = [
+        f"<b>{n_hist:,}</b>경기 학습",
+        f"다음 라운드 <b>{len(matches)}</b>경기",
+        f"SportsGambler 부상·징계 <b>{flagged}</b>팀 반영",
+        f"ESPN 선발 <b>{len(lineups)}</b>팀",
+        "ClubElo · 슈팅 기반 xG",
+    ]
+    subtitle = f"{season} · {gw_name} · {len(matches)}경기"
+    if warnings:
+        subtitle += " · 일부 소스 대체"
+    return {
+        "build": hashlib.sha1(build_site.TEMPLATE.encode("utf-8")).hexdigest()[:10],
+        "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "updated_kst": upd.strftime("%Y-%m-%d %H:%M"),
+        "mode": "auto" if (os.environ.get("GITHUB_ACTIONS") or os.environ.get("EPL_AUTO")) else "manual",
+        "league": {"code": league, "key": meta["key"], "name": meta["name"], "ko": meta["ko"],
+                   "full_ko": meta["full_ko"], "inj_source": meta["inj_source"]},
+        "season": season, "gameweek": {"id": gw_id, "name": gw_name},
+        "subtitle": subtitle, "tags": tags, "note": model_note(league, _load_backtest(league)),
+        "footer": footer_html(league), "howto": howto_for(league),
+        "gloss_source": ("부상·징계 목록은 SportsGambler 에서 가져오며, 결장(부상·징계)은 0% · "
+                         "출전 의심은 50% 가중치로 결손 전력을 계산합니다. "
+                         "라리가·세리에 A 는 2025-26 이전 공개 xG 가 없어 슈팅 기반 추정 xG"
+                         "(0.22×유효슈팅 + 0.07×그 외 슈팅)를 쓰고, 2026-27 은 제공되는 실제 xG 를 씁니다."),
+        "counts": {"history": int(len(hist)), "train": n_hist, "round": len(matches)},
+        "sources": {"warnings": warnings},
+        "teams": teams, "matches": matches, "track": track,
+    }
+
+
+# ---------------------------------------------------------------- 이전 페이로드
+def _load_prev(league: str = "eng.1") -> dict | None:
+    """직전에 생성한 latest.json(리그별) — 소스가 죽었을 때의 대체 데이터 원본."""
+    meta = C.LEAGUES.get(league) or {}
+    path = C.LATEST_JSON if league == "eng.1" else os.path.join(C.DATA, meta.get("latest", ""))
+    try:
+        with open(path, encoding="utf-8") as f:
             prev = json.load(f)
     except (OSError, ValueError):
         return None
@@ -364,10 +670,12 @@ def _stored_adj(prev: dict) -> dict[str, dict]:
     return adj
 
 
-def _track(matches, fixtures, hist, season, gw_id, now, warnings) -> dict | None:
+def _track(matches, fixtures, hist, season, gw_id, now, warnings, league: str = "eng.1",
+           backtest: dict | None = None) -> dict | None:
     """아카이브·채점이 실패해도 대시보드 생성은 계속한다."""
     try:
-        return TR.run(matches, fixtures, hist, season, gw_id, now, log=log)
+        return TR.run(matches, fixtures, hist, season, gw_id, now, log=log, league=league,
+                      backtest=backtest)
     except Exception as e:  # noqa: BLE001
         warnings.append(f"예측 아카이브·채점 실패({e}) — 이전 누적 기록 유지")
         log("[경고]", warnings[-1])
@@ -427,26 +735,43 @@ def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, mark
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "updated_kst": upd.strftime("%Y-%m-%d %H:%M"),
         "mode": "auto" if (os.environ.get("GITHUB_ACTIONS") or os.environ.get("EPL_AUTO")) else "manual",
+        "league": {"code": "eng.1", "key": "epl", "name": "EPL", "ko": "EPL",
+                   "full_ko": "프리미어리그", "inj_source": "FPL"},
         "season": season, "gameweek": {"id": gw_id, "name": gw_name},
         "subtitle": subtitle, "tags": tags, "note": note, "footer": footer,
+        "howto": howto_for("eng.1"),
+        "gloss_source": "'출전 가능 %'는 FPL이 매긴 다음 경기 출전 가능 확률입니다(낮을수록 결장 가능성이 큼). '결장'은 출전이 불가능한 선수입니다.",
         "counts": {"history": int(len(hist)), "train": n_hist, "round": len(matches)},
         "sources": {"warnings": warnings},
         "teams": teams, "matches": matches, "track": track,
     }
 
 
-def footer_html() -> str:
+def footer_html(league: str = "eng.1") -> str:
     """하단 데이터 출처 — 어느 사이트에서 무엇을 가져왔는지 링크와 역할까지 적는다."""
-    rows = [
-        ("Football-Data.co.uk", "https://www.football-data.co.uk/englandm.php",
-         "과거 경기 결과 · xG · 배당 이력"),
-        ("Fantasy Premier League", "https://fantasy.premierleague.com/",
-         "부상 · 출전가능률 · xGI · 일정 (공식 API)"),
-        ("ESPN EPL", "https://www.espn.com/soccer/league/_/name/eng.1",
-         "선발 XI · 실시간 배당(DraftKings) · 경기 결과"),
-        ("ClubElo", "http://clubelo.com/",
-         "구단별 Elo 전력 점수"),
-    ]
+    if league == "eng.1":
+        rows = [
+            ("Football-Data.co.uk", "https://www.football-data.co.uk/englandm.php",
+             "과거 경기 결과 · xG · 배당 이력"),
+            ("Fantasy Premier League", "https://fantasy.premierleague.com/",
+             "부상 · 출전가능률 · xGI · 일정 (공식 API)"),
+            ("ESPN EPL", "https://www.espn.com/soccer/league/_/name/eng.1",
+             "선발 XI · 실시간 배당(DraftKings) · 경기 결과"),
+            ("ClubElo", "http://clubelo.com/",
+             "구단별 Elo 전력 점수"),
+        ]
+    else:
+        meta = C.LEAGUES[league]
+        rows = [
+            ("Football-Data.co.uk", meta["fd_url"],
+             f"경기 결과 · 슈팅 · 코너 · 배당 이력 ({meta['fd']}.csv)"),
+            ("ESPN " + meta["ko"], meta["espn_url"],
+             "일정 · 선발 XI · 실시간 배당(DraftKings) · 경기 결과"),
+            ("SportsGambler", meta["sg_url"],
+             "부상 · 징계 목록 (포지션 · 경기/골/도움 · 복귀 예정일)"),
+            ("ClubElo", "http://clubelo.com/",
+             "구단별 Elo 전력 점수"),
+        ]
     cards = "".join(
         f'<div><a href="{u}" target="_blank" rel="noopener">{n}</a><span>{d}</span></div>'
         for n, u, d in rows)
@@ -458,13 +783,55 @@ def footer_html() -> str:
             ' · 모델·데이터 설명은 저장소 README</div>')
 
 
-def model_note() -> str:
+def howto_for(league: str) -> dict:
+    """상단 '모델 원리·공식 & 출처' 안에서 리그마다 달라지는 두 문단(앙상블 성적·데이터 출처)."""
+    if league == "eng.1":
+        return {
+            "ens": ("과거 <b>2,040경기</b>를, 결과를 보기 전에 미리 예측해 채점한 실전형 테스트에서 "
+                    "이 가중치의 오차(Log-loss)가 <b>0.9836</b>으로 가장 작았습니다 — <b>낮을수록 정확</b>하고, "
+                    "세 확률을 1/3씩 찍으면 1.099입니다. 표와 눈금은 위 <b>적용</b> 문단 아래에 있습니다."),
+            "src": ('<a href="https://www.football-data.co.uk/englandm.php" target="_blank" rel="noopener">Football-Data</a> · '
+                    '<a href="https://fantasy.premierleague.com/" target="_blank" rel="noopener">Fantasy Premier League</a> · '
+                    '<a href="https://www.espn.com/soccer/league/_/name/eng.1" target="_blank" rel="noopener">ESPN EPL</a> · '
+                    '<a href="http://clubelo.com/" target="_blank" rel="noopener">ClubElo</a> '
+                    '<span class="ht-ring">(이 사이트들은 예측값을 주는 곳이 아니라 경기 결과·xG·부상 같은 원본 데이터 출처입니다)</span>'),
+            "text": "결과·xG 이력은 Football-Data, 일정·부상·선수 xGI는 FPL, 선발 XI와 배당은 ESPN, 팀 전력(Elo)은 ClubElo에서 가져옵니다.",
+        }
+    meta = C.LEAGUES[league]
+    bt = _load_backtest(league) or {}
+    ll = bt.get("log_loss")
+    ll_txt = f"{ll:.4f}" if isinstance(ll, (int, float)) else "—"
+    n = bt.get("n")
+    n_txt = f"{n:,}경기" if isinstance(n, int) else "과거 경기"
+    return {
+        "ens": (f"과거 <b>{n_txt}</b>를, 결과를 보기 전에 미리 예측해 채점한 실전형 테스트에서 이 가중치의 "
+                f"오차(Log-loss)가 <b>{ll_txt}</b>이었습니다 — <b>낮을수록 정확</b>하고, 세 확률을 1/3씩 찍으면 "
+                f"1.099입니다. 표와 눈금은 위 <b>적용</b> 문단 아래에 있습니다."),
+        "src": (f'<a href="{meta["fd_url"]}" target="_blank" rel="noopener">Football-Data</a> · '
+                f'<a href="{meta["espn_url"]}" target="_blank" rel="noopener">ESPN {_esc_attr(meta["ko"])}</a> · '
+                f'<a href="{meta["sg_url"]}" target="_blank" rel="noopener">SportsGambler</a> · '
+                f'<a href="http://clubelo.com/" target="_blank" rel="noopener">ClubElo</a> '
+                f'<span class="ht-ring">(이 사이트들은 예측값을 주는 곳이 아니라 경기 결과·슈팅·부상 같은 원본 데이터 출처입니다)</span>'),
+        "text": (f"결과·슈팅·코너·배당 이력은 Football-Data({meta['fd']}.csv), 일정·선발 XI·배당은 ESPN, "
+                 f"부상·징계는 SportsGambler, 팀 전력(Elo)은 ClubElo에서 가져옵니다. "
+                 f"과거 시즌 공개 xG 가 없어 슈팅 기반 추정 xG(0.22×유효슈팅 + 0.07×그 외 슈팅)를 쓰고, "
+                 f"LightGBM 지표에 유효슈팅·코너 최근 5경기 4개를 더했습니다."),
+    }
+
+
+def _esc_attr(s: str) -> str:
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
+
+
+def model_note(league: str = "eng.1", bt: dict | None = None) -> str:
     """상단 모델 요약 박스의 본문 — 두 모델의 앙상블·보정·백테스트 표.
 
     모델 이름 옆 설명은 카드·판단 근거의 표기와 같은 말을 쓴다(베팅 사이트 오해 방지).
     표는 3열(모델 · 오차 · 적중률)로, 숫자를 모르는 사람도 기준선(동전 던지기 1.099)과
-    비교해 읽을 수 있게 쓴다. 수치는 /workspace/epl-model/backtest_report.md(2,040경기) 그대로.
+    비교해 읽을 수 있게 쓴다. EPL 수치는 /workspace/epl-model/backtest_report.md(2,040경기) 그대로.
     """
+    if league != "eng.1":
+        return _model_note_league(league, bt or _load_backtest(league) or {})
     return (
         "<b>적용</b> — 두 모델의 확률을 위 공식대로 합치고, FPL 부상(출전가능률×xGI)과 ESPN 선발 XI를 "
         "Dixon-Coles의 기대득점(λ)에 최대 ±15% 반영합니다."
@@ -499,6 +866,62 @@ def model_note() -> str:
     )
 
 
+def _model_note_league(league: str, bt: dict) -> str:
+    meta = C.LEAGUES[league]
+    n = bt.get("n")
+    n_txt = f"{n:,}" if isinstance(n, int) else "—"
+    ens_ll = bt.get("log_loss")
+    ens_acc = bt.get("accuracy")
+    dc_ll = bt.get("dc_log_loss")
+    dc_acc = bt.get("dc_accuracy")
+    lg_ll = bt.get("lgbm_log_loss")
+    lg_acc = bt.get("lgbm_accuracy")
+    mk_ll = bt.get("market_log_loss")
+    mk_acc = bt.get("market_accuracy")
+
+    def f4(v):
+        return f"{v:.4f}" if isinstance(v, (int, float)) else "—"
+
+    def p1(v):
+        return f"{v * 100:.1f}%" if isinstance(v, (int, float)) else "—"
+
+    ours_v = f"{ens_ll:.2f}" if isinstance(ens_ll, (int, float)) else "—"
+    mkt_v = f"{mk_ll:.2f}" if isinstance(mk_ll, (int, float)) else "—"
+    return (
+        f"<b>적용</b> — 두 모델의 확률을 위 공식대로 합치고, SportsGambler 부상·징계(결장 0% · 의심 50%)를 "
+        "Dixon-Coles의 기대득점(λ)에 최대 ±15% 반영합니다."
+        " 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 두 모델의 비중, "
+        "베팅 업체 배당과의 차이를 볼 수 있고,"
+        " 어려운 지표는 페이지 아래 <b>용어 풀이</b>에 한 줄씩 정리해 두었습니다."
+        f"<div class=\"bt-lead\">아래 표는 <b>과거 {n_txt}경기를 사후에 몰래 보지 않고</b>"
+        f"(그 경기가 열리기 전에 예측해 두고) 채점한 {meta['ko']} 결과입니다. "
+        "<b>오차 점수(Log-loss)는 0에 가까울수록 정확</b>하고, 승·무·패를 "
+        "<b>아무렇게나 동전 던지기(33%씩)로 찍으면 1.099점</b>이 나옵니다. "
+        f"두 모델을 섞은 앙상블({f4(ens_ll)})이 각 모델 단독({f4(dc_ll)}·{f4(lg_ll)})보다 오차가 작고, "
+        f"베팅 시장 배당({f4(mk_ll)})보다는 아직 오차가 큽니다.</div>"
+        "<table class=\"bt\">"
+        "<tr><th>모델 / 비교 대상</th><th>예측 오차 ↓<br>(낮을수록 정확)</th><th>실제 적중률 ↑</th></tr>"
+        f"<tr><td>Dixon-Coles(득점 통계) 단독</td><td>{f4(dc_ll)}</td><td>{p1(dc_acc)}</td></tr>"
+        f"<tr><td>LightGBM(AI 지표) 단독</td><td>{f4(lg_ll)}</td><td>{p1(lg_acc)}</td></tr>"
+        f"<tr class=\"ours\"><td>우리 최종 앙상블 ({n_txt}경기 실전형 테스트)</td><td>{f4(ens_ll)}</td><td>{p1(ens_acc)}</td></tr>"
+        f"<tr><td>시장 배당(마감, 베팅 업체) — 비교 기준</td><td>{f4(mk_ll)}</td><td>{p1(mk_acc)}</td></tr>"
+        "<tr class=\"ref\"><td>참고 · 동전 던지기처럼 33%씩 찍기</td><td>1.0986</td><td>—</td></tr>"
+        "</table>"
+        "<div class=\"scale\">"
+        "<div class=\"sc-h\">Log-loss 눈금 — 이 숫자가 어느 정도인지</div>"
+        "<ul>"
+        "<li class=\"worst\"><span class=\"v\">1.10</span>아무렇게나 찍기(승·무·패 33%씩) — <em>꼴찌 기준</em></li>"
+        f"<li class=\"ours\"><span class=\"v\">{ours_v}</span><b>우리 앙상블</b>({f4(ens_ll)} · 적중률 {p1(ens_acc)}) — <em>단독 모델보다 개선</em></li>"
+        f"<li class=\"best\"><span class=\"v\">{mkt_v}</span><b>베팅 시장 마감 배당</b>({f4(mk_ll)} · 적중률 {p1(mk_acc)}) — <em>현실 축구에서 사실상 최고치</em></li>"
+        "<li class=\"perfect\"><span class=\"v\">0.00</span>100% 전부 맞힘 — <em>이론상 완벽, 실제로는 불가능</em></li>"
+        "</ul>"
+        f"<div class=\"sc-note\">1.10이 꼴찌 기준이고 {mkt_v}가 현실 최고치입니다. 우리 앙상블은 <b>{ours_v}</b>입니다. "
+        "라리가·세리에 A 는 2025-26 이전 공개 xG 가 없어 2026-27 실제 xG 로 맞춘 슈팅 기반 추정식"
+        "(0.22×유효슈팅 + 0.07×그 외 슈팅)을 쓰며, LightGBM 에 유효슈팅·코너 최근 5경기 4개 지표를 더했습니다.</div>"
+        "</div>"
+    )
+
+
 def _last5(hist: pd.DataFrame, team: str, col: str):
     sub = hist[(hist.home == team) | (hist.away == team)].sort_values("kickoff").tail(5)
     if not len(sub):
@@ -516,6 +939,7 @@ def _comparable(payload: dict) -> dict:
 
 
 def _write(payload: dict) -> None:
+    """EPL 페이로드 저장(latest.json + index.html)."""
     os.makedirs(os.path.dirname(C.LATEST_JSON), exist_ok=True)
     if os.path.exists(C.LATEST_JSON) and os.path.exists(C.INDEX_HTML):
         try:
@@ -528,9 +952,25 @@ def _write(payload: dict) -> None:
             pass
     with open(C.LATEST_JSON, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
-    with open(C.INDEX_HTML, "w", encoding="utf-8") as f:
-        f.write(build_site.render(payload))
-    log(f"[출력] {C.INDEX_HTML} · {C.LATEST_JSON}")
+    log(f"[출력] {C.LATEST_JSON}")
+
+
+def _write_league(league: str, payload: dict) -> None:
+    """라리가·세리에 A 페이로드 저장(latest_esp1.json 등). index.html 은 main() 에서 한 번에."""
+    meta = C.LEAGUES[league]
+    path = os.path.join(C.DATA, meta["latest"])
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    if os.path.exists(path):
+        try:
+            prev = _load_prev(league)
+            if prev is not None and _comparable(prev) == _comparable(payload):
+                log(f"[출력:{league}] 내용 변화 없음 — 기존 페이로드 유지")
+                return
+        except (OSError, ValueError):
+            pass
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=1)
+    log(f"[출력:{league}] {path}")
 
 
 if __name__ == "__main__":

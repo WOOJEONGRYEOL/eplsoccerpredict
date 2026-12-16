@@ -137,10 +137,10 @@ class DixonColes:
         return pd.DataFrame(rows)
 
 
-def train_lgbm(train: pd.DataFrame) -> "object":
+def train_lgbm(train: pd.DataFrame, feats: list[str] | None = None) -> "object":
     import lightgbm as lgb
 
-    X = train[FEATS]
+    X = train[feats or FEATS]
     y = train["target"].astype(int)
     age = (train["date"].max() - train["date"]).dt.days.to_numpy().astype(float)
     w = np.exp(-age / 900.0)          # 최근 경기에 더 큰 가중치
@@ -153,10 +153,11 @@ def train_lgbm(train: pd.DataFrame) -> "object":
     return clf
 
 
-def predict(lgbm, dc: DixonColes, up: pd.DataFrame, adj: dict[str, dict]) -> list[dict]:
+def predict(lgbm, dc: DixonColes, up: pd.DataFrame, adj: dict[str, dict],
+            feats: list[str] | None = None) -> list[dict]:
     """다가오는 경기별 확률·기대득점·스코어 분포."""
     out = []
-    P_lgbm = lgbm.predict_proba(up[FEATS])
+    P_lgbm = lgbm.predict_proba(up[feats or FEATS])
     for k, (_, r) in enumerate(up.iterrows()):
         h, a = r["home"], r["away"]
         lh, la = dc.goal_rates(h, a)

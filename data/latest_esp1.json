@@ -1,0 +1,2869 @@
+{
+ "build": "fa76f92094",
+ "generated_at": "2026-12-16T13:29:26Z",
+ "updated_kst": "2026-12-16 22:29",
+ "mode": "auto",
+ "league": {
+  "code": "esp.1",
+  "key": "laliga",
+  "name": "라리가",
+  "ko": "라리가",
+  "full_ko": "스페인 라리가",
+  "inj_source": "SportsGambler"
+ },
+ "season": "2026-27",
+ "gameweek": {
+  "id": 17,
+  "name": "17라운드"
+ },
+ "subtitle": "2026-27 · 17라운드 · 10경기",
+ "tags": [
+  "<b>2,062</b>경기 학습",
+  "다음 라운드 <b>10</b>경기",
+  "SportsGambler 부상·징계 <b>20</b>팀 반영",
+  "ESPN 선발 <b>0</b>팀",
+  "ClubElo · 슈팅 기반 xG"
+ ],
+ "note": "<b>적용</b> — 두 모델의 확률을 위 공식대로 합치고, SportsGambler 부상·징계(결장 0% · 의심 50%)를 Dixon-Coles의 기대득점(λ)에 최대 ±15% 반영합니다. 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 두 모델의 비중, 베팅 업체 배당과의 차이를 볼 수 있고, 어려운 지표는 페이지 아래 <b>용어 풀이</b>에 한 줄씩 정리해 두었습니다.<div class=\"bt-lead\">아래 표는 <b>과거 1,682경기를 사후에 몰래 보지 않고</b>(그 경기가 열리기 전에 예측해 두고) 채점한 라리가 결과입니다. <b>오차 점수(Log-loss)는 0에 가까울수록 정확</b>하고, 승·무·패를 <b>아무렇게나 동전 던지기(33%씩)로 찍으면 1.099점</b>이 나옵니다. 두 모델을 섞은 앙상블(0.9760)이 각 모델 단독(0.9813·0.9887)보다 오차가 작고, 베팅 시장 배당(0.9592)보다는 아직 오차가 큽니다.</div><table class=\"bt\"><tr><th>모델 / 비교 대상</th><th>예측 오차 ↓<br>(낮을수록 정확)</th><th>실제 적중률 ↑</th></tr><tr><td>Dixon-Coles(득점 통계) 단독</td><td>0.9813</td><td>52.7%</td></tr><tr><td>LightGBM(AI 지표) 단독</td><td>0.9887</td><td>52.4%</td></tr><tr class=\"ours\"><td>우리 최종 앙상블 (1,682경기 실전형 테스트)</td><td>0.9760</td><td>52.8%</td></tr><tr><td>시장 배당(마감, 베팅 업체) — 비교 기준</td><td>0.9592</td><td>54.8%</td></tr><tr class=\"ref\"><td>참고 · 동전 던지기처럼 33%씩 찍기</td><td>1.0986</td><td>—</td></tr></table><div class=\"scale\"><div class=\"sc-h\">Log-loss 눈금 — 이 숫자가 어느 정도인지</div><ul><li class=\"worst\"><span class=\"v\">1.10</span>아무렇게나 찍기(승·무·패 33%씩) — <em>꼴찌 기준</em></li><li class=\"ours\"><span class=\"v\">0.98</span><b>우리 앙상블</b>(0.9760 · 적중률 52.8%) — <em>단독 모델보다 개선</em></li><li class=\"best\"><span class=\"v\">0.96</span><b>베팅 시장 마감 배당</b>(0.9592 · 적중률 54.8%) — <em>현실 축구에서 사실상 최고치</em></li><li class=\"perfect\"><span class=\"v\">0.00</span>100% 전부 맞힘 — <em>이론상 완벽, 실제로는 불가능</em></li></ul><div class=\"sc-note\">1.10이 꼴찌 기준이고 0.96가 현실 최고치입니다. 우리 앙상블은 <b>0.98</b>입니다. 라리가·세리에 A 는 2025-26 이전 공개 xG 가 없어 2026-27 실제 xG 로 맞춘 슈팅 기반 추정식(0.22×유효슈팅 + 0.07×그 외 슈팅)을 쓰며, LightGBM 에 유효슈팅·코너 최근 5경기 4개 지표를 더했습니다.</div></div>",
+ "footer": "<div class=\"srch\">📚 데이터 출처 — 이 페이지의 예측에 쓴 자료</div><div class=\"src\"><div><a href=\"https://www.football-data.co.uk/spainm.php\" target=\"_blank\" rel=\"noopener\">Football-Data.co.uk</a><span>경기 결과 · 슈팅 · 코너 · 배당 이력 (SP1.csv)</span></div><div><a href=\"https://www.espn.com/soccer/league/_/name/esp.1\" target=\"_blank\" rel=\"noopener\">ESPN 라리가</a><span>일정 · 선발 XI · 실시간 배당(DraftKings) · 경기 결과</span></div><div><a href=\"https://www.sportsgambler.com/injuries/football/spain-la-liga/\" target=\"_blank\" rel=\"noopener\">SportsGambler</a><span>부상 · 징계 목록 (포지션 · 경기/골/도움 · 복귀 예정일)</span></div><div><a href=\"http://clubelo.com/\" target=\"_blank\" rel=\"noopener\">ClubElo</a><span>구단별 Elo 전력 점수</span></div></div><div class=\"lic\">참고용 예측이며 결과를 보장하지 않습니다.</div><div class=\"repo\"><a href=\"https://github.com/WOOJEONGRYEOL/eplsoccerpredict\" target=\"_blank\" rel=\"noopener\">WOOJEONGRYEOL/eplsoccerpredict</a> · 모델·데이터 설명은 저장소 README</div>",
+ "howto": {
+  "ens": "과거 <b>1,682경기</b>를, 결과를 보기 전에 미리 예측해 채점한 실전형 테스트에서 이 가중치의 오차(Log-loss)가 <b>0.9760</b>이었습니다 — <b>낮을수록 정확</b>하고, 세 확률을 1/3씩 찍으면 1.099입니다. 표와 눈금은 위 <b>적용</b> 문단 아래에 있습니다.",
+  "src": "<a href=\"https://www.football-data.co.uk/spainm.php\" target=\"_blank\" rel=\"noopener\">Football-Data</a> · <a href=\"https://www.espn.com/soccer/league/_/name/esp.1\" target=\"_blank\" rel=\"noopener\">ESPN 라리가</a> · <a href=\"https://www.sportsgambler.com/injuries/football/spain-la-liga/\" target=\"_blank\" rel=\"noopener\">SportsGambler</a> · <a href=\"http://clubelo.com/\" target=\"_blank\" rel=\"noopener\">ClubElo</a> <span class=\"ht-ring\">(이 사이트들은 예측값을 주는 곳이 아니라 경기 결과·슈팅·부상 같은 원본 데이터 출처입니다)</span>",
+  "text": "결과·슈팅·코너·배당 이력은 Football-Data(SP1.csv), 일정·선발 XI·배당은 ESPN, 부상·징계는 SportsGambler, 팀 전력(Elo)은 ClubElo에서 가져옵니다. 과거 시즌 공개 xG 가 없어 슈팅 기반 추정 xG(0.22×유효슈팅 + 0.07×그 외 슈팅)를 쓰고, LightGBM 지표에 유효슈팅·코너 최근 5경기 4개를 더했습니다."
+ },
+ "gloss_source": "부상·징계 목록은 SportsGambler 에서 가져오며, 결장(부상·징계)은 0% · 출전 의심은 50% 가중치로 결손 전력을 계산합니다. 라리가·세리에 A 는 2025-26 이전 공개 xG 가 없어 슈팅 기반 추정 xG(0.22×유효슈팅 + 0.07×그 외 슈팅)를 쓰고, 2026-27 은 제공되는 실제 xG 를 씁니다.",
+ "counts": {
+  "history": 2062,
+  "train": 2062,
+  "round": 10
+ },
+ "sources": {
+  "warnings": []
+ },
+ "teams": {
+  "Alaves": {
+   "name": "Alaves",
+   "ko": "알라베스",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
+   "elo": 1669.94,
+   "form": [
+    "D",
+    "W",
+    "W",
+    "D",
+    "D"
+   ],
+   "xgf5": 2.0460000000000003,
+   "xga5": 1.4599999999999997,
+   "pts": 21,
+   "rank": 9,
+   "inj": {
+    "missing_share": 0.0687382297551789,
+    "absences": [
+     {
+      "name": "Antonio Sivera",
+      "pos": "G",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2027-01-04",
+      "weight": 0.0395
+     },
+     {
+      "name": "Mikel Rodriguez",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": " · 복귀 2027-04-04",
+      "weight": 0.0198
+     },
+     {
+      "name": "Nicolas Valentini",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0094
+     }
+    ],
+    "n_out": 3,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.026352871632065,
+   "lineup": null
+  },
+  "Ath Bilbao": {
+   "name": "Ath Bilbao",
+   "ko": "아틀레틱 빌바오",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+   "elo": 1717.19,
+   "form": [
+    "D",
+    "L",
+    "W",
+    "D",
+    "D"
+   ],
+   "xgf5": 1.9260000000000002,
+   "xga5": 0.8960000000000001,
+   "pts": 24,
+   "rank": 7,
+   "inj": {
+    "missing_share": 0.08671586715867158,
+    "absences": [
+     {
+      "name": "Yuri Berchiche",
+      "pos": "D",
+      "status": "s",
+      "chance": 0,
+      "news": "",
+      "weight": 0.0397
+     },
+     {
+      "name": "Benat Gerenabarrena",
+      "pos": "M",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2026-12-21",
+      "weight": 0.0378
+     },
+     {
+      "name": "Gorka Guruzeta",
+      "pos": "F",
+      "status": "i",
+      "chance": 0,
+      "news": " · 복귀 2027-06-19",
+      "weight": 0.0092
+     }
+    ],
+    "n_out": 4,
+    "n_doubt": 0,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0163979268252001,
+   "lineup": null
+  },
+  "Ath Madrid": {
+   "name": "Ath Madrid",
+   "ko": "아틀레티코 마드리드",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+   "elo": 1838.82,
+   "form": [
+    "W",
+    "W",
+    "L",
+    "L",
+    "D"
+   ],
+   "xgf5": 2.202,
+   "xga5": 1.366,
+   "pts": 35,
+   "rank": 3,
+   "inj": {
+    "missing_share": 0.19035346097201766,
+    "absences": [
+     {
+      "name": "Alejandro Baena",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0652
+     },
+     {
+      "name": "Julian Alvarez",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.042
+     },
+     {
+      "name": "Robin Le Normand",
+      "pos": "D",
+      "status": "s",
+      "chance": 0,
+      "news": "",
+      "weight": 0.0272
+     },
+     {
+      "name": "Jose Gimenez",
+      "pos": "D",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2027-01-03",
+      "weight": 0.0221
+     },
+     {
+      "name": "Ademola Lookman",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0136
+     }
+    ],
+    "n_out": 3,
+    "n_doubt": 4,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9569925264728126,
+   "lineup": null
+  },
+  "Barcelona": {
+   "name": "Barcelona",
+   "ko": "바르셀로나",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
+   "elo": 2022.14,
+   "form": [
+    "W",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "xgf5": 3.31,
+   "xga5": 0.89,
+   "pts": 48,
+   "rank": 1,
+   "inj": {
+    "missing_share": 0.18872549019607845,
+    "absences": [
+     {
+      "name": "Lamine Yamal",
+      "pos": "F",
+      "status": "i",
+      "chance": 0,
+      "news": " · 복귀 2027-01-09",
+      "weight": 0.1569
+     },
+     {
+      "name": "Pedri",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0213
+     },
+     {
+      "name": "Andreas Christensen",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0069
+     },
+     {
+      "name": "Frenkie de Jong",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0025
+     },
+     {
+      "name": "Hamza Abdelkarim",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0012
+     }
+    ],
+    "n_out": 2,
+    "n_doubt": 5,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9579541643139933,
+   "lineup": null
+  },
+  "Betis": {
+   "name": "Betis",
+   "ko": "레알 베티스",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+   "elo": 1788.58,
+   "form": [
+    "W",
+    "D",
+    "L",
+    "W",
+    "D"
+   ],
+   "xgf5": 1.578,
+   "xga5": 1.8039999999999998,
+   "pts": 31,
+   "rank": 4,
+   "inj": {
+    "missing_share": 0.12322695035460991,
+    "absences": [
+     {
+      "name": "Pablo Fornals",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0324
+     },
+     {
+      "name": "Antony",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0235
+     },
+     {
+      "name": "Natan",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0182
+     },
+     {
+      "name": "Dani Ceballos",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0168
+     },
+     {
+      "name": "Facundo Bernal",
+      "pos": "M",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2026-12-20",
+      "weight": 0.0142
+     }
+    ],
+    "n_out": 1,
+    "n_doubt": 6,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9958740372262525,
+   "lineup": null
+  },
+  "Celta": {
+   "name": "Celta",
+   "ko": "셀타 비고",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
+   "elo": 1665.62,
+   "form": [
+    "D",
+    "L",
+    "L",
+    "L",
+    "D"
+   ],
+   "xgf5": 1.614,
+   "xga5": 2.278,
+   "pts": 14,
+   "rank": 16,
+   "inj": {
+    "missing_share": 0.13109756097560973,
+    "absences": [
+     {
+      "name": "Carlos Dotor",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0329
+     },
+     {
+      "name": "Iago Aspas",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0311
+     },
+     {
+      "name": "Manuel Sanchez",
+      "pos": "D",
+      "status": "i",
+      "chance": 0,
+      "news": " · 복귀 2027-07-24",
+      "weight": 0.0268
+     },
+     {
+      "name": "Aleix Febas",
+      "pos": "M",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2027-01-03",
+      "weight": 0.0195
+     },
+     {
+      "name": "Sebastian Caceres",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0085
+     }
+    ],
+    "n_out": 2,
+    "n_doubt": 5,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9913940828585057,
+   "lineup": null
+  },
+  "Elche": {
+   "name": "Elche",
+   "ko": "엘체",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
+   "elo": 1608.47,
+   "form": [
+    "L",
+    "D",
+    "L",
+    "L",
+    "D"
+   ],
+   "xgf5": 0.85,
+   "xga5": 1.402,
+   "pts": 12,
+   "rank": 19,
+   "inj": {
+    "missing_share": 0.11738148984198647,
+    "absences": [
+     {
+      "name": "Federico Redondo",
+      "pos": "M",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2027-01-03",
+      "weight": 0.0463
+     },
+     {
+      "name": "Buba Sangare",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0327
+     },
+     {
+      "name": "Gonzalo Villar",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0226
+     },
+     {
+      "name": "Pedro Bigas",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0079
+     },
+     {
+      "name": "Ruben Sanchez",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0079
+     }
+    ],
+    "n_out": 2,
+    "n_doubt": 5,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9991882767697374,
+   "lineup": null
+  },
+  "Espanol": {
+   "name": "Espanol",
+   "ko": "에스파뇰",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+   "elo": 1633.69,
+   "form": [
+    "D",
+    "W",
+    "D",
+    "D",
+    "D"
+   ],
+   "xgf5": 1.332,
+   "xga5": 1.2,
+   "pts": 18,
+   "rank": 13,
+   "inj": {
+    "missing_share": 0.09085778781038376,
+    "absences": [
+     {
+      "name": "Omar El Hilali",
+      "pos": "D",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2026-12-19",
+      "weight": 0.0429
+     },
+     {
+      "name": "Pol Lozano",
+      "pos": "M",
+      "status": "s",
+      "chance": 0,
+      "news": "",
+      "weight": 0.0271
+     },
+     {
+      "name": "Alex Calatrava",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0209
+     }
+    ],
+    "n_out": 3,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0140905268738112,
+   "lineup": null
+  },
+  "Getafe": {
+   "name": "Getafe",
+   "ko": "헤타페",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+   "elo": 1600.34,
+   "form": [
+    "L",
+    "L",
+    "D",
+    "L",
+    "L"
+   ],
+   "xgf5": 0.82,
+   "xga5": 2.3879999999999995,
+   "pts": 13,
+   "rank": 18,
+   "inj": {
+    "missing_share": 0.3001453488372093,
+    "absences": [
+     {
+      "name": "Martin Satriano",
+      "pos": "F",
+      "status": "s",
+      "chance": 0,
+      "news": "",
+      "weight": 0.141
+     },
+     {
+      "name": "Djene",
+      "pos": "D",
+      "status": "s",
+      "chance": 0,
+      "news": "",
+      "weight": 0.0349
+     },
+     {
+      "name": "Ramon Terrats",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0327
+     },
+     {
+      "name": "Sebastian Boselli",
+      "pos": "D",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2026-12-20",
+      "weight": 0.032
+     },
+     {
+      "name": "Davinchi",
+      "pos": "D",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2027-01-03",
+      "weight": 0.0291
+     }
+    ],
+    "n_out": 6,
+    "n_doubt": 3,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.8897433299413322,
+   "lineup": null
+  },
+  "La Coruna": {
+   "name": "La Coruna",
+   "ko": "데포르티보 라코루냐",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
+   "elo": 1600.29,
+   "form": [
+    "D",
+    "L",
+    "L",
+    "W",
+    "D"
+   ],
+   "xgf5": 0.758,
+   "xga5": 2.008,
+   "pts": 19,
+   "rank": 11,
+   "inj": {
+    "missing_share": 0.0063025210084033615,
+    "absences": [
+     {
+      "name": "Bright Ede",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0063
+     }
+    ],
+    "n_out": 0,
+    "n_doubt": 2,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0602002647665572,
+   "lineup": null
+  },
+  "Levante": {
+   "name": "Levante",
+   "ko": "레반테",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+   "elo": 1605.73,
+   "form": [
+    "D",
+    "D",
+    "L",
+    "L",
+    "D"
+   ],
+   "xgf5": 1.082,
+   "xga5": 2.1260000000000003,
+   "pts": 13,
+   "rank": 17,
+   "inj": {
+    "missing_share": 0.035140562248995984,
+    "absences": [
+     {
+      "name": "Oriol Rey",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0181
+     },
+     {
+      "name": "Jeremy Toljan",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": " · 복귀 2026-12-20",
+      "weight": 0.0171
+     }
+    ],
+    "n_out": 0,
+    "n_doubt": 2,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0447029930754859,
+   "lineup": null
+  },
+  "Malaga": {
+   "name": "Malaga",
+   "ko": "말라가",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
+   "elo": 1501.27,
+   "form": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "xgf5": 1.214,
+   "xga5": 2.686,
+   "pts": 5,
+   "rank": 20,
+   "inj": {
+    "missing_share": 0.10651629072681705,
+    "absences": [
+     {
+      "name": "Rafita",
+      "pos": "D",
+      "status": "i",
+      "chance": 0,
+      "news": " · 복귀 2027-02-13",
+      "weight": 0.0426
+     },
+     {
+      "name": "Carlos Puga",
+      "pos": "D",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2027-01-03",
+      "weight": 0.0351
+     },
+     {
+      "name": "Dani Lorenzo",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0188
+     },
+     {
+      "name": "Julen Lobete",
+      "pos": "F",
+      "status": "i",
+      "chance": 0,
+      "news": " · 복귀 2027-06-30",
+      "weight": 0.0063
+     },
+     {
+      "name": "Diego Murillo",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0038
+     }
+    ],
+    "n_out": 3,
+    "n_doubt": 3,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.005319562551177,
+   "lineup": null
+  },
+  "Osasuna": {
+   "name": "Osasuna",
+   "ko": "오사수나",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
+   "elo": 1626.19,
+   "form": [
+    "D",
+    "W",
+    "D",
+    "W",
+    "L"
+   ],
+   "xgf5": 1.068,
+   "xga5": 1.7440000000000002,
+   "pts": 19,
+   "rank": 12,
+   "inj": {
+    "missing_share": 0.07523148148148148,
+    "absences": [
+     {
+      "name": "Iker Munoz",
+      "pos": "M",
+      "status": "s",
+      "chance": 0,
+      "news": "",
+      "weight": 0.0301
+     },
+     {
+      "name": "Moi Gomez",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0243
+     },
+     {
+      "name": "Abel Bretones",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0139
+     },
+     {
+      "name": "Aitor Fernandez",
+      "pos": "G",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0069
+     }
+    ],
+    "n_out": 1,
+    "n_doubt": 3,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0227684739238458,
+   "lineup": null
+  },
+  "Real Madrid": {
+   "name": "Real Madrid",
+   "ko": "레알 마드리드",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+   "elo": 1947.85,
+   "form": [
+    "W",
+    "L",
+    "W",
+    "D",
+    "W"
+   ],
+   "xgf5": 2.3920000000000003,
+   "xga5": 0.992,
+   "pts": 40,
+   "rank": 2,
+   "inj": {
+    "missing_share": 0.02116402116402116,
+    "absences": [
+     {
+      "name": "Aurelien Tchouameni",
+      "pos": "M",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2026-12-20",
+      "weight": 0.0212
+     }
+    ],
+    "n_out": 3,
+    "n_doubt": 0,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.052242348607444,
+   "lineup": null
+  },
+  "Santander": {
+   "name": "Santander",
+   "ko": "라싱 산탄데르",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
+   "elo": 1619.91,
+   "form": [
+    "W",
+    "W",
+    "W",
+    "L",
+    "D"
+   ],
+   "xgf5": 2.05,
+   "xga5": 2.268,
+   "pts": 21,
+   "rank": 10,
+   "inj": {
+    "missing_share": 0.17231638418079098,
+    "absences": [
+     {
+      "name": "Pablo Garcia",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0405
+     },
+     {
+      "name": "Pablo Ramon",
+      "pos": "D",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2026-12-19",
+      "weight": 0.0339
+     },
+     {
+      "name": "Alvaro Mantilla",
+      "pos": "D",
+      "status": "i",
+      "chance": 0,
+      "news": "",
+      "weight": 0.0282
+     },
+     {
+      "name": "Maguette Gueye",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": " · 복귀 2026-12-26",
+      "weight": 0.0273
+     },
+     {
+      "name": "Andres Martin",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "",
+      "weight": 0.0254
+     }
+    ],
+    "n_out": 4,
+    "n_doubt": 2,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.967593614211192,
+   "lineup": null
+  },
+  "Sevilla": {
+   "name": "Sevilla",
+   "ko": "세비야",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
+   "elo": 1684.27,
+   "form": [
+    "D",
+    "D",
+    "W",
+    "W",
+    "D"
+   ],
+   "xgf5": 1.61,
+   "xga5": 0.758,
+   "pts": 26,
+   "rank": 5,
+   "inj": {
+    "missing_share": 0.1928191489361702,
+    "absences": [
+     {
+      "name": "Isaac Romero",
+      "pos": "F",
+      "status": "s",
+      "chance": 0,
+      "news": "",
+      "weight": 0.109
+     },
+     {
+      "name": "Isaac Romero",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0545
+     },
+     {
+      "name": "Miguel Angel Sierra",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0204
+     },
+     {
+      "name": "Alfon Gonzalez",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0044
+     },
+     {
+      "name": "Jose Angel Carmona",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0044
+     }
+    ],
+    "n_out": 1,
+    "n_doubt": 5,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9555342084970567,
+   "lineup": null
+  },
+  "Sociedad": {
+   "name": "Sociedad",
+   "ko": "레알 소시에다드",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+   "elo": 1660.56,
+   "form": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "W"
+   ],
+   "xgf5": 1.6039999999999999,
+   "xga5": 1.862,
+   "pts": 25,
+   "rank": 6,
+   "inj": {
+    "missing_share": 0.049999999999999996,
+    "absences": [
+     {
+      "name": "Ander Barrenetxea",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.031
+     },
+     {
+      "name": "Igor Zubeldia",
+      "pos": "M",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2026-12-19",
+      "weight": 0.019
+     }
+    ],
+    "n_out": 2,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.036627240346965,
+   "lineup": null
+  },
+  "Valencia": {
+   "name": "Valencia",
+   "ko": "발렌시아",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
+   "elo": 1686.17,
+   "form": [
+    "L",
+    "W",
+    "D",
+    "W",
+    "D"
+   ],
+   "xgf5": 0.924,
+   "xga5": 1.19,
+   "pts": 17,
+   "rank": 15,
+   "inj": {
+    "missing_share": 0.08313539192399051,
+    "absences": [
+     {
+      "name": "Hugo Duro",
+      "pos": "F",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2027-01-02",
+      "weight": 0.0629
+     },
+     {
+      "name": "Jesus Vazquez",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0119
+     },
+     {
+      "name": "Aliou Dieng",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0083
+     }
+    ],
+    "n_out": 2,
+    "n_doubt": 3,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0183883412240289,
+   "lineup": null
+  },
+  "Vallecano": {
+   "name": "Vallecano",
+   "ko": "라요 바예카노",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
+   "elo": 1656.59,
+   "form": [
+    "L",
+    "L",
+    "W",
+    "W",
+    "L"
+   ],
+   "xgf5": 1.49,
+   "xga5": 1.168,
+   "pts": 18,
+   "rank": 14,
+   "inj": {
+    "missing_share": 0.23017621145374445,
+    "absences": [
+     {
+      "name": "Unai Lopez",
+      "pos": "M",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2026-12-20",
+      "weight": 0.0826
+     },
+     {
+      "name": "Unai Lopez",
+      "pos": "M",
+      "status": "s",
+      "chance": 0,
+      "news": "",
+      "weight": 0.0826
+     },
+     {
+      "name": "Pedro Diaz",
+      "pos": "M",
+      "status": "s",
+      "chance": 0,
+      "news": " · 복귀 2027-01-02",
+      "weight": 0.0352
+     },
+     {
+      "name": "Florian Lejeune",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0176
+     },
+     {
+      "name": "Jozhua Vertrouwd",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0066
+     }
+    ],
+    "n_out": 5,
+    "n_doubt": 2,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.933160781064476,
+   "lineup": null
+  },
+  "Villarreal": {
+   "name": "Villarreal",
+   "ko": "비야레알",
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+   "elo": 1783.81,
+   "form": [
+    "W",
+    "L",
+    "W",
+    "W",
+    "W"
+   ],
+   "xgf5": 1.568,
+   "xga5": 1.44,
+   "pts": 24,
+   "rank": 8,
+   "inj": {
+    "missing_share": 0.048892988929889296,
+    "absences": [
+     {
+      "name": "Tajon Buchanan",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0258
+     },
+     {
+      "name": "Renato Veiga",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": " · 복귀 2026-12-19",
+      "weight": 0.0166
+     },
+     {
+      "name": "Nathan Saliba",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "",
+      "weight": 0.0065
+     }
+    ],
+    "n_out": 0,
+    "n_doubt": 4,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.037231042304976,
+   "lineup": null
+  }
+ },
+ "matches": [
+  {
+   "id": 401882758,
+   "gw": "17R",
+   "kickoff_utc": "2026-12-19T13:00Z",
+   "kst": "12.19 (토) 22:00",
+   "home": "Sevilla",
+   "away": "Santander",
+   "p": {
+    "h": 0.5781184117830239,
+    "d": 0.2160269615172274,
+    "a": 0.2058546266997488
+   },
+   "p_dc": {
+    "h": 0.5824083561133908,
+    "d": 0.20551066194280768,
+    "a": 0.2120809819438016
+   },
+   "p_lgbm": {
+    "h": 0.5716834952874735,
+    "d": 0.23180141087885694,
+    "a": 0.1965150938336696
+   },
+   "lambda": {
+    "h": 2.3241413654870016,
+    "a": 1.3689048770515202
+   },
+   "scores": [
+    {
+     "s": "2-1",
+     "p": 0.09210950860992756
+    },
+    {
+     "s": "1-1",
+     "p": 0.08474027026283219
+    },
+    {
+     "s": "3-1",
+     "p": 0.07135850637167127
+    },
+    {
+     "s": "2-0",
+     "p": 0.06728700449100739
+    },
+    {
+     "s": "2-2",
+     "p": 0.06304457777947442
+    },
+    {
+     "s": "1-2",
+     "p": 0.054251930382267465
+    }
+   ],
+   "market": {
+    "h": 0.6267649631388229,
+    "d": 0.19930026240159943,
+    "a": 0.17393477445957767,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 0.9555342084970567,
+    "away": 0.967593614211192,
+    "basis": [
+     "부상·징계",
+     "부상·징계"
+    ]
+   },
+   "explain": {
+    "pick": "h",
+    "summary": "홈승 58%로 가장 높습니다 — 세비야 우위 지표(Elo +64, 휴식 8일 대 7일)가 반영됐습니다. 다만 최근 5경기 xG 1.61·xGA 0.76(상대 2.05·2.27).",
+    "score": {
+     "modal": {
+      "s": "2-1",
+      "p": 0.09210950860992756,
+      "o": "h"
+     },
+     "note": null,
+     "lines": [],
+     "short": null,
+     "pick_score": "2-1"
+    },
+    "lam": {
+     "base": {
+      "h": 1.4990985799464343,
+      "a": 1.1936789296936754
+     },
+     "att": {
+      "h": 1.0128021948026809,
+      "a": 1.142805230290608
+     },
+     "dfn": {
+      "h": 1.6019961729113712,
+      "a": 1.0370997509234432
+     },
+     "adj": {
+      "h": 0.9555342084970567,
+      "a": 0.967593614211192
+     },
+     "raw": {
+      "h": 2.432295301224855,
+      "a": 1.4147518720113585
+     },
+     "final": {
+      "h": 2.324141365487002,
+      "a": 1.3689048770515202
+     },
+     "params": {
+      "gamma": 0.2278239050595803,
+      "rho": -0.06909900189810181,
+      "dbar": 0.17704007570536343,
+      "teams": 20
+     }
+    },
+    "models": {
+     "dc": {
+      "h": 0.5824083561133908,
+      "d": 0.20551066194280768,
+      "a": 0.2120809819438016
+     },
+     "lgbm": {
+      "h": 0.5716834952874735,
+      "d": 0.23180141087885694,
+      "a": 0.1965150938336696
+     },
+     "blend": {
+      "h": 0.5781184117830239,
+      "d": 0.2160269615172274,
+      "a": 0.2058546266997488
+     },
+     "note": "Dixon-Coles(득점 통계 모델)는 홈승 58%, LightGBM(AI 지표 모델)은 홈승 57%로 봤습니다. 가장 크게 갈린 값도 3%p 차이라 두 모델이 사실상 같은 판단입니다. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 58%입니다."
+    },
+    "market": {
+     "available": true,
+     "model": {
+      "h": 0.5781184117830239,
+      "d": 0.2160269615172274,
+      "a": 0.2058546266997488
+     },
+     "market": {
+      "h": 0.6267649631388229,
+      "d": 0.19930026240159943,
+      "a": 0.17393477445957767
+     },
+     "edge": {
+      "h": -0.048646551355798984,
+      "d": 0.016726699115627963,
+      "a": 0.03191985224017113
+     },
+     "book": "DraftKings",
+     "note": "시장(마진 제거)은 홈승 63%, 모델은 58% — 모델이 5%p 낮게 봅니다. 세비야에 불리한 지표(최근 5경기 xG 1.61·xGA 0.76(상대 2.05·2.27), 결손 19%(상대 17%))를 시장보다 무겁게 봤습니다."
+    },
+    "risks": [
+     "세비야 결손 19% — Isaac Romero(F·결장), Isaac Romero(F·출전 가능 50%), Miguel Angel Sierra(F·출전 가능 50%)",
+     "라싱 산탄데르 결손 17% — Pablo Garcia(F·출전 가능 50%), Pablo Ramon(D·결장), Alvaro Mantilla(D·결장)",
+     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+    ],
+    "state": "injury"
+   }
+  },
+  {
+   "id": 401882757,
+   "gw": "17R",
+   "kickoff_utc": "2026-12-19T15:15Z",
+   "kst": "12.20 (일) 00:15",
+   "home": "Valencia",
+   "away": "Espanol",
+   "p": {
+    "h": 0.4615368879901406,
+    "d": 0.27523941963689375,
+    "a": 0.2632236923729657
+   },
+   "p_dc": {
+    "h": 0.41729187988223093,
+    "d": 0.30699417088513203,
+    "a": 0.27571394923263715
+   },
+   "p_lgbm": {
+    "h": 0.5279044001520051,
+    "d": 0.22760729276453626,
+    "a": 0.24448830708345862
+   },
+   "lambda": {
+    "h": 1.232797648032427,
+    "a": 0.9513592843090773
+   },
+   "scores": [
+    {
+     "s": "1-1",
+     "p": 0.14115293632836745
+    },
+    {
+     "s": "1-0",
+     "p": 0.12965704742818648
+    },
+    {
+     "s": "0-0",
+     "p": 0.12169648957329665
+    },
+    {
+     "s": "0-1",
+     "p": 0.0979745847419187
+    },
+    {
+     "s": "2-0",
+     "p": 0.08554393691702653
+    },
+    {
+     "s": "2-1",
+     "p": 0.08138301860236322
+    }
+   ],
+   "market": {
+    "h": 0.4507722922391737,
+    "d": 0.28257367573201936,
+    "a": 0.266654032028807,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 1.0183883412240289,
+    "away": 1.0140905268738112,
+    "basis": [
+     "부상·징계",
+     "부상·징계"
+    ]
+   },
+   "explain": {
+    "pick": "h",
+    "summary": "홈승 46%로 가장 높습니다 — 발렌시아 우위 지표(Elo +52, 휴식 6일 대 5일)가 반영됐습니다.",
+    "score": {
+     "modal": {
+      "s": "1-1",
+      "p": 0.14115293632836745,
+      "o": "d"
+     },
+     "note": "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다. 1-1(14%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 28%로 홈승 46%보다 낮습니다. 홈승 쪽에서 가장 높은 스코어는 1-0입니다.",
+     "lines": [
+      "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다.",
+      "1-1(14%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 28%로 홈승 46%보다 낮습니다.",
+      "홈승 쪽에서 가장 높은 스코어는 1-0입니다."
+     ],
+     "short": "최빈 스코어 1-1은 단일 스코어 기준입니다 — 무승부 전체 28% vs 홈승 46%.",
+     "pick_score": "1-0"
+    },
+    "lam": {
+     "base": {
+      "h": 1.4990985799464343,
+      "a": 1.1936789296936754
+     },
+     "att": {
+      "h": 0.8795644254891044,
+      "a": 0.8241288743265821
+     },
+     "dfn": {
+      "h": 0.9180800070130646,
+      "a": 0.9536415757220451
+     },
+     "adj": {
+      "h": 1.0183883412240289,
+      "a": 1.0140905268738112
+     },
+     "raw": {
+      "h": 1.2105378647115046,
+      "a": 0.9381403919055248
+     },
+     "final": {
+      "h": 1.232797648032427,
+      "a": 0.9513592843090773
+     },
+     "params": {
+      "gamma": 0.2278239050595803,
+      "rho": -0.06909900189810181,
+      "dbar": 0.17704007570536343,
+      "teams": 20
+     }
+    },
+    "models": {
+     "dc": {
+      "h": 0.41729187988223093,
+      "d": 0.30699417088513203,
+      "a": 0.27571394923263715
+     },
+     "lgbm": {
+      "h": 0.5279044001520051,
+      "d": 0.22760729276453626,
+      "a": 0.24448830708345862
+     },
+     "blend": {
+      "h": 0.4615368879901406,
+      "d": 0.27523941963689375,
+      "a": 0.2632236923729657
+     },
+     "note": "Dixon-Coles(득점 통계 모델)는 홈승 42%, LightGBM(AI 지표 모델)은 홈승 53%로 봤습니다. 가장 크게 갈린 항목은 홈승입니다 — Dixon-Coles(득점 통계) 42% vs LightGBM(AI 지표) 53%, 차이 11%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 46%입니다."
+    },
+    "market": {
+     "available": true,
+     "model": {
+      "h": 0.4615368879901406,
+      "d": 0.27523941963689375,
+      "a": 0.2632236923729657
+     },
+     "market": {
+      "h": 0.4507722922391737,
+      "d": 0.28257367573201936,
+      "a": 0.266654032028807
+     },
+     "edge": {
+      "h": 0.010764595750966888,
+      "d": -0.007334256095125613,
+      "a": -0.0034303396558412746
+     },
+     "book": "DraftKings",
+     "note": "시장과 차이가 1.1%p로 사실상 같은 확률입니다(시장 홈승 45.1% · 모델 46.2%)."
+    },
+    "risks": [
+     "발렌시아 결손 8% — Hugo Duro(F·결장), Jesus Vazquez(D·출전 가능 50%), Aliou Dieng(M·출전 가능 50%)",
+     "에스파뇰 결손 9% — Omar El Hilali(D·결장), Pol Lozano(M·결장), Alex Calatrava(F·출전 가능 50%)",
+     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+    ],
+    "state": "injury"
+   }
+  },
+  {
+   "id": 401882760,
+   "gw": "17R",
+   "kickoff_utc": "2026-12-19T17:30Z",
+   "kst": "12.20 (일) 02:30",
+   "home": "Osasuna",
+   "away": "Villarreal",
+   "p": {
+    "h": 0.23544038624697083,
+    "d": 0.24162434452908327,
+    "a": 0.522935269223946
+   },
+   "p_dc": {
+    "h": 0.2540718605408523,
+    "d": 0.2509151505855484,
+    "a": 0.49501298887359935
+   },
+   "p_lgbm": {
+    "h": 0.2074931748061486,
+    "d": 0.22768813544438554,
+    "a": 0.5648186897494658
+   },
+   "lambda": {
+    "h": 1.1965007426292746,
+    "a": 1.7462556416772947
+   },
+   "scores": [
+    {
+     "s": "1-1",
+     "p": 0.11777577455915503
+    },
+    {
+     "s": "1-2",
+     "p": 0.09618688746865012
+    },
+    {
+     "s": "0-1",
+     "p": 0.08445927552712061
+    },
+    {
+     "s": "0-2",
+     "p": 0.08039016111037449
+    },
+    {
+     "s": "2-1",
+     "p": 0.06590540327583165
+    },
+    {
+     "s": "0-0",
+     "p": 0.06033727384976447
+    }
+   ],
+   "market": {
+    "h": 0.3146233382570162,
+    "d": 0.2658788774002954,
+    "a": 0.4194977843426883,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 1.0227684739238458,
+    "away": 1.037231042304976,
+    "basis": [
+     "부상·징계",
+     "부상·징계"
+    ]
+   },
+   "explain": {
+    "pick": "a",
+    "summary": "원정승 52%로 가장 높습니다 — 비야레알 우위 지표(Elo -158, 결손 8% 대 5%)가 반영됐습니다.",
+    "score": {
+     "modal": {
+      "s": "1-1",
+      "p": 0.11777577455915503,
+      "o": "d"
+     },
+     "note": "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다. 1-1(12%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 24%로 원정승 52%보다 낮습니다. 기대득점(λ)은 1.20 : 1.75로 비야레알이 앞서지만, 골은 한 개 단위로 끊어져 1-1 12%가 단일 최고일 뿐이고 무승부 시나리오 전체로는 확률이 낮습니다. 원정승 쪽에서 가장 높은 스코어는 1-2입니다.",
+     "lines": [
+      "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다.",
+      "1-1(12%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 24%로 원정승 52%보다 낮습니다.",
+      "기대득점(λ)은 1.20 : 1.75로 비야레알이 앞서지만, 골은 한 개 단위로 끊어져 1-1 12%가 단일 최고일 뿐이고 무승부 시나리오 전체로는 확률이 낮습니다.",
+      "원정승 쪽에서 가장 높은 스코어는 1-2입니다."
+     ],
+     "short": "최빈 스코어 1-1은 단일 스코어 기준입니다 — 무승부 전체 24% vs 원정승 52%.",
+     "pick_score": "1-2"
+    },
+    "lam": {
+     "base": {
+      "h": 1.4990985799464343,
+      "a": 1.1936789296936754
+     },
+     "att": {
+      "h": 0.8371671520879608,
+      "a": 1.3380496405319455
+     },
+     "dfn": {
+      "h": 0.9321660193934252,
+      "a": 1.054077547477539
+     },
+     "adj": {
+      "h": 1.0227684739238458,
+      "a": 1.037231042304976
+     },
+     "raw": {
+      "h": 1.1698647085189338,
+      "a": 1.6835744115377578
+     },
+     "final": {
+      "h": 1.1965007426292746,
+      "a": 1.746255641677295
+     },
+     "params": {
+      "gamma": 0.2278239050595803,
+      "rho": -0.06909900189810181,
+      "dbar": 0.17704007570536343,
+      "teams": 20
+     }
+    },
+    "models": {
+     "dc": {
+      "h": 0.2540718605408523,
+      "d": 0.2509151505855484,
+      "a": 0.49501298887359935
+     },
+     "lgbm": {
+      "h": 0.2074931748061486,
+      "d": 0.22768813544438554,
+      "a": 0.5648186897494658
+     },
+     "blend": {
+      "h": 0.23544038624697083,
+      "d": 0.24162434452908327,
+      "a": 0.522935269223946
+     },
+     "note": "Dixon-Coles(득점 통계 모델)는 원정승 50%, LightGBM(AI 지표 모델)은 원정승 56%로 봤습니다. 가장 크게 갈린 항목은 원정승입니다 — Dixon-Coles(득점 통계) 50% vs LightGBM(AI 지표) 56%, 차이 7%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 원정승 52%입니다."
+    },
+    "market": {
+     "available": true,
+     "model": {
+      "h": 0.23544038624697083,
+      "d": 0.24162434452908327,
+      "a": 0.522935269223946
+     },
+     "market": {
+      "h": 0.3146233382570162,
+      "d": 0.2658788774002954,
+      "a": 0.4194977843426883
+     },
+     "edge": {
+      "h": -0.07918295201004538,
+      "d": -0.024254532871212153,
+      "a": 0.10343748488125765
+     },
+     "book": "DraftKings",
+     "note": "시장(마진 제거)은 원정승 42%, 모델은 52% — 모델이 10%p 높게 봅니다. 비야레알 우위 지표(Elo -158, 결손 8% 대 5%)를 시장보다 크게 반영했습니다."
+    },
+    "risks": [
+     "오사수나 결손 8% — Iker Munoz(M·결장), Moi Gomez(F·출전 가능 50%), Abel Bretones(M·출전 가능 50%)",
+     "비야레알 결손 5% — Tajon Buchanan(M·출전 가능 50%), Renato Veiga(M·출전 가능 50%), Nathan Saliba(M·출전 가능 50%)",
+     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+    ],
+    "state": "injury"
+   }
+  },
+  {
+   "id": 401882762,
+   "gw": "17R",
+   "kickoff_utc": "2026-12-19T20:00Z",
+   "kst": "12.20 (일) 05:00",
+   "home": "Barcelona",
+   "away": "Sociedad",
+   "p": {
+    "h": 0.8472726327687532,
+    "d": 0.08894880015895087,
+    "a": 0.06377856707229584
+   },
+   "p_dc": {
+    "h": 0.8437413125872908,
+    "d": 0.09809521920429137,
+    "a": 0.058163468208417786
+   },
+   "p_lgbm": {
+    "h": 0.8525696130409469,
+    "d": 0.07522917159094014,
+    "a": 0.07220121536811294
+   },
+   "lambda": {
+    "h": 3.6639569008964363,
+    "a": 1.0019708404902976
+   },
+   "scores": [
+    {
+     "s": "3-1",
+     "p": 0.07831164389160306
+    },
+    {
+     "s": "3-0",
+     "p": 0.0781576077136961
+    },
+    {
+     "s": "4-1",
+     "p": 0.07173262201429581
+    },
+    {
+     "s": "4-0",
+     "p": 0.07159152653503835
+    },
+    {
+     "s": "2-1",
+     "p": 0.06412055000355739
+    },
+    {
+     "s": "2-0",
+     "p": 0.06399442719528753
+    }
+   ],
+   "market": {
+    "h": 0.8421052631578947,
+    "d": 0.09473684210526316,
+    "a": 0.06315789473684211,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 0.9579541643139933,
+    "away": 1.036627240346965,
+    "basis": [
+     "부상·징계",
+     "부상·징계"
+    ]
+   },
+   "explain": {
+    "pick": "h",
+    "summary": "홈승 85%로 가장 높습니다 — 바르셀로나 우위 지표(Elo +362, 승점 2.82 대 1.47/경기)가 반영됐습니다. 다만 결손 19%(상대 5%).",
+    "score": {
+     "modal": {
+      "s": "3-1",
+      "p": 0.07831164389160306,
+      "o": "h"
+     },
+     "note": null,
+     "lines": [],
+     "short": null,
+     "pick_score": "3-1"
+    },
+    "lam": {
+     "base": {
+      "h": 1.4990985799464343,
+      "a": 1.1936789296936754
+     },
+     "att": {
+      "h": 2.2208179294091455,
+      "a": 1.0975862586800904
+     },
+     "dfn": {
+      "h": 1.1488477525312668,
+      "a": 0.7377450031761945
+     },
+     "adj": {
+      "h": 0.9579541643139933,
+      "a": 1.036627240346965
+     },
+     "raw": {
+      "h": 3.8247726638573107,
+      "a": 0.9665681177304704
+     },
+     "final": {
+      "h": 3.663956900896436,
+      "a": 1.0019708404902978
+     },
+     "params": {
+      "gamma": 0.2278239050595803,
+      "rho": -0.06909900189810181,
+      "dbar": 0.17704007570536343,
+      "teams": 20
+     }
+    },
+    "models": {
+     "dc": {
+      "h": 0.8437413125872908,
+      "d": 0.09809521920429137,
+      "a": 0.058163468208417786
+     },
+     "lgbm": {
+      "h": 0.8525696130409469,
+      "d": 0.07522917159094014,
+      "a": 0.07220121536811294
+     },
+     "blend": {
+      "h": 0.8472726327687532,
+      "d": 0.08894880015895087,
+      "a": 0.06377856707229584
+     },
+     "note": "Dixon-Coles(득점 통계 모델)는 홈승 84%, LightGBM(AI 지표 모델)은 홈승 85%로 봤습니다. 가장 크게 갈린 값도 2%p 차이라 두 모델이 사실상 같은 판단입니다. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 85%입니다."
+    },
+    "market": {
+     "available": true,
+     "model": {
+      "h": 0.8472726327687532,
+      "d": 0.08894880015895087,
+      "a": 0.06377856707229584
+     },
+     "market": {
+      "h": 0.8421052631578947,
+      "d": 0.09473684210526316,
+      "a": 0.06315789473684211
+     },
+     "edge": {
+      "h": 0.005167369610858508,
+      "d": -0.005788041946312286,
+      "a": 0.0006206723354537369
+     },
+     "book": "DraftKings",
+     "note": "시장과 차이가 0.6%p로 사실상 같은 확률입니다(시장 무승부 9.5% · 모델 8.9%)."
+    },
+    "risks": [
+     "바르셀로나 결손 19% — Lamine Yamal(F·결장), Pedri(M·출전 가능 50%), Andreas Christensen(D·출전 가능 50%)",
+     "레알 소시에다드 결손 5% — Ander Barrenetxea(F·출전 가능 50%), Igor Zubeldia(M·결장)",
+     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+    ],
+    "state": "injury"
+   }
+  },
+  {
+   "id": 401882759,
+   "gw": "17R",
+   "kickoff_utc": "2026-12-20T13:00Z",
+   "kst": "12.20 (일) 22:00",
+   "home": "Vallecano",
+   "away": "Malaga",
+   "p": {
+    "h": 0.6729704440035453,
+    "d": 0.21827572399251305,
+    "a": 0.10875383200394156
+   },
+   "p_dc": {
+    "h": 0.6555747380810584,
+    "d": 0.22201813625580089,
+    "a": 0.12240712566314069
+   },
+   "p_lgbm": {
+    "h": 0.6990640028872759,
+    "d": 0.21266210559758128,
+    "a": 0.08827389151514291
+   },
+   "lambda": {
+    "h": 1.9274915248491875,
+    "a": 0.7091166965397357
+   },
+   "scores": [
+    {
+     "s": "2-0",
+     "p": 0.13303607958490732
+    },
+    {
+     "s": "1-0",
+     "p": 0.13127674912011594
+    },
+    {
+     "s": "1-1",
+     "p": 0.1046508095014916
+    },
+    {
+     "s": "2-1",
+     "p": 0.09433810527584686
+    },
+    {
+     "s": "3-0",
+     "p": 0.0854753052996903
+    },
+    {
+     "s": "0-0",
+     "p": 0.07838061726391543
+    }
+   ],
+   "market": {
+    "h": 0.5950000000000001,
+    "d": 0.225,
+    "a": 0.18,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 0.933160781064476,
+    "away": 1.005319562551177,
+    "basis": [
+     "부상·징계",
+     "부상·징계"
+    ]
+   },
+   "explain": {
+    "pick": "h",
+    "summary": "홈승 67%로 가장 높습니다 — 라요 바예카노 우위 지표(Elo +155, 승점 1.12 대 0.31/경기)가 반영됐습니다. 다만 결손 23%(상대 11%).",
+    "score": {
+     "modal": {
+      "s": "2-0",
+      "p": 0.13303607958490732,
+      "o": "h"
+     },
+     "note": null,
+     "lines": [],
+     "short": null,
+     "pick_score": "2-0"
+    },
+    "lam": {
+     "base": {
+      "h": 1.4990985799464343,
+      "a": 1.1936789296936754
+     },
+     "att": {
+      "h": 0.8028866574220545,
+      "a": 0.6177263257894925
+     },
+     "dfn": {
+      "h": 1.7161354622186358,
+      "a": 0.9565990373356809
+     },
+     "adj": {
+      "h": 0.933160781064476,
+      "a": 1.005319562551177
+     },
+     "raw": {
+      "h": 2.065551364739587,
+      "a": 0.7053644661407227
+     },
+     "final": {
+      "h": 1.9274915248491875,
+      "a": 0.7091166965397359
+     },
+     "params": {
+      "gamma": 0.2278239050595803,
+      "rho": -0.06909900189810181,
+      "dbar": 0.17704007570536343,
+      "teams": 20
+     }
+    },
+    "models": {
+     "dc": {
+      "h": 0.6555747380810584,
+      "d": 0.22201813625580089,
+      "a": 0.12240712566314069
+     },
+     "lgbm": {
+      "h": 0.6990640028872759,
+      "d": 0.21266210559758128,
+      "a": 0.08827389151514291
+     },
+     "blend": {
+      "h": 0.6729704440035453,
+      "d": 0.21827572399251305,
+      "a": 0.10875383200394156
+     },
+     "note": "Dixon-Coles(득점 통계 모델)는 홈승 66%, LightGBM(AI 지표 모델)은 홈승 70%로 봤습니다. 가장 크게 갈린 항목은 홈승입니다 — Dixon-Coles(득점 통계) 66% vs LightGBM(AI 지표) 70%, 차이 4%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 67%입니다."
+    },
+    "market": {
+     "available": true,
+     "model": {
+      "h": 0.6729704440035453,
+      "d": 0.21827572399251305,
+      "a": 0.10875383200394156
+     },
+     "market": {
+      "h": 0.5950000000000001,
+      "d": 0.225,
+      "a": 0.18
+     },
+     "edge": {
+      "h": 0.07797044400354525,
+      "d": -0.006724276007486957,
+      "a": -0.07124616799605843
+     },
+     "book": "DraftKings",
+     "note": "시장(마진 제거)은 홈승 60%, 모델은 67% — 모델이 8%p 높게 봅니다. 라요 바예카노 우위 지표(Elo +155, 승점 1.12 대 0.31/경기)를 시장보다 크게 반영했습니다."
+    },
+    "risks": [
+     "라요 바예카노 결손 23% — Unai Lopez(M·결장), Unai Lopez(M·결장), Pedro Diaz(M·결장)",
+     "말라가 결손 11% — Rafita(D·결장), Carlos Puga(D·결장), Dani Lorenzo(M·출전 가능 50%)",
+     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+    ],
+    "state": "injury"
+   }
+  },
+  {
+   "id": 401882764,
+   "gw": "17R",
+   "kickoff_utc": "2026-12-20T15:15Z",
+   "kst": "12.21 (월) 00:15",
+   "home": "Celta",
+   "away": "Ath Madrid",
+   "p": {
+    "h": 0.25197543426680025,
+    "d": 0.2756822064225702,
+    "a": 0.47234235931062957
+   },
+   "p_dc": {
+    "h": 0.3043032033993321,
+    "d": 0.2727863256354917,
+    "a": 0.4229104709651762
+   },
+   "p_lgbm": {
+    "h": 0.17348378056800248,
+    "d": 0.28002602760318784,
+    "a": 0.5464901918288096
+   },
+   "lambda": {
+    "h": 1.218389682578475,
+    "a": 1.4762622639139347
+   },
+   "scores": [
+    {
+     "s": "1-1",
+     "p": 0.1299296358823589
+    },
+    {
+     "s": "0-1",
+     "p": 0.0913502410924656
+    },
+    {
+     "s": "1-2",
+     "p": 0.08970648091367607
+    },
+    {
+     "s": "0-0",
+     "p": 0.07596565569643005
+    },
+    {
+     "s": "2-1",
+     "p": 0.07403660818090098
+    },
+    {
+     "s": "1-0",
+     "p": 0.07392632649659651
+    }
+   ],
+   "market": {
+    "h": 0.24002285931993522,
+    "d": 0.26335841508715113,
+    "a": 0.4966187255929136,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 0.9913940828585057,
+    "away": 0.9569925264728126,
+    "basis": [
+     "부상·징계",
+     "부상·징계"
+    ]
+   },
+   "explain": {
+    "pick": "a",
+    "summary": "원정승 47%로 가장 높습니다 — 아틀레티코 마드리드 우위 지표(Elo -173, 승점 0.88 대 2.06/경기)가 반영됐습니다. 다만 결손 19%(상대 13%).",
+    "score": {
+     "modal": {
+      "s": "1-1",
+      "p": 0.1299296358823589,
+      "o": "d"
+     },
+     "note": "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다. 1-1(13%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 28%로 원정승 47%보다 낮습니다. 원정승 쪽에서 가장 높은 스코어는 0-1입니다.",
+     "lines": [
+      "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다.",
+      "1-1(13%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 28%로 원정승 47%보다 낮습니다.",
+      "원정승 쪽에서 가장 높은 스코어는 0-1입니다."
+     ],
+     "short": "최빈 스코어 1-1은 단일 스코어 기준입니다 — 무승부 전체 28% vs 원정승 47%.",
+     "pick_score": "0-1"
+    },
+    "lam": {
+     "base": {
+      "h": 1.4990985799464343,
+      "a": 1.1936789296936754
+     },
+     "att": {
+      "h": 0.974637412397816,
+      "a": 1.3904695275267638
+     },
+     "dfn": {
+      "h": 0.8411367716416872,
+      "a": 0.9294070632757073
+     },
+     "adj": {
+      "h": 0.9913940828585057,
+      "a": 0.9569925264728126
+     },
+     "raw": {
+      "h": 1.2289660626836392,
+      "a": 1.5426058439087236
+     },
+     "final": {
+      "h": 1.2183896825784752,
+      "a": 1.4762622639139347
+     },
+     "params": {
+      "gamma": 0.2278239050595803,
+      "rho": -0.06909900189810181,
+      "dbar": 0.17704007570536343,
+      "teams": 20
+     }
+    },
+    "models": {
+     "dc": {
+      "h": 0.3043032033993321,
+      "d": 0.2727863256354917,
+      "a": 0.4229104709651762
+     },
+     "lgbm": {
+      "h": 0.17348378056800248,
+      "d": 0.28002602760318784,
+      "a": 0.5464901918288096
+     },
+     "blend": {
+      "h": 0.25197543426680025,
+      "d": 0.2756822064225702,
+      "a": 0.47234235931062957
+     },
+     "note": "Dixon-Coles(득점 통계 모델)는 원정승 42%, LightGBM(AI 지표 모델)은 원정승 55%로 봤습니다. 가장 크게 갈린 항목은 홈승입니다 — Dixon-Coles(득점 통계) 30% vs LightGBM(AI 지표) 17%, 차이 13%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 원정승 47%입니다."
+    },
+    "market": {
+     "available": true,
+     "model": {
+      "h": 0.25197543426680025,
+      "d": 0.2756822064225702,
+      "a": 0.47234235931062957
+     },
+     "market": {
+      "h": 0.24002285931993522,
+      "d": 0.26335841508715113,
+      "a": 0.4966187255929136
+     },
+     "edge": {
+      "h": 0.011952574946865024,
+      "d": 0.012323791335419054,
+      "a": -0.024276366282284023
+     },
+     "book": "DraftKings",
+     "note": "시장과 차이가 2.4%p로 사실상 같은 확률입니다(시장 원정승 49.7% · 모델 47.2%)."
+    },
+    "risks": [
+     "셀타 비고 결손 13% — Carlos Dotor(M·출전 가능 50%), Iago Aspas(F·출전 가능 50%), Manuel Sanchez(D·결장)",
+     "아틀레티코 마드리드 결손 19% — Alejandro Baena(F·출전 가능 50%), Julian Alvarez(F·출전 가능 50%), Robin Le Normand(D·결장)",
+     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+    ],
+    "state": "injury"
+   }
+  },
+  {
+   "id": 401882766,
+   "gw": "17R",
+   "kickoff_utc": "2026-12-20T17:30Z",
+   "kst": "12.21 (월) 02:30",
+   "home": "Alaves",
+   "away": "Elche",
+   "p": {
+    "h": 0.511514883556168,
+    "d": 0.2525344349136074,
+    "a": 0.23595068153022453
+   },
+   "p_dc": {
+    "h": 0.49338999124321464,
+    "d": 0.26686931309006245,
+    "a": 0.23974069566672288
+   },
+   "p_lgbm": {
+    "h": 0.5387022220255981,
+    "d": 0.23103211764892487,
+    "a": 0.230265660325477
+   },
+   "lambda": {
+    "h": 1.5920052317698832,
+    "a": 1.0406238906171703
+   },
+   "scores": [
+    {
+     "s": "1-1",
+     "p": 0.12733258405700518
+    },
+    {
+     "s": "1-0",
+     "p": 0.10622329467584256
+    },
+    {
+     "s": "2-1",
+     "p": 0.0948060654970342
+    },
+    {
+     "s": "2-0",
+     "p": 0.09110502492961879
+    },
+    {
+     "s": "0-0",
+     "p": 0.08012233831553878
+    },
+    {
+     "s": "0-1",
+     "p": 0.06658313354600541
+    }
+   ],
+   "market": {
+    "h": 0.5325144959162043,
+    "d": 0.25812083047571543,
+    "a": 0.2093646736080803,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 1.026352871632065,
+    "away": 0.9991882767697374,
+    "basis": [
+     "부상·징계",
+     "부상·징계"
+    ]
+   },
+   "explain": {
+    "pick": "h",
+    "summary": "홈승 51%로 가장 높습니다 — 알라베스 우위 지표(Elo +61, 결손 7% 대 12%)가 반영됐습니다.",
+    "score": {
+     "modal": {
+      "s": "1-1",
+      "p": 0.12733258405700518,
+      "o": "d"
+     },
+     "note": "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다. 1-1(13%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 25%로 홈승 51%보다 낮습니다. 기대득점(λ)은 1.59 : 1.04로 알라베스가 앞서지만, 골은 한 개 단위로 끊어져 1-1 13%가 단일 최고일 뿐이고 무승부 시나리오 전체로는 확률이 낮습니다. 홈승 쪽에서 가장 높은 스코어는 1-0입니다.",
+     "lines": [
+      "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다.",
+      "1-1(13%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 25%로 홈승 51%보다 낮습니다.",
+      "기대득점(λ)은 1.59 : 1.04로 알라베스가 앞서지만, 골은 한 개 단위로 끊어져 1-1 13%가 단일 최고일 뿐이고 무승부 시나리오 전체로는 확률이 낮습니다.",
+      "홈승 쪽에서 가장 높은 스코어는 1-0입니다."
+     ],
+     "short": "최빈 스코어 1-1은 단일 스코어 기준입니다 — 무승부 전체 25% vs 홈승 51%.",
+     "pick_score": "1-0"
+    },
+    "lam": {
+     "base": {
+      "h": 1.4990985799464343,
+      "a": 1.1936789296936754
+     },
+     "att": {
+      "h": 0.9442265910062569,
+      "a": 0.8658783910756305
+     },
+     "dfn": {
+      "h": 1.095825416857712,
+      "a": 1.0076321893609963
+     },
+     "adj": {
+      "h": 1.026352871632065,
+      "a": 0.9991882767697374
+     },
+     "raw": {
+      "h": 1.5511285404583521,
+      "a": 1.0414692754216346
+     },
+     "final": {
+      "h": 1.5920052317698832,
+      "a": 1.04062389061717
+     },
+     "params": {
+      "gamma": 0.2278239050595803,
+      "rho": -0.06909900189810181,
+      "dbar": 0.17704007570536343,
+      "teams": 20
+     }
+    },
+    "models": {
+     "dc": {
+      "h": 0.49338999124321464,
+      "d": 0.26686931309006245,
+      "a": 0.23974069566672288
+     },
+     "lgbm": {
+      "h": 0.5387022220255981,
+      "d": 0.23103211764892487,
+      "a": 0.230265660325477
+     },
+     "blend": {
+      "h": 0.511514883556168,
+      "d": 0.2525344349136074,
+      "a": 0.23595068153022453
+     },
+     "note": "Dixon-Coles(득점 통계 모델)는 홈승 49%, LightGBM(AI 지표 모델)은 홈승 54%로 봤습니다. 가장 크게 갈린 항목은 홈승입니다 — Dixon-Coles(득점 통계) 49% vs LightGBM(AI 지표) 54%, 차이 5%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 51%입니다."
+    },
+    "market": {
+     "available": true,
+     "model": {
+      "h": 0.511514883556168,
+      "d": 0.2525344349136074,
+      "a": 0.23595068153022453
+     },
+     "market": {
+      "h": 0.5325144959162043,
+      "d": 0.25812083047571543,
+      "a": 0.2093646736080803
+     },
+     "edge": {
+      "h": -0.020999612360036224,
+      "d": -0.0055863955621080486,
+      "a": 0.026586007922144217
+     },
+     "book": "DraftKings",
+     "note": "시장(마진 제거)은 원정승 21%, 모델은 24% — 모델이 3%p 높게 봅니다. 엘체 쪽 지표를 시장보다 크게 반영했습니다."
+    },
+    "risks": [
+     "알라베스 결손 7% — Antonio Sivera(G·결장), Mikel Rodriguez(M·결장), Nicolas Valentini(D·출전 가능 50%)",
+     "엘체 결손 12% — Federico Redondo(M·결장), Buba Sangare(D·출전 가능 50%), Gonzalo Villar(M·출전 가능 50%)",
+     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+    ],
+    "state": "injury"
+   }
+  },
+  {
+   "id": 401882761,
+   "gw": "17R",
+   "kickoff_utc": "2026-12-20T17:30Z",
+   "kst": "12.21 (월) 02:30",
+   "home": "Getafe",
+   "away": "Levante",
+   "p": {
+    "h": 0.352381765018017,
+    "d": 0.3794161963314875,
+    "a": 0.26820203865049547
+   },
+   "p_dc": {
+    "h": 0.30311880680527553,
+    "d": 0.34295158109425333,
+    "a": 0.353929612100471
+   },
+   "p_lgbm": {
+    "h": 0.42627620233712926,
+    "d": 0.43411311918733864,
+    "a": 0.13961067847553219
+   },
+   "lambda": {
+    "h": 0.8710671198510844,
+    "a": 0.9648040550423626
+   },
+   "scores": [
+    {
+     "s": "0-0",
+     "p": 0.16873562723786398
+    },
+    {
+     "s": "0-1",
+     "p": 0.1446009164554081
+    },
+    {
+     "s": "1-1",
+     "p": 0.14328491413016442
+    },
+    {
+     "s": "1-0",
+     "p": 0.12965224652882756
+    },
+    {
+     "s": "0-2",
+     "p": 0.0742232637705442
+    },
+    {
+     "s": "1-2",
+     "p": 0.06465344459855529
+    }
+   ],
+   "market": {
+    "h": 0.3943064809206542,
+    "d": 0.3004239854633555,
+    "a": 0.3052695336159903,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 0.8897433299413322,
+    "away": 1.0447029930754859,
+    "basis": [
+     "부상·징계",
+     "부상·징계"
+    ]
+   },
+   "explain": {
+    "pick": "d",
+    "summary": "무승부 38%로 셋 중 가장 높습니다 — Elo 1,600 대 1,606 · 최근 5경기 0승1무4패 대 0승3무2패처럼 우열이 뚜렷하지 않아 무승부 쪽으로 확률이 몰렸습니다.",
+    "score": {
+     "modal": {
+      "s": "0-0",
+      "p": 0.16873562723786398,
+      "o": "d"
+     },
+     "note": null,
+     "lines": [],
+     "short": null,
+     "pick_score": "0-0"
+    },
+    "lam": {
+     "base": {
+      "h": 1.4990985799464343,
+      "a": 1.1936789296936754
+     },
+     "att": {
+      "h": 0.5151825823382118,
+      "a": 0.921156467830785
+     },
+     "dfn": {
+      "h": 1.2676387758316991,
+      "a": 0.8398956798486799
+     },
+     "adj": {
+      "h": 0.8897433299413322,
+      "a": 1.0447029930754859
+     },
+     "raw": {
+      "h": 0.9790094407434565,
+      "a": 0.9235199491504186
+     },
+     "final": {
+      "h": 0.8710671198510843,
+      "a": 0.9648040550423628
+     },
+     "params": {
+      "gamma": 0.2278239050595803,
+      "rho": -0.06909900189810181,
+      "dbar": 0.17704007570536343,
+      "teams": 20
+     }
+    },
+    "models": {
+     "dc": {
+      "h": 0.30311880680527553,
+      "d": 0.34295158109425333,
+      "a": 0.353929612100471
+     },
+     "lgbm": {
+      "h": 0.42627620233712926,
+      "d": 0.43411311918733864,
+      "a": 0.13961067847553219
+     },
+     "blend": {
+      "h": 0.352381765018017,
+      "d": 0.3794161963314875,
+      "a": 0.26820203865049547
+     },
+     "note": "Dixon-Coles(득점 통계 모델)는 원정승 35%, LightGBM(AI 지표 모델)은 무승부 43%로 봤습니다. 가장 크게 갈린 항목은 원정승입니다 — Dixon-Coles(득점 통계) 35% vs LightGBM(AI 지표) 14%, 차이 21%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 무승부 38%입니다."
+    },
+    "market": {
+     "available": true,
+     "model": {
+      "h": 0.352381765018017,
+      "d": 0.3794161963314875,
+      "a": 0.26820203865049547
+     },
+     "market": {
+      "h": 0.3943064809206542,
+      "d": 0.3004239854633555,
+      "a": 0.3052695336159903
+     },
+     "edge": {
+      "h": -0.04192471590263719,
+      "d": 0.07899221086813196,
+      "a": -0.03706749496549483
+     },
+     "book": "DraftKings",
+     "note": "시장(마진 제거)은 무승부 30%, 모델은 38% — 모델이 8%p 높게 봅니다. 무승부는 양 팀 격차(Elo -5, 최근 0승1무4패 대 0승3무2패)가 작을수록 확률이 올라갑니다."
+    },
+    "risks": [
+     "헤타페 결손 30% — Martin Satriano(F·결장), Djene(D·결장), Ramon Terrats(M·출전 가능 50%)",
+     "레반테 결손 4% — Oriol Rey(D·출전 가능 50%), Jeremy Toljan(D·출전 가능 50%)",
+     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+    ],
+    "state": "injury"
+   }
+  },
+  {
+   "id": 401882763,
+   "gw": "17R",
+   "kickoff_utc": "2026-12-20T20:00Z",
+   "kst": "12.21 (월) 05:00",
+   "home": "La Coruna",
+   "away": "Real Madrid",
+   "p": {
+    "h": 0.14237136804791917,
+    "d": 0.1765750766140966,
+    "a": 0.6810535553379842
+   },
+   "p_dc": {
+    "h": 0.12797905990386305,
+    "d": 0.19624041376473692,
+    "a": 0.6757805263314001
+   },
+   "p_lgbm": {
+    "h": 0.16395983026400335,
+    "d": 0.14707707088813612,
+    "a": 0.6889630988478606
+   },
+   "lambda": {
+    "h": 0.8873820083456618,
+    "a": 2.2502625040067814
+   },
+   "scores": [
+    {
+     "s": "0-2",
+     "p": 0.10990412886108322
+    },
+    {
+     "s": "1-2",
+     "p": 0.09752694659422843
+    },
+    {
+     "s": "1-1",
+     "p": 0.09267004278514598
+    },
+    {
+     "s": "0-1",
+     "p": 0.09169162620766101
+    },
+    {
+     "s": "0-3",
+     "p": 0.08243771340387504
+    },
+    {
+     "s": "1-3",
+     "p": 0.07315374368375471
+    }
+   ],
+   "market": {
+    "h": 0.10432852386237514,
+    "d": 0.15649278579356268,
+    "a": 0.7391786903440621,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 1.0602002647665572,
+    "away": 1.052242348607444,
+    "basis": [
+     "부상·징계",
+     "부상·징계"
+    ]
+   },
+   "explain": {
+    "pick": "a",
+    "summary": "원정승 68%로 가장 높습니다 — 레알 마드리드 우위 지표(Elo -348, 승점 1.19 대 2.35/경기)가 반영됐습니다.",
+    "score": {
+     "modal": {
+      "s": "0-2",
+      "p": 0.10990412886108322,
+      "o": "a"
+     },
+     "note": null,
+     "lines": [],
+     "short": null,
+     "pick_score": "0-2"
+    },
+    "lam": {
+     "base": {
+      "h": 1.4990985799464343,
+      "a": 1.1936789296936754
+     },
+     "att": {
+      "h": 0.8748865154901797,
+      "a": 1.6574958276274907
+     },
+     "dfn": {
+      "h": 0.638176481406205,
+      "a": 1.0808798865012499
+     },
+     "adj": {
+      "h": 1.0602002647665572,
+      "a": 1.052242348607444
+     },
+     "raw": {
+      "h": 0.8369947054682657,
+      "a": 2.138540144278377
+     },
+     "final": {
+      "h": 0.8873820083456618,
+      "a": 2.2502625040067814
+     },
+     "params": {
+      "gamma": 0.2278239050595803,
+      "rho": -0.06909900189810181,
+      "dbar": 0.17704007570536343,
+      "teams": 20
+     }
+    },
+    "models": {
+     "dc": {
+      "h": 0.12797905990386305,
+      "d": 0.19624041376473692,
+      "a": 0.6757805263314001
+     },
+     "lgbm": {
+      "h": 0.16395983026400335,
+      "d": 0.14707707088813612,
+      "a": 0.6889630988478606
+     },
+     "blend": {
+      "h": 0.14237136804791917,
+      "d": 0.1765750766140966,
+      "a": 0.6810535553379842
+     },
+     "note": "Dixon-Coles(득점 통계 모델)는 원정승 68%, LightGBM(AI 지표 모델)은 원정승 69%로 봤습니다. 가장 크게 갈린 항목은 무승부입니다 — Dixon-Coles(득점 통계) 20% vs LightGBM(AI 지표) 15%, 차이 5%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 원정승 68%입니다."
+    },
+    "market": {
+     "available": true,
+     "model": {
+      "h": 0.14237136804791917,
+      "d": 0.1765750766140966,
+      "a": 0.6810535553379842
+     },
+     "market": {
+      "h": 0.10432852386237514,
+      "d": 0.15649278579356268,
+      "a": 0.7391786903440621
+     },
+     "edge": {
+      "h": 0.03804284418554403,
+      "d": 0.02008229082053392,
+      "a": -0.058125135006077966
+     },
+     "book": "DraftKings",
+     "note": "시장(마진 제거)은 원정승 74%, 모델은 68% — 모델이 6%p 낮게 봅니다. 레알 마드리드에 불리한 지표(결손 2%(상대 1%))를 시장보다 무겁게 봤습니다."
+    },
+    "risks": [
+     "데포르티보 라코루냐 결손 1% — Bright Ede(D·출전 가능 50%)",
+     "레알 마드리드 결손 2% — Aurelien Tchouameni(M·결장)",
+     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+    ],
+    "state": "injury"
+   }
+  },
+  {
+   "id": 401882765,
+   "gw": "17R",
+   "kickoff_utc": "2026-12-21T20:00Z",
+   "kst": "12.22 (화) 05:00",
+   "home": "Ath Bilbao",
+   "away": "Betis",
+   "p": {
+    "h": 0.42021038130464533,
+    "d": 0.2857567477569025,
+    "a": 0.29403287093845215
+   },
+   "p_dc": {
+    "h": 0.43548678639631766,
+    "d": 0.27735753654934353,
+    "a": 0.28715567705433886
+   },
+   "p_lgbm": {
+    "h": 0.39729577366713686,
+    "d": 0.298355564568241,
+    "a": 0.3043486617646221
+   },
+   "lambda": {
+    "h": 1.4563904857706023,
+    "a": 1.1386932478775036
+   },
+   "scores": [
+    {
+     "s": "1-1",
+     "p": 0.1323375066058654
+    },
+    {
+     "s": "1-0",
+     "p": 0.10015383122432163
+    },
+    {
+     "s": "2-1",
+     "p": 0.09013902603463314
+    },
+    {
+     "s": "0-0",
+     "p": 0.08319487581668925
+    },
+    {
+     "s": "2-0",
+     "p": 0.07916006018534852
+    },
+    {
+     "s": "0-1",
+     "p": 0.07644042810880414
+    }
+   ],
+   "market": {
+    "h": 0.47325102880658443,
+    "d": 0.25240054869684503,
+    "a": 0.27434842249657065,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 1.0163979268252001,
+    "away": 0.9958740372262525,
+    "basis": [
+     "부상·징계",
+     "부상·징계"
+    ]
+   },
+   "explain": {
+    "pick": "h",
+    "summary": "홈승 42%로 가장 높습니다 — 아틀레틱 빌바오 우위 지표(결손 9% 대 12%)가 반영됐습니다. 다만 Elo 1,717로 상대(1,789)보다 71 낮음.",
+    "score": {
+     "modal": {
+      "s": "1-1",
+      "p": 0.1323375066058654,
+      "o": "d"
+     },
+     "note": "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다. 1-1(13%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 29%로 홈승 42%보다 낮습니다. 홈승 쪽에서 가장 높은 스코어는 1-0입니다.",
+     "lines": [
+      "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다.",
+      "1-1(13%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 29%로 홈승 42%보다 낮습니다.",
+      "홈승 쪽에서 가장 높은 스코어는 1-0입니다."
+     ],
+     "short": "최빈 스코어 1-1은 단일 스코어 기준입니다 — 무승부 전체 29% vs 홈승 42%.",
+     "pick_score": "1-0"
+    },
+    "lam": {
+     "base": {
+      "h": 1.4990985799464343,
+      "a": 1.1936789296936754
+     },
+     "att": {
+      "h": 1.009014688941914,
+      "a": 1.1439843241183874
+     },
+     "dfn": {
+      "h": 0.947297478295876,
+      "a": 0.8373263025854687
+     },
+     "adj": {
+      "h": 1.0163979268252001,
+      "a": 0.9958740372262525
+     },
+     "raw": {
+      "h": 1.4328939948940607,
+      "a": 1.143410918763418
+     },
+     "final": {
+      "h": 1.4563904857706023,
+      "a": 1.1386932478775038
+     },
+     "params": {
+      "gamma": 0.2278239050595803,
+      "rho": -0.06909900189810181,
+      "dbar": 0.17704007570536343,
+      "teams": 20
+     }
+    },
+    "models": {
+     "dc": {
+      "h": 0.43548678639631766,
+      "d": 0.27735753654934353,
+      "a": 0.28715567705433886
+     },
+     "lgbm": {
+      "h": 0.39729577366713686,
+      "d": 0.298355564568241,
+      "a": 0.3043486617646221
+     },
+     "blend": {
+      "h": 0.42021038130464533,
+      "d": 0.2857567477569025,
+      "a": 0.29403287093845215
+     },
+     "note": "Dixon-Coles(득점 통계 모델)는 홈승 44%, LightGBM(AI 지표 모델)은 홈승 40%로 봤습니다. 가장 크게 갈린 항목은 홈승입니다 — Dixon-Coles(득점 통계) 44% vs LightGBM(AI 지표) 40%, 차이 4%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 42%입니다."
+    },
+    "market": {
+     "available": true,
+     "model": {
+      "h": 0.42021038130464533,
+      "d": 0.2857567477569025,
+      "a": 0.29403287093845215
+     },
+     "market": {
+      "h": 0.47325102880658443,
+      "d": 0.25240054869684503,
+      "a": 0.27434842249657065
+     },
+     "edge": {
+      "h": -0.0530406475019391,
+      "d": 0.03335619906005749,
+      "a": 0.019684448441881497
+     },
+     "book": "DraftKings",
+     "note": "시장(마진 제거)은 홈승 47%, 모델은 42% — 모델이 5%p 낮게 봅니다. 아틀레틱 빌바오에 불리한 지표(Elo 1,717로 상대(1,789)보다 71 낮음, 시즌 승점 1.50/경기(7위)(상대 1.94(4위)))를 시장보다 무겁게 봤습니다."
+    },
+    "risks": [
+     "아틀레틱 빌바오 결손 9% — Yuri Berchiche(D·결장), Benat Gerenabarrena(M·결장), Gorka Guruzeta(F·결장)",
+     "레알 베티스 결손 12% — Pablo Fornals(M·출전 가능 50%), Antony(F·출전 가능 50%), Natan(D·출전 가능 50%)",
+     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+    ],
+    "state": "injury"
+   }
+  }
+ ],
+ "track": {
+  "live": {
+   "evaluated": 0,
+   "hits": null,
+   "accuracy": null,
+   "log_loss": null,
+   "brier": null,
+   "score_exact": null
+  },
+  "by_outcome": {
+   "h": {
+    "label": "홈승",
+    "picks": 0,
+    "hits": 0,
+    "accuracy": null
+   },
+   "d": {
+    "label": "무",
+    "picks": 0,
+    "hits": 0,
+    "accuracy": null
+   },
+   "a": {
+    "label": "원정승",
+    "picks": 0,
+    "hits": 0,
+    "accuracy": null
+   }
+  },
+  "market": {
+   "evaluated": 0,
+   "hits": null,
+   "accuracy": null,
+   "log_loss": null,
+   "model_log_loss": null
+  },
+  "pending": {
+   "unlocked": 10,
+   "locked_pending": 0,
+   "rounds": [
+    {
+     "label": "17R",
+     "count": 10
+    }
+   ],
+   "label": "17R 10경기 예측 기록 중"
+  },
+  "hint": "라운드가 끝나면 자동으로 채점이 시작됩니다. 지금은 킥오프 전 예측을 기록만 하고 있습니다.",
+  "backtest": {
+   "league": "esp.1",
+   "label": "1,682경기 실전형 테스트(그 경기 전에 예측)",
+   "seasons": "2022-23 ~ 2026-27",
+   "n": 1682,
+   "log_loss": 0.976,
+   "accuracy": 0.5285,
+   "dc_log_loss": 0.9813,
+   "dc_accuracy": 0.5273,
+   "lgbm_log_loss": 0.9887,
+   "lgbm_accuracy": 0.5244,
+   "market_log_loss": 0.9592,
+   "market_accuracy": 0.5482,
+   "market_n": 1682,
+   "blend_w": 0.4,
+   "generated_at": "2026-12-16T13:25Z"
+  },
+  "counts": {
+   "archived": 10
+  },
+  "results": []
+ }
+}

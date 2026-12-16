@@ -84,14 +84,45 @@ def _dirty_log(msg: str, log=None) -> None:
 
 
 # ---------------------------------------------------------------- 파일
-def load_archive() -> dict:
-    """아카이브를 읽는다. 깨져 있으면 `.bak` 으로 옮겨 두고 새로 시작한다."""
-    return _load(ARCHIVE, {"version": VERSION, "fixtures": {}}, "fixtures")
+def _read_raw(path: str) -> dict | None:
+    """파일 원본(리그별 묶음 포함)을 그대로 읽는다. 없거나 깨지면 None."""
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else None
+    except (OSError, ValueError):
+        return None
 
 
-def load_results() -> list[dict]:
+def load_archive(league: str = "eng.1") -> dict:
+    """리그 하나의 아카이브를 읽는다. 깨져 있으면 `.bak` 으로 옮겨 두고 새로 시작한다.
+
+    파일은 `{"version": 2, "leagues": {"eng.1": {"fixtures": {...}}, ...}}` 모양이다.
+    예전(v1) 파일은 EPL(`eng.1`) 기록으로 그대로 옮겨 읽는다.
+    """
+    data = _load(ARCHIVE, {"version": VERSION, "fixtures": {}}, "fixtures")
+    if isinstance(data.get("leagues"), dict):
+        sub = data["leagues"].get(league)
+        if not isinstance(sub, dict) or not isinstance(sub.get("fixtures"), dict):
+            sub = {"fixtures": {}}
+            data["leagues"][league] = sub
+        return sub
+    if league == "eng.1":
+        return data
+    return {"version": VERSION, "fixtures": {}}
+
+
+def load_results(league: str = "eng.1") -> list[dict]:
     data = _load(RESULTS, {"version": VERSION, "results": []}, "results")
-    rows = data.get("results") if isinstance(data, dict) else None
+    if isinstance(data.get("leagues"), dict):
+        sub = data["leagues"].get(league) or {}
+        rows = sub.get("results") if isinstance(sub, dict) else None
+    elif league == "eng.1":
+        rows = data.get("results")
+    else:
+        rows = None
     return [r for r in rows if isinstance(r, dict)] if isinstance(rows, list) else []
 
 
@@ -101,7 +132,10 @@ def _load(path: str, empty: dict, key: str) -> dict:
     try:
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
-        if not isinstance(data, dict) or not isinstance(data.get(key), (dict, list)):
+        if not isinstance(data, dict):
+            raise ValueError("unexpected schema")
+        # v2 는 리그별 묶음({"leagues": {...}})을 쓴다 — 예전 키(key)가 없어도 정상이다.
+        if not isinstance(data.get(key), (dict, list)) and not isinstance(data.get("leagues"), dict):
             raise ValueError("unexpected schema")
         return data
     except (OSError, ValueError) as e:
@@ -113,16 +147,28 @@ def _load(path: str, empty: dict, key: str) -> dict:
         return empty
 
 
-def save_archive(archive: dict, now: datetime | None = None) -> None:
+def save_archive(archive: dict, now: datetime | None = None, league: str = "eng.1") -> None:
+    """리그 하나의 아카이브를 리그별 묶음(v2)에 저장한다. 다른 리그 기록은 보존한다."""
     archive["version"] = VERSION
     archive["updated_kst"] = _kst(now or datetime.now(timezone.utc))
-    _dump(ARCHIVE, archive)
+    raw = _read_raw(ARCHIVE) or {}
+    leagues = raw.get("leagues") if isinstance(raw.get("leagues"), dict) else None
+    if leagues is None:
+        # v1(EPL 단일) -> v2: 기존 EPL 기록을 eng.1 아래로 그대로 옮긴다.
+        leagues = {"eng.1": {"fixtures": raw.get("fixtures") if isinstance(raw.get("fixtures"), dict) else {}}}
+    leagues[league] = {"fixtures": archive.get("fixtures") or {}}
+    _dump(ARCHIVE, {"version": 2, "updated_kst": _kst(now or datetime.now(timezone.utc)),
+                    "leagues": leagues})
 
 
-def save_results(results: list[dict], now: datetime | None = None) -> None:
-    _dump(RESULTS, {"version": VERSION,
-                    "updated_kst": _kst(now or datetime.now(timezone.utc)),
-                    "results": results})
+def save_results(results: list[dict], now: datetime | None = None, league: str = "eng.1") -> None:
+    raw = _read_raw(RESULTS) or {}
+    leagues = raw.get("leagues") if isinstance(raw.get("leagues"), dict) else None
+    if leagues is None:
+        leagues = {"eng.1": {"results": raw.get("results") if isinstance(raw.get("results"), list) else []}}
+    leagues[league] = {"results": results}
+    _dump(RESULTS, {"version": 2, "updated_kst": _kst(now or datetime.now(timezone.utc)),
+                    "leagues": leagues})
 
 
 def _dump(path: str, data: dict) -> None:
@@ -369,7 +415,8 @@ def grade(archive: dict, results: list[dict], fpl_fixtures: list[dict], hist,
 
 
 # ---------------------------------------------------------------- 요약(페이로드)
-def summarize(archive: dict, results: list[dict], now: datetime | None = None) -> dict:
+def summarize(archive: dict, results: list[dict], now: datetime | None = None,
+              backtest: dict | None = None) -> dict:
     """대시보드 '누적 적중도' 섹션용 요약. 채점 0건이어도 깨지지 않는다."""
     rows = [r for r in (results or []) if isinstance(r, dict)]
     n = len(rows)
@@ -442,7 +489,7 @@ def summarize(archive: dict, results: list[dict], now: datetime | None = None) -
             "label": pending_label,
         },
         "hint": hint,
-        "backtest": BACKTEST,
+        "backtest": backtest or BACKTEST,
         "counts": {"archived": len(fixtures)},
         "results": rows,
     }
@@ -450,18 +497,18 @@ def summarize(archive: dict, results: list[dict], now: datetime | None = None) -
 
 # ---------------------------------------------------------------- 한 번에
 def run(matches: list[dict], fpl_fixtures: list[dict], hist, season: str, gw_id,
-        now: datetime, log=None) -> dict:
-    """아카이브 갱신 → 채점 → 파일 저장 → 대시보드용 요약."""
-    archive = load_archive()
+        now: datetime, log=None, league: str = "eng.1", backtest: dict | None = None) -> dict:
+    """아카이브 갱신 → 채점 → 파일 저장 → 대시보드용 요약(리그별)."""
+    archive = load_archive(league)
     dirty_a = update_archive(archive, matches, season, gw_id, now, log=log)
-    results = load_results()
+    results = load_results(league)
     results, dirty_r = grade(archive, results, fpl_fixtures, hist, now)
     if dirty_a:
-        save_archive(archive, now)
+        save_archive(archive, now, league=league)
     if dirty_r:
-        save_results(results, now)
+        save_results(results, now, league=league)
         n = len(results)
         hits = sum(1 for r in results if r.get("hit"))
-        _dirty_log(f"[누적] 채점 {n}경기 · 적중 {hits} ({hits / n * 100:.1f}%)"
-                   if n else "[누적] 채점 0경기", log)
-    return summarize(archive, results, now)
+        _dirty_log(f"[누적:{league}] 채점 {n}경기 · 적중 {hits} ({hits / n * 100:.1f}%)"
+                   if n else f"[누적:{league}] 채점 0경기", log)
+    return summarize(archive, results, now, backtest=backtest)

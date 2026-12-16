@@ -116,7 +116,8 @@ def _short_name(athlete: dict, full: str) -> str:
     return parts[-1] if parts else full
 
 
-def espn_lineup(summary: dict, players_by_fd: dict[str, list[Player]]) -> dict | None:
+def espn_lineup(summary: dict, players_by_fd: dict[str, list[Player]],
+                espn2fd: dict | None = None) -> dict | None:
     """ESPN summary 에서 선발 11명·포메이션. 미공개면 None.
 
     선수마다 그라운드 배치에 필요한 것을 함께 남긴다.
@@ -124,6 +125,7 @@ def espn_lineup(summary: dict, players_by_fd: dict[str, list[Player]]) -> dict |
       jersey 등번호           place formationPlace(1~11, 없으면 None)
       short 그라운드에 적을 짧은 이름
     """
+    mapping = espn2fd or C.ESPN2FD
     rosters = summary.get("rosters") or []
     res = {}
     for r in rosters:
@@ -132,7 +134,7 @@ def espn_lineup(summary: dict, players_by_fd: dict[str, list[Player]]) -> dict |
         starters = [x for x in roster if x.get("starter") is True]
         if side_name is None or len(starters) != 11:
             continue
-        fd_name = C.ESPN2FD.get(side_name, side_name)
+        fd_name = mapping.get(side_name, side_name)
         squad = players_by_fd.get(fd_name, [])
         by_name = {}
         for p in squad:
@@ -172,6 +174,44 @@ def lineup_ratio(lineup_side: dict, players: list[Player]) -> float:
     best = sorted((p.strength for p in players), reverse=True)[:11]
     base = sum(best) or 1.0
     return float(np.clip(lineup_side["strength"] / base, 0.5, 1.05))
+
+
+def sg_team_availability(players: list[dict], team_matches: int, team_goals: int) -> dict:
+    """SportsGambler 부상·징계 목록 -> 결손 전력 비중·주요 결장자.
+
+    출전 가능 확률은 결장(부상·징계)=0%, 의심=50%. 선수 기여도는 올 시즌
+    경기 수·골·도움에서 추정하고(0.06×경기 + 0.45×골 + 0.30×도움), 팀 전체
+    기여도는 시즌 경기 수·팀 득점으로 어림한다(엔트리 16명 기준).
+    """
+    m = max(int(team_matches or 0), 1)
+    squad_total = 0.06 * m * 16 + 0.45 * max(int(team_goals or 0), 0) \
+        + 0.30 * 0.7 * max(int(team_goals or 0), 0)
+    squad_total = max(squad_total, 1.0)
+    missing = 0.0
+    key: list[dict] = []
+    n_out = n_doubt = 0
+    for p in players or []:
+        chance = int(p.get("chance") or 0)
+        strength = 0.06 * float(p.get("matches") or 0) + 0.45 * float(p.get("goals") or 0) \
+            + 0.30 * float(p.get("assists") or 0)
+        if p.get("matches"):
+            strength = max(strength, 0.15)
+        w = (1.0 - chance / 100.0) * strength
+        missing += w
+        if chance == 0:
+            n_out += 1
+        elif chance < 100:
+            n_doubt += 1
+        if w > 0:
+            key.append({"name": p.get("name"), "pos": p.get("pos"), "status": p.get("status"),
+                        "chance": chance, "news": p.get("news", "")[:70],
+                        "weight": round(w / squad_total, 4)})
+    key.sort(key=lambda d: -d["weight"])
+    return {
+        "missing_share": float(min(missing / squad_total, 0.6)),
+        "absences": key[:5],
+        "n_out": n_out, "n_doubt": n_doubt,
+    }
 
 
 def attack_multiplier(missing_share: float, lineup_ratio_value: float | None,
