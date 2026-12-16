@@ -292,7 +292,7 @@ def parse_sportsgambler(html: str, league: str) -> dict[str, list[dict]]:
             if not cls or not name:
                 continue
             def col(key: str) -> str:
-                mm = re.search(rf'<span class="inj-{key} h-sm">(.*?)</span>', r, re.S)
+                mm = re.search(rf'<span class="inj-{key}(?: h-sm)?">(.*?)</span>', r, re.S)
                 return _sg_text(mm.group(1)) if mm else ""
             typ = cls.group(1)
             info = col("info")
@@ -321,8 +321,17 @@ def parse_sportsgambler(html: str, league: str) -> dict[str, list[dict]]:
                 "news": (info + (f" · 복귀 {ret}" if ret not in ("", "-") else ""))[:70],
             })
         if players:
-            out.setdefault(team, []).extend(players)
-            out[team] = players      # 같은 팀 블록이 두 번 나오면 마지막 것으로
+            # 같은 선수가 부상과 징계에 동시에 올라 두 번 나올 수 있다 — 더 무거운 상태(출전 0%) 하나로 합친다.
+            uniq: dict[str, dict] = {}
+            for p in players:
+                q = uniq.get(p["name"])
+                if q is None or p["chance"] < q["chance"]:
+                    if q:
+                        p["return"] = p["return"] or q.get("return", "")
+                        p["info"] = p["info"] or q.get("info", "")
+                        p["news"] = (p["info"] + (f" · 복귀 {p['return']}" if p["return"] else ""))[:70]
+                    uniq[p["name"]] = p
+            out[team] = list(uniq.values())
     return out
 
 
