@@ -449,6 +449,7 @@ def expand_injury_names(teams: dict[str, list[dict]], league: str) -> dict[str, 
     todo = {t: [p.get("name", "") for p in ps if _is_abbreviated(p.get("name", ""))]
             for t, ps in (teams or {}).items()}
     todo = {t: [n for n in ns if n and n not in mapping] for t, ns in todo.items() if ns}
+    todo = {t: ns for t, ns in todo.items() if ns}      # 캐시에 다 있으면 ESPN 을 부르지 않는다
     if todo:
         try:
             ids = _espn_team_ids(league)
