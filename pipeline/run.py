@@ -421,6 +421,8 @@ def run_other(league: str, now: datetime) -> dict:
     # 4) 부상·징계(SportsGambler) + ESPN 선발 XI·배당
     try:
         sg = fetch.sportsgambler_injuries(league)
+        # 'M. ter Stegen' 같은 줄임 표기를 풀네임으로(ESPN 명단·검색으로 확인된 것만).
+        sg = fetch.expand_injury_names(sg, league)
         sstat = fetch.sg_status(league)
         if sstat.get("source") == "cache":
             warnings.append(f"SportsGambler 실패({sstat.get('error')}) — {sstat.get('fetched_at')} 캐시로 계산")

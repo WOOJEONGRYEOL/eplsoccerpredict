@@ -12,6 +12,7 @@ import re
 import tempfile
 import unittest
 from datetime import datetime, timezone
+from unittest import mock
 
 from pipeline import build_site as B
 from pipeline import config as C
@@ -84,6 +85,55 @@ class SportsGamblerTest(unittest.TestCase):
         self.assertEqual(av["n_out"], 2)
         self.assertEqual(av["n_doubt"], 1)
         self.assertEqual(av["absences"][0]["name"], "Player One")   # 기여도 가장 큰 결장자가 맨 위
+
+
+class ExpandInjuryNamesTest(unittest.TestCase):
+    """SportsGambler 의 'M. ter Stegen' 류 줄임 표기를 ESPN 명단으로 확인해 풀네임으로."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self._cache = C.CACHE
+        C.CACHE = self.tmp.name
+
+    def tearDown(self):
+        C.CACHE = self._cache
+        self.tmp.cleanup()
+
+    @staticmethod
+    def _player(name):
+        return {"name": name, "pos": "G", "status": "d", "chance": 50,
+                "info": "Other", "return": "", "matches": 0, "goals": 0,
+                "assists": 0, "news": "Other"}
+
+    def test_initial_is_expanded_from_roster(self):
+        teams = {"Barcelona": [self._player("M. ter Stegen"), self._player("Pedri")]}
+        roster = [{"fullName": "Marc-André ter Stegen", "firstName": "Marc-André",
+                   "lastName": "ter Stegen"}]
+        with mock.patch.object(fetch, "_espn_team_ids", return_value={"Barcelona": "83"}), \
+             mock.patch.object(fetch, "_espn_roster", return_value=roster):
+            out = fetch.expand_injury_names(teams, "esp.1")
+        self.assertEqual(out["Barcelona"][0]["name"], "Marc-André ter Stegen")
+        self.assertEqual(out["Barcelona"][1]["name"], "Pedri")          # 단일 이름은 그대로
+        # 결과는 캐시에 남아 다음 실행에서 ESPN 을 다시 부르지 않는다.
+        with mock.patch.object(fetch, "_espn_team_ids",
+                                        side_effect=AssertionError("캐시를 쓰고 다시 부르면 안 된다")):
+            again = fetch.expand_injury_names(teams, "esp.1")
+        self.assertEqual(again["Barcelona"][0]["name"], "Marc-André ter Stegen")
+
+    def test_unmatched_name_keeps_source_text(self):
+        teams = {"Juventus": [self._player("K. Thuram-Ulien")]}
+        with mock.patch.object(fetch, "_espn_team_ids", return_value={"Juventus": "111"}), \
+             mock.patch.object(fetch, "_espn_roster", return_value=[]), \
+             mock.patch.object(fetch, "_espn_search", return_value=[]):
+            out = fetch.expand_injury_names(teams, "ita.1")
+        self.assertEqual(out["Juventus"][0]["name"], "K. Thuram-Ulien")   # 지어내지 않는다
+
+    def test_roster_names_are_not_rewritten(self):
+        teams = {"Sevilla": [self._player("Antonio Sivera")]}
+        with mock.patch.object(fetch, "_espn_team_ids",
+                                        side_effect=AssertionError("바꿀 것이 없으면 ESPN 을 부르지 않는다")):
+            out = fetch.expand_injury_names(teams, "esp.1")
+        self.assertEqual(out["Sevilla"][0]["name"], "Antonio Sivera")
 
 
 class LeagueTrackFileTest(unittest.TestCase):

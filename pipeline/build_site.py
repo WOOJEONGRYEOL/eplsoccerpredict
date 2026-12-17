@@ -107,10 +107,13 @@ details.more[open]>summary{color:var(--ink2);margin-bottom:8px}
 @media (max-width:560px){ .cols{grid-template-columns:1fr} }
 .panel{background:var(--chip);border-radius:12px;padding:9px 10px}
 .panel h4{margin:0 0 6px;font-size:12.5px;display:flex;align-items:center;gap:6px}
-.panel h4 img{width:18px;height:18px}
+.panel h4 img{width:18px;height:18px;flex:0 0 auto}
+/* 팀 이름(한글+영문)은 왼쪽에서 줄어들고, 최근 5경기 뱃지는 이름 길이와 상관없이 오른쪽 끝에 붙는다 */
+.panel h4 .th{flex:1 1 auto;min-width:0;line-height:1.3}
+.panel h4 .th .en{color:var(--ink3);font-weight:500;font-size:11.5px;margin-left:3px;overflow-wrap:anywhere}
 .kv{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink2);padding:1.5px 0}
 .kv b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-.form{display:inline-flex;gap:3px;margin-left:4px}
+.form{display:inline-flex;gap:3px;margin-left:auto;flex:0 0 auto;align-self:center}
 .form i{width:15px;height:15px;border-radius:4px;font-size:9.5px;font-style:normal;display:grid;place-items:center;
   color:#fff;font-weight:700}
 .f-W{background:#12a05a}.f-D{background:#94a3b8}.f-L{background:#e05a5a}
@@ -473,7 +476,7 @@ function teamPanel(t){
   const injNote = inj.note || '%는 FPL이 매긴 다음 경기 <b>출전 가능 확률</b> — 낮을수록 결장 가능성이 큽니다.';
   const lineup = t.lineup ? `<div class="xi"><span class="f">${esc(t.lineup.formation||'')}</span> 선발 ${(t.lineup.xi||[]).length}명 배치</div>` : '';
   return `<div class="panel">
-    <h4>${badge(t)}${esc(t.ko)} <span style="color:var(--ink3);font-weight:500">${esc(t.name)}</span>${formPills(t.form)}</h4>
+    <h4>${badge(t)}<span class="th">${esc(t.ko)}<span class="en">${esc(t.name)}</span></span>${formPills(t.form)}</h4>
     <div class="kv"><span><button type="button" class="term-tip" aria-expanded="false" data-term="Elo" data-tip="상대 전력 점수 — 높을수록 강팀입니다. 홈 경기는 홈 이점(약 +70점)을 더해 비교합니다.">Elo<span class="ti" aria-hidden="true">?</span></button></span><b>${t.elo!=null?Math.round(t.elo):'-'}</b></div>
     <div class="kv"><span><button type="button" class="term-tip" aria-expanded="false" data-term="최근 5경기 xG" data-tip="기대득점 / 기대실점 — 슈팅 위치·상황으로 계산한 '들어갈 만한 골' 수치입니다. 실제 골보다 팀의 공격·수비 실력을 잘 보여 줍니다.">최근 5경기 xG<span class="ti" aria-hidden="true">?</span></button></span><b>${t.xgf5!=null?t.xgf5.toFixed(2):'-'} / ${t.xga5!=null?t.xga5.toFixed(2):'-'}</b></div>
     <div class="kv"><span>시즌 승점</span><b>${t.pts!=null?t.pts:'-'} <span style="color:var(--ink3)">(${t.rank?t.rank+'위':'-'})</span></b></div>

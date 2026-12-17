@@ -15,6 +15,7 @@ import os
 import re
 import time
 import unicodedata
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from html import unescape
@@ -332,6 +333,158 @@ def parse_sportsgambler(html: str, league: str) -> dict[str, list[dict]]:
                         p["news"] = (p["info"] + (f" · 복귀 {p['return']}" if p["return"] else ""))[:70]
                     uniq[p["name"]] = p
             out[team] = list(uniq.values())
+    return out
+
+
+# ---------------------------------------------------------------- 부상자 풀네임
+# SportsGambler 는 일부 선수를 'M. ter Stegen'처럼 머리글자로 줄여 적는다.
+# ESPN 팀 명단(없으면 ESPN 검색)에서 같은 팀·같은 성·같은 머리글자를 찾아 풀네임으로 바꾼다.
+# 확인된 것만 바꾸고, 못 찾으면 원래 표기를 그대로 둔다(지어내지 않는다).
+ESPN_NAME_CACHE = "espn_names_{key}.json"
+
+
+def _norm_name(s: str) -> str:
+    s = unicodedata.normalize("NFKD", str(s or ""))
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return "".join(ch for ch in s.lower() if ch.isalnum())
+
+
+def _is_abbreviated(name: str) -> bool:
+    """'M. ter Stegen' 처럼 이름(머리글자)이 줄어든 표기인지. 'Pedri' 같은 단일 이름은 아니다."""
+    toks = [t for t in str(name or "").split() if t]
+    return len(toks) > 1 and toks[0].endswith(".") and len(toks[0]) <= 3
+
+
+def _name_parts(name: str) -> tuple[str, str]:
+    """('M.', 'ter Stegen') -> ('m', 'terstegen')"""
+    toks = [t for t in str(name or "").split() if t]
+    if not toks:
+        return "", ""
+    if _is_abbreviated(name):
+        return toks[0][:1].lower(), _norm_name(" ".join(toks[1:]))
+    return "", _norm_name(" ".join(toks))
+
+
+def _match_full(name: str, candidates: list[dict]) -> str:
+    """같은 성(또는 성의 일부) + 같은 머리글자인 후보 하나의 풀네임. 없으면 빈 문자열."""
+    init, rest = _name_parts(name)
+    if not rest:
+        return ""
+    for a in candidates:
+        full = str(a.get("fullName") or a.get("displayName") or "").strip()
+        if not full:
+            continue
+        last = _norm_name(a.get("lastName") or (full.split()[-1] if full.split() else ""))
+        first = _norm_name(a.get("firstName") or (full.split()[0] if full.split() else ""))
+        if not last:
+            continue
+        if rest == last or rest.endswith(last) or last in rest:
+            if not init or first.startswith(init):
+                return full
+    return ""
+
+
+def _get_json(url: str, tries: int = 2, timeout: int = 30) -> dict:
+    try:
+        obj = json.loads(get(url, tries=tries, timeout=timeout))
+    except Exception as e:  # noqa: BLE001
+        raise SourceError(f"JSON 아님 {url}: {e}") from e
+    return obj if isinstance(obj, dict) else {}
+
+
+def _espn_team_ids(league: str) -> dict[str, str]:
+    """Football-Data 팀명 -> ESPN 팀 id."""
+    mp = C.LEAGUES[league].get("espn2fd") or {}
+    d = _get_json(ESPN_BASE.format(league=league) + "/teams")
+    out: dict[str, str] = {}
+    sports = d.get("sports") or []
+    leagues = (sports[0].get("leagues") if sports else []) or []
+    for row in (leagues[0].get("teams") if leagues else []) or []:
+        tm = row.get("team") or {}
+        name = str(tm.get("displayName") or "").strip()
+        if tm.get("id") and name:
+            out[mp.get(name, name)] = str(tm["id"])
+    return out
+
+
+def _espn_roster(league: str, team_id: str) -> list[dict]:
+    d = _get_json(ESPN_BASE.format(league=league) + f"/teams/{team_id}/roster")
+    return [a for a in (d.get("athletes") or []) if isinstance(a, dict)]
+
+
+def _espn_search(name: str) -> list[dict]:
+    """ESPN 선수 검색 — 다른 리그로 옮겼거나 팀 명단에 없는 선수의 풀네임 확인용.
+
+    ESPN 검색은 'M. ter Stegen' 처럼 머리글자가 붙으면 결과가 없다 — 성만으로 찾는다.
+    """
+    toks = [t for t in str(name or "").split() if t]
+    if len(toks) > 1 and toks[0].endswith(".") and len(toks[0]) <= 3:
+        toks = toks[1:]
+    q = urllib.parse.quote(" ".join(toks).replace(".", " ").strip())
+    d = _get_json(f"https://site.web.api.espn.com/apis/search/v2?query={q}&type=player&limit=5")
+    out: list[dict] = []
+    for block in d.get("results") or []:
+        if (block or {}).get("type") != "player":
+            continue
+        for c in block.get("contents") or []:
+            disp = str((c or {}).get("displayName") or "").strip()
+            if disp:
+                toks = disp.split()
+                out.append({"fullName": disp, "firstName": toks[0], "lastName": toks[-1]})
+    return out
+
+
+def expand_injury_names(teams: dict[str, list[dict]], league: str) -> dict[str, list[dict]]:
+    """SportsGambler 부상자 이름을 풀네임으로 — ESPN 명단·검색으로 확인된 것만 바꾼다.
+
+    변환 결과는 data/cache/espn_names_{리그}.json 에 남겨 다음 실행부터는 요청하지 않는다.
+    ESPN 이 막히면 바꾸지 못한 이름은 소스 표기 그대로 두고 파이프라인은 계속한다.
+    """
+    cache_path = os.path.join(C.CACHE, ESPN_NAME_CACHE.format(key=league.replace(".", "")))
+    mapping: dict[str, str] = {}
+    cached = _read_cache(cache_path) or {}
+    if isinstance(cached.get("data"), dict):
+        mapping = {str(k): str(v) for k, v in cached["data"].items() if k and v}
+
+    todo = {t: [p.get("name", "") for p in ps if _is_abbreviated(p.get("name", ""))]
+            for t, ps in (teams or {}).items()}
+    todo = {t: [n for n in ns if n and n not in mapping] for t, ns in todo.items() if ns}
+    if todo:
+        try:
+            ids = _espn_team_ids(league)
+        except Exception:  # noqa: BLE001
+            ids = {}
+        searches = 0
+        for team, names in todo.items():
+            athletes: list[dict] = []
+            team_id = ids.get(team)
+            if team_id:
+                try:
+                    athletes = _espn_roster(league, team_id)
+                except Exception:  # noqa: BLE001
+                    athletes = []
+            for n in names:
+                if n in mapping:
+                    continue
+                full = _match_full(n, athletes) if athletes else ""
+                if not full and searches < 5:
+                    searches += 1
+                    try:
+                        full = _match_full(n, _espn_search(n))
+                    except Exception:  # noqa: BLE001
+                        full = ""
+                if full and _norm_name(full) != _norm_name(n):
+                    mapping[n] = full
+        if mapping:
+            _write_cache(cache_path, mapping)
+
+    out: dict[str, list[dict]] = {}
+    for team, ps in (teams or {}).items():
+        rows = []
+        for p in ps:
+            full = mapping.get(p.get("name", ""))
+            rows.append({**p, "name": full} if full else p)
+        out[team] = rows
     return out
 
 

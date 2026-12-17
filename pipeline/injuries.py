@@ -36,7 +36,8 @@ def _num(v, default=0.0) -> float:
 
 @dataclass
 class Player:
-    name: str
+    name: str      # FPL web_name(짧은 표기) — 선발 XI 이름 맞추기에 쓴다
+    full: str      # 화면에 보여 줄 풀네임(first_name + second_name)
     last: str
     pos: str
     status: str
@@ -52,6 +53,10 @@ def players_by_team(boot: dict) -> tuple[dict[int, list[Player]], dict[int, dict
     out: dict[int, list[Player]] = {tid: [] for tid in teams}
     for e in boot["elements"]:
         last_name = (e.get("second_name") or e.get("web_name") or "").strip()
+        first_name = (e.get("first_name") or "").strip()
+        shown = (e.get("web_name") or last_name).strip()
+        # 화면에는 풀네임 — FPL 은 이름(first)·성(second)을 따로 준다. 없으면 web_name 그대로.
+        full_name = " ".join(x for x in (first_name, last_name) if x).strip() or shown
         xgi = _num(e.get("expected_goal_involvements"))
         mins = int(_num(e.get("minutes")))
         # 기여도: 시즌 xGI + 출전시간 가중(수비수·GK 도 반영) — 시즌 누적 기여도
@@ -61,7 +66,7 @@ def players_by_team(boot: dict) -> tuple[dict[int, list[Player]], dict[int, dict
         if chance is None:
             chance = 100 if status == "a" else (50 if status == "d" else 0)
         out[e["team"]].append(Player(
-            name=e.get("web_name") or last_name, last=last_name, pos=POS.get(e.get("element_type"), "?"),
+            name=shown, full=full_name, last=last_name, pos=POS.get(e.get("element_type"), "?"),
             status=status, chance=int(chance), news=(e.get("news") or "").strip(),
             xgi=xgi, minutes=mins, strength=strength,
         ))
@@ -79,7 +84,7 @@ def team_availability(players: list[Player]) -> dict:
         w = (1.0 - p.chance / 100.0) * p.strength
         missing += w
         if w > 0:
-            key.append({"name": p.name, "pos": p.pos, "status": p.status,
+            key.append({"name": p.full or p.name, "pos": p.pos, "status": p.status,
                         "chance": p.chance, "news": p.news[:70],
                         "weight": round(w / total, 4)})
     key.sort(key=lambda d: -d["weight"])

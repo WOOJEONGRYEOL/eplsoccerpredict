@@ -69,6 +69,15 @@ class TemplateExplainTest(unittest.TestCase):
         self.assertIn("FPL이 매긴 다음 경기", self.t)
         self.assertNotIn("의심 ${a.chance}%", self.t)
 
+    def test_form_badges_pinned_to_right(self):
+        """팀 이름 길이와 무관하게 최근 5경기 승·무·패 뱃지는 카드 오른쪽 끝에 붙는다."""
+        t = build_site.TEMPLATE
+        # 이름 영역은 남는 폭을 차지하며 줄어들고(null 허용), 뱃지 묶음은 오른쪽으로 밀린다.
+        self.assertIn(".panel h4 .th{flex:1 1 auto;min-width:0", t)
+        self.assertIn(".form{display:inline-flex;gap:3px;margin-left:auto;flex:0 0 auto", t)
+        # 마크업도 이름을 한 덩어리(.th)로 감싸 뱃지 앞에서 끊어 준다.
+        self.assertIn('<span class="th">${esc(t.ko)}<span class="en">${esc(t.name)}</span></span>${formPills(t.form)}', t)
+
     def test_glossary_has_chance_and_ensemble(self):
         self.assertIn("<dt>출전 가능 %</dt>", self.t)
         self.assertIn("<dt>앙상블</dt>", self.t)

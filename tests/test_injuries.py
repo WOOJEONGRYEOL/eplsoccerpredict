@@ -94,5 +94,33 @@ class EspnLineupFieldsTest(unittest.TestCase):
         self.assertIsNone(INJ.espn_lineup({}, {}))
 
 
+class FplFullNameTest(unittest.TestCase):
+    """부상자 목록은 화면용으로 풀네임(first_name + second_name)을 쓴다."""
+
+    def _boot(self, **el):
+        base = {"team": 1, "element_type": 4, "status": "i", "chance_of_playing_next_round": 0,
+                "news": "Hamstring injury", "expected_goal_involvements": 5.0, "minutes": 900}
+        base.update(el)
+        return {"teams": [{"id": 1, "name": "Liverpool"}], "elements": [base]}
+
+    def test_absences_use_first_and_second_name(self):
+        boot = self._boot(first_name="Mohamed", second_name="Salah", web_name="Salah")
+        players, _ = INJ.players_by_team(boot)
+        av = INJ.team_availability(players[1])
+        self.assertEqual(av["absences"][0]["name"], "Mohamed Salah")   # 'Salah' 가 아니라 풀네임
+
+    def test_full_name_survives_multi_part_surname(self):
+        boot = self._boot(first_name="David", second_name="Raya Martín", web_name="Raya")
+        players, _ = INJ.players_by_team(boot)
+        self.assertEqual(players[1][0].full, "David Raya Martín")
+        self.assertEqual(players[1][0].name, "Raya")                   # 선발 XI 맞추기용 짧은 이름은 그대로
+
+    def test_falls_back_to_web_name_without_first_name(self):
+        boot = self._boot(first_name="", second_name="", web_name="J.Timber")
+        players, _ = INJ.players_by_team(boot)
+        self.assertEqual(players[1][0].full, "J.Timber")
+        self.assertEqual(INJ.team_availability(players[1])["absences"][0]["name"], "J.Timber")
+
+
 if __name__ == "__main__":
     unittest.main()
