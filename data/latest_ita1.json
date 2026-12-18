@@ -1,7 +1,7 @@
 {
  "build": "94e4f44e5f",
- "generated_at": "2026-12-18T19:05:50Z",
- "updated_kst": "2026-12-19 04:05",
+ "generated_at": "2026-12-18T19:34:38Z",
+ "updated_kst": "2026-12-19 04:34",
  "mode": "auto",
  "league": {
   "code": "ita.1",
@@ -1304,9 +1304,9 @@
     }
    ],
    "market": {
-    "h": 0.0931174089068826,
-    "d": 0.16194331983805668,
-    "a": 0.7449392712550608,
+    "h": 0.09754028837998303,
+    "d": 0.16115351993214588,
+    "a": 0.741306191687871,
     "book": "DraftKings"
    },
    "state": "injury",
@@ -1390,17 +1390,17 @@
       "a": 0.7232976887960827
      },
      "market": {
-      "h": 0.0931174089068826,
-      "d": 0.16194331983805668,
-      "a": 0.7449392712550608
+      "h": 0.09754028837998303,
+      "d": 0.16115351993214588,
+      "a": 0.741306191687871
      },
      "edge": {
-      "h": 0.019997840152803995,
-      "d": 0.0016437423061740064,
-      "a": -0.02164158245897807
+      "h": 0.015574960679703556,
+      "d": 0.002433542212084805,
+      "a": -0.018008502891788347
      },
      "book": "DraftKings",
-     "note": "시장과 차이가 2.2%p로 사실상 같은 확률입니다(시장 원정승 74.5% · 모델 72.3%)."
+     "note": "시장과 차이가 1.8%p로 사실상 같은 확률입니다(시장 원정승 74.1% · 모델 72.3%)."
     },
     "dc_grid": {
      "n": 5,
@@ -4483,12 +4483,12 @@
  ],
  "track": {
   "live": {
-   "evaluated": 0,
-   "hits": null,
-   "accuracy": null,
-   "log_loss": null,
-   "brier": null,
-   "score_exact": null
+   "evaluated": 1,
+   "hits": 1,
+   "accuracy": 1.0,
+   "log_loss": 0.8018,
+   "brier": 0.4637,
+   "score_exact": 0
   },
   "by_outcome": {
    "h": {
@@ -4505,17 +4505,17 @@
    },
    "a": {
     "label": "원정승",
-    "picks": 0,
-    "hits": 0,
-    "accuracy": null
+    "picks": 1,
+    "hits": 1,
+    "accuracy": 1.0
    }
   },
   "market": {
-   "evaluated": 0,
-   "hits": null,
-   "accuracy": null,
-   "log_loss": null,
-   "model_log_loss": null
+   "evaluated": 1,
+   "hits": 1,
+   "accuracy": 1.0,
+   "log_loss": 0.8639,
+   "model_log_loss": 0.8018
   },
   "pending": {
    "unlocked": 9,
@@ -4528,7 +4528,7 @@
    ],
    "label": "16R 9경기 예측 기록 중 · 1경기 결과 반영 대기"
   },
-  "hint": "라운드가 끝나면 자동으로 채점이 시작됩니다. 지금은 킥오프 전 예측을 기록만 하고 있습니다.",
+  "hint": "",
   "backtest": {
    "league": "ita.1",
    "label": "1,670경기 실전형 테스트(그 경기 전에 예측)",
@@ -4549,6 +4549,43 @@
   "counts": {
    "archived": 10
   },
-  "results": []
+  "results": [
+   {
+    "fixture_id": 401875016,
+    "season": "2026-27",
+    "gameweek": 16,
+    "gw_label": "16R",
+    "kickoff_utc": "2026-12-18T17:30Z",
+    "kickoff_kst": "12.19 (토) 02:30",
+    "home_team": "Frosinone",
+    "away_team": "Lazio",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-19 02:03",
+    "p": {
+     "h": 0.337,
+     "d": 0.2145,
+     "a": 0.4485
+    },
+    "predicted_score": "1-1",
+    "home_goals": 2,
+    "away_goals": 6,
+    "actual": "a",
+    "actual_ko": "원정승",
+    "pick": "a",
+    "pick_ko": "원정승",
+    "hit": true,
+    "log_loss": 0.8018,
+    "brier": 0.4637,
+    "score_exact": false,
+    "market": {
+     "h": 0.3312,
+     "d": 0.2473,
+     "a": 0.4215
+    },
+    "market_pick": "a",
+    "market_hit": true,
+    "market_log_loss": 0.8639
+   }
+  ]
  }
 }
