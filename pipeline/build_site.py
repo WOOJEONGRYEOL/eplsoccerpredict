@@ -31,23 +31,23 @@ TEMPLATE = r"""<!doctype html>
   --line:#e5e8f0; --home:#2f6df6; --draw:#9aa4b8; --away:#f4772e;
   --accent:#1f6feb; --chip:#eef2ff; --ok:#12a05a; --warn:#d97706; --bad:#dc2626;
   --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
-  /* 스코어 격자 — 확률이 낮은 칸/높은 칸의 색 농도와 범례 견본, 영역 경계선 색 */
-  --sg-lo:8%; --sg-hi:80%; --sg-sq:90%; --sg-bnd:#3f4756;
+  /* 스코어 격자 — 확률이 낮은 칸/높은 칸의 색 농도와 영역 경계선 색 */
+  --sg-lo:8%; --sg-hi:80%; --sg-bnd:#3f4756;
   --sg-base:var(--card); --sg-ink:#111827;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0b1220; --card:#131c2e; --ink:#eef2ff; --ink2:#aab4c8; --ink3:#7d879b;
     --line:#243049; --chip:#1b2740; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
-    --sg-lo:6%; --sg-hi:78%; --sg-sq:88%; --sg-bnd:#1b2438;
+    --sg-lo:6%; --sg-hi:78%; --sg-bnd:#1b2438;
     --sg-base:#dfe4ec; --sg-ink:#151c29; }
 }
 html[data-theme="light"]{ --bg:#f4f6fb; --card:#ffffff; --ink:#111827; --ink2:#4b5563; --ink3:#8b93a5;
   --line:#e5e8f0; --chip:#eef2ff; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
-  --sg-lo:8%; --sg-hi:80%; --sg-sq:90%; --sg-bnd:#3f4756;
+  --sg-lo:8%; --sg-hi:80%; --sg-bnd:#3f4756;
   --sg-base:var(--card); --sg-ink:#111827; }
 html[data-theme="dark"]{ --bg:#0b1220; --card:#131c2e; --ink:#eef2ff; --ink2:#aab4c8; --ink3:#7d879b;
   --line:#243049; --chip:#1b2740; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
-  --sg-lo:6%; --sg-hi:78%; --sg-sq:88%; --sg-bnd:#1b2438;
+  --sg-lo:6%; --sg-hi:78%; --sg-bnd:#1b2438;
   --sg-base:#dfe4ec; --sg-ink:#151c29; }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -96,9 +96,9 @@ html[data-theme="dark"] .state.injury{color:#fbbf72;border-color:#5d431f;backgro
 .vs{text-align:center;color:var(--ink3);font-size:11px;font-weight:600}
 .bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:12px 0 6px;background:var(--chip)}
 .bar span{display:block;height:100%}
-.bar .h{background:linear-gradient(90deg,#2f6df6,#5b8dff)}
+.bar .h{background:var(--home)}
 .bar .d{background:var(--draw)}
-.bar .a{background:linear-gradient(90deg,#ffa166,#f4772e)}
+.bar .a{background:var(--away)}
 .pnums{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .pnums b{color:var(--ink);font-size:13px}
 .line{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:12px;color:var(--ink2)}
@@ -390,7 +390,7 @@ ul.why-risk li{margin:2px 0}
 .sgrid th.sg-c{font-size:10px;color:var(--ink3);padding:0 0 2px}
 .sg-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;color:var(--ink2);margin:2px 0 6px}
 .sq{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0;
-  background:var(--sg-c);background:color-mix(in oklab, var(--sg-c) var(--sg-sq), var(--sg-base))}
+  background:var(--sg-c)}
 .sq.h{--sg-c:var(--home)}
 .sq.d{--sg-c:var(--draw)}
 .sq.a{--sg-c:var(--away)}

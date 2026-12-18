@@ -127,6 +127,33 @@ class OutcomeLabelUiTest(unittest.TestCase):
         self.assertIn("예측 ${esc(pickKo)} — 홈 승 ${pct(p.h)}% · 무승부 ${pct(p.d)}% · 원정팀 승 ${pct(p.a)}%", self.t)
 
 
+class OutcomeColorTokenTest(unittest.TestCase):
+    """홈 승·무승부·원정팀 승 색은 가로바·확률 칩 점·스코어 격자 범례 모두 같은 토큰(--home/--draw/--away) 단색."""
+
+    def setUp(self):
+        self.t = build_site.TEMPLATE
+
+    def test_tokens_are_single_source(self):
+        self.assertIn("--home:#2f6df6; --draw:#9aa4b8; --away:#f4772e;", self.t)
+        # 가로바: 그라데이션 없이 토큰 단색
+        self.assertIn(".bar .h{background:var(--home)}", self.t)
+        self.assertIn(".bar .d{background:var(--draw)}", self.t)
+        self.assertIn(".bar .a{background:var(--away)}", self.t)
+        self.assertNotIn("linear-gradient(90deg,#2f6df6", self.t)
+        self.assertNotIn("linear-gradient(90deg,#ffa166", self.t)
+        # 모델 확률 칩 점
+        self.assertIn(".pchip.h:before{background:var(--home)}", self.t)
+        self.assertIn(".pchip.d:before{background:var(--draw)}", self.t)
+        self.assertIn(".pchip.a:before{background:var(--away)}", self.t)
+        # 스코어 격자 범례: 희석 없이 토큰 단색
+        sq = self.t[self.t.index(".sq{display:inline-block"):self.t.index(".sg-tau{")]
+        self.assertIn("background:var(--sg-c)}", sq)
+        self.assertNotIn("color-mix", sq)
+        self.assertIn(".sq.h{--sg-c:var(--home)}", self.t)
+        self.assertIn(".sq.d{--sg-c:var(--draw)}", self.t)
+        self.assertIn(".sq.a{--sg-c:var(--away)}", self.t)
+
+
 class TermTipCoverageTest(unittest.TestCase):
     """핵심 용어 풀이 + 본문 탭/클릭 팝오버(모바일 필수)."""
 
