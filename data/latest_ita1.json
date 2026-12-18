@@ -1,7 +1,7 @@
 {
  "build": "94e4f44e5f",
- "generated_at": "2026-12-18T20:04:25Z",
- "updated_kst": "2026-12-19 05:04",
+ "generated_at": "2026-12-18T22:02:11Z",
+ "updated_kst": "2026-12-19 07:02",
  "mode": "auto",
  "league": {
   "code": "ita.1",
@@ -4034,11 +4034,11 @@
  ],
  "track": {
   "live": {
-   "evaluated": 1,
-   "hits": 1,
+   "evaluated": 2,
+   "hits": 2,
    "accuracy": 1.0,
-   "log_loss": 0.8018,
-   "brier": 0.4637,
+   "log_loss": 0.5628,
+   "brier": 0.2899,
    "score_exact": 0
   },
   "by_outcome": {
@@ -4056,17 +4056,17 @@
    },
    "a": {
     "label": "원정승",
-    "picks": 1,
-    "hits": 1,
+    "picks": 2,
+    "hits": 2,
     "accuracy": 1.0
    }
   },
   "market": {
-   "evaluated": 1,
-   "hits": 1,
+   "evaluated": 2,
+   "hits": 2,
    "accuracy": 1.0,
-   "log_loss": 0.8639,
-   "model_log_loss": 0.8018
+   "log_loss": 0.5816,
+   "model_log_loss": 0.5628
   },
   "pending": {
    "unlocked": 8,
@@ -4101,6 +4101,42 @@
    "archived": 10
   },
   "results": [
+   {
+    "fixture_id": 401874996,
+    "season": "2026-27",
+    "gameweek": 16,
+    "gw_label": "16R",
+    "kickoff_utc": "2026-12-18T19:45Z",
+    "kickoff_kst": "12.19 (토) 04:45",
+    "home_team": "Lecce",
+    "away_team": "Inter",
+    "state": "injury",
+    "locked_at_kst": "2026-12-19 04:34",
+    "p": {
+     "h": 0.1131,
+     "d": 0.1636,
+     "a": 0.7233
+    },
+    "predicted_score": "0-2",
+    "home_goals": 1,
+    "away_goals": 5,
+    "actual": "a",
+    "actual_ko": "원정승",
+    "pick": "a",
+    "pick_ko": "원정승",
+    "hit": true,
+    "log_loss": 0.3239,
+    "brier": 0.1161,
+    "score_exact": false,
+    "market": {
+     "h": 0.0975,
+     "d": 0.1612,
+     "a": 0.7413
+    },
+    "market_pick": "a",
+    "market_hit": true,
+    "market_log_loss": 0.2993
+   },
    {
     "fixture_id": 401875016,
     "season": "2026-27",
