@@ -41,13 +41,39 @@ class ProcessDataUiTest(unittest.TestCase):
                        "tau", "sg-legend", "홈 승 영역", "무승부 (동점)", "원정팀 승 영역",
                        "0~4골 칸 합", "+ 5골 이상", "= 통계 모델",
                        "const s = G.sums, t = G.tail, tot = G.total;",
-                       "rgba(${col[reg]},${alpha})"):
+                       'data-r="${reg}"'):
             self.assertIn(needle, self.t)
         # 격자 5×5 루프 (n = G.n)
         self.assertIn("for(let i=0;i<n;i++){", self.t)
         self.assertIn("for(let j=0;j<n;j++){", self.t)
         # ρ 보정 칸은 네 곳
         self.assertIn("new Set(['0,0','0,1','1,0','1,1'])", self.t)
+
+    def test_dc_grid_axes_labels_percent_and_region_borders(self):
+        """행=홈 골·열=원정 골 축 표시, 칸 숫자 %, 영역 경계선, 범례와 같은 색조."""
+        grid = self.t[self.t.index("function dcGridBlock"):self.t.index("function shapBlock")]
+        # 축 머리글: 위(가로)=원정 골 →, 왼쪽(세로)=홈 골 ↓ + 두 팀 이름
+        self.assertIn('class="sg-y"', grid)
+        self.assertIn('class="sg-x"', grid)
+        self.assertIn('class="sg-corner"', grid)
+        self.assertIn('원정 골 <b>${ak}</b>', grid)
+        self.assertIn('홈 골 ↓ <b>${hk}</b>', grid)
+        # 두 축은 폭을 고정해 5×5 칸이 모바일에서도 같은 폭을 갖는다
+        self.assertIn('<colgroup><col class="c0"><col class="c1"><col span="5"></colgroup>', grid)
+        self.assertIn("writing-mode:vertical-rl;text-orientation:upright", self.t)
+        # 칸 숫자에 % (숫자보다 작은 span)
+        self.assertIn('<span class="sgpc">%</span>', grid)
+        self.assertIn("b .sgpc{font-size:.78em", self.t)
+        # 무승부 대각선 칸에 계단식 경계선
+        self.assertIn("(i===j ? ' dg' : '')", grid)
+        self.assertIn("td.dg{position:relative;z-index:1;box-shadow:0 0 0 2px var(--sg-bnd)}", self.t)
+        # 칸 색은 범례·막대와 같은 변수(--home/--draw/--away)에서 나온다
+        self.assertIn('--sg-c:var(--home)', self.t)
+        self.assertIn('--sg-c:var(--draw)', self.t)
+        self.assertIn('--sg-c:var(--away)', self.t)
+        self.assertIn("color-mix(in oklab, var(--sg-c)", self.t)
+        # 격자 두 축 설명이 글 설명과 어긋나지 않게(가로/세로)
+        self.assertNotIn("홈 골(가로) × 원정 골(세로)", self.t)
 
     def test_shap_table_and_bar(self):
         for needle in ("function shapBlock", "shap-bar", "나머지 ${SH.rest_n}개 지표 합",
