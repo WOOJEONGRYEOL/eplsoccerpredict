@@ -319,10 +319,23 @@ html[data-theme="dark"] .why-mismatch{background:#2a2011;border-color:#5d431f;co
 .why-down{color:var(--bad)!important;font-weight:700}
 ul.why-risk{margin:2px 0 0;padding-left:15px;font-size:11.5px;color:var(--ink2);line-height:1.6}
 ul.why-risk li{margin:2px 0}
-/* 모델별 확률 — 홈 승·무승부·원정팀 승 라벨을 붙인 칩 */
-.mprobs{display:flex;flex-direction:column;gap:5px;margin-top:9px}
-.mprow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px}
+/* 모델별 확률 — 홈 승·무승부·원정팀 승 라벨을 붙인 칩.
+   두 모델 행을 하나의 그리드로 묶고(행은 display:contents) 라벨 열과 확률 3열을
+   공유해, 모델 이름 길이가 달라도 홈 승·무승부·원정팀 승의 시작 X 좌표가 위아래로 같다. */
+.mprobs{display:grid;grid-template-columns:max-content repeat(3,max-content);
+  justify-content:start;align-items:center;gap:4px 5px;margin-top:9px}
+.mprow{display:contents}
 .mprow .mplabel{min-width:0}
+@media (max-width:560px){
+  /* 좁은 화면: 라벨이 한 줄을 다 쓰고 확률 3개가 다음 줄에 나란히 — 두 행이 같은 구조로 접힌다. */
+  .mprobs{grid-template-columns:repeat(3,max-content);gap:5px 5px}
+  .mprobs .mplabel{grid-column:1/-1}
+}
+@media (max-width:380px){
+  /* 320px대 폰에서도 확률 3개가 한 줄에 들어가도록 칩만 살짝 줄인다(줄바꿈으로 어긋나지 않게). */
+  .mprobs{gap:5px 4px}
+  .mprobs .pchip{font-size:11px;padding:2px 5px}
+}
 .pchip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;border-radius:7px;
   padding:2px 6px;background:var(--chip);white-space:nowrap;color:var(--ink2)}
 .pchip b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700}

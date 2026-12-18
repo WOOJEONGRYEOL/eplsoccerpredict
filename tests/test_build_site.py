@@ -344,6 +344,47 @@ class SiteTitleTest(unittest.TestCase):
         self.assertIn("document.title = '유럽 3대 축구 리그 승부 예측 · '", self.t)
 
 
+class ModelProbAlignTest(unittest.TestCase):
+    """모델별 확률 — Dixon-Coles 행과 LightGBM 행의 홈 승·무승부·원정팀 승 시작선을 맞춘다.
+
+    카드는 JS가 그리므로(generateCards) 마크업은 템플릿 문자열로, 정렬은 CSS 계약으로 검사한다.
+    두 행을 한 그리드에 묶어 라벨 열·확률 3열을 공유하면 모델 이름 길이와 무관하게
+    칩의 시작 X 좌표가 위아래로 같아진다.
+    """
+
+    def setUp(self):
+        self.t = build_site.TEMPLATE
+
+    def test_rows_share_one_grid(self):
+        t = self.t
+        # 두 행이 같은 열을 쓰도록 .mprobs 가 그리드이고, 행(.mprow)은 그리드에 흡수된다.
+        self.assertIn(".mprobs{display:grid;grid-template-columns:max-content repeat(3,max-content);\n"
+                      "  justify-content:start;align-items:center;gap:4px 5px;margin-top:9px}", t)
+        self.assertIn(".mprow{display:contents}", t)
+        # 양 끝으로 벌리지 않고(space-between 금지) 라벨 열 바로 뒤에서 칩이 시작한다.
+        self.assertNotIn(".mprobs{display:flex;flex-direction:column", t)
+
+    def test_mobile_label_owns_a_row(self):
+        """390px: 라벨은 한 줄을 다 쓰고 확률 3개가 다음 줄에 나란히 — 두 행 구조가 같다."""
+        t = self.t
+        self.assertIn("@media (max-width:560px){\n"
+                      "  /* 좁은 화면: 라벨이 한 줄을 다 쓰고 확률 3개가 다음 줄에 나란히 — 두 행이 같은 구조로 접힌다. */\n"
+                      "  .mprobs{grid-template-columns:repeat(3,max-content);gap:5px 5px}\n"
+                      "  .mprobs .mplabel{grid-column:1/-1}", t)
+
+    def test_both_rows_have_same_cell_order(self):
+        """두 행 모두 [라벨] + [홈 승, 무승부, 원정팀 승] 순서 — 열이 어긋날 수 없다."""
+        rows = [ln for ln in self.t.splitlines() if '<div class="mprow">' in ln]
+        self.assertEqual(len(rows), 2, "카드에는 모델 행이 둘(Dixon-Coles·LightGBM)이다")
+        for ln, model in zip((r.strip() for r in rows), ("Dixon-Coles", "LightGBM")):
+            self.assertIn(f'data-term="{model}"', ln)
+            self.assertTrue(ln.startswith('<div class="mprow"><span class="mplabel">'))
+            i_h = ln.index("${pch('h','홈 승'")
+            i_d = ln.index("${pch('d','무승부'")
+            i_a = ln.index("${pch('a','원정팀 승'")
+            self.assertTrue(i_h < i_d < i_a, f"{model} 행의 칩 순서가 홈·무·원정 순서가 아니다")
+
+
 class RenderTest(unittest.TestCase):
     def test_render_keeps_explanations(self):
         html = build_site.render({"gameweek": {"name": "Gameweek 16"}, "season": "2026-27",
