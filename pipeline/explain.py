@@ -18,6 +18,28 @@ import math
 
 OUTCOME_KO = {"h": "홈승", "d": "무승부", "a": "원정승"}
 SIDES = ("h", "d", "a")
+
+# LightGBM(TreeSHAP) 지표 키 -> 화면에 적는 한국어 이름
+FEATURE_KO = {
+    "h_elo": "홈 Elo", "a_elo": "원정 Elo", "elo_diff": "Elo 격차",
+    "elo_exp_home": "Elo 홈 승률",
+    "h_xgf_5": "홈 최근 5경기 xG", "h_xga_5": "홈 최근 5경기 xGA",
+    "a_xgf_5": "원정 최근 5경기 xG", "a_xga_5": "원정 최근 5경기 xGA",
+    "h_xgf_10": "홈 최근 10경기 xG", "h_xga_10": "홈 최근 10경기 xGA",
+    "a_xgf_10": "원정 최근 10경기 xG", "a_xga_10": "원정 최근 10경기 xGA",
+    "h_gf_5": "홈 최근 5경기 득점", "h_ga_5": "홈 최근 5경기 실점",
+    "a_gf_5": "원정 최근 5경기 득점", "a_ga_5": "원정 최근 5경기 실점",
+    "h_pts_5": "홈 최근 5경기 승점", "a_pts_5": "원정 최근 5경기 승점",
+    "h_pts_10": "홈 최근 10경기 승점", "a_pts_10": "원정 최근 10경기 승점",
+    "h_home_xgf_5": "홈 홈경기 xG", "h_home_xga_5": "홈 홈경기 xGA",
+    "a_away_xgf_5": "원정 원정경기 xG", "a_away_xga_5": "원정 원정경기 xGA",
+    "h_rest_days": "홈 휴식일", "a_rest_days": "원정 휴식일",
+    "h_season_ppg": "홈 시즌 승점", "a_season_ppg": "원정 시즌 승점",
+    "h_season_matches": "홈 시즌 경기 수", "a_season_matches": "원정 시즌 경기 수",
+    "att_home": "홈 xG 매치업", "att_away": "원정 xG 매치업",
+    "h_sot_5": "홈 최근 5경기 유효슈팅", "a_sot_5": "원정 최근 5경기 유효슈팅",
+    "h_cor_5": "홈 최근 5경기 코너킥", "a_cor_5": "원정 최근 5경기 코너킥",
+}
 # 요약/이유 문장에 반대 신호를 넣는 기준(정규화된 격차)
 COUNTER_AT = 0.35
 # 시장과 '사실상 같음'으로 보는 오차
@@ -325,7 +347,41 @@ def _market(p: dict, market: dict | None, drv: list[dict], home: str, away: str,
             "book": (market or {}).get("book") or "", "note": note}
 
 
-# ---------------------------------------------------------------- 6) 리스크
+# ---------------------------------------------------------------- 6) 모델별 계산 과정
+def _dc_grid(pred: dict, dc) -> dict | None:
+    """Dixon-Coles 스코어 격자(0~4골 5×5) — 영역 합계가 통계 모델 확률이 되는 과정."""
+    g = pred.get("grid")
+    if not g or not g.get("cells"):
+        return None
+    lam = pred.get("lambda") or {}
+    return {
+        "n": int(g.get("n", 5)),
+        "cells": g["cells"],
+        "sums": g["sums"], "tail": g["tail"], "total": g["total"],
+        "rho": float(g.get("rho") if g.get("rho") is not None else getattr(dc, "rho", 0.0)),
+        "lambda": {"h": float(lam.get("h", 0.0)), "a": float(lam.get("a", 0.0))},
+        "tau_cells": [[0, 0], [0, 1], [1, 0], [1, 1]],
+    }
+
+
+def _lgbm_shap(pred: dict) -> dict | None:
+    """LightGBM TreeSHAP 기여도 — 홈 승·무승부·원정팀 승 쪽으로 민 %p."""
+    s = pred.get("shap")
+    if not s or not s.get("base"):
+        return None
+    items = []
+    for it in s.get("items") or []:
+        k = it.get("k", "")
+        items.append({"k": k, "label": FEATURE_KO.get(k, k), "e": it.get("e") or {}})
+    return {
+        "base": s["base"], "final": s["final"],
+        "items": items, "rest": s.get("rest") or {}, "rest_n": int(s.get("rest_n", 0)),
+        "interaction": s.get("interaction") or {},
+        "n_features": int(s.get("n_features", 0)),
+    }
+
+
+# ---------------------------------------------------------------- 7) 리스크
 def _risks(home: str, away: str, adj: dict, feat, meta: dict, state: str) -> list[str]:
     out: list[str] = []
     for team in (home, away):
@@ -376,6 +432,8 @@ def match_explanation(home: str, away: str, feat, pred: dict, dc, adj: dict | No
         "lam": lam,
         "models": _models(pred, home, away, meta),
         "market": _market(p, market, drv, home, away, meta),
+        "dc_grid": _dc_grid(pred, dc),
+        "shap": _lgbm_shap(pred),
         "risks": _risks(home, away, adj, feat, meta, state),
         "state": state,
     }

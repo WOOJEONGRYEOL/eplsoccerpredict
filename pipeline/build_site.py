@@ -319,6 +319,51 @@ html[data-theme="dark"] .why-mismatch{background:#2a2011;border-color:#5d431f;co
 .why-down{color:var(--bad)!important;font-weight:700}
 ul.why-risk{margin:2px 0 0;padding-left:15px;font-size:11.5px;color:var(--ink2);line-height:1.6}
 ul.why-risk li{margin:2px 0}
+/* 모델별 확률 — 홈 승·무승부·원정팀 승 라벨을 붙인 칩 */
+.mprobs{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+.mprow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px}
+.mprow .mplabel{min-width:0}
+.pchip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;border-radius:7px;
+  padding:2px 6px;background:var(--chip);white-space:nowrap;color:var(--ink2)}
+.pchip b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:700}
+.pchip:before{content:"";width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+.pchip.h:before{background:var(--home)}
+.pchip.d:before{background:var(--draw)}
+.pchip.a:before{background:var(--away)}
+/* Dixon-Coles 스코어 격자 (0~4골 5×5) */
+.sgrid{width:100%;max-width:420px;border-collapse:separate;border-spacing:2px;table-layout:fixed;
+  font-size:10.5px;font-variant-numeric:tabular-nums;margin:2px 0 6px}
+.sgrid th{font-weight:600;color:var(--ink3);font-size:10px;text-align:center;padding:0}
+.sgrid td{text-align:center;padding:4px 0;border-radius:6px;color:var(--ink);position:relative}
+.sgrid td.rl{background:none;color:var(--ink3);font-weight:600;text-align:right;padding-right:4px}
+.sgrid td.cell b{display:block;font-weight:700;font-size:11px;line-height:1.15}
+.sgrid td.tau{box-shadow:inset 0 0 0 1.5px var(--ink3)}
+.sgrid td.tau:after{content:"τ";position:absolute;top:1px;right:2px;font-size:8px;color:var(--ink3);line-height:1}
+.sg-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;color:var(--ink2);margin:2px 0 6px}
+.sq{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0}
+.sq.h{background:rgba(47,109,246,.62)}
+.sq.d{background:rgba(148,163,184,.62)}
+.sq.a{background:rgba(244,119,46,.62)}
+.sg-tau{display:inline-block;border:1px solid var(--ink3);border-radius:3px;padding:0 3px;font-size:9.5px;line-height:1.3}
+.sgt td,.sgt th{white-space:nowrap}
+.sgt td{font-size:10.5px}
+/* LightGBM TreeSHAP 기여도 */
+.shap-bar{display:block;height:4px;border-radius:3px;background:var(--chip);margin-top:2px;overflow:hidden;max-width:110px}
+.shap-bar i{display:block;height:100%;border-radius:3px}
+.shap-bar i.h{background:var(--home)}
+.shap-bar i.d{background:var(--draw)}
+.shap-bar i.a{background:var(--away)}
+.sh-h{color:var(--home)!important;font-weight:700}
+.sh-d{color:var(--ink)!important;font-weight:700}
+.sh-a{color:var(--away)!important;font-weight:700}
+.sh-neg{color:var(--ink3)}
+.shp td:first-child{font-size:11px;line-height:1.3}
+.why-formula{font-size:11.5px;font-weight:600;color:var(--ink);background:var(--chip);border-radius:8px;
+  padding:5px 8px;margin:2px 0 6px;line-height:1.6;overflow-x:auto}
+.why-sub{font-size:10.5px;color:var(--ink3);margin-top:4px;line-height:1.55}
+.why-t th.wout{color:var(--home)}
+.why-t th.dout{color:var(--draw)}
+.why-t th.aout{color:var(--away)}
 /* 판단 근거 — 계산 과정 한 줄식 & 단계별 출현 */
 .why-stage{display:block}
 .calc{margin:2px 0 10px;padding:8px 9px;border:1px dashed var(--line);border-radius:11px;background:var(--card)}
@@ -381,9 +426,9 @@ details.why.play .why-stage{animation:stageIn .42s cubic-bezier(.2,.85,.3,1) bot
     <summary><span>📘 용어 풀이 — Elo · xG · λ · 우리 모델(Dixon-Coles·LightGBM·앙상블) · 출전 가능 % · 오차 점수</span><span>▾</span></summary>
     <dl>
       <dt>Elo</dt>
-      <dd>팀의 상대 전력을 나타내는 점수. 높을수록 강팀이고, 홈 경기에는 홈 이점(약 +70점)을 더해 비교합니다.</dd>
+      <dd><b>팀 전력 지수</b> — 팀의 상대 전력을 점수로 나타낸 것입니다. 높을수록 강팀이고, 홈 경기에는 홈 이점(약 +70점)을 더해 비교합니다. ClubElo에서 가져옵니다.</dd>
       <dt>xG / xGA</dt>
-      <dd>기대득점 / 기대실점. 슈팅 위치·상황으로 계산한 '들어갈 만한 골' 수치라서, 실제 골보다 팀의 공격·수비 실력을 잘 보여 줍니다.</dd>
+      <dd><b>기대득점(xG) / 기대실점(xGA)</b>. 슈팅 위치·상황으로 계산한 '들어갈 만한 골' 수치라서, 실제 골보다 팀의 공격·수비 실력을 잘 보여 줍니다. 최근 5경기 xG는 그 팀의 최근 5경기 평균 기대득점입니다.</dd>
       <dt>λ (기대득점)</dt>
       <dd>이 경기에서 각 팀이 넣을 것으로 예상되는 평균 골 수. Dixon-Coles가 산출하고 부상·선발 보정을 곱해 최종값을 냅니다.</dd>
       <dt>최빈 스코어</dt>
@@ -393,7 +438,19 @@ details.why.play .why-stage{animation:stageIn .42s cubic-bezier(.2,.85,.3,1) bot
       <dt>LightGBM</dt>
       <dd><b>역시 베팅 사이트가 아닌 자체 AI 예측 모델</b>입니다. Elo·최근 xG·휴식일·시즌 승점 등 32개 경기 지표를 과거 2,000여 경기에서 학습한 <b>그래디언트 부스팅 결정 트리(GBDT) 250그루</b>에 소프트맥스를 적용해 승·무·패 확률을 내는 <b>머신러닝(AI) 모델</b>. 앙상블에서 40% 비중입니다.</dd>
       <dt>앙상블</dt>
-      <dd>두 모델 확률의 가중 평균 — <b>P<sub>최종</sub> = 0.6 × Dixon-Coles + 0.4 × LightGBM</b>. 서로 다른 방식(득점 통계·AI)의 오차가 겹치지 않게 섞어 단독 모델보다 오차 점수(log-loss)가 낮습니다.</dd>
+      <dd>두 모델 확률의 가중 평균 — <b>P<sub>최종</sub> = 0.6 × Dixon-Coles + 0.4 × LightGBM</b>. 서로 다른 방식(득점 통계·AI)의 오차가 겹치지 않게 섞어 단독 모델보다 오차 점수(log-loss)가 낮습니다. 결과별로 0.6 × 통계 모델 확률 + 0.4 × AI 모델 확률을 계산합니다.</dd>
+      <dt>포아송 분포 (Poisson)</dt>
+      <dd>골처럼 드물게 일어나는 사건이 일정 시간에 평균 λ번 일어날 때 0골·1골·2골…이 나올 확률을 주는 분포입니다. Dixon-Coles는 홈·원정 골 수를 각각의 기대득점(λ)으로 따로 계산해 곱하고, 0-0·1-0·0-1·1-1 네 칸에만 저득점 보정(τ)을 붙입니다.</dd>
+      <dt>ρ (저득점 보정)</dt>
+      <dd>Dixon-Coles가 0-0·1-0·0-1·1-1 네 저득점 스코어에만 곱하는 보정 계수(τ)입니다. 실제 축구는 독립 포아송보다 저득점·무승부가 조금 더 자주 나와서, <b>ρ가 음수면 0-0·1-1 확률을 올리고 1-0·0-1은 낮춥니다</b>. 경기마다 학습으로 정해집니다(예: −0.05).</dd>
+      <dt>스코어 격자</dt>
+      <dd>홈 골(가로) × 원정 골(세로) 0~4골 칸에 각 스코어가 나올 확률을 적은 표입니다. <b>홈 승 영역(홈 &gt; 원정, 파랑)·무승부 대각선(회색)·원정팀 승 영역(주황)</b> 칸을 모두 더하면 Dixon-Coles의 홈 승·무승부·원정팀 승 확률이 됩니다. 5골 이상은 '기타'로 따로 더합니다.</dd>
+      <dt>기여도 (TreeSHAP)</dt>
+      <dd>LightGBM 같은 트리 모델의 예측을 지표별로 나눈 몫입니다. <b>기준 확률</b>(모든 경기의 평균 예측)에서 각 지표가 <b>홈 승·무승부·원정팀 승 쪽으로 몇 %p 더하고 뺐는지</b> 보여 줍니다. softmax가 비선형이라 개별 몫을 단순히 더한 값과 최종 확률의 차이는 '비선형 상호작용' 줄로 따로 모아 합계를 정확히 맞춥니다.</dd>
+      <dt>softmax</dt>
+      <dd>여러 결과의 점수(logit)를 모두 양수이면서 합이 1인 확률로 바꾸는 함수입니다. LightGBM은 홈 승·무승부·원정팀 승 세 점수에 softmax를 적용해 세 확률을 냅니다.</dd>
+      <dt>%p (퍼센트 포인트)</dt>
+      <dd>확률의 차이를 나타내는 단위입니다. 40%에서 45%로 오르면 <b>+5%p</b>입니다(45%가 40%보다 5% 큰 것과는 다름).</dd>
       <dt>Log-loss / Brier</dt>
       <dd>예측 확률이 실제 결과에 얼마나 가까웠는지 재는 오차 점수. <b>낮을수록</b> 정확합니다. 눈금 — 아무렇게나 찍기(33%씩) <b>1.10</b> · 우리 앙상블 <b>0.98</b> · 베팅 시장 마감 배당 <b>0.96</b>(현실 최고치) · <b>0.00</b>은 전부 맞혔을 때(이론상).</dd>
       <dt>시장 배당(마진 제거)</dt>
@@ -421,13 +478,13 @@ details.why.play .why-stage{animation:stageIn .42s cubic-bezier(.2,.85,.3,1) bot
         <div class="ht-h">Dixon-Coles <span class="ht-k">득점 통계 모델</span></div>
         <div class="ht-f">λ<sub>홈</sub> = exp(홈 공격력 + 원정 수비력 + 홈 이점 γ) · λ<sub>원정</sub> = exp(원정 공격력 + 홈 수비력)</div>
         <div class="ht-f">P(X=i, Y=j) = τ(i, j; λ<sub>홈</sub>, λ<sub>원정</sub>, ρ) · Poisson(i; λ<sub>홈</sub>) · Poisson(j; λ<sub>원정</sub>)</div>
-        <div class="ht-t">τ는 0-0·1-0·0-1·1-1 네 스코어에만 붙는 저득점 보정 계수(ρ)입니다. 학습할 때는 최근 경기에 큰 가중치 <b>exp(−ξ·경과일)</b>를 주고(<b>ξ = 0.0018</b>, 반감기 약 385일), 여기에 부상·선발 보정(최대 ±15%)을 곱해 최종 λ를 냅니다.</div>
+        <div class="ht-t">τ는 0-0·1-0·0-1·1-1 네 스코어에만 붙는 저득점 보정 계수(ρ)입니다. 학습할 때는 최근 경기에 큰 가중치 <b>exp(−ξ·경과일)</b>를 주고(<b>ξ = 0.0018</b>, 반감기 약 385일), 여기에 부상·선발 보정(최대 ±15%)을 곱해 최종 λ를 냅니다. 이 최종 λ로 0~4골 5×5 <b>스코어 격자</b>를 만들면, 홈 승·무승부·원정팀 승 영역의 합이 그대로 Dixon-Coles의 승무패 확률이 됩니다 — 카드의 <b>판단 근거 보기</b>에서 격자와 영역 합계를 볼 수 있습니다.</div>
         <div class="ht-src">참고 — Dixon &amp; Coles (1997), <i>Modelling Association Football Scores and Inefficiencies in the Football Betting Market</i>, JRSS-C · <a href="https://doi.org/10.1111/1467-9876.00065" target="_blank" rel="noopener">doi:10.1111/1467-9876.00065</a> <span class="ht-ring">(예측값을 가져오는 사이트가 아니라 참고 논문·라이브러리 공식 문서 — 이 공식을 우리가 코드로 구현)</span></div>
       </div>
       <div class="ht-sec">
         <div class="ht-h">LightGBM <span class="ht-k">AI 지표 모델</span></div>
         <div class="ht-f">F(x) = Σ<sub>m</sub> η · h<sub>m</sub>(x) &nbsp;→&nbsp; softmax &nbsp;→&nbsp; 승 · 무 · 패 확률</div>
-        <div class="ht-t">그래디언트 부스팅 결정 트리(GBDT) 250그루(학습률 0.02)를 <b>32개 지표</b>로 학습합니다 — Elo(경기 전)와 Elo 차이, 최근 5·10경기 xG·xGA·득실·승점, 홈/원정 분리 폼, 휴식일, 시즌 승점, xG 매치업. 최근 경기에 큰 가중치(반감기 900일)를 주고, 마지막 softmax로 세 확률을 뽑습니다. 시장 배당은 <b>학습에 넣지 않고</b> 아래 3번처럼 비교 기준으로만 씁니다.</div>
+        <div class="ht-t">그래디언트 부스팅 결정 트리(GBDT) 250그루(학습률 0.02)를 <b>32개 지표</b>로 학습합니다 — Elo(경기 전)와 Elo 차이, 최근 5·10경기 xG·xGA·득실·승점, 홈/원정 분리 폼, 휴식일, 시즌 승점, xG 매치업. 최근 경기에 큰 가중치(반감기 900일)를 주고, 마지막 softmax로 세 확률을 뽑습니다. 시장 배당은 <b>학습에 넣지 않고</b> 아래 3번처럼 비교 기준으로만 씁니다. 경기마다 각 지표가 확률을 어느 방향으로 밀었는지는 <b>TreeSHAP 기여도</b>(<code>pred_contrib=True</code>)로 분해해 <b>판단 근거 보기</b>에 보여 줍니다.</div>
         <div class="ht-src">참고 — LightGBM 공식 문서 · <a href="https://lightgbm.readthedocs.io/" target="_blank" rel="noopener">lightgbm.readthedocs.io</a> <span class="ht-ring">(예측값을 가져오는 사이트가 아니라 참고 논문·라이브러리 공식 문서 — 이 라이브러리를 우리가 직접 학습)</span></div>
       </div>
       <div class="ht-sec">
@@ -440,7 +497,7 @@ details.why.play .why-stage{animation:stageIn .42s cubic-bezier(.2,.85,.3,1) bot
         <div class="ht-t" id="ht-text">결과·xG 이력은 Football-Data, 일정·부상·선수 xGI는 FPL, 선발 XI와 배당은 ESPN, 팀 전력(Elo)은 ClubElo에서 가져옵니다.</div>
         <div class="ht-src" id="ht-src"><a href="https://www.football-data.co.uk/englandm.php" target="_blank" rel="noopener">Football-Data</a> · <a href="https://fantasy.premierleague.com/" target="_blank" rel="noopener">Fantasy Premier League</a> · <a href="https://www.espn.com/soccer/league/_/name/eng.1" target="_blank" rel="noopener">ESPN EPL</a> · <a href="http://clubelo.com/" target="_blank" rel="noopener">ClubElo</a> <span class="ht-ring">(이 사이트들은 예측값을 주는 곳이 아니라 경기 결과·xG·부상 같은 원본 데이터 출처입니다)</span></div>
       </div>
-      <div class="ht-note">공식으로 계산한 값은 모두 카드의 <b>판단 근거 보기</b>에서 항별로 확인할 수 있습니다(λ 분해·모델 비교·시장 차이).</div>
+      <div class="ht-note">공식으로 계산한 값은 모두 카드의 <b>판단 근거 보기</b>에서 항별로 확인할 수 있습니다(λ 분해 → Dixon-Coles 스코어 격자 → LightGBM TreeSHAP 기여도 → 모델 비교·최종 앙상블 0.6 × 통계 + 0.4 × AI → 시장 차이·리스크).</div>
     </details>
     <div id="note" class="notebody"></div>
   </div>
@@ -528,6 +585,94 @@ function calcBlock(h, a, L){
     </div>`;
 }
 
+/* ------------------------------------------------ 모델별 계산 과정 (스코어 격자 · TreeSHAP · 앙상블) */
+const OUT_LBL = {h:'홈 승', d:'무승부', a:'원정팀 승'};
+const pct1 = v => (v*100).toFixed(1);
+const ppTxt = v => { const d = v*100; return Math.abs(d) < 0.05 ? '0.0%p' : (d>0?'+':'−') + Math.abs(d).toFixed(1) + '%p'; };
+
+/* Dixon-Coles: 최종 λ -> 포아송 + 저득점 보정(ρ) 스코어 격자 -> 영역 합계 = 통계 모델 확률 */
+function dcGridBlock(e){
+  const G = e && e.dc_grid;
+  if(!G || !G.cells) return '';
+  const n = G.n;
+  const maxP = Math.max(...G.cells.flat());
+  const col = {h:'47,109,246', d:'148,163,184', a:'244,119,46'};
+  const tau = new Set(['0,0','0,1','1,0','1,1']);
+  let head = '<tr><th></th>' + Array.from({length:n}, (_, j) => `<th>${j}</th>`).join('') + '</tr>';
+  let body = '';
+  for(let i=0;i<n;i++){
+    body += `<tr><td class="rl">${i}</td>`;
+    for(let j=0;j<n;j++){
+      const p = G.cells[i][j];
+      const reg = i>j ? 'h' : (i===j ? 'd' : 'a');
+      const alpha = (0.07 + (p/(maxP||1))*0.55).toFixed(2);
+      const cls = 'cell' + (tau.has(i+','+j) ? ' tau' : '');
+      body += `<td class="${cls}" style="background:rgba(${col[reg]},${alpha})"><b>${pct1(p)}</b></td>`;
+    }
+    body += '</tr>';
+  }
+  const s = G.sums, t = G.tail, tot = G.total;
+  return `<div class="why-h">2-1. Dixon-Coles — 스코어 격자에서 승무패 확률로</div>
+    <div class="why-note">최종 기대득점 λ <b>홈 ${G.lambda.h.toFixed(2)}</b> · <b>원정 ${G.lambda.a.toFixed(2)}</b>로 만든 0~4골 스코어 격자입니다 — 왼쪽 세로가 홈 골, 위쪽 가로가 원정 골이고 칸 안 숫자는 그 스코어가 나올 확률(%)입니다. <button type="button" class="term-tip" aria-expanded="false" data-term="포아송 분포" data-tip="골처럼 드물게 일어나는 사건이 평균 λ번 일어날 때 0골·1골·2골…이 나올 확률을 주는 분포입니다. Dixon-Coles는 홈·원정 골 수를 각각의 기대득점(λ)으로 따로 계산해 곱합니다.">포아송 분포<span class="ti" aria-hidden="true">?</span></button>에 <button type="button" class="term-tip" aria-expanded="false" data-term="ρ (저득점 보정)" data-tip="0-0·1-0·0-1·1-1 네 저득점 스코어에만 곱하는 보정 계수(τ)입니다. ρ가 음수면 0-0·1-1 확률을 올리고 1-0·0-1은 낮춥니다.">저득점 보정 ρ<span class="ti" aria-hidden="true">?</span></button> <b>${G.rho.toFixed(3)}</b>를 적용했습니다.</div>
+    <div class="sg-legend"><span><i class="sq h"></i>홈 승 영역 (홈 &gt; 원정)</span><span><i class="sq d"></i>무승부 (동점)</span><span><i class="sq a"></i>원정팀 승 영역 (원정 &gt; 홈)</span><span><span class="sg-tau">τ</span> ρ 보정이 붙는 네 칸</span></div>
+    <table class="sgrid" aria-label="Dixon-Coles 스코어 확률 격자 (행 홈 골, 열 원정 골)">${head}${body}</table>
+    <table class="why-t sgt">
+      <tr><th>영역 합계</th><th>0~4골 칸 합</th><th>+ 5골 이상</th><th>= 통계 모델</th></tr>
+      ${K3.map(k=>`<tr><td>${OUT_LBL[k]}</td><td>${pct1(s[k])}%</td><td>${pct1(t[k])}%</td><td><b>${pct1(tot[k])}%</b></td></tr>`).join('')}
+    </table>
+    <div class="why-sub">파란 칸(홈 승)을 모두 더한 값이 통계 모델의 홈 승 확률, 회색 대각선이 무승부, 주황 칸이 원정팀 승 확률입니다. 표에 적은 0~4골 격자 밖(5골 이상) 몫을 영역별로 더해 합계 100%를 맞췄습니다.</div>`;
+}
+
+/* LightGBM: TreeSHAP 기여도 — 기준 확률에서 각 지표가 몇 %p 밀고 당겼는지 */
+function shapBlock(e){
+  const SH = e && e.shap;
+  if(!SH) return '';
+  const items = SH.items || [];
+  const maxMag = Math.max(1e-9, ...items.map(it => Math.max(Math.abs(it.e.h||0), Math.abs(it.e.d||0), Math.abs(it.e.a||0))));
+  const cell = (k, v) => {
+    const d = (v||0)*100;
+    const cls = Math.abs(d) < 0.05 ? 'sh-neg' : (d>0 ? ('sh-'+k) : 'sh-neg');
+    return `<td class="${cls}">${ppTxt(v||0)}</td>`;
+  };
+  const rows = items.map(it => {
+    const eff = it.e || {};
+    let dom = 'h'; K3.forEach(k => { if(Math.abs(eff[k]||0) > Math.abs(eff[dom]||0)) dom = k; });
+    const w = Math.max(4, Math.min(100, Math.round(Math.abs(eff[dom]||0) / maxMag * 100)));
+    return `<tr><td>${esc(it.label)}<span class="shap-bar"><i class="${dom}" style="width:${w}%"></i></span></td>${K3.map(k=>cell(k, eff[k])).join('')}</tr>`;
+  }).join('');
+  return `<div class="why-h">2-2. LightGBM — <button type="button" class="term-tip" aria-expanded="false" data-term="기여도(TreeSHAP)" data-tip="LightGBM 같은 트리 모델의 예측을 지표별로 나눈 몫입니다. 기준 확률에서 각 지표가 홈 승·무승부·원정팀 승 쪽으로 몇 %p 더하고 뺐는지 보여 줍니다.">TreeSHAP 기여도<span class="ti" aria-hidden="true">?</span></button>로 본 지표별 밀고 당김</div>
+    <div class="why-note">기준 확률(모든 경기의 평균 예측) <b>홈 승 ${pct1(SH.base.h)}% · 무승부 ${pct1(SH.base.d)}% · 원정팀 승 ${pct1(SH.base.a)}%</b>에서 이 경기의 지표 ${SH.n_features}개가 각 결과 쪽으로 몇 <button type="button" class="term-tip" aria-expanded="false" data-term="%p (퍼센트 포인트)" data-tip="확률의 차이를 나타내는 단위입니다. 40%에서 45%로 오르면 +5%p입니다.">%p<span class="ti" aria-hidden="true">?</span></button> 밀고 당겼는지 보여 줍니다. <button type="button" class="term-tip" aria-expanded="false" data-term="xG" data-tip="기대득점 — 슈팅 위치·상황으로 계산한 '들어갈 만한 골' 수치입니다. 실제 골보다 팀의 공격 실력을 잘 보여 줍니다.">xG<span class="ti" aria-hidden="true">?</span></button>·<button type="button" class="term-tip" aria-expanded="false" data-term="Elo" data-tip="팀 전력 지수 — 높을수록 강팀입니다. 홈 경기는 홈 이점(약 +70점)을 더해 비교합니다.">Elo<span class="ti" aria-hidden="true">?</span></button> 같은 지표가 어느 쪽을 밀었는지 막대 색(파랑 홈 승 · 회색 무승부 · 주황 원정팀 승)으로도 보여 줍니다.</div>
+    <table class="why-t shp">
+      <tr><th>지표</th><th class="wout">홈 승</th><th class="dout">무승부</th><th class="aout">원정팀 승</th></tr>
+      <tr><td><b>기준 확률</b></td><td>${pct1(SH.base.h)}%</td><td>${pct1(SH.base.d)}%</td><td>${pct1(SH.base.a)}%</td></tr>
+      ${rows}
+      <tr><td>나머지 ${SH.rest_n}개 지표 합</td>${K3.map(k=>cell(k, SH.rest[k])).join('')}</tr>
+      <tr><td>비선형 상호작용(softmax)</td>${K3.map(k=>cell(k, SH.interaction[k])).join('')}</tr>
+      <tr class="tot"><td>= LightGBM 최종 확률</td><td>${pct1(SH.final.h)}%</td><td>${pct1(SH.final.d)}%</td><td>${pct1(SH.final.a)}%</td></tr>
+    </table>
+    <div class="why-sub">각 지표의 효과는 그 지표 하나만 기준 확률에 더했을 때의 확률 변화(%p)입니다. TreeSHAP 기여도를 <button type="button" class="term-tip" aria-expanded="false" data-term="softmax" data-tip="여러 결과의 점수(logit)를 모두 양수이면서 합이 1인 확률로 바꾸는 함수입니다.">softmax</button>로 확률로 바꿔 계산했고, 여러 지표가 겹칠 때의 비선형 몫은 '상호작용' 줄에 따로 모아 합계가 최종 확률과 정확히 맞도록 했습니다.</div>`;
+}
+
+/* 최종 앙상블: 결과별로 0.6 × 통계 모델 + 0.4 × AI 모델 = 최종 확률 (λ 계산 체인과 같은 토큰 UX) */
+function ensembleBlock(M){
+  const rows = K3.map(k => {
+    const tok = (v, lbl, cls) => `<span class="${cls}"><b>${v}</b><i>${lbl}</i></span>`;
+    const op = t => `<span class="cop">${t}</span>`;
+    return `<div class="calc-row"><span class="calc-lbl">${OUT_LBL[k]}</span><span class="calc-chain">`
+      + tok('0.6','통계 비중','ctok') + op('×')
+      + tok(pct1(M.dc[k])+'%','Dixon-Coles','ctok') + op('+')
+      + tok('0.4','AI 비중','ctok') + op('×')
+      + tok(pct1(M.lgbm[k])+'%','LightGBM','ctok') + op('=')
+      + tok(pct1(M.blend[k])+'%','최종 확률','ctok ctok-final')
+      + '</span></div>';
+  }).join('');
+  return `<div class="why-formula">P<sub>최종</sub> = 0.6 × P<sub>Dixon-Coles</sub>(통계 모델) + 0.4 × P<sub>LightGBM</sub>(AI 모델)</div>
+    <div class="calc">
+      <div class="calc-top"><span class="calc-h">앙상블 계산 — 결과별로 0.6 × 통계 모델 + 0.4 × AI 모델<span class="calc-hs">두 모델의 홈 승·무승부·원정팀 승 확률을 가중평균하면 최종 확률이 됩니다(합계 100%)</span></span></div>
+      ${rows}
+    </div>`;
+}
+
 function whyBlock(m, h, a){
   const e = m.explain;
   if(!e) return '';
@@ -538,12 +683,13 @@ function whyBlock(m, h, a){
     return `×${v.toFixed(2)}<span class="pc">${tag}</span>`;
   };
   const L = e.lam, M = e.models, MK = e.market;
+  const OUT_TH = '<th class="wout">홈 승</th><th class="dout">무승부</th><th class="aout">원정팀 승</th>';
   const probRow = (label, q) => {
     const b = bestKey(q);
     return `<tr><td>${label}</td>${K3.map(k=>`<td>${k===b?`<b>${pcv(q[k])}</b>`:pcv(q[k])}</td>`).join('')}</tr>`;
   };
   const mktTable = MK.available ? `<table class="why-t">
-      <tr><th></th><th>홈</th><th>무</th><th>원정</th></tr>
+      <tr><th></th>${OUT_TH}</tr>
       ${probRow('모델', MK.model)}${probRow('시장', MK.market)}
       <tr><td>차이</td>${K3.map(k=>{
         const d = MK.edge[k]*100;
@@ -562,6 +708,8 @@ function whyBlock(m, h, a){
   const mismatch = (e.score && e.score.lines && e.score.lines.length)
     ? `<div class="why-mismatch"><div class="wm-h">왜 승부 예측과 최빈 스코어가 다른가</div>${e.score.lines.map(l=>`<div>${esc(l)}</div>`).join('')}</div>`
     : '';
+  const grid = dcGridBlock(e);
+  const shap = shapBlock(e);
   return `<details class="why"><summary><span>🔍 판단 근거 보기</span><span>▾</span></summary>
     ${calcBlock(h, a, L)}
     <div class="why-stage" data-stage="1">
@@ -573,24 +721,27 @@ function whyBlock(m, h, a){
       ${lam}
       <div class="why-note">리그 평균 기준에 공격 강도·상대 수비 강도·부상·선발 보정을 차례로 곱한 값이 최종 λ입니다. 클수록 그 팀의 득점 기대가 높습니다.</div>
     </section>
-    <section class="why-stage" data-stage="3">
-      <div class="why-h">2. 모델 내부 비교</div>
+    ${grid ? `<section class="why-stage" data-stage="3">${grid}</section>` : ''}
+    ${shap ? `<section class="why-stage" data-stage="4">${shap}</section>` : ''}
+    <section class="why-stage" data-stage="5">
+      <div class="why-h">2-3. 모델 내부 비교 · 최종 앙상블</div>
       <table class="why-t">
-        <tr><th></th><th>홈</th><th>무</th><th>원정</th></tr>
-        ${probRow('Dixon-Coles<span class="mo2">(득점 통계 모델)</span>', M.dc)}${probRow('LightGBM<span class="mo2">(AI 지표 모델)</span>', M.lgbm)}${probRow('앙상블<span class="mo2">(60% DC + 40% AI)</span>', M.blend)}
+        <tr><th></th>${OUT_TH}</tr>
+        ${probRow('Dixon-Coles<span class="mo2">(득점 통계 모델)</span>', M.dc)}${probRow('LightGBM<span class="mo2">(AI 지표 모델)</span>', M.lgbm)}${probRow('앙상블<span class="mo2">(0.6 × 통계 + 0.4 × AI)</span>', M.blend)}
       </table>
+      ${ensembleBlock(M)}
       <div class="why-note">${esc(M.note)}</div>
     </section>
-    <section class="why-stage" data-stage="4">
+    <section class="why-stage" data-stage="6">
       <div class="why-h">3. 시장 배당과의 차이</div>
       ${mktTable}${MK.available ? '' : `<div class="why-note">${esc(MK.note)}</div>`}
       ${MK.available ? `<div class="why-note">${esc(MK.note)}${MK.book?` <span style="color:var(--ink3)">(${esc(MK.book)})</span>`:''}</div>` : ''}
     </section>
-    <section class="why-stage" data-stage="5">
+    <section class="why-stage" data-stage="7">
       <div class="why-h">4. 변수·리스크</div>
       <ul class="why-risk">${(e.risks||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
       <div class="why-note" style="color:var(--ink3)">${esc(D.gloss_source || "‘출전 가능 %’는 FPL이 매긴 다음 경기 출전 가능 확률입니다(낮을수록 결장 가능성이 큼). ‘결장’은 출전이 불가능한 선수입니다.")}</div>
-      <div class="why-note" style="color:var(--ink3)">Dixon-Coles 홈 이점 +${L.params.gamma.toFixed(2)} · 저득점 보정 ρ ${L.params.rho.toFixed(3)} · ${L.params.teams}팀 적합</div>
+      <div class="why-note" style="color:var(--ink3)">Dixon-Coles 홈 이점 +${L.params.gamma.toFixed(2)} · <button type="button" class="term-tip" aria-expanded="false" data-term="ρ (저득점 보정)" data-tip="0-0·1-0·0-1·1-1 네 저득점 스코어에만 곱하는 보정 계수(τ)입니다. ρ가 음수면 0-0·1-1 확률을 올리고 1-0·0-1은 낮춥니다.">저득점 보정 ρ<span class="ti" aria-hidden="true">?</span></button> ${L.params.rho.toFixed(3)} · ${L.params.teams}팀 적합</div>
     </section>
   </details>`;
 }
@@ -603,7 +754,8 @@ function card(m){
   const moTag = (S.modal && S.modal.o) ? `<span class="mo">${S.modal.o==='h'?'홈':(S.modal.o==='d'?'무':'원정')}</span>` : '';
   const best = p.h>=p.d&&p.h>=p.a ? 'h' : (p.a>=p.d ? 'a' : 'd');
   const scores = (m.scores||[]).slice(0,4).map(s=>`<span class="chip"><b>${s.s}</b> ${pct(s.p)}%</span>`).join('');
-  const market = m.market ? `<div class="market"><button type="button" class="term-tip" aria-expanded="false" data-term="시장 배당" data-tip="DraftKings 같은 실제 북메이커(베팅 업체)가 매긴 배당에서 수수료(마진)를 빼고 환산한 <b>시장의 예상 확률</b>입니다. 우리 모델 예측이 아니라 나란히 놓고 비교하는 참고값입니다.">시장 배당 기준<span class="ti" aria-hidden="true">?</span></button> <b>${pct(m.market.h)}% · ${pct(m.market.d)}% · ${pct(m.market.a)}%</b> <span style="color:var(--ink3)">(DraftKings = 실제 베팅 업체 배당, 마진 제거)</span></div>` : '';
+  const market = m.market ? `<div class="market"><button type="button" class="term-tip" aria-expanded="false" data-term="시장 배당" data-tip="DraftKings 같은 실제 북메이커(베팅 업체)가 매긴 배당에서 수수료(마진)를 빼고 환산한 <b>시장의 예상 확률</b>입니다. 우리 모델 예측이 아니라 나란히 놓고 비교하는 참고값입니다.">시장 배당 기준<span class="ti" aria-hidden="true">?</span></button> <b>홈 승 ${pct(m.market.h)}% · 무승부 ${pct(m.market.d)}% · 원정팀 승 ${pct(m.market.a)}%</b> <span style="color:var(--ink3)">(DraftKings = 실제 베팅 업체 배당, 마진 제거)</span></div>` : '';
+  const pch = (cls, lbl, v) => `<span class="pchip ${cls}">${lbl} <b>${pct(v)}%</b></span>`;
   const state = m.state==='lineup' ? '<span class="state lineup">선발 XI 반영</span>'
               : '<span class="state injury">부상 반영 · 선발 미공개</span>';
   return `<article class="card">
@@ -617,12 +769,14 @@ function card(m){
       <div class="team away">${badge(a)}<span><span class="nm">${esc(a.ko)}</span><span class="en">${esc(a.name)}</span></span></div>
     </div>
     <div class="bar"><span class="h" style="width:${(p.h*100).toFixed(1)}%"></span><span class="d" style="width:${(p.d*100).toFixed(1)}%"></span><span class="a" style="width:${(p.a*100).toFixed(1)}%"></span></div>
-    <div class="pnums"><span>홈승 <b>${pct(p.h)}%</b></span><span>무 <b>${pct(p.d)}%</b></span><span>원정승 <b>${pct(p.a)}%</b></span></div>
+    <div class="pnums"><span>홈 승 <b>${pct(p.h)}%</b></span><span>무승부 <b>${pct(p.d)}%</b></span><span>원정팀 승 <b>${pct(p.a)}%</b></span></div>
     <div class="line">
       <span><button type="button" class="term-tip" aria-expanded="false" data-term="최빈 스코어" data-tip="Dixon-Coles 득점 분포에서 확률이 가장 높은 <b>단일 스코어</b>입니다. 승무패 확률(앙상블)과는 계산이 달라 방향이 다를 수 있습니다.">최빈 스코어<span class="ti" aria-hidden="true">?</span></button> <b>${sc?sc.s:'-'}</b>${moTag}</span>
       <span><button type="button" class="term-tip" aria-expanded="false" data-term="기대득점(λ)" data-tip="이 경기에서 각 팀이 넣을 것으로 예상되는 평균 골 수입니다. Dixon-Coles가 산출하고 부상·선발 보정을 곱해 최종값을 냅니다.">기대득점(λ)<span class="ti" aria-hidden="true">?</span></button> <b>${m.lambda.h.toFixed(2)}</b> : <b>${m.lambda.a.toFixed(2)}</b></span>
-      <span><button type="button" class="term-tip" aria-expanded="false" data-term="Dixon-Coles" data-tip="<b>베팅 사이트가 아닌 우리 득점 통계 모델</b>입니다. 공격·수비 강도(λ)로 스코어별 확률을 계산하고, 이를 합쳐 승무패 확률도 냅니다(앙상블 60%).">Dixon-Coles<span class="mt">(득점통계)</span><span class="ti" aria-hidden="true">?</span></button> <b>${pct(m.p_dc.h)}/${pct(m.p_dc.d)}/${pct(m.p_dc.a)}</b></span>
-      <span><button type="button" class="term-tip" aria-expanded="false" data-term="LightGBM" data-tip="<b>베팅 사이트가 아닌 우리 AI(머신러닝) 모델</b>입니다. Elo·최근 xG·휴식일 등 32개 경기 지표를 과거 경기에서 학습해 승무패 확률을 냅니다(앙상블 40%).">LightGBM<span class="mt">(AI모델)</span><span class="ti" aria-hidden="true">?</span></button> <b>${pct(m.p_lgbm.h)}/${pct(m.p_lgbm.d)}/${pct(m.p_lgbm.a)}</b></span>
+    </div>
+    <div class="mprobs">
+      <div class="mprow"><span class="mplabel"><button type="button" class="term-tip" aria-expanded="false" data-term="Dixon-Coles" data-tip="<b>베팅 사이트가 아닌 우리 득점 통계 모델</b>입니다. 공격·수비 강도(λ)로 스코어별 확률을 계산하고, 이를 합쳐 승무패 확률도 냅니다(앙상블 60%).">Dixon-Coles<span class="mt">(득점통계)</span><span class="ti" aria-hidden="true">?</span></button></span>${pch('h','홈 승',m.p_dc.h)}${pch('d','무승부',m.p_dc.d)}${pch('a','원정팀 승',m.p_dc.a)}</div>
+      <div class="mprow"><span class="mplabel"><button type="button" class="term-tip" aria-expanded="false" data-term="LightGBM" data-tip="<b>베팅 사이트가 아닌 우리 AI(머신러닝) 모델</b>입니다. Elo·최근 xG·휴식일 등 32개 경기 지표를 과거 경기에서 학습해 승무패 확률을 냅니다(앙상블 40%).">LightGBM<span class="mt">(AI모델)</span><span class="ti" aria-hidden="true">?</span></button></span>${pch('h','홈 승',m.p_lgbm.h)}${pch('d','무승부',m.p_lgbm.d)}${pch('a','원정팀 승',m.p_lgbm.a)}</div>
     </div>
     <div class="chips">${scores}</div>
     ${S.short ? `<div class="scorehint">${esc(S.short)}</div>` : ''}
@@ -650,7 +804,7 @@ function resRow(r){
     <div class="l">
       <div class="t">${esc(r.gw_label||'')}${r.gw_label?' · ':''}${esc(r.kickoff_kst||'')}${r.state==='lineup'?' · 선발 반영':''}</div>
       <div class="m"><b>${esc(koName(r.home_team))}</b> ${fmt(r.home_goals)} : ${fmt(r.away_goals)} <b>${esc(koName(r.away_team))}</b> <span style="color:var(--ink3)">(${esc(r.actual_ko||'')})</span></div>
-      <div class="sub2">예측 ${esc(pickKo)} ${pct(p.h)}/${pct(p.d)}/${pct(p.a)} · 스코어 ${esc(r.predicted_score||'-')} → ${fmt(r.home_goals)}-${fmt(r.away_goals)} · log-loss ${f3(r.log_loss)}${market}</div>
+      <div class="sub2">예측 ${esc(pickKo)} — 홈 승 ${pct(p.h)}% · 무승부 ${pct(p.d)}% · 원정팀 승 ${pct(p.a)}% · 스코어 ${esc(r.predicted_score||'-')} → ${fmt(r.home_goals)}-${fmt(r.away_goals)} · log-loss ${f3(r.log_loss)}${market}</div>
     </div>
     <div class="r"><span class="hit ${r.hit?'y':'n'}">${r.hit?'O 적중':'X 실패'}</span></div>
   </div>`;
@@ -674,7 +828,7 @@ function trackBlock(T){
   ].join('');
 
   /* Log-loss 눈금 — 숫자의 기준선을 한 줄로 붙인다. */
-  const scaleLine = `<div class="metric-scale">Log-loss 눈금 — <b>1.10</b> 아무렇게나 찍기(33%씩) · <b>0.98</b> 우리 앙상블 · <b>0.96</b> 시장 마감 배당(현실 최고치) · <b>0.00</b> 전부 맞힘(이론상). <b>낮을수록 정확</b>합니다.</div>`;
+  const scaleLine = `<div class="metric-scale"><button type="button" class="term-tip" aria-expanded="false" data-term="Log-loss" data-tip="예측 확률이 실제 결과에 얼마나 가까웠는지 재는 오차 점수입니다. 낮을수록 정확하고, 동전 던지기처럼 33%씩 찍으면 1.10입니다.">Log-loss<span class="ti" aria-hidden="true">?</span></button> 눈금 — <b>1.10</b> 아무렇게나 찍기(33%씩) · <b>0.98</b> 우리 앙상블 · <b>0.96</b> 시장 마감 배당(현실 최고치) · <b>0.00</b> 전부 맞힘(이론상). <b>낮을수록 정확</b>합니다.</div>`;
 
   const hintParts = [];
   if(P.label) hintParts.push(`<b>${esc(P.label)}</b>`);

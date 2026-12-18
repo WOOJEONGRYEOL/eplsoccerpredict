@@ -37,6 +37,69 @@ def top_scores(m: np.ndarray, k: int = 6) -> list[dict]:
     return [{"s": f"{int(i)}-{int(j)}", "p": float(m[i, j])} for i, j in idx]
 
 
+def score_grid(mat: np.ndarray, size: int = 5, rho: float | None = None) -> dict:
+    """득점 행렬의 앞 size×size(0~size-1골)를 승·무·패 영역 합계와 함께 돌려준다.
+
+    cells[i][j] = (홈 i골, 원정 j골) 확률. i>j 홈 승, i==j 무승부, i<j 원정팀 승.
+    5×5 격자 밖(5골 이상) 몫은 tail 로 따로 더해, sums + tail = 통계 모델 확률이 된다.
+    """
+    k = min(int(size), mat.shape[0])
+    g = mat[:k, :k]
+    sums = {
+        "h": float(np.tril(g, -1).sum()),
+        "d": float(np.trace(g)),
+        "a": float(np.triu(g, 1).sum()),
+    }
+    full = probs_from_matrix(mat)
+    total = {"h": float(full[0]), "d": float(full[1]), "a": float(full[2])}
+    tail = {s: float(total[s] - sums[s]) for s in ("h", "d", "a")}
+    return {
+        "n": int(k),
+        "cells": [[float(v) for v in row] for row in g],
+        "sums": sums, "tail": tail, "total": total,
+        "rho": None if rho is None else float(rho),
+    }
+
+
+def _softmax(v) -> np.ndarray:
+    v = np.asarray(v, dtype=float)
+    e = np.exp(v - v.max())
+    return e / e.sum()
+
+
+def shap_breakdown(raw_row, feats: list[str], top_k: int = 7) -> dict:
+    """LightGBM TreeSHAP(pred_contrib=True) 기여도 한 경기 분해.
+
+    LightGBM 의 pred_contrib=True 는 클래스마다 [지표 기여도 n개, 기준값 1개] 를
+    이어 붙여 돌려준다(다중분류 softmax: 기준값 + 기여도 합 = 클래스 점수).
+    점수(logit) 공간 기여도를 확률 효과(%p)로 바꾸려면, 기준 확률에서 지표 하나만
+    더했을 때의 softmax 확률 변화로 계산한다. softmax 가 비선형이라 개별 효과 합과
+    최종 확률의 차이는 '상호작용' 몫으로 따로 돌려준다.
+    """
+    n = len(feats)
+    blocks = np.asarray(raw_row, dtype=float).reshape(3, n + 1)
+    base_margin = blocks[:, -1]
+    contrib = blocks[:, :n].T                      # (n_features, 3)
+    base_p = _softmax(base_margin)
+    final_p = _softmax(base_margin + contrib.sum(axis=0))
+    eff = np.array([_softmax(base_margin + contrib[i]) - base_p for i in range(n)])
+    order = np.argsort(-np.abs(eff).max(axis=1), kind="stable")
+    keep = [int(i) for i in order[:top_k]]
+    rest_idx = [int(i) for i in order[top_k:]]
+    rest = eff[rest_idx].sum(axis=0) if rest_idx else np.zeros(3)
+    resid = final_p - base_p - eff.sum(axis=0)
+
+    def trio(v) -> dict:
+        return {"h": float(v[0]), "d": float(v[1]), "a": float(v[2])}
+
+    return {
+        "base": trio(base_p), "final": trio(final_p),
+        "items": [{"k": feats[i], "e": trio(eff[i])} for i in keep],
+        "rest": trio(rest), "rest_n": int(len(rest_idx)),
+        "interaction": trio(resid), "n_features": int(n),
+    }
+
+
 class DixonColes:
     def __init__(self, xi: float = C.XI):
         self.xi = xi
@@ -154,10 +217,13 @@ def train_lgbm(train: pd.DataFrame, feats: list[str] | None = None) -> "object":
 
 
 def predict(lgbm, dc: DixonColes, up: pd.DataFrame, adj: dict[str, dict],
-            feats: list[str] | None = None) -> list[dict]:
-    """다가오는 경기별 확률·기대득점·스코어 분포."""
+            feats: list[str] | None = None, shap_top: int = 7) -> list[dict]:
+    """다가오는 경기별 확률·기대득점·스코어 분포·스코어 격자·TreeSHAP 기여도."""
     out = []
-    P_lgbm = lgbm.predict_proba(up[feats or FEATS])
+    fnames = list(feats or FEATS)
+    X = up[fnames]
+    P_lgbm = lgbm.predict_proba(X)
+    raw_contrib = np.asarray(lgbm.predict_proba(X, pred_contrib=True))
     for k, (_, r) in enumerate(up.iterrows()):
         h, a = r["home"], r["away"]
         lh, la = dc.goal_rates(h, a)
@@ -177,6 +243,8 @@ def predict(lgbm, dc: DixonColes, up: pd.DataFrame, adj: dict[str, dict],
             "lambda": {"h": float(lh_adj), "a": float(la_adj)},
             "lambda_raw": {"h": float(lh), "a": float(la)},
             "scores": top_scores(mat, 6),
+            "grid": score_grid(mat, 5, dc.rho),
+            "shap": shap_breakdown(raw_contrib[k], fnames, top_k=shap_top),
             "adj": {"home": float(mh), "away": float(ma),
                     "basis": [adj.get(h, {}).get("why", ""), adj.get(a, {}).get("why", "")]},
         })
