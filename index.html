@@ -23,19 +23,19 @@
   --accent:#1f6feb; --chip:#eef2ff; --ok:#12a05a; --warn:#d97706; --bad:#dc2626;
   --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
   /* 스코어 격자 — 확률이 낮은 칸/높은 칸의 색 농도와 범례 견본, 영역 경계선 색 */
-  --sg-lo:8%; --sg-hi:70%; --sg-sq:80%; --sg-bnd:#3f4756;
+  --sg-lo:8%; --sg-hi:80%; --sg-sq:90%; --sg-bnd:#3f4756;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0b1220; --card:#131c2e; --ink:#eef2ff; --ink2:#aab4c8; --ink3:#7d879b;
     --line:#243049; --chip:#1b2740; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
-    --sg-lo:14%; --sg-hi:74%; --sg-sq:82%; --sg-bnd:#c3cbdb; }
+    --sg-lo:22%; --sg-hi:92%; --sg-sq:97%; --sg-bnd:#e6ebf7; }
 }
 html[data-theme="light"]{ --bg:#f4f6fb; --card:#ffffff; --ink:#111827; --ink2:#4b5563; --ink3:#8b93a5;
   --line:#e5e8f0; --chip:#eef2ff; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
-  --sg-lo:8%; --sg-hi:70%; --sg-sq:80%; --sg-bnd:#3f4756; }
+  --sg-lo:8%; --sg-hi:80%; --sg-sq:90%; --sg-bnd:#3f4756; }
 html[data-theme="dark"]{ --bg:#0b1220; --card:#131c2e; --ink:#eef2ff; --ink2:#aab4c8; --ink3:#7d879b;
   --line:#243049; --chip:#1b2740; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
-  --sg-lo:14%; --sg-hi:74%; --sg-sq:82%; --sg-bnd:#c3cbdb; }
+  --sg-lo:22%; --sg-hi:92%; --sg-sq:97%; --sg-bnd:#e6ebf7; }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
@@ -647,9 +647,11 @@ function dcGridBlock(e, h, a){
       const p = G.cells[i][j];
       const reg = i>j ? 'h' : (i===j ? 'd' : 'a');
       /* 칸 색은 범례와 같은 색(파랑·회색·주황)을 바탕에 섞어 만든다 — 진하기만 확률에 비례 */
-      const tint = (0.15 + (p/(maxP||1))*0.85).toFixed(3);
+      const tint = 0.15 + (p/(maxP||1))*0.85;
+      /* 진한 칸(어두운 테마에서 진한 주황·파랑)에서는 숫자를 어두운 색으로 바꿔 읽히게 한다 */
+      const ink = tint >= 0.74 ? ';color:#101725' : '';
       const cls = 'cell' + (i===j ? ' dg' : '') + (tau.has(i+','+j) ? ' tau' : '');
-      body += `<td class="${cls}" data-r="${reg}" style="--sg-t:${tint}"><b>${pct1(p)}<span class="sgpc">%</span></b></td>`;
+      body += `<td class="${cls}" data-r="${reg}" style="--sg-t:${tint.toFixed(3)}${ink}"><b>${pct1(p)}<span class="sgpc">%</span></b></td>`;
     }
     body += '</tr>';
   }
