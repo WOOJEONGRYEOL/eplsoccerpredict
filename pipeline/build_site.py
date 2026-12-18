@@ -33,18 +33,22 @@ TEMPLATE = r"""<!doctype html>
   --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
   /* 스코어 격자 — 확률이 낮은 칸/높은 칸의 색 농도와 범례 견본, 영역 경계선 색 */
   --sg-lo:8%; --sg-hi:80%; --sg-sq:90%; --sg-bnd:#3f4756;
+  --sg-base:var(--card); --sg-ink:#111827;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0b1220; --card:#131c2e; --ink:#eef2ff; --ink2:#aab4c8; --ink3:#7d879b;
     --line:#243049; --chip:#1b2740; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
-    --sg-lo:22%; --sg-hi:92%; --sg-sq:97%; --sg-bnd:#e6ebf7; }
+    --sg-lo:6%; --sg-hi:78%; --sg-sq:88%; --sg-bnd:#1b2438;
+    --sg-base:#dfe4ec; --sg-ink:#151c29; }
 }
 html[data-theme="light"]{ --bg:#f4f6fb; --card:#ffffff; --ink:#111827; --ink2:#4b5563; --ink3:#8b93a5;
   --line:#e5e8f0; --chip:#eef2ff; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
-  --sg-lo:8%; --sg-hi:80%; --sg-sq:90%; --sg-bnd:#3f4756; }
+  --sg-lo:8%; --sg-hi:80%; --sg-sq:90%; --sg-bnd:#3f4756;
+  --sg-base:var(--card); --sg-ink:#111827; }
 html[data-theme="dark"]{ --bg:#0b1220; --card:#131c2e; --ink:#eef2ff; --ink2:#aab4c8; --ink3:#7d879b;
   --line:#243049; --chip:#1b2740; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
-  --sg-lo:22%; --sg-hi:92%; --sg-sq:97%; --sg-bnd:#e6ebf7; }
+  --sg-lo:6%; --sg-hi:78%; --sg-sq:88%; --sg-bnd:#1b2438;
+  --sg-base:#dfe4ec; --sg-ink:#151c29; }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
@@ -360,7 +364,8 @@ ul.why-risk li{margin:2px 0}
 .sgrid td.cell b .sgpc{font-size:.78em;font-weight:600;opacity:.85;margin-left:.5px}
 /* 영역 색: 범례·막대와 같은 변수를 그대로 쓴다 */
 .sgrid td.cell{background:rgba(var(--sg-rgb,47,109,246),.14);
-  background:color-mix(in oklab, var(--sg-c) calc(var(--sg-lo) + var(--sg-t,0) * (var(--sg-hi) - var(--sg-lo))), var(--card))}
+  background:color-mix(in oklab, var(--sg-c) calc(var(--sg-lo) + var(--sg-t,0) * (var(--sg-hi) - var(--sg-lo))), var(--sg-base));
+  color:var(--sg-ink)}
 .sgrid td.cell[data-r="h"]{--sg-c:var(--home);--sg-rgb:47,109,246}
 .sgrid td.cell[data-r="d"]{--sg-c:var(--draw);--sg-rgb:154,164,184}
 .sgrid td.cell[data-r="a"]{--sg-c:var(--away);--sg-rgb:244,119,46}
@@ -385,7 +390,7 @@ ul.why-risk li{margin:2px 0}
 .sgrid th.sg-c{font-size:10px;color:var(--ink3);padding:0 0 2px}
 .sg-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;color:var(--ink2);margin:2px 0 6px}
 .sq{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0;
-  background:var(--sg-c);background:color-mix(in oklab, var(--sg-c) var(--sg-sq), var(--card))}
+  background:var(--sg-c);background:color-mix(in oklab, var(--sg-c) var(--sg-sq), var(--sg-base))}
 .sq.h{--sg-c:var(--home)}
 .sq.d{--sg-c:var(--draw)}
 .sq.a{--sg-c:var(--away)}
@@ -657,10 +662,8 @@ function dcGridBlock(e, h, a){
       const reg = i>j ? 'h' : (i===j ? 'd' : 'a');
       /* 칸 색은 범례와 같은 색(파랑·회색·주황)을 바탕에 섞어 만든다 — 진하기만 확률에 비례 */
       const tint = 0.15 + (p/(maxP||1))*0.85;
-      /* 진한 칸(어두운 테마에서 진한 주황·파랑)에서는 숫자를 어두운 색으로 바꿔 읽히게 한다 */
-      const ink = tint >= 0.74 ? ';color:#101725' : '';
       const cls = 'cell' + (i===j ? ' dg' : '') + (tau.has(i+','+j) ? ' tau' : '');
-      body += `<td class="${cls}" data-r="${reg}" style="--sg-t:${tint.toFixed(3)}${ink}"><b>${pct1(p)}<span class="sgpc">%</span></b></td>`;
+      body += `<td class="${cls}" data-r="${reg}" style="--sg-t:${tint.toFixed(3)}"><b>${pct1(p)}<span class="sgpc">%</span></b></td>`;
     }
     body += '</tr>';
   }
