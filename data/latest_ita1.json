@@ -1,7 +1,7 @@
 {
  "build": "94e4f44e5f",
- "generated_at": "2026-12-18T17:34:28Z",
- "updated_kst": "2026-12-19 02:34",
+ "generated_at": "2026-12-18T19:05:50Z",
+ "updated_kst": "2026-12-19 04:05",
  "mode": "auto",
  "league": {
   "code": "ita.1",
@@ -21,7 +21,7 @@
   "<b>2,050</b>경기 학습",
   "다음 라운드 <b>9</b>경기",
   "SportsGambler 부상·징계 <b>20</b>팀 반영",
-  "ESPN 선발 <b>0</b>팀",
+  "ESPN 선발 <b>2</b>팀",
   "ClubElo · 슈팅 기반 xG"
  ],
  "note": "<b>적용</b> — 두 모델의 확률을 위 공식대로 합치고, SportsGambler 부상·징계(결장 0% · 의심 50%)를 Dixon-Coles의 기대득점(λ)에 최대 ±15% 반영합니다. 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 두 모델의 비중, 베팅 업체 배당과의 차이를 볼 수 있고, 어려운 지표는 페이지 아래 <b>용어 풀이</b>에 한 줄씩 정리해 두었습니다.<div class=\"bt-lead\">아래 표는 <b>과거 1,670경기를 사후에 몰래 보지 않고</b>(그 경기가 열리기 전에 예측해 두고) 채점한 세리에 A 결과입니다. <b>오차 점수(<button type='button' class='term-tip' aria-expanded='false' data-term='Log-loss' data-tip='예측 확률이 실제 결과에 얼마나 가까웠는지 재는 오차 점수입니다. 낮을수록 정확하고, 동전 던지기처럼 33%씩 찍으면 1.10입니다.'>Log-loss<span class='ti' aria-hidden='true'>?</span></button>)는 0에 가까울수록 정확</b>하고, 승·무·패를 <b>아무렇게나 동전 던지기(33%씩)로 찍으면 1.099점</b>이 나옵니다. 두 모델을 섞은 앙상블(0.9864)이 각 모델 단독(0.9860·1.0082)보다 오차가 작고, 베팅 시장 배당(0.9660)보다는 아직 오차가 큽니다.</div><table class=\"bt\"><tr><th>모델 / 비교 대상</th><th>예측 오차 ↓<br>(낮을수록 정확)</th><th>실제 적중률 ↑</th></tr><tr><td>Dixon-Coles(득점 통계) 단독</td><td>0.9860</td><td>52.8%</td></tr><tr><td>LightGBM(AI 지표) 단독</td><td>1.0082</td><td>50.4%</td></tr><tr class=\"ours\"><td>우리 최종 앙상블 (1,670경기 실전형 테스트)</td><td>0.9864</td><td>52.0%</td></tr><tr><td>시장 배당(마감, 베팅 업체) — 비교 기준</td><td>0.9660</td><td>53.9%</td></tr><tr class=\"ref\"><td>참고 · 동전 던지기처럼 33%씩 찍기</td><td>1.0986</td><td>—</td></tr></table><div class=\"scale\"><div class=\"sc-h\">Log-loss 눈금 — 이 숫자가 어느 정도인지</div><ul><li class=\"worst\"><span class=\"v\">1.10</span>아무렇게나 찍기(승·무·패 33%씩) — <em>꼴찌 기준</em></li><li class=\"ours\"><span class=\"v\">0.99</span><b>우리 앙상블</b>(0.9864 · 적중률 52.0%) — <em>단독 모델보다 개선</em></li><li class=\"best\"><span class=\"v\">0.97</span><b>베팅 시장 마감 배당</b>(0.9660 · 적중률 53.9%) — <em>현실 축구에서 사실상 최고치</em></li><li class=\"perfect\"><span class=\"v\">0.00</span>100% 전부 맞힘 — <em>이론상 완벽, 실제로는 불가능</em></li></ul><div class=\"sc-note\">1.10이 꼴찌 기준이고 0.97가 현실 최고치입니다. 우리 앙상블은 <b>0.99</b>입니다. 라리가·세리에 A 는 2025-26 이전 공개 xG 가 없어 2026-27 실제 xG 로 맞춘 슈팅 기반 추정식(0.22×유효슈팅 + 0.07×그 외 슈팅)을 쓰며, LightGBM 에 유효슈팅·코너 최근 5경기 4개 지표를 더했습니다.</div></div>",
@@ -664,7 +664,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 1.0295278903310514,
-   "lineup": null
+   "lineup": {
+    "formation": "4-3-3",
+    "xi": [
+     {
+      "name": "Wladimiro Falcone",
+      "pos": "G",
+      "jersey": "30",
+      "place": 1,
+      "short": "W. Falcone",
+      "xgi90": null
+     },
+     {
+      "name": "Jamil Siebert",
+      "pos": "CD-L",
+      "jersey": "5",
+      "place": 6,
+      "short": "J. Siebert",
+      "xgi90": null
+     },
+     {
+      "name": "Kialonda Gaspar",
+      "pos": "CD-R",
+      "jersey": "4",
+      "place": 5,
+      "short": "K. Gaspar",
+      "xgi90": null
+     },
+     {
+      "name": "Antonino Gallo",
+      "pos": "LB",
+      "jersey": "25",
+      "place": 3,
+      "short": "A. Gallo",
+      "xgi90": null
+     },
+     {
+      "name": "Danilo Veiga",
+      "pos": "RB",
+      "jersey": "17",
+      "place": 2,
+      "short": "D. Veiga",
+      "xgi90": null
+     },
+     {
+      "name": "Oumar Ngom",
+      "pos": "CM",
+      "jersey": "79",
+      "place": 4,
+      "short": "O. Ngom",
+      "xgi90": null
+     },
+     {
+      "name": "Youssef Maleh",
+      "pos": "LM",
+      "jersey": "14",
+      "place": 8,
+      "short": "Y. Maleh",
+      "xgi90": null
+     },
+     {
+      "name": "Ali Dembélé",
+      "pos": "RM",
+      "jersey": "2",
+      "place": 7,
+      "short": "A. Dembélé",
+      "xgi90": null
+     },
+     {
+      "name": "Willem Geubbels",
+      "pos": "F",
+      "jersey": "69",
+      "place": 9,
+      "short": "W. Geubbels",
+      "xgi90": null
+     },
+     {
+      "name": "Amar Ahmed",
+      "pos": "LF",
+      "jersey": "7",
+      "place": 11,
+      "short": "A. Ahmed",
+      "xgi90": null
+     },
+     {
+      "name": "Lassana Coulibaly",
+      "pos": "RF",
+      "jersey": "29",
+      "place": 10,
+      "short": "L. Coulibaly",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "Milan": {
    "name": "Milan",
@@ -1212,9 +1304,9 @@
     }
    ],
    "market": {
-    "h": 0.0979106033621476,
-    "d": 0.16176534468528733,
-    "a": 0.740324051952565,
+    "h": 0.0931174089068826,
+    "d": 0.16194331983805668,
+    "a": 0.7449392712550608,
     "book": "DraftKings"
    },
    "state": "injury",
@@ -1298,17 +1390,17 @@
       "a": 0.7232976887960827
      },
      "market": {
-      "h": 0.0979106033621476,
-      "d": 0.16176534468528733,
-      "a": 0.740324051952565
+      "h": 0.0931174089068826,
+      "d": 0.16194331983805668,
+      "a": 0.7449392712550608
      },
      "edge": {
-      "h": 0.015204645697538988,
-      "d": 0.001821717458943356,
-      "a": -0.017026363156482316
+      "h": 0.019997840152803995,
+      "d": 0.0016437423061740064,
+      "a": -0.02164158245897807
      },
      "book": "DraftKings",
-     "note": "시장과 차이가 1.7%p로 사실상 같은 확률입니다(시장 원정승 74.0% · 모델 72.3%)."
+     "note": "시장과 차이가 2.2%p로 사실상 같은 확률입니다(시장 원정승 74.5% · 모델 72.3%)."
     },
     "dc_grid": {
      "n": 5,
