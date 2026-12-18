@@ -373,9 +373,12 @@ def _lgbm_shap(pred: dict) -> dict | None:
     for it in s.get("items") or []:
         k = it.get("k", "")
         items.append({"k": k, "label": FEATURE_KO.get(k, k), "e": it.get("e") or {}})
+    # '나머지 N개 지표 합' 행을 누르면 보여 줄 한국어 지표 이름 목록(개별 수치는 뺀다).
+    rest_features = [FEATURE_KO.get(k, k) for k in (s.get("rest_features") or [])]
     return {
         "base": s["base"], "final": s["final"],
         "items": items, "rest": s.get("rest") or {}, "rest_n": int(s.get("rest_n", 0)),
+        "rest_features": rest_features,
         "interaction": s.get("interaction") or {},
         "n_features": int(s.get("n_features", 0)),
     }

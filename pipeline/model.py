@@ -96,6 +96,8 @@ def shap_breakdown(raw_row, feats: list[str], top_k: int = 7) -> dict:
         "base": trio(base_p), "final": trio(final_p),
         "items": [{"k": feats[i], "e": trio(eff[i])} for i in keep],
         "rest": trio(rest), "rest_n": int(len(rest_idx)),
+        # '나머지 N개 지표 합' 행을 누르면 보여 줄 지표 목록 — 기여도 큰 순서 그대로.
+        "rest_features": [feats[i] for i in rest_idx],
         "interaction": trio(resid), "n_features": int(n),
     }
 

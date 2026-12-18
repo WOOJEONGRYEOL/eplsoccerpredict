@@ -408,6 +408,23 @@ ul.why-risk li{margin:2px 0}
 .sh-a{color:var(--away)!important;font-weight:700}
 .sh-neg{color:var(--ink3)}
 .shp td:first-child{font-size:11px;line-height:1.3}
+/* '나머지 N개 지표 합' 행 — 누르면(탭하면) 바로 아래 행에 지표 이름 목록이 열린다 */
+.shap-rest-btn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;
+  display:inline-flex;align-items:center;gap:3px;text-align:left;line-height:inherit;
+  border-bottom:1px dotted var(--ink3);-webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;user-select:none;touch-action:manipulation}
+.shap-rest-btn .sr-arw{display:inline-block;font-size:9px;line-height:1;color:var(--ink3);transition:transform .15s}
+.shap-rest-btn[aria-expanded="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.shap-rest-btn[aria-expanded="true"] .sr-arw{transform:rotate(180deg);color:var(--accent)}
+.shap-rest-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.shap-rest-row[hidden]{display:none}
+.shap-rest-row td{text-align:left!important;padding:6px 0 5px}
+.shap-rest-list{display:flex;flex-wrap:wrap;gap:4px 5px;max-width:100%;white-space:normal}
+.shap-rest-chip{display:inline-block;max-width:100%;font-size:10.5px;line-height:1.35;padding:2px 6px;
+  border-radius:6px;background:var(--chip);color:var(--ink2);white-space:normal;overflow-wrap:anywhere}
+@media (max-width:560px){
+  .shap-rest-chip{font-size:10px;padding:2px 5px}
+}
 .why-formula{font-size:11.5px;font-weight:600;color:var(--ink);background:var(--chip);border-radius:8px;
   padding:5px 8px;margin:2px 0 6px;line-height:1.6;overflow-x:auto}
 .why-sub{font-size:10.5px;color:var(--ink3);margin-top:4px;line-height:1.55}
@@ -680,6 +697,7 @@ function dcGridBlock(e, h, a){
 }
 
 /* LightGBM: TreeSHAP 기여도 — 기준 확률에서 각 지표가 몇 %p 밀고 당겼는지 */
+let shapSeq = 0;
 function shapBlock(e){
   const SH = e && e.shap;
   if(!SH) return '';
@@ -696,13 +714,23 @@ function shapBlock(e){
     const w = Math.max(4, Math.min(100, Math.round(Math.abs(eff[dom]||0) / maxMag * 100)));
     return `<tr><td>${esc(it.label)}<span class="shap-bar"><i class="${dom}" style="width:${w}%"></i></span></td>${K3.map(k=>cell(k, eff[k])).join('')}</tr>`;
   }).join('');
+  /* '나머지 N개 지표 합' — 지표 이름만 칩으로 보여 주고, 개별 수치는 생략한다. */
+  const rest = Array.isArray(SH.rest_features) ? SH.rest_features.filter(x => typeof x === 'string' && x) : [];
+  const rid = 'shap-rest-' + (++shapSeq);
+  const restBtn = rest.length
+    ? `<button type="button" class="shap-rest-btn" aria-expanded="false" aria-controls="${rid}">나머지 ${SH.rest_n}개 지표 합<span class="sr-arw" aria-hidden="true">▾</span></button>`
+    : `나머지 ${SH.rest_n}개 지표 합`;
+  const restRow = rest.length
+    ? `<tr class="shap-rest-row" id="${rid}" hidden><td colspan="4"><div class="shap-rest-list" aria-label="나머지 ${SH.rest_n}개 지표 이름">${rest.map(x=>`<span class="shap-rest-chip">${esc(x)}</span>`).join('')}</div></td></tr>`
+    : '';
   return `<div class="why-h">2-2. LightGBM — <button type="button" class="term-tip" aria-expanded="false" data-term="기여도(TreeSHAP)" data-tip="LightGBM 같은 트리 모델의 예측을 지표별로 나눈 몫입니다. 기준 확률에서 각 지표가 홈 승·무승부·원정팀 승 쪽으로 몇 %p 더하고 뺐는지 보여 줍니다.">TreeSHAP 기여도<span class="ti" aria-hidden="true">?</span></button>로 본 지표별 밀고 당김</div>
     <div class="why-note">기준 확률(모든 경기의 평균 예측) <b>홈 승 ${pct1(SH.base.h)}% · 무승부 ${pct1(SH.base.d)}% · 원정팀 승 ${pct1(SH.base.a)}%</b>에서 이 경기의 지표 ${SH.n_features}개가 각 결과 쪽으로 몇 <button type="button" class="term-tip" aria-expanded="false" data-term="%p (퍼센트 포인트)" data-tip="확률의 차이를 나타내는 단위입니다. 40%에서 45%로 오르면 +5%p입니다.">%p<span class="ti" aria-hidden="true">?</span></button> 밀고 당겼는지 보여 줍니다. <button type="button" class="term-tip" aria-expanded="false" data-term="xG" data-tip="기대득점 — 슈팅 위치·상황으로 계산한 '들어갈 만한 골' 수치입니다. 실제 골보다 팀의 공격 실력을 잘 보여 줍니다.">xG<span class="ti" aria-hidden="true">?</span></button>·<button type="button" class="term-tip" aria-expanded="false" data-term="Elo" data-tip="팀 전력 지수 — 높을수록 강팀입니다. 홈 경기는 홈 이점(약 +70점)을 더해 비교합니다.">Elo<span class="ti" aria-hidden="true">?</span></button> 같은 지표가 어느 쪽을 밀었는지 막대 색(파랑 홈 승 · 회색 무승부 · 주황 원정팀 승)으로도 보여 줍니다.</div>
     <table class="why-t shp">
       <tr><th>지표</th><th class="wout">홈 승</th><th class="dout">무승부</th><th class="aout">원정팀 승</th></tr>
       <tr><td><b>기준 확률</b></td><td>${pct1(SH.base.h)}%</td><td>${pct1(SH.base.d)}%</td><td>${pct1(SH.base.a)}%</td></tr>
       ${rows}
-      <tr><td>나머지 ${SH.rest_n}개 지표 합</td>${K3.map(k=>cell(k, SH.rest[k])).join('')}</tr>
+      <tr><td>${restBtn}</td>${K3.map(k=>cell(k, SH.rest[k])).join('')}</tr>
+      ${restRow}
       <tr><td>비선형 상호작용(softmax)</td>${K3.map(k=>cell(k, SH.interaction[k])).join('')}</tr>
       <tr class="tot"><td>= LightGBM 최종 확률</td><td>${pct1(SH.final.h)}%</td><td>${pct1(SH.final.d)}%</td><td>${pct1(SH.final.a)}%</td></tr>
     </table>
@@ -1051,6 +1079,18 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if(e.key === 'Escape') tipClose(); });
 window.addEventListener('resize', tipClose);
 window.addEventListener('orientationchange', tipClose);
+
+/* '나머지 N개 지표 합' — 누르면(탭하면) 바로 아래 행에 지표 이름 목록이 열리고, 다시 누르면 닫힌다. */
+document.addEventListener('click', e => {
+  const btn = (e.target && e.target.closest) ? e.target.closest('.shap-rest-btn') : null;
+  if(!btn) return;
+  e.preventDefault();
+  const tr = btn.closest('tr');
+  const row = tr ? tr.nextElementSibling : null;
+  const on = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', String(!on));
+  if(row && row.classList.contains('shap-rest-row')) row.hidden = on;
+});
 
 /* ------------------------------------------------ 판단 근거 단계별 출현 애니메이션 */
 /* 근거를 펼 때/다시 볼 때: 수식 토큰을 왼쪽부터(165ms 간격), 이어서 아래 블록을(120ms 간격). */

@@ -82,6 +82,32 @@ class ProcessDataUiTest(unittest.TestCase):
                        "ppTxt", "홈 승 ${pct1(SH.base.h)}% · 무승부 ${pct1(SH.base.d)}% · 원정팀 승 ${pct1(SH.base.a)}%"):
             self.assertIn(needle, self.t)
 
+    def test_shap_rest_toggle_button_and_list(self):
+        """'나머지 N개 지표 합'을 누르면 바로 아래 행에 지표 이름 목록이 열리고 다시 누르면 닫힌다."""
+        sb = self.t[self.t.index("let shapSeq = 0;"):self.t.index("function ensembleBlock")]
+        for needle in ("let shapSeq = 0;", "SH.rest_features", "class=\"shap-rest-btn\"",
+                       'aria-expanded="false"', 'aria-controls="${rid}"',
+                       'class="sr-arw" aria-hidden="true">▾',
+                       'class="shap-rest-row" id="${rid}" hidden',
+                       'class="shap-rest-list"', 'class="shap-rest-chip"',
+                       "${rest.map(x=>`<span class=\"shap-rest-chip\">${esc(x)}</span>`).join('')}",
+                       "${restBtn}</td>", "${restRow}"):
+            self.assertIn(needle, sb, needle)
+        # 토글 동작: 버튼 클릭 → aria-expanded 반전 + 다음 형제 행 hidden 반전
+        for needle in ("closest('.shap-rest-btn')", "const row = tr ? tr.nextElementSibling : null;",
+                       "const on = btn.getAttribute('aria-expanded') === 'true';",
+                       "btn.setAttribute('aria-expanded', String(!on));",
+                       "if(row && row.classList.contains('shap-rest-row')) row.hidden = on;"):
+            self.assertIn(needle, self.t, needle)
+        # 스타일: 목록 줄바꿈(flex-wrap)으로 390px에서도 가로 넘침 없음, 숨김 행은 표시 안 함
+        for needle in (".shap-rest-btn{", ".shap-rest-btn[aria-expanded=\"true\"]",
+                       ".shap-rest-row[hidden]{display:none}",
+                       ".shap-rest-list{display:flex;flex-wrap:wrap", ".shap-rest-chip{",
+                       "overflow-wrap:anywhere"):
+            self.assertIn(needle, self.t, needle)
+        # 나머지 목록이 없으면(예전 데이터) 일반 텍스트로 안전하게 표시
+        self.assertIn(": `나머지 ${SH.rest_n}개 지표 합`;", sb)
+
     def test_ensemble_formula_and_06_04_terms(self):
         for needle in ("function ensembleBlock",
                        "P<sub>최종</sub> = 0.6 × P<sub>Dixon-Coles</sub>(통계 모델) + 0.4 × P<sub>LightGBM</sub>(AI 모델)",
@@ -228,7 +254,8 @@ class RenderProcessPayloadTest(unittest.TestCase):
                              "items": [{"k": "elo_diff", "label": "Elo 격차",
                                         "e": {"h": 0.045, "d": -0.013, "a": -0.033}}],
                              "rest": {"h": -0.02, "d": 0.02, "a": 0.0},
-                             "rest_n": 31, "interaction": {"h": -0.06, "d": 0.028, "a": 0.034},
+                             "rest_n": 31, "rest_features": ["홈 Elo", "원정 Elo"],
+                             "interaction": {"h": -0.06, "d": 0.028, "a": 0.034},
                              "n_features": 32},
                 },
             }],
@@ -243,6 +270,7 @@ class RenderProcessPayloadTest(unittest.TestCase):
         self.assertEqual(ex["dc_grid"]["tau_cells"], [[0, 0], [0, 1], [1, 0], [1, 1]])
         self.assertEqual(ex["shap"]["items"][0]["label"], "Elo 격차")
         self.assertEqual(ex["shap"]["rest_n"], 31)
+        self.assertEqual(ex["shap"]["rest_features"], ["홈 Elo", "원정 Elo"])
         for needle in ("dcGridBlock", "shapBlock", "ensembleBlock", "P<sub>최종</sub> = 0.6 ×"):
             self.assertIn(needle, html)
 

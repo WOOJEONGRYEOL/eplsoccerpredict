@@ -110,6 +110,7 @@ class ShapBreakdownTest(unittest.TestCase):
         self.assertEqual([it["k"] for it in self.sh["items"]], ["elo_diff", "h_xgf_5"])
         self.assertEqual(self.sh["rest_n"], 2)
         self.assertEqual(self.sh["n_features"], 4)
+        self.assertEqual(self.sh["rest_features"], ["a_rest_days", "h_elo"])
         eff = self.sh["items"][0]["e"]
         self.assertGreater(eff["h"], 0)        # Elo 격차가 홈 승을 밀어 올림
         self.assertLess(eff["a"], 0)
@@ -202,6 +203,13 @@ class PredictWiringTest(unittest.TestCase):
             self.assertEqual(len(sh["items"]), 7)
             self.assertEqual(sh["n_features"], len(self.feats))
             self.assertEqual(sh["rest_n"], len(self.feats) - 7)
+            # 상위 7개 + 나머지 N개 목록 = 전체 피처 32개, 빠짐·중복 없음
+            rest = sh["rest_features"]
+            self.assertEqual(len(rest), sh["rest_n"])
+            top = [it["k"] for it in sh["items"]]
+            self.assertEqual(set(top) & set(rest), set())
+            self.assertEqual(set(top) | set(rest), set(self.feats))
+            self.assertEqual(len(top) + len(rest), len(self.feats))
 
     def test_blend_is_06_stat_plus_04_ai(self):
         for pr in self.out:
@@ -262,6 +270,7 @@ class ExplainProcessTest(unittest.TestCase):
         self.assertEqual([it["label"] for it in sh["items"]], ["Elo 격차", "홈 최근 5경기 xG"])
         self.assertEqual(sh["items"][0]["k"], "elo_diff")
         self.assertEqual(sh["rest_n"], 1)
+        self.assertEqual(sh["rest_features"], ["원정 휴식일"])
         # 같은 값이 한 번 더 빠짐없이 더해진다
         for k in ("h", "d", "a"):
             tot = sh["base"][k] + sum(it["e"][k] for it in sh["items"]) + sh["rest"][k] + sh["interaction"][k]
@@ -281,6 +290,53 @@ class ExplainProcessTest(unittest.TestCase):
         self.assertIsNone(r["dc_grid"])
         self.assertIsNone(r["shap"])
         self.assertIn("models", r)
+
+
+class ShapRestFeatureNamesTest(unittest.TestCase):
+    """나머지 지표 이름 목록 — 모든 피처에 한국어 이름이 있고, 3개 리그 데이터와 개수가 맞는다."""
+
+    def test_every_feature_has_natural_korean_name(self):
+        from pipeline.data import FEATS, FEATS_ESP
+        self.assertEqual(len(FEATS), 32)
+        self.assertEqual(len(FEATS_ESP), 36)
+        for f in FEATS_ESP:
+            self.assertIn(f, EX.FEATURE_KO, f)
+            ko = EX.FEATURE_KO[f]
+            self.assertIsInstance(ko, str)
+            self.assertTrue(ko.strip(), f)
+            self.assertNotEqual(ko, f, f)              # 키를 그대로 쓰지 않는다
+            self.assertRegex(ko, r"[가-힣]")          # 한국어 이름
+        self.assertEqual(len(EX.FEATURE_KO), len(set(EX.FEATURE_KO.values())))  # 이름 중복 없음
+        self.assertEqual(set(EX.FEATURE_KO), set(FEATS_ESP))
+        self.assertEqual(len(FEATS_ESP), len(set(FEATS_ESP)))
+
+    def test_league_feature_counts_split_top7_and_rest(self):
+        """EPL 32=7+25, 라리가·세리에 A 36=7+29 — 실제 저장된 3개 리그 페이로드에서 확인."""
+        import json
+        import os
+        base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+        for fn, total in (("latest.json", 32), ("latest_esp1.json", 36), ("latest_ita1.json", 36)):
+            path = os.path.join(base, fn)
+            if not os.path.exists(path):
+                continue
+            with open(path, encoding="utf-8") as fh:
+                data = json.load(fh)
+            matches = data.get("matches") or []
+            if not matches:
+                continue
+            for m in matches:
+                sh = (m.get("explain") or {}).get("shap") or {}
+                rest = sh.get("rest_features") or []
+                self.assertEqual(sh.get("n_features"), total, fn)
+                self.assertEqual(len(sh.get("items") or []), 7, fn)
+                self.assertEqual(sh.get("rest_n"), total - 7, fn)
+                self.assertEqual(len(rest), total - 7, fn)
+                labels = [it["label"] for it in sh["items"]] + rest
+                self.assertEqual(len(labels), total, fn)
+                self.assertEqual(len(set(labels)), total, fn)   # 중복 없이 전체 피처
+                for lb in rest:
+                    self.assertNotIn(lb, [it["k"] for it in sh["items"]], fn)
+                    self.assertNotEqual(lb, "", fn)
 
 
 if __name__ == "__main__":
