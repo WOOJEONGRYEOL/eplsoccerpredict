@@ -56,8 +56,9 @@ class ProcessDataUiTest(unittest.TestCase):
         self.assertIn('class="sg-y"', grid)
         self.assertIn('class="sg-x"', grid)
         self.assertIn('class="sg-corner"', grid)
-        self.assertIn('원정 골 <b>${ak}</b>', grid)
-        self.assertIn('홈 골 ↓ <b>${hk}</b>', grid)
+        self.assertIn('원정 ${ak} 골 <span class="arw">→</span>', grid)
+        self.assertIn('<span class="ch">홈 골 ↓</span>', grid)
+        self.assertIn('<span><b>${hk}</b></span>', grid)
         # 두 축은 폭을 고정해 5×5 칸이 모바일에서도 같은 폭을 갖는다
         self.assertIn('<colgroup><col class="c0"><col class="c1"><col span="5"></colgroup>', grid)
         self.assertIn("writing-mode:vertical-rl;text-orientation:upright", self.t)

@@ -23,19 +23,19 @@
   --accent:#1f6feb; --chip:#eef2ff; --ok:#12a05a; --warn:#d97706; --bad:#dc2626;
   --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
   /* 스코어 격자 — 확률이 낮은 칸/높은 칸의 색 농도와 범례 견본, 영역 경계선 색 */
-  --sg-lo:9%; --sg-hi:62%; --sg-sq:70%; --sg-bnd:#4b5563;
+  --sg-lo:8%; --sg-hi:70%; --sg-sq:80%; --sg-bnd:#3f4756;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0b1220; --card:#131c2e; --ink:#eef2ff; --ink2:#aab4c8; --ink3:#7d879b;
     --line:#243049; --chip:#1b2740; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
-    --sg-lo:14%; --sg-hi:66%; --sg-sq:74%; --sg-bnd:#aab4c8; }
+    --sg-lo:14%; --sg-hi:74%; --sg-sq:82%; --sg-bnd:#c3cbdb; }
 }
 html[data-theme="light"]{ --bg:#f4f6fb; --card:#ffffff; --ink:#111827; --ink2:#4b5563; --ink3:#8b93a5;
   --line:#e5e8f0; --chip:#eef2ff; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
-  --sg-lo:9%; --sg-hi:62%; --sg-sq:70%; --sg-bnd:#4b5563; }
+  --sg-lo:8%; --sg-hi:70%; --sg-sq:80%; --sg-bnd:#3f4756; }
 html[data-theme="dark"]{ --bg:#0b1220; --card:#131c2e; --ink:#eef2ff; --ink2:#aab4c8; --ink3:#7d879b;
   --line:#243049; --chip:#1b2740; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
-  --sg-lo:14%; --sg-hi:66%; --sg-sq:74%; --sg-bnd:#aab4c8; }
+  --sg-lo:14%; --sg-hi:74%; --sg-sq:82%; --sg-bnd:#c3cbdb; }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
@@ -368,12 +368,11 @@ ul.why-risk li{margin:2px 0}
 .sgrid th.sg-y span{display:inline-block;writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;
   font-size:9.5px;font-weight:700;color:var(--ink2);line-height:1;letter-spacing:.2px}
 .sgrid th.sg-y b{color:var(--ink);font-weight:700}
-.sgrid col.c0{width:14px}
-.sgrid col.c1{width:30px}
+.sgrid col.c0{width:15px}
+.sgrid col.c1{width:34px}
 .sgrid th.sg-corner{padding:0 2px 0 0;vertical-align:middle;line-height:1.2}
-.sgrid th.sg-corner span{display:block;white-space:nowrap;font-size:8px;font-weight:700}
+.sgrid th.sg-corner span{display:block;white-space:nowrap;font-size:8.5px;font-weight:700;letter-spacing:-.2px}
 .sgrid th.sg-corner .ch{color:var(--home)}
-.sgrid th.sg-corner .ca{color:var(--away)}
 .sgrid th.sg-c{font-size:10px;color:var(--ink3);padding:0 0 2px}
 .sg-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;color:var(--ink2);margin:2px 0 6px}
 .sq{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0;
@@ -637,9 +636,9 @@ function dcGridBlock(e, h, a){
   const tau = new Set(['0,0','0,1','1,0','1,1']);
   /* 위(가로) = 원정 골 →, 왼쪽(세로) = 홈 골 ↓. 두 축 머리글에 팀 이름을 같이 적는다. */
   const cols = '<colgroup><col class="c0"><col class="c1"><col span="5"></colgroup>';
-  let head = `<tr><th class="sg-y" rowspan="${n+2}" scope="rowgroup"><span>홈 골 ↓ <b>${hk}</b></span></th>`
-    + '<th class="sg-corner" rowspan="2"><span class="ch">홈 ↓</span><span class="ca">원정 →</span></th>'
-    + `<th class="sg-x" colspan="${n}" scope="colgroup">원정 골 <b>${ak}</b> <span class="arw">→</span></th></tr>`
+  let head = `<tr><th class="sg-y" rowspan="${n+2}" scope="rowgroup"><span><b>${hk}</b></span></th>`
+    + '<th class="sg-corner" rowspan="2"><span class="ch">홈 골 ↓</span></th>'
+    + `<th class="sg-x" colspan="${n}" scope="colgroup">원정 ${ak} 골 <span class="arw">→</span></th></tr>`
     + '<tr>' + Array.from({length:n}, (_, j) => `<th class="sg-c" scope="col">${j}</th>`).join('') + '</tr>';
   let body = '';
   for(let i=0;i<n;i++){
@@ -658,7 +657,7 @@ function dcGridBlock(e, h, a){
   return `<div class="why-h">2-1. Dixon-Coles — 스코어 격자에서 승무패 확률로</div>
     <div class="why-note">최종 기대득점 λ <b>홈 ${G.lambda.h.toFixed(2)}</b> · <b>원정 ${G.lambda.a.toFixed(2)}</b>로 만든 0~4골 스코어 격자입니다 — 표 왼쪽 세로가 <b>홈 ${hk}</b> 골(↓), 위쪽 가로가 <b>원정 ${ak}</b> 골(→)이고, 칸마다 적힌 숫자(예: 11.8%)는 그 스코어가 나올 확률입니다. <button type="button" class="term-tip" aria-expanded="false" data-term="포아송 분포" data-tip="골처럼 드물게 일어나는 사건이 평균 λ번 일어날 때 0골·1골·2골…이 나올 확률을 주는 분포입니다. Dixon-Coles는 홈·원정 골 수를 각각의 기대득점(λ)으로 따로 계산해 곱합니다.">포아송 분포<span class="ti" aria-hidden="true">?</span></button>에 <button type="button" class="term-tip" aria-expanded="false" data-term="ρ (저득점 보정)" data-tip="0-0·1-0·0-1·1-1 네 저득점 스코어에만 곱하는 보정 계수(τ)입니다. ρ가 음수면 0-0·1-1 확률을 올리고 1-0·0-1은 낮춥니다.">저득점 보정 ρ<span class="ti" aria-hidden="true">?</span></button> <b>${G.rho.toFixed(3)}</b>를 적용했습니다.</div>
     <div class="sg-legend"><span><i class="sq h"></i>홈 승 영역 (홈 &gt; 원정)</span><span><i class="sq d"></i>무승부 (동점)</span><span><i class="sq a"></i>원정팀 승 영역 (원정 &gt; 홈)</span><span><span class="sg-tau">τ</span> ρ 보정이 붙는 네 칸</span></div>
-    <table class="sgrid" aria-label="Dixon-Coles 스코어 확률 격자 — 세로(행) 홈 골, 가로(열) 원정 골, 칸 숫자는 %">${cols}${head}${body}</table>
+    <table class="sgrid" aria-label="Dixon-Coles 스코어 확률 격자 — 세로(행) 홈 ${hk} 골, 가로(열) 원정 ${ak} 골, 칸 숫자는 %">${cols}${head}${body}</table>
     <table class="why-t sgt">
       <tr><th>영역 합계</th><th>0~4골 칸 합</th><th>+ 5골 이상</th><th>= 통계 모델</th></tr>
       ${K3.map(k=>`<tr><td>${OUT_LBL[k]}</td><td>${pct1(s[k])}%</td><td>${pct1(t[k])}%</td><td><b>${pct1(tot[k])}%</b></td></tr>`).join('')}
