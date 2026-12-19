@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_kst": "2026-12-19 22:12",
+ "updated_kst": "2026-12-19 22:19",
  "leagues": {
   "eng.1": {
    "fixtures": {
@@ -1550,7 +1550,7 @@
      "home_team": "Sassuolo",
      "away_team": "Parma",
      "first_seen_kst": "2026-12-16 22:27",
-     "updated_kst": "2026-12-19 22:12",
+     "updated_kst": "2026-12-19 22:19",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
@@ -1580,9 +1580,36 @@
        "lambda_home": 1.295,
        "lambda_away": 1.054,
        "predicted_score": "1-0"
+      },
+      "lineup": {
+       "state": "lineup",
+       "at_kst": "2026-12-19 22:19",
+       "p_ensemble": {
+        "h": 0.4097,
+        "d": 0.3061,
+        "a": 0.2842
+       },
+       "p_dc": {
+        "h": 0.4239,
+        "d": 0.2698,
+        "a": 0.3063
+       },
+       "p_lgbm": {
+        "h": 0.3883,
+        "d": 0.3607,
+        "a": 0.251
+       },
+       "p_market": {
+        "h": 0.5389,
+        "d": 0.2602,
+        "a": 0.2008
+       },
+       "lambda_home": 1.295,
+       "lambda_away": 1.054,
+       "predicted_score": "1-0"
       }
      },
-     "state": "injury",
+     "state": "lineup",
      "p_ensemble": {
       "h": 0.4097,
       "d": 0.3061,
