@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_kst": "2026-12-19 22:02",
+ "updated_kst": "2026-12-19 22:12",
  "leagues": {
   "eng.1": {
    "fixtures": {
@@ -849,13 +849,13 @@
      "home_team": "Osasuna",
      "away_team": "Villarreal",
      "first_seen_kst": "2026-12-16 22:27",
-     "updated_kst": "2026-12-19 20:31",
+     "updated_kst": "2026-12-19 22:12",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
       "injury": {
        "state": "injury",
-       "at_kst": "2026-12-19 20:31",
+       "at_kst": "2026-12-19 22:12",
        "p_ensemble": {
         "h": 0.234,
         "d": 0.2403,
@@ -872,9 +872,9 @@
         "a": 0.5648
        },
        "p_market": {
-        "h": 0.295,
-        "d": 0.2591,
-        "a": 0.4459
+        "h": 0.2816,
+        "d": 0.2624,
+        "a": 0.456
        },
        "lambda_home": 1.203,
        "lambda_away": 1.772,
@@ -898,9 +898,9 @@
       "a": 0.5648
      },
      "p_market": {
-      "h": 0.295,
-      "d": 0.2591,
-      "a": 0.4459
+      "h": 0.2816,
+      "d": 0.2624,
+      "a": 0.456
      },
      "lambda_home": 1.203,
      "lambda_away": 1.772,
@@ -1550,13 +1550,13 @@
      "home_team": "Sassuolo",
      "away_team": "Parma",
      "first_seen_kst": "2026-12-16 22:27",
-     "updated_kst": "2026-12-19 22:02",
+     "updated_kst": "2026-12-19 22:12",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
       "injury": {
        "state": "injury",
-       "at_kst": "2026-12-19 22:02",
+       "at_kst": "2026-12-19 22:12",
        "p_ensemble": {
         "h": 0.4097,
         "d": 0.3061,
@@ -1573,9 +1573,9 @@
         "a": 0.251
        },
        "p_market": {
-        "h": 0.5347,
-        "d": 0.2585,
-        "a": 0.2068
+        "h": 0.5389,
+        "d": 0.2602,
+        "a": 0.2008
        },
        "lambda_home": 1.295,
        "lambda_away": 1.054,
@@ -1599,9 +1599,9 @@
       "a": 0.251
      },
      "p_market": {
-      "h": 0.5347,
-      "d": 0.2585,
-      "a": 0.2068
+      "h": 0.5389,
+      "d": 0.2602,
+      "a": 0.2008
      },
      "lambda_home": 1.295,
      "lambda_away": 1.054,
@@ -2074,6 +2074,546 @@
      },
      "lambda_home": 1.313,
      "lambda_away": 1.156,
+     "predicted_score": "1-1"
+    }
+   }
+  },
+  "ger.1": {
+   "fixtures": {
+    "401884698": {
+     "fixture_id": 401884698,
+     "season": "2026-27",
+     "gameweek": 14,
+     "gw_label": "14R",
+     "kickoff_utc": "2026-12-19T14:30Z",
+     "kickoff_kst": "12.19 (토) 23:30",
+     "home_team": "Leverkusen",
+     "away_team": "Ein Frankfurt",
+     "first_seen_kst": "2026-12-19 22:12",
+     "updated_kst": "2026-12-19 22:12",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-19 22:12",
+       "p_ensemble": {
+        "h": 0.6883,
+        "d": 0.1746,
+        "a": 0.1371
+       },
+       "p_dc": {
+        "h": 0.6721,
+        "d": 0.1797,
+        "a": 0.1481
+       },
+       "p_lgbm": {
+        "h": 0.7124,
+        "d": 0.1669,
+        "a": 0.1206
+       },
+       "p_market": {
+        "h": 0.6547,
+        "d": 0.1767,
+        "a": 0.1686
+       },
+       "lambda_home": 2.652,
+       "lambda_away": 1.22,
+       "predicted_score": "2-1"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.6883,
+      "d": 0.1746,
+      "a": 0.1371
+     },
+     "p_dc": {
+      "h": 0.6721,
+      "d": 0.1797,
+      "a": 0.1481
+     },
+     "p_lgbm": {
+      "h": 0.7124,
+      "d": 0.1669,
+      "a": 0.1206
+     },
+     "p_market": {
+      "h": 0.6547,
+      "d": 0.1767,
+      "a": 0.1686
+     },
+     "lambda_home": 2.652,
+     "lambda_away": 1.22,
+     "predicted_score": "2-1"
+    },
+    "401884696": {
+     "fixture_id": 401884696,
+     "season": "2026-27",
+     "gameweek": 14,
+     "gw_label": "14R",
+     "kickoff_utc": "2026-12-19T14:30Z",
+     "kickoff_kst": "12.19 (토) 23:30",
+     "home_team": "Augsburg",
+     "away_team": "Paderborn",
+     "first_seen_kst": "2026-12-19 22:12",
+     "updated_kst": "2026-12-19 22:12",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-19 22:12",
+       "p_ensemble": {
+        "h": 0.574,
+        "d": 0.2128,
+        "a": 0.2132
+       },
+       "p_dc": {
+        "h": 0.4999,
+        "d": 0.2541,
+        "a": 0.246
+       },
+       "p_lgbm": {
+        "h": 0.6852,
+        "d": 0.1509,
+        "a": 0.1639
+       },
+       "p_market": {
+        "h": 0.6269,
+        "d": 0.1969,
+        "a": 0.1763
+       },
+       "lambda_home": 1.773,
+       "lambda_away": 1.191,
+       "predicted_score": "1-1"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.574,
+      "d": 0.2128,
+      "a": 0.2132
+     },
+     "p_dc": {
+      "h": 0.4999,
+      "d": 0.2541,
+      "a": 0.246
+     },
+     "p_lgbm": {
+      "h": 0.6852,
+      "d": 0.1509,
+      "a": 0.1639
+     },
+     "p_market": {
+      "h": 0.6269,
+      "d": 0.1969,
+      "a": 0.1763
+     },
+     "lambda_home": 1.773,
+     "lambda_away": 1.191,
+     "predicted_score": "1-1"
+    },
+    "401884695": {
+     "fixture_id": 401884695,
+     "season": "2026-27",
+     "gameweek": 14,
+     "gw_label": "14R",
+     "kickoff_utc": "2026-12-19T14:30Z",
+     "kickoff_kst": "12.19 (토) 23:30",
+     "home_team": "Mainz",
+     "away_team": "FC Koln",
+     "first_seen_kst": "2026-12-19 22:12",
+     "updated_kst": "2026-12-19 22:12",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-19 22:12",
+       "p_ensemble": {
+        "h": 0.4764,
+        "d": 0.2457,
+        "a": 0.2778
+       },
+       "p_dc": {
+        "h": 0.4761,
+        "d": 0.2594,
+        "a": 0.2645
+       },
+       "p_lgbm": {
+        "h": 0.477,
+        "d": 0.2252,
+        "a": 0.2978
+       },
+       "p_market": {
+        "h": 0.4618,
+        "d": 0.2496,
+        "a": 0.2886
+       },
+       "lambda_home": 1.707,
+       "lambda_away": 1.226,
+       "predicted_score": "1-1"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.4764,
+      "d": 0.2457,
+      "a": 0.2778
+     },
+     "p_dc": {
+      "h": 0.4761,
+      "d": 0.2594,
+      "a": 0.2645
+     },
+     "p_lgbm": {
+      "h": 0.477,
+      "d": 0.2252,
+      "a": 0.2978
+     },
+     "p_market": {
+      "h": 0.4618,
+      "d": 0.2496,
+      "a": 0.2886
+     },
+     "lambda_home": 1.707,
+     "lambda_away": 1.226,
+     "predicted_score": "1-1"
+    },
+    "401884692": {
+     "fixture_id": 401884692,
+     "season": "2026-27",
+     "gameweek": 14,
+     "gw_label": "14R",
+     "kickoff_utc": "2026-12-19T14:30Z",
+     "kickoff_kst": "12.19 (토) 23:30",
+     "home_team": "Elversberg",
+     "away_team": "Hamburg",
+     "first_seen_kst": "2026-12-19 22:12",
+     "updated_kst": "2026-12-19 22:12",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-19 22:12",
+       "p_ensemble": {
+        "h": 0.6189,
+        "d": 0.176,
+        "a": 0.205
+       },
+       "p_dc": {
+        "h": 0.7016,
+        "d": 0.1642,
+        "a": 0.1342
+       },
+       "p_lgbm": {
+        "h": 0.495,
+        "d": 0.1938,
+        "a": 0.3112
+       },
+       "p_market": {
+        "h": 0.5633,
+        "d": 0.226,
+        "a": 0.2106
+       },
+       "lambda_home": 2.876,
+       "lambda_away": 1.254,
+       "predicted_score": "2-1"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.6189,
+      "d": 0.176,
+      "a": 0.205
+     },
+     "p_dc": {
+      "h": 0.7016,
+      "d": 0.1642,
+      "a": 0.1342
+     },
+     "p_lgbm": {
+      "h": 0.495,
+      "d": 0.1938,
+      "a": 0.3112
+     },
+     "p_market": {
+      "h": 0.5633,
+      "d": 0.226,
+      "a": 0.2106
+     },
+     "lambda_home": 2.876,
+     "lambda_away": 1.254,
+     "predicted_score": "2-1"
+    },
+    "401884699": {
+     "fixture_id": 401884699,
+     "season": "2026-27",
+     "gameweek": 14,
+     "gw_label": "14R",
+     "kickoff_utc": "2026-12-19T17:30Z",
+     "kickoff_kst": "12.20 (일) 02:30",
+     "home_team": "RB Leipzig",
+     "away_team": "Dortmund",
+     "first_seen_kst": "2026-12-19 22:12",
+     "updated_kst": "2026-12-19 22:12",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-19 22:12",
+       "p_ensemble": {
+        "h": 0.3722,
+        "d": 0.2751,
+        "a": 0.3527
+       },
+       "p_dc": {
+        "h": 0.4222,
+        "d": 0.2557,
+        "a": 0.3221
+       },
+       "p_lgbm": {
+        "h": 0.2972,
+        "d": 0.3041,
+        "a": 0.3987
+       },
+       "p_market": {
+        "h": 0.5236,
+        "d": 0.2154,
+        "a": 0.261
+       },
+       "lambda_home": 1.68,
+       "lambda_away": 1.447,
+       "predicted_score": "1-1"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.3722,
+      "d": 0.2751,
+      "a": 0.3527
+     },
+     "p_dc": {
+      "h": 0.4222,
+      "d": 0.2557,
+      "a": 0.3221
+     },
+     "p_lgbm": {
+      "h": 0.2972,
+      "d": 0.3041,
+      "a": 0.3987
+     },
+     "p_market": {
+      "h": 0.5236,
+      "d": 0.2154,
+      "a": 0.261
+     },
+     "lambda_home": 1.68,
+     "lambda_away": 1.447,
+     "predicted_score": "1-1"
+    },
+    "401884697": {
+     "fixture_id": 401884697,
+     "season": "2026-27",
+     "gameweek": 14,
+     "gw_label": "14R",
+     "kickoff_utc": "2026-12-20T14:30Z",
+     "kickoff_kst": "12.20 (일) 23:30",
+     "home_team": "Freiburg",
+     "away_team": "Stuttgart",
+     "first_seen_kst": "2026-12-19 22:12",
+     "updated_kst": "2026-12-19 22:12",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-19 22:12",
+       "p_ensemble": {
+        "h": 0.5036,
+        "d": 0.2148,
+        "a": 0.2816
+       },
+       "p_dc": {
+        "h": 0.4486,
+        "d": 0.2457,
+        "a": 0.3058
+       },
+       "p_lgbm": {
+        "h": 0.5861,
+        "d": 0.1684,
+        "a": 0.2455
+       },
+       "p_market": {
+        "h": 0.4629,
+        "d": 0.2608,
+        "a": 0.2763
+       },
+       "lambda_home": 1.82,
+       "lambda_away": 1.479,
+       "predicted_score": "1-1"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.5036,
+      "d": 0.2148,
+      "a": 0.2816
+     },
+     "p_dc": {
+      "h": 0.4486,
+      "d": 0.2457,
+      "a": 0.3058
+     },
+     "p_lgbm": {
+      "h": 0.5861,
+      "d": 0.1684,
+      "a": 0.2455
+     },
+     "p_market": {
+      "h": 0.4629,
+      "d": 0.2608,
+      "a": 0.2763
+     },
+     "lambda_home": 1.82,
+     "lambda_away": 1.479,
+     "predicted_score": "1-1"
+    },
+    "401884694": {
+     "fixture_id": 401884694,
+     "season": "2026-27",
+     "gameweek": 14,
+     "gw_label": "14R",
+     "kickoff_utc": "2026-12-20T16:30Z",
+     "kickoff_kst": "12.21 (월) 01:30",
+     "home_team": "Union Berlin",
+     "away_team": "Hoffenheim",
+     "first_seen_kst": "2026-12-19 22:12",
+     "updated_kst": "2026-12-19 22:12",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-19 22:12",
+       "p_ensemble": {
+        "h": 0.342,
+        "d": 0.2306,
+        "a": 0.4274
+       },
+       "p_dc": {
+        "h": 0.3819,
+        "d": 0.2636,
+        "a": 0.3545
+       },
+       "p_lgbm": {
+        "h": 0.2821,
+        "d": 0.1811,
+        "a": 0.5368
+       },
+       "p_market": {
+        "h": 0.2543,
+        "d": 0.221,
+        "a": 0.5247
+       },
+       "lambda_home": 1.534,
+       "lambda_away": 1.472,
+       "predicted_score": "1-1"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.342,
+      "d": 0.2306,
+      "a": 0.4274
+     },
+     "p_dc": {
+      "h": 0.3819,
+      "d": 0.2636,
+      "a": 0.3545
+     },
+     "p_lgbm": {
+      "h": 0.2821,
+      "d": 0.1811,
+      "a": 0.5368
+     },
+     "p_market": {
+      "h": 0.2543,
+      "d": 0.221,
+      "a": 0.5247
+     },
+     "lambda_home": 1.534,
+     "lambda_away": 1.472,
+     "predicted_score": "1-1"
+    },
+    "401884693": {
+     "fixture_id": 401884693,
+     "season": "2026-27",
+     "gameweek": 14,
+     "gw_label": "14R",
+     "kickoff_utc": "2026-12-20T18:30Z",
+     "kickoff_kst": "12.21 (월) 03:30",
+     "home_team": "Schalke 04",
+     "away_team": "M'gladbach",
+     "first_seen_kst": "2026-12-19 22:12",
+     "updated_kst": "2026-12-19 22:12",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-19 22:12",
+       "p_ensemble": {
+        "h": 0.3227,
+        "d": 0.2882,
+        "a": 0.3891
+       },
+       "p_dc": {
+        "h": 0.3082,
+        "d": 0.308,
+        "a": 0.3838
+       },
+       "p_lgbm": {
+        "h": 0.3445,
+        "d": 0.2584,
+        "a": 0.3971
+       },
+       "p_market": {
+        "h": 0.4395,
+        "d": 0.2529,
+        "a": 0.3076
+       },
+       "lambda_home": 1.07,
+       "lambda_away": 1.223,
+       "predicted_score": "1-1"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.3227,
+      "d": 0.2882,
+      "a": 0.3891
+     },
+     "p_dc": {
+      "h": 0.3082,
+      "d": 0.308,
+      "a": 0.3838
+     },
+     "p_lgbm": {
+      "h": 0.3445,
+      "d": 0.2584,
+      "a": 0.3971
+     },
+     "p_market": {
+      "h": 0.4395,
+      "d": 0.2529,
+      "a": 0.3076
+     },
+     "lambda_home": 1.07,
+     "lambda_away": 1.223,
      "predicted_score": "1-1"
     }
    }
