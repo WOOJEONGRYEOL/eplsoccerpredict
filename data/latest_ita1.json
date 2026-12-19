@@ -1,7 +1,7 @@
 {
  "build": "a3e09572c0",
- "generated_at": "2026-12-19T15:10:27Z",
- "updated_kst": "2026-12-20 00:10",
+ "generated_at": "2026-12-19T16:10:30Z",
+ "updated_kst": "2026-12-20 01:10",
  "mode": "auto",
  "league": {
   "code": "ita.1",
@@ -1541,9 +1541,9 @@
     }
    ],
    "market": {
-    "h": 0.4496092967341214,
-    "d": 0.271087958324985,
-    "a": 0.27930274494089363,
+    "h": 0.4514914280051531,
+    "d": 0.27628579922703395,
+    "a": 0.2722227727678129,
     "book": "DraftKings"
    },
    "state": "injury",
@@ -1627,14 +1627,14 @@
       "a": 0.21680862420229163
      },
      "market": {
-      "h": 0.4496092967341214,
-      "d": 0.271087958324985,
-      "a": 0.27930274494089363
+      "h": 0.4514914280051531,
+      "d": 0.27628579922703395,
+      "a": 0.2722227727678129
      },
      "edge": {
-      "h": 0.0702654261060448,
-      "d": -0.007771305367442749,
-      "a": -0.062494120738602
+      "h": 0.06838329483501315,
+      "d": -0.012969146269491694,
+      "a": -0.05541414856552129
      },
      "book": "DraftKings",
      "note": "시장(마진 제거)은 홈승 45%, 모델은 52% — 모델이 7%p 높게 봅니다. AS 로마 우위 지표(Elo +90, 최근 5경기 xG 2.88 대 1.56)를 시장보다 크게 반영했습니다."
@@ -3646,19 +3646,19 @@
  ],
  "track": {
   "live": {
-   "evaluated": 2,
-   "hits": 2,
+   "evaluated": 3,
+   "hits": 3,
    "accuracy": 1.0,
-   "log_loss": 0.5628,
-   "brier": 0.2899,
+   "log_loss": 0.6727,
+   "brier": 0.3676,
    "score_exact": 0
   },
   "by_outcome": {
    "h": {
     "label": "홈승",
-    "picks": 0,
-    "hits": 0,
-    "accuracy": null
+    "picks": 1,
+    "hits": 1,
+    "accuracy": 1.0
    },
    "d": {
     "label": "무",
@@ -3674,11 +3674,11 @@
    }
   },
   "market": {
-   "evaluated": 2,
-   "hits": 2,
+   "evaluated": 3,
+   "hits": 3,
    "accuracy": 1.0,
-   "log_loss": 0.5816,
-   "model_log_loss": 0.5628
+   "log_loss": 0.5904,
+   "model_log_loss": 0.6727
   },
   "pending": {
    "unlocked": 7,
@@ -3713,6 +3713,42 @@
    "archived": 10
   },
   "results": [
+   {
+    "fixture_id": 401874973,
+    "season": "2026-27",
+    "gameweek": 16,
+    "gw_label": "16R",
+    "kickoff_utc": "2026-12-19T14:00Z",
+    "kickoff_kst": "12.19 (토) 23:00",
+    "home_team": "Sassuolo",
+    "away_team": "Parma",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-19 22:44",
+    "p": {
+     "h": 0.4097,
+     "d": 0.3061,
+     "a": 0.2842
+    },
+    "predicted_score": "1-0",
+    "home_goals": 4,
+    "away_goals": 1,
+    "actual": "h",
+    "actual_ko": "홈승",
+    "pick": "h",
+    "pick_ko": "홈승",
+    "hit": true,
+    "log_loss": 0.8923,
+    "brier": 0.5229,
+    "score_exact": false,
+    "market": {
+     "h": 0.5445,
+     "d": 0.2555,
+     "a": 0.2
+    },
+    "market_pick": "h",
+    "market_hit": true,
+    "market_log_loss": 0.6079
+   },
    {
     "fixture_id": 401874996,
     "season": "2026-27",
