@@ -10,6 +10,12 @@
 </style>
 </head>
 <body>
-<iframe id="app" src="https://woojeongryeol.github.io/eplsoccerpredict/?v=72a0532"></iframe>
+<iframe id="app" src="https://woojeongryeol.github.io/eplsoccerpredict/"></iframe>
+<script>
+  try {
+    var q = new URLSearchParams(location.search).get('src');
+    if (q) document.getElementById('app').src = q;
+  } catch (e) {}
+</script>
 </body>
 </html>
