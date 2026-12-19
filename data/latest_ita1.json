@@ -1,7 +1,7 @@
 {
  "build": "a3e09572c0",
- "generated_at": "2026-12-19T21:32:50Z",
- "updated_kst": "2026-12-20 06:32",
+ "generated_at": "2026-12-19T22:02:38Z",
+ "updated_kst": "2026-12-20 07:02",
  "mode": "auto",
  "league": {
   "code": "ita.1",
@@ -2920,19 +2920,19 @@
  ],
  "track": {
   "live": {
-   "evaluated": 4,
+   "evaluated": 5,
    "hits": 3,
-   "accuracy": 0.75,
-   "log_loss": 0.8511,
-   "brier": 0.4899,
+   "accuracy": 0.6,
+   "log_loss": 0.9866,
+   "brier": 0.5825,
    "score_exact": 1
   },
   "by_outcome": {
    "h": {
     "label": "홈승",
-    "picks": 2,
+    "picks": 3,
     "hits": 1,
-    "accuracy": 0.5
+    "accuracy": 0.3333
    },
    "d": {
     "label": "무",
@@ -2948,11 +2948,11 @@
    }
   },
   "market": {
-   "evaluated": 4,
+   "evaluated": 5,
    "hits": 3,
-   "accuracy": 0.75,
-   "log_loss": 0.7577,
-   "model_log_loss": 0.8511
+   "accuracy": 0.6,
+   "log_loss": 0.869,
+   "model_log_loss": 0.9866
   },
   "pending": {
    "unlocked": 5,
@@ -2987,6 +2987,42 @@
    "archived": 10
   },
   "results": [
+   {
+    "fixture_id": 401874813,
+    "season": "2026-27",
+    "gameweek": 16,
+    "gw_label": "16R",
+    "kickoff_utc": "2026-12-19T19:45Z",
+    "kickoff_kst": "12.20 (일) 04:45",
+    "home_team": "Roma",
+    "away_team": "Juventus",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-20 04:40",
+    "p": {
+     "h": 0.5199,
+     "d": 0.2633,
+     "a": 0.2168
+    },
+    "predicted_score": "1-0",
+    "home_goals": 0,
+    "away_goals": 3,
+    "actual": "a",
+    "actual_ko": "원정승",
+    "pick": "h",
+    "pick_ko": "홈승",
+    "hit": false,
+    "log_loss": 1.5288,
+    "brier": 0.953,
+    "score_exact": false,
+    "market": {
+     "h": 0.4415,
+     "d": 0.2897,
+     "a": 0.2687
+    },
+    "market_pick": "h",
+    "market_hit": false,
+    "market_log_loss": 1.3142
+   },
    {
     "fixture_id": 401875044,
     "season": "2026-27",
