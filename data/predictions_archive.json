@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_kst": "2026-12-20 03:40",
+ "updated_kst": "2026-12-20 04:10",
  "leagues": {
   "eng.1": {
    "fixtures": {
@@ -618,15 +618,15 @@
      "home_team": "Sunderland",
      "away_team": "Crystal Palace",
      "first_seen_kst": "2026-12-15 13:14",
-     "updated_kst": "2026-12-20 03:10",
+     "updated_kst": "2026-12-20 04:10",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
       "injury": {
        "state": "injury",
-       "at_kst": "2026-12-20 03:10",
+       "at_kst": "2026-12-20 04:10",
        "p_ensemble": {
-        "h": 0.4284,
+        "h": 0.4283,
         "d": 0.285,
         "a": 0.2867
        },
@@ -652,7 +652,7 @@
      },
      "state": "injury",
      "p_ensemble": {
-      "h": 0.4284,
+      "h": 0.4283,
       "d": 0.285,
       "a": 0.2867
      },
@@ -685,20 +685,20 @@
      "home_team": "Arsenal",
      "away_team": "Man United",
      "first_seen_kst": "2026-12-15 13:14",
-     "updated_kst": "2026-12-20 02:40",
+     "updated_kst": "2026-12-20 04:10",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
       "injury": {
        "state": "injury",
-       "at_kst": "2026-12-20 02:40",
+       "at_kst": "2026-12-20 04:10",
        "p_ensemble": {
         "h": 0.6994,
         "d": 0.1962,
         "a": 0.1044
        },
        "p_dc": {
-        "h": 0.6989,
+        "h": 0.6988,
         "d": 0.1904,
         "a": 0.1108
        },
@@ -713,7 +713,7 @@
         "a": 0.1365
        },
        "lambda_home": 2.272,
-       "lambda_away": 0.805,
+       "lambda_away": 0.804,
        "predicted_score": "2-0"
       }
      },
@@ -724,7 +724,7 @@
       "a": 0.1044
      },
      "p_dc": {
-      "h": 0.6989,
+      "h": 0.6988,
       "d": 0.1904,
       "a": 0.1108
      },
@@ -739,7 +739,7 @@
       "a": 0.1365
      },
      "lambda_home": 2.272,
-     "lambda_away": 0.805,
+     "lambda_away": 0.804,
      "predicted_score": "2-0"
     },
     "155": {
@@ -752,20 +752,20 @@
      "home_team": "Chelsea",
      "away_team": "Aston Villa",
      "first_seen_kst": "2026-12-15 13:14",
-     "updated_kst": "2026-12-20 02:40",
+     "updated_kst": "2026-12-20 04:10",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
       "injury": {
        "state": "injury",
-       "at_kst": "2026-12-20 02:40",
+       "at_kst": "2026-12-20 04:10",
        "p_ensemble": {
         "h": 0.3824,
-        "d": 0.2546,
+        "d": 0.2547,
         "a": 0.363
        },
        "p_dc": {
-        "h": 0.4127,
+        "h": 0.4126,
         "d": 0.242,
         "a": 0.3454
        },
@@ -779,7 +779,7 @@
         "d": 0.2448,
         "a": 0.2894
        },
-       "lambda_home": 1.759,
+       "lambda_home": 1.758,
        "lambda_away": 1.597,
        "predicted_score": "1-1"
       }
@@ -787,11 +787,11 @@
      "state": "injury",
      "p_ensemble": {
       "h": 0.3824,
-      "d": 0.2546,
+      "d": 0.2547,
       "a": 0.363
      },
      "p_dc": {
-      "h": 0.4127,
+      "h": 0.4126,
       "d": 0.242,
       "a": 0.3454
      },
@@ -805,7 +805,7 @@
       "d": 0.2448,
       "a": 0.2894
      },
-     "lambda_home": 1.759,
+     "lambda_home": 1.758,
      "lambda_away": 1.597,
      "predicted_score": "1-1"
     }
@@ -1078,7 +1078,7 @@
      "home_team": "Barcelona",
      "away_team": "Sociedad",
      "first_seen_kst": "2026-12-16 22:27",
-     "updated_kst": "2026-12-20 02:40",
+     "updated_kst": "2026-12-20 04:10",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
@@ -1108,9 +1108,36 @@
        "lambda_home": 3.703,
        "lambda_away": 0.973,
        "predicted_score": "3-0"
+      },
+      "lineup": {
+       "state": "lineup",
+       "at_kst": "2026-12-20 04:10",
+       "p_ensemble": {
+        "h": 0.852,
+        "d": 0.0867,
+        "a": 0.0613
+       },
+       "p_dc": {
+        "h": 0.8517,
+        "d": 0.0943,
+        "a": 0.054
+       },
+       "p_lgbm": {
+        "h": 0.8526,
+        "d": 0.0752,
+        "a": 0.0722
+       },
+       "p_market": {
+        "h": 0.8411,
+        "d": 0.0953,
+        "a": 0.0636
+       },
+       "lambda_home": 3.703,
+       "lambda_away": 0.973,
+       "predicted_score": "3-0"
       }
      },
-     "state": "injury",
+     "state": "lineup",
      "p_ensemble": {
       "h": 0.852,
       "d": 0.0867,
@@ -1127,9 +1154,9 @@
       "a": 0.0722
      },
      "p_market": {
-      "h": 0.832,
-      "d": 0.1001,
-      "a": 0.0679
+      "h": 0.8411,
+      "d": 0.0953,
+      "a": 0.0636
      },
      "lambda_home": 3.703,
      "lambda_away": 0.973,
@@ -1145,13 +1172,13 @@
      "home_team": "Vallecano",
      "away_team": "Malaga",
      "first_seen_kst": "2026-12-16 22:27",
-     "updated_kst": "2026-12-20 02:40",
+     "updated_kst": "2026-12-20 04:10",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
       "injury": {
        "state": "injury",
-       "at_kst": "2026-12-20 02:40",
+       "at_kst": "2026-12-20 04:10",
        "p_ensemble": {
         "h": 0.684,
         "d": 0.2116,
@@ -1168,9 +1195,9 @@
         "a": 0.0883
        },
        "p_market": {
-        "h": 0.5981,
-        "d": 0.2209,
-        "a": 0.1809
+        "h": 0.6111,
+        "d": 0.216,
+        "a": 0.1728
        },
        "lambda_home": 2.025,
        "lambda_away": 0.715,
@@ -1194,9 +1221,9 @@
       "a": 0.0883
      },
      "p_market": {
-      "h": 0.5981,
-      "d": 0.2209,
-      "a": 0.1809
+      "h": 0.6111,
+      "d": 0.216,
+      "a": 0.1728
      },
      "lambda_home": 2.025,
      "lambda_away": 0.715,
@@ -1900,7 +1927,7 @@
      "home_team": "Roma",
      "away_team": "Juventus",
      "first_seen_kst": "2026-12-16 22:27",
-     "updated_kst": "2026-12-20 03:40",
+     "updated_kst": "2026-12-20 04:10",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
@@ -1930,9 +1957,36 @@
        "lambda_home": 1.517,
        "lambda_away": 0.984,
        "predicted_score": "1-0"
+      },
+      "lineup": {
+       "state": "lineup",
+       "at_kst": "2026-12-20 04:10",
+       "p_ensemble": {
+        "h": 0.5199,
+        "d": 0.2633,
+        "a": 0.2168
+       },
+       "p_dc": {
+        "h": 0.5,
+        "d": 0.2511,
+        "a": 0.2489
+       },
+       "p_lgbm": {
+        "h": 0.5497,
+        "d": 0.2817,
+        "a": 0.1686
+       },
+       "p_market": {
+        "h": 0.4512,
+        "d": 0.2846,
+        "a": 0.2643
+       },
+       "lambda_home": 1.517,
+       "lambda_away": 0.984,
+       "predicted_score": "1-0"
       }
      },
-     "state": "injury",
+     "state": "lineup",
      "p_ensemble": {
       "h": 0.5199,
       "d": 0.2633,
@@ -1949,9 +2003,9 @@
       "a": 0.1686
      },
      "p_market": {
-      "h": 0.4533,
-      "d": 0.2774,
-      "a": 0.2693
+      "h": 0.4512,
+      "d": 0.2846,
+      "a": 0.2643
      },
      "lambda_home": 1.517,
      "lambda_away": 0.984,
