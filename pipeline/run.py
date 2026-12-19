@@ -887,8 +887,14 @@ def _model_note_league(league: str, bt: dict) -> str:
     def p1(v):
         return f"{v * 100:.1f}%" if isinstance(v, (int, float)) else "—"
 
-    ours_v = f"{ens_ll:.2f}" if isinstance(ens_ll, (int, float)) else "—"
-    mkt_v = f"{mk_ll:.2f}" if isinstance(mk_ll, (int, float)) else "—"
+    # 소수 둘째 자리로 반올림하다 1.00 으로 보이는 값(0.9951 등)은 셋째 자리까지 적는다.
+    def scale_v(v):
+        if not isinstance(v, (int, float)):
+            return "—"
+        return f"{v:.2f}" if round(v, 2) < 1.0 else f"{v:.3f}"
+
+    ours_v = scale_v(ens_ll)
+    mkt_v = scale_v(mk_ll)
     return (
         f"<b>적용</b> — 두 모델의 확률을 위 공식대로 합치고, SportsGambler 부상·징계(결장 0% · 의심 50%)를 "
         "Dixon-Coles의 기대득점(λ)에 최대 ±15% 반영합니다."

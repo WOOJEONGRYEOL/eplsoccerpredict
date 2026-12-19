@@ -151,6 +151,8 @@ class BundesligaDataTest(unittest.TestCase):
         note = R.model_note("ger.1", bt)
         self.assertIn("분데스리가", note)
         self.assertIn("0.9951", note)
+        self.assertIn(">0.995<", note)          # 0.9951 을 1.00 으로 반올림해 보여 주지 않는다
+        self.assertNotIn(">1.00<", note)
         self.assertNotIn("라리가·세리에 A", note)
         f = R.footer_html("ger.1")
         self.assertIn("germanym.php", f)
