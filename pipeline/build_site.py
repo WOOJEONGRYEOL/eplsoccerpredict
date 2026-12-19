@@ -252,13 +252,13 @@ details.howto[open]>summary{color:var(--ink);margin-bottom:6px}
 .resday>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;
   padding:7px 10px;font-size:11.5px;font-weight:600;color:var(--ink2);-webkit-tap-highlight-color:transparent}
 .resday>summary::-webkit-details-marker{display:none}
-.resday>summary .dsum{min-width:0;overflow-wrap:anywhere}
+.resday>summary .dsum{min-width:0;overflow-wrap:anywhere;word-break:keep-all}
 .resday>summary .dsum b{color:var(--ink);font-weight:700}
 .resday[open]>summary{color:var(--ink);border-bottom:1px solid var(--line)}
 .resday>summary .dchev{flex:0 0 auto;font-size:10px;color:var(--ink3);display:inline-block;transition:transform .15s}
 .resday[open]>summary .dchev{transform:rotate(180deg)}
 .resday .resbody{padding:0 10px}
-.res{display:block;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;min-width:0;overflow-wrap:anywhere}
+.res{display:block;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;min-width:0;overflow-wrap:anywhere;word-break:keep-all}
 .res:last-child{border-bottom:0}
 .res .t{font-size:12px;font-weight:650;color:var(--ink);line-height:1.45}
 .res .t .vsw{margin:0 3px;color:var(--ink3);font-weight:500}
