@@ -918,7 +918,7 @@ def _model_note_league(league: str, bt: dict) -> str:
         "<li class=\"perfect\"><span class=\"v\">0.00</span>100% 전부 맞힘 — <em>이론상 완벽, 실제로는 불가능</em></li>"
         "</ul>"
         f"<div class=\"sc-note\">1.10이 꼴찌 기준이고 {mkt_v}가 현실 최고치입니다. 우리 앙상블은 <b>{ours_v}</b>입니다. "
-        f"{meta['name']}은 2025-26 이전 공개 xG 가 없어 2026-27 실제 xG 로 맞춘 슈팅 기반 추정식"
+        f"{meta['name']}는 2025-26 이전 공개 xG 가 없어 2026-27 실제 xG 로 맞춘 슈팅 기반 추정식"
         "(0.22×유효슈팅 + 0.07×그 외 슈팅)을 쓰며, LightGBM 에 유효슈팅·코너 최근 5경기 4개 지표를 더했습니다.</div>"
         "</div>"
     )
