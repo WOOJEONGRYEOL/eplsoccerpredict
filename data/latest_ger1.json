@@ -1,7 +1,7 @@
 {
  "build": "a3e09572c0",
- "generated_at": "2026-12-19T16:40:31Z",
- "updated_kst": "2026-12-20 01:40",
+ "generated_at": "2026-12-19T17:10:30Z",
+ "updated_kst": "2026-12-20 02:10",
  "mode": "auto",
  "league": {
   "code": "ger.1",
@@ -21,7 +21,7 @@
   "<b>1,647</b>경기 학습",
   "다음 라운드 <b>4</b>경기",
   "SportsGambler 부상·징계 <b>18</b>팀 반영",
-  "ESPN 선발 <b>0</b>팀",
+  "ESPN 선발 <b>2</b>팀",
   "ClubElo · 슈팅 기반 xG"
  ],
  "note": "<b>적용</b> — 두 모델의 확률을 위 공식대로 합치고, SportsGambler 부상·징계(결장 0% · 의심 50%)를 Dixon-Coles의 기대득점(λ)에 최대 ±15% 반영합니다. 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 두 모델의 비중, 베팅 업체 배당과의 차이를 볼 수 있고, 어려운 지표는 페이지 아래 <b>용어 풀이</b>에 한 줄씩 정리해 두었습니다.<div class=\"bt-lead\">아래 표는 <b>과거 1,341경기를 사후에 몰래 보지 않고</b>(그 경기가 열리기 전에 예측해 두고) 채점한 분데스리가 결과입니다. <b>오차 점수(<button type='button' class='term-tip' aria-expanded='false' data-term='Log-loss' data-tip='예측 확률이 실제 결과에 얼마나 가까웠는지 재는 오차 점수입니다. 낮을수록 정확하고, 동전 던지기처럼 33%씩 찍으면 1.10입니다.'>Log-loss<span class='ti' aria-hidden='true'>?</span></button>)는 0에 가까울수록 정확</b>하고, 승·무·패를 <b>아무렇게나 동전 던지기(33%씩)로 찍으면 1.099점</b>이 나옵니다. 두 모델을 섞은 앙상블(0.9951)이 각 모델 단독(1.0130·1.0053)보다 오차가 작고, 베팅 시장 배당(0.9726)보다는 아직 오차가 큽니다.</div><table class=\"bt\"><tr><th>모델 / 비교 대상</th><th>예측 오차 ↓<br>(낮을수록 정확)</th><th>실제 적중률 ↑</th></tr><tr><td>Dixon-Coles(득점 통계) 단독</td><td>1.0130</td><td>51.6%</td></tr><tr><td>LightGBM(AI 지표) 단독</td><td>1.0053</td><td>50.6%</td></tr><tr class=\"ours\"><td>우리 최종 앙상블 (1,341경기 실전형 테스트)</td><td>0.9951</td><td>51.7%</td></tr><tr><td>시장 배당(마감, 베팅 업체) — 비교 기준</td><td>0.9726</td><td>53.5%</td></tr><tr class=\"ref\"><td>참고 · 동전 던지기처럼 33%씩 찍기</td><td>1.0986</td><td>—</td></tr></table><div class=\"scale\"><div class=\"sc-h\">Log-loss 눈금 — 이 숫자가 어느 정도인지</div><ul><li class=\"worst\"><span class=\"v\">1.10</span>아무렇게나 찍기(승·무·패 33%씩) — <em>꼴찌 기준</em></li><li class=\"ours\"><span class=\"v\">0.995</span><b>우리 앙상블</b>(0.9951 · 적중률 51.7%) — <em>단독 모델보다 개선</em></li><li class=\"best\"><span class=\"v\">0.97</span><b>베팅 시장 마감 배당</b>(0.9726 · 적중률 53.5%) — <em>현실 축구에서 사실상 최고치</em></li><li class=\"perfect\"><span class=\"v\">0.00</span>100% 전부 맞힘 — <em>이론상 완벽, 실제로는 불가능</em></li></ul><div class=\"sc-note\">1.10이 꼴찌 기준이고 0.97가 현실 최고치입니다. 우리 앙상블은 <b>0.995</b>입니다. 분데스리가는 2025-26 이전 공개 xG 가 없어 2026-27 실제 xG 로 맞춘 슈팅 기반 추정식(0.22×유효슈팅 + 0.07×그 외 슈팅)을 쓰며, LightGBM 에 유효슈팅·코너 최근 5경기 4개 지표를 더했습니다.</div></div>",
@@ -208,7 +208,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 0.9328976863654356,
-   "lineup": null
+   "lineup": {
+    "formation": "3-5-2",
+    "xi": [
+     {
+      "name": "Alexander Meyer",
+      "pos": "G",
+      "jersey": "33",
+      "place": 1,
+      "short": "A. Meyer",
+      "xgi90": null
+     },
+     {
+      "name": "Nico Schlotterbeck",
+      "pos": "D",
+      "jersey": "4",
+      "place": 4,
+      "short": "N. Schlotterbeck",
+      "xgi90": null
+     },
+     {
+      "name": "Waldemar Anton",
+      "pos": "D",
+      "jersey": "3",
+      "place": 5,
+      "short": "W. Anton",
+      "xgi90": null
+     },
+     {
+      "name": "Kouakou Gadou",
+      "pos": "D",
+      "jersey": "22",
+      "place": 6,
+      "short": "K. Gadou",
+      "xgi90": null
+     },
+     {
+      "name": "Maximilian Beier",
+      "pos": "M",
+      "jersey": "14",
+      "place": 3,
+      "short": "M. Beier",
+      "xgi90": null
+     },
+     {
+      "name": "Jobe Bellingham",
+      "pos": "M",
+      "jersey": "7",
+      "place": 7,
+      "short": "J. Bellingham",
+      "xgi90": null
+     },
+     {
+      "name": "Carney Chukwuemeka",
+      "pos": "M",
+      "jersey": "17",
+      "place": 8,
+      "short": "C. Chukwuemeka",
+      "xgi90": null
+     },
+     {
+      "name": "Joey Veerman",
+      "pos": "M",
+      "jersey": "25",
+      "place": 11,
+      "short": "J. Veerman",
+      "xgi90": null
+     },
+     {
+      "name": "Julian Ryerson",
+      "pos": "M",
+      "jersey": "26",
+      "place": 2,
+      "short": "J. Ryerson",
+      "xgi90": null
+     },
+     {
+      "name": "Fábio Silva",
+      "pos": "F",
+      "jersey": "21",
+      "place": 9,
+      "short": "F. Silva",
+      "xgi90": null
+     },
+     {
+      "name": "Serhou Guirassy",
+      "pos": "F",
+      "jersey": "9",
+      "place": 10,
+      "short": "S. Guirassy",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "Ein Frankfurt": {
    "name": "Ein Frankfurt",
@@ -761,7 +853,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 1.0246329810723502,
-   "lineup": null
+   "lineup": {
+    "formation": "4-3-3",
+    "xi": [
+     {
+      "name": "Maarten Vandevoordt",
+      "pos": "SUB",
+      "jersey": "26",
+      "place": 1,
+      "short": "M. Vandevoordt",
+      "xgi90": null
+     },
+     {
+      "name": "Brajan Gruda",
+      "pos": "SUB",
+      "jersey": "10",
+      "place": 10,
+      "short": "B. Gruda",
+      "xgi90": null
+     },
+     {
+      "name": "Neil El Aynaoui",
+      "pos": "SUB",
+      "jersey": "21",
+      "place": 4,
+      "short": "N. El Aynaoui",
+      "xgi90": null
+     },
+     {
+      "name": "Castello Lukeba",
+      "pos": "SUB",
+      "jersey": "23",
+      "place": 6,
+      "short": "C. Lukeba",
+      "xgi90": null
+     },
+     {
+      "name": "Willi Orbán",
+      "pos": "SUB",
+      "jersey": "4",
+      "place": 5,
+      "short": "W. Orbán",
+      "xgi90": null
+     },
+     {
+      "name": "Ezechiel Banzuzi",
+      "pos": "SUB",
+      "jersey": "6",
+      "place": 7,
+      "short": "E. Banzuzi",
+      "xgi90": null
+     },
+     {
+      "name": "Antonio Nusa",
+      "pos": "SUB",
+      "jersey": "7",
+      "place": 11,
+      "short": "A. Nusa",
+      "xgi90": null
+     },
+     {
+      "name": "Christoph Baumgartner",
+      "pos": "SUB",
+      "jersey": "14",
+      "place": 8,
+      "short": "C. Baumgartner",
+      "xgi90": null
+     },
+     {
+      "name": "David Raum",
+      "pos": "SUB",
+      "jersey": "22",
+      "place": 3,
+      "short": "D. Raum",
+      "xgi90": null
+     },
+     {
+      "name": "Christopher Nkunku",
+      "pos": "SUB",
+      "jersey": "28",
+      "place": 9,
+      "short": "C. Nkunku",
+      "xgi90": null
+     },
+     {
+      "name": "Benjamin Henrichs",
+      "pos": "SUB",
+      "jersey": "39",
+      "place": 2,
+      "short": "B. Henrichs",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "Schalke 04": {
    "name": "Schalke 04",
@@ -1067,7 +1251,7 @@
     "a": 0.267515923566879,
     "book": "DraftKings"
    },
-   "state": "injury",
+   "state": "lineup",
    "adj": {
     "home": 1.0246329810723502,
     "away": 0.9328976863654356,
@@ -1366,9 +1550,9 @@
     "risks": [
      "RB 라이프치히 결손 3% — Nicolas Seiwald(M·출전 가능 50%), Castello Lukeba(D·출전 가능 50%)",
      "도르트문트 결손 19% — Felix Nmecha(M·결장), Gregor Kobel(G·결장), Giannis Konstantelias(M·결장)",
-     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+     "선발 XI 공개분이 반영된 상태입니다. 킥오프까지 라인업이 바뀌면 다시 계산합니다."
     ],
-    "state": "injury"
+    "state": "lineup"
    }
   },
   {
