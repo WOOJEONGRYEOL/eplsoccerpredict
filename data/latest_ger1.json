@@ -1,7 +1,7 @@
 {
  "build": "a3e09572c0",
- "generated_at": "2026-12-19T17:40:28Z",
- "updated_kst": "2026-12-20 02:40",
+ "generated_at": "2026-12-19T19:40:30Z",
+ "updated_kst": "2026-12-20 04:40",
  "mode": "auto",
  "league": {
   "code": "ger.1",
@@ -2096,19 +2096,19 @@
  ],
  "track": {
   "live": {
-   "evaluated": 4,
-   "hits": 2,
-   "accuracy": 0.5,
-   "log_loss": 1.0174,
-   "brier": 0.5989,
+   "evaluated": 5,
+   "hits": 3,
+   "accuracy": 0.6,
+   "log_loss": 1.0116,
+   "brier": 0.598,
    "score_exact": 0
   },
   "by_outcome": {
    "h": {
     "label": "홈승",
-    "picks": 4,
-    "hits": 2,
-    "accuracy": 0.5
+    "picks": 5,
+    "hits": 3,
+    "accuracy": 0.6
    },
    "d": {
     "label": "무",
@@ -2124,11 +2124,11 @@
    }
   },
   "market": {
-   "evaluated": 4,
-   "hits": 2,
-   "accuracy": 0.5,
-   "log_loss": 0.9359,
-   "model_log_loss": 1.0174
+   "evaluated": 5,
+   "hits": 3,
+   "accuracy": 0.6,
+   "log_loss": 0.8824,
+   "model_log_loss": 1.0116
   },
   "pending": {
    "unlocked": 3,
@@ -2163,6 +2163,42 @@
    "archived": 8
   },
   "results": [
+   {
+    "fixture_id": 401884699,
+    "season": "2026-27",
+    "gameweek": 14,
+    "gw_label": "14R",
+    "kickoff_utc": "2026-12-19T17:30Z",
+    "kickoff_kst": "12.20 (일) 02:30",
+    "home_team": "RB Leipzig",
+    "away_team": "Dortmund",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-20 02:10",
+    "p": {
+     "h": 0.3722,
+     "d": 0.2751,
+     "a": 0.3527
+    },
+    "predicted_score": "1-1",
+    "home_goals": 2,
+    "away_goals": 0,
+    "actual": "h",
+    "actual_ko": "홈승",
+    "pick": "h",
+    "pick_ko": "홈승",
+    "hit": true,
+    "log_loss": 0.9883,
+    "brier": 0.5942,
+    "score_exact": false,
+    "market": {
+     "h": 0.5127,
+     "d": 0.2197,
+     "a": 0.2675
+    },
+    "market_pick": "h",
+    "market_hit": true,
+    "market_log_loss": 0.6681
+   },
    {
     "fixture_id": 401884698,
     "season": "2026-27",

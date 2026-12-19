@@ -1,7 +1,7 @@
 {
  "build": "a3e09572c0",
- "generated_at": "2026-12-19T19:10:30Z",
- "updated_kst": "2026-12-20 04:10",
+ "generated_at": "2026-12-19T19:40:30Z",
+ "updated_kst": "2026-12-20 04:40",
  "mode": "auto",
  "league": {
   "code": "esp.1",
@@ -3890,11 +3890,11 @@
  ],
  "track": {
   "live": {
-   "evaluated": 2,
-   "hits": 1,
-   "accuracy": 0.5,
-   "log_loss": 0.9401,
-   "brier": 0.5488,
+   "evaluated": 3,
+   "hits": 2,
+   "accuracy": 0.6667,
+   "log_loss": 0.841,
+   "brier": 0.4784,
    "score_exact": 0
   },
   "by_outcome": {
@@ -3912,17 +3912,17 @@
    },
    "a": {
     "label": "원정승",
-    "picks": 0,
-    "hits": 0,
-    "accuracy": null
+    "picks": 1,
+    "hits": 1,
+    "accuracy": 1.0
    }
   },
   "market": {
-   "evaluated": 2,
-   "hits": 1,
-   "accuracy": 0.5,
-   "log_loss": 0.8506,
-   "model_log_loss": 0.9401
+   "evaluated": 3,
+   "hits": 2,
+   "accuracy": 0.6667,
+   "log_loss": 0.8372,
+   "model_log_loss": 0.841
   },
   "pending": {
    "unlocked": 7,
@@ -3957,6 +3957,42 @@
    "archived": 10
   },
   "results": [
+   {
+    "fixture_id": 401882760,
+    "season": "2026-27",
+    "gameweek": 17,
+    "gw_label": "17R",
+    "kickoff_utc": "2026-12-19T17:30Z",
+    "kickoff_kst": "12.20 (일) 02:30",
+    "home_team": "Osasuna",
+    "away_team": "Villarreal",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-20 01:40",
+    "p": {
+     "h": 0.234,
+     "d": 0.2403,
+     "a": 0.5257
+    },
+    "predicted_score": "1-1",
+    "home_goals": 1,
+    "away_goals": 3,
+    "actual": "a",
+    "actual_ko": "원정승",
+    "pick": "a",
+    "pick_ko": "원정승",
+    "hit": true,
+    "log_loss": 0.643,
+    "brier": 0.3375,
+    "score_exact": false,
+    "market": {
+     "h": 0.2897,
+     "d": 0.2656,
+     "a": 0.4447
+    },
+    "market_pick": "a",
+    "market_hit": true,
+    "market_log_loss": 0.8104
+   },
    {
     "fixture_id": 401882757,
     "season": "2026-27",
