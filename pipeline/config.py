@@ -76,6 +76,33 @@ SG2FD_ITA = {
     "Sassuolo": "Sassuolo", "Torino": "Torino", "Udinese": "Udinese", "Venezia": "Venezia",
 }
 
+# 독일 분데스리가(ger.1) ESPN 표기 -> Football-Data D1.csv 표기
+# 2026-27 18개 팀에 더해 2021-22 ~ 2025-26 시즌에 나왔던 승격·강등 팀까지 넣는다
+# (ESPN ger.1 scoreboard 의 team.displayName 실측값 기준).
+ESPN2FD_GER = {
+    "1. FC Heidenheim 1846": "Heidenheim", "1. FC Union Berlin": "Union Berlin",
+    "Arminia Bielefeld": "Bielefeld", "Bayer Leverkusen": "Leverkusen",
+    "Bayern Munich": "Bayern Munich", "Borussia Dortmund": "Dortmund",
+    "Borussia Mönchengladbach": "M'gladbach", "Eintracht Frankfurt": "Ein Frankfurt",
+    "FC Augsburg": "Augsburg", "FC Cologne": "FC Koln", "Hamburg SV": "Hamburg",
+    "Hertha Berlin": "Hertha", "Holstein Kiel": "Holstein Kiel", "Mainz": "Mainz",
+    "RB Leipzig": "RB Leipzig", "SC Freiburg": "Freiburg", "SC Paderborn 07": "Paderborn",
+    "SV Darmstadt 98": "Darmstadt", "SV Elversberg": "Elversberg", "Schalke 04": "Schalke 04",
+    "SpVgg Greuther Fürth": "Greuther Furth", "St. Pauli": "St Pauli",
+    "TSG Hoffenheim": "Hoffenheim", "VfB Stuttgart": "Stuttgart", "VfL Bochum": "Bochum",
+    "VfL Wolfsburg": "Wolfsburg", "Werder Bremen": "Werder Bremen",
+}
+# SportsGambler(https://www.sportsgambler.com/injuries/football/germany-bundesliga/)
+# 팀 표기 -> Football-Data 표기 (2026-27 18개 팀 — 페이지에 실제로 올라오는 이름 그대로).
+SG2FD_GER = {
+    "Augsburg": "Augsburg", "B. M'gladbach": "M'gladbach", "Bayern Munich": "Bayern Munich",
+    "Dortmund": "Dortmund", "Elversberg": "Elversberg", "FC Koln": "FC Koln",
+    "Frankfurt": "Ein Frankfurt", "Freiburg": "Freiburg", "Hamburger SV": "Hamburg",
+    "Hoffenheim": "Hoffenheim", "Leverkusen": "Leverkusen", "Mainz 05": "Mainz",
+    "Paderborn": "Paderborn", "RB Leipzig": "RB Leipzig", "Schalke 04": "Schalke 04",
+    "Stuttgart": "Stuttgart", "Union Berlin": "Union Berlin", "Werder Bremen": "Werder Bremen",
+}
+
 # 리그 메타데이터 — EPL(eng.1)은 기존 파이프라인 그대로, 나머지는 같은 구조에 소스만 교체
 LEAGUES = {
     "eng.1": {
@@ -103,8 +130,17 @@ LEAGUES = {
         "sg_url": "https://www.sportsgambler.com/injuries/football/italy-serie-a/",
         "sg_slug": "italy-serie-a", "sg2fd": SG2FD_ITA,
     },
+    "ger.1": {
+        "code": "ger.1", "key": "bundesliga", "name": "분데스리가", "ko": "분데스리가", "full_ko": "독일 분데스리가",
+        "fd": "D1", "country": "GER", "history": "history_ger.csv", "elo": "elo_ger.csv",
+        "latest": "latest_ger1.json", "backtest": "backtest_ger1.json", "inj_source": "SportsGambler",
+        "espn2fd": ESPN2FD_GER, "fd_url": "https://www.football-data.co.uk/germanym.php",
+        "espn_url": "https://www.espn.com/soccer/league/_/name/ger.1",
+        "sg_url": "https://www.sportsgambler.com/injuries/football/germany-bundesliga/",
+        "sg_slug": "germany-bundesliga", "sg2fd": SG2FD_GER,
+    },
 }
-LEAGUE_ORDER = ["eng.1", "esp.1", "ita.1"]
+LEAGUE_ORDER = ["eng.1", "esp.1", "ita.1", "ger.1"]
 
 # 한글 팀명 (대시보드 표시용)
 KO_NAME = {
@@ -133,6 +169,16 @@ KO_NAME = {
     "Milan": "AC 밀란", "Monza": "몬차", "Napoli": "나폴리", "Parma": "파르마",
     "Roma": "AS 로마", "Sassuolo": "사수올로", "Torino": "토리노", "Udinese": "우디네세",
     "Venezia": "베네치아",
+    # 독일 분데스리가
+    "Augsburg": "아우크스부르크", "Bayern Munich": "바이에른 뮌헨", "Bielefeld": "아르미니아 빌레펠트",
+    "Bochum": "보훔", "Darmstadt": "다름슈타트", "Dortmund": "도르트문트",
+    "Ein Frankfurt": "아인트라흐트 프랑크푸르트", "Elversberg": "엘베르스베르크", "FC Koln": "FC 쾰른",
+    "Freiburg": "프라이부르크", "Greuther Furth": "그로이터 퓌르트", "Hamburg": "함부르크",
+    "Heidenheim": "하이덴하임", "Hertha": "헤르타 베를린", "Hoffenheim": "호펜하임",
+    "Holstein Kiel": "홀슈타인 킬", "Leverkusen": "레버쿠젠", "M'gladbach": "묀헨글라트바흐",
+    "Mainz": "마인츠", "Paderborn": "파더보른", "RB Leipzig": "RB 라이프치히",
+    "Schalke 04": "샬케 04", "St Pauli": "장크트 파울리", "Stuttgart": "슈투트가르트",
+    "Union Berlin": "우니온 베를린", "Werder Bremen": "베르더 브레멘", "Wolfsburg": "볼프스부르크",
 }
 
 BADGE = "https://resources.premierleague.com/premierleague/badges/70/t{code}.png"

@@ -2,9 +2,9 @@
 
     python -m pipeline.run
 
-EPL(eng.1)은 기존 소스(FPL·ESPN·ClubElo)를 그대로 쓰고, 라리가(esp.1)·세리에 A(ita.1)는
-Football-Data(SP1/I1)·ESPN·ClubElo·SportsGambler 로 같은 구조를 계산한다.
-세 리그의 페이로드를 각각 저장하고 index.html 하나에 탭으로 묶는다.
+EPL(eng.1)은 기존 소스(FPL·ESPN·ClubElo)를 그대로 쓰고, 라리가(esp.1)·세리에 A(ita.1)·분데스리가(ger.1)는
+Football-Data(SP1/I1/D1)·ESPN·ClubElo·SportsGambler 로 같은 구조를 계산한다.
+네 리그의 페이로드를 각각 저장하고 index.html 하나에 탭으로 묶는다.
 """
 from __future__ import annotations
 
@@ -590,7 +590,7 @@ def _other_payload(league, hist, season, gw_name, gw_id, matches, adj, st, form,
         "footer": footer_html(league), "howto": howto_for(league),
         "gloss_source": ("부상·징계 목록은 SportsGambler 에서 가져오며, 결장(부상·징계)은 0% · "
                          "출전 의심은 50% 가중치로 결손 전력을 계산합니다. "
-                         "라리가·세리에 A 는 2025-26 이전 공개 xG 가 없어 슈팅 기반 추정 xG"
+                         "라리가·세리에 A·분데스리가는 2025-26 이전 공개 xG 가 없어 슈팅 기반 추정 xG"
                          "(0.22×유효슈팅 + 0.07×그 외 슈팅)를 쓰고, 2026-27 은 제공되는 실제 xG 를 씁니다."),
         "counts": {"history": int(len(hist)), "train": n_hist, "round": len(matches)},
         "sources": {"warnings": warnings},
@@ -918,7 +918,7 @@ def _model_note_league(league: str, bt: dict) -> str:
         "<li class=\"perfect\"><span class=\"v\">0.00</span>100% 전부 맞힘 — <em>이론상 완벽, 실제로는 불가능</em></li>"
         "</ul>"
         f"<div class=\"sc-note\">1.10이 꼴찌 기준이고 {mkt_v}가 현실 최고치입니다. 우리 앙상블은 <b>{ours_v}</b>입니다. "
-        "라리가·세리에 A 는 2025-26 이전 공개 xG 가 없어 2026-27 실제 xG 로 맞춘 슈팅 기반 추정식"
+        f"{meta['name']}은 2025-26 이전 공개 xG 가 없어 2026-27 실제 xG 로 맞춘 슈팅 기반 추정식"
         "(0.22×유효슈팅 + 0.07×그 외 슈팅)을 쓰며, LightGBM 에 유효슈팅·코너 최근 5경기 4개 지표를 더했습니다.</div>"
         "</div>"
     )

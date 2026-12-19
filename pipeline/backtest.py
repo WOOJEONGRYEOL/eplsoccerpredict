@@ -1,4 +1,4 @@
-"""라리가·세리에 A 시간순 out-of-sample 백테스트.
+"""라리가·세리에 A·분데스리가 시간순 out-of-sample 백테스트.
 
 매월 1일 그 전까지의 경기로만 Dixon-Coles·LightGBM 을 다시 학습해 그 달의 경기를
 예측하고 채점한다(그 경기가 열리기 전에 예측해 두고, 결과를 본 뒤에는 다시 안 본다).
@@ -113,7 +113,7 @@ def run_backtest(league: str, hist: pd.DataFrame | None = None, start_season: st
 
 
 def main(argv: list[str]) -> int:
-    leagues = argv[1:] or ["esp.1", "ita.1"]
+    leagues = argv[1:] or ["esp.1", "ita.1", "ger.1"]
     for lg in leagues:
         res = run_backtest(lg)
         path = os.path.join(C.DATA, C.LEAGUES[lg]["backtest"])

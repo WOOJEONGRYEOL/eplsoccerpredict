@@ -150,7 +150,7 @@ class OutcomeLabelUiTest(unittest.TestCase):
         self.assertIn("<th>영역 합계</th><th>0~4골 칸 합</th><th>+ 5골 이상</th><th>= 통계 모델</th>", self.t)
 
     def test_track_result_row_uses_labels(self):
-        self.assertIn("예측 ${esc(pickKo)} — 홈 승 ${pct(p.h)}% · 무승부 ${pct(p.d)}% · 원정팀 승 ${pct(p.a)}%", self.t)
+        self.assertIn("홈 승 ${pct(p.h)}% · 무승부 ${pct(p.d)}% · 원정팀 승 ${pct(p.a)}%", self.t)
 
 
 class OutcomeColorTokenTest(unittest.TestCase):

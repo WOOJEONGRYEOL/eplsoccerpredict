@@ -12,18 +12,18 @@ TEMPLATE = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>유럽 3대 축구 리그 승부 예측</title>
-<meta name="description" content="EPL(잉글랜드) · 라리가(스페인) · 세리에 A(이탈리아) — 유럽 3대 축구 리그 다음 경기의 승·무·패 확률과 예상 스코어를 Dixon-Coles·LightGBM 자체 모델로 계산해 보여 줍니다.">
+<title>유럽 4대 축구 리그 승부 예측</title>
+<meta name="description" content="EPL(잉글랜드) · 라리가(스페인) · 세리에 A(이탈리아) · 분데스리가(독일) — 유럽 4대 축구 리그 다음 경기의 승·무·패 확률과 예상 스코어를 Dixon-Coles·LightGBM 자체 모델로 계산해 보여 줍니다.">
 <link rel="canonical" href="https://woojeongryeol.github.io/eplsoccerpredict/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="유럽 3대 축구 리그 승부 예측">
-<meta property="og:title" content="유럽 3대 축구 리그 승부 예측">
-<meta property="og:description" content="EPL · 라리가 · 세리에 A — 유럽 3대 축구 리그 다음 경기의 승·무·패 확률과 예상 스코어를 직접 돌리는 자체 모델(Dixon-Coles · LightGBM)로 계산해 보여 줍니다.">
+<meta property="og:site_name" content="유럽 4대 축구 리그 승부 예측">
+<meta property="og:title" content="유럽 4대 축구 리그 승부 예측">
+<meta property="og:description" content="EPL · 라리가 · 세리에 A · 분데스리가 — 유럽 4대 축구 리그 다음 경기의 승·무·패 확률과 예상 스코어를 직접 돌리는 자체 모델(Dixon-Coles · LightGBM)로 계산해 보여 줍니다.">
 <meta property="og:url" content="https://woojeongryeol.github.io/eplsoccerpredict/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="유럽 3대 축구 리그 승부 예측">
-<meta name="twitter:description" content="EPL · 라리가 · 세리에 A — 유럽 3대 축구 리그 다음 경기의 승·무·패 확률과 예상 스코어.">
+<meta name="twitter:title" content="유럽 4대 축구 리그 승부 예측">
+<meta name="twitter:description" content="EPL · 라리가 · 세리에 A · 분데스리가 — 유럽 4대 축구 리그 다음 경기의 승·무·패 확률과 예상 스코어.">
 <meta name="theme-color" content="#0b1220">
 <style>
 :root{
@@ -247,14 +247,41 @@ details.howto[open]>summary{color:var(--ink);margin-bottom:6px}
 .mkt b{color:var(--ink);font-variant-numeric:tabular-nums}
 .break{font-size:11.5px;color:var(--ink2);margin-top:7px;font-variant-numeric:tabular-nums}
 .break b{color:var(--ink)}
-.res{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.resdays{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.resday{border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.resday>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:7px 10px;font-size:11.5px;font-weight:600;color:var(--ink2);-webkit-tap-highlight-color:transparent}
+.resday>summary::-webkit-details-marker{display:none}
+.resday>summary .dsum{min-width:0;overflow-wrap:anywhere}
+.resday>summary .dsum b{color:var(--ink);font-weight:700}
+.resday[open]>summary{color:var(--ink);border-bottom:1px solid var(--line)}
+.resday>summary .dchev{flex:0 0 auto;font-size:10px;color:var(--ink3);display:inline-block;transition:transform .15s}
+.resday[open]>summary .dchev{transform:rotate(180deg)}
+.resday .resbody{padding:0 10px}
+.res{display:block;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px;min-width:0;overflow-wrap:anywhere}
 .res:last-child{border-bottom:0}
-.res .l{min-width:0}
-.res .t{font-size:10.5px;color:var(--ink3)}
-.res .m{font-variant-numeric:tabular-nums;margin-top:1px}
-.res .m b{font-weight:650}
-.res .sub2{font-size:10.5px;color:var(--ink3);margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.45}
-.res .r{white-space:nowrap;flex:0 0 auto}
+.res .t{font-size:12px;font-weight:650;color:var(--ink);line-height:1.45}
+.res .t .vsw{margin:0 3px;color:var(--ink3);font-weight:500}
+.res .t .meta{font-weight:500;color:var(--ink3)}
+.res .pred{font-size:11.5px;color:var(--ink2);margin-top:3px;font-variant-numeric:tabular-nums;line-height:1.5}
+.res .pred b{color:var(--ink);font-weight:650}
+.res .actual{font-size:11.5px;color:var(--ink2);margin-top:3px;font-variant-numeric:tabular-nums;line-height:1.5;
+  display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px}
+.res .actual .sc{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.res .actual .rl{font-weight:600;color:var(--ink)}
+.pick{display:inline-block;font-size:10.5px;font-weight:700;color:var(--ink);background:var(--chip);border:1px solid var(--line);
+  border-radius:999px;padding:1px 7px;white-space:nowrap}
+.pick.h{color:#1d4ed8;background:#e8effe;border-color:#bfd3fb}
+.pick.d{color:#4b5563;background:#eef1f6;border-color:#d3d9e5}
+.pick.a{color:#b84a0c;background:#fef0e6;border-color:#f7cfae}
+html[data-theme="dark"] .pick.h{color:#93b4ff;background:#14264a;border-color:#27457f}
+html[data-theme="dark"] .pick.d{color:#c3cbe0;background:#222c44;border-color:#3a4763}
+html[data-theme="dark"] .pick.a{color:#fdba8c;background:#3a2210;border-color:#6b3d1b}
+@media (prefers-color-scheme: dark){
+  .pick.h{color:#93b4ff;background:#14264a;border-color:#27457f}
+  .pick.d{color:#c3cbe0;background:#222c44;border-color:#3a4763}
+  .pick.a{color:#fdba8c;background:#3a2210;border-color:#6b3d1b}
+}
 .hit{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .hit.y{color:#0b7a45;background:#e8f8ef;border:1px solid #a7e3c4}
 .hit.n{color:#8a1c1c;background:#fdeaea;border:1px solid #f4bcbc}
@@ -480,7 +507,7 @@ details.why.play .why-stage{animation:stageIn .42s cubic-bezier(.2,.85,.3,1) bot
 <div class="wrap">
   <header class="top">
     <div>
-      <h1><span class="ball">⚽</span>유럽 3대 축구 리그 승부 예측</h1>
+      <h1><span class="ball">⚽</span>유럽 4대 축구 리그 승부 예측</h1>
       <div class="sub" id="sub"></div>
       <div class="updated" id="upd"></div>
     </div>
@@ -880,18 +907,45 @@ const f3 = v => v==null ? '—' : Number(v).toFixed(3);
 const f4 = v => v==null ? '—' : Number(v).toFixed(4);
 const fmt = v => (v==null || isNaN(v)) ? '—' : v;
 
+/* 채점 경기 한 건 — (1) 매치업·라운드·시각 → (2) 예측(확률→최빈 스코어→예측 픽) → (3) 실제 결과 순서. */
 function resRow(r){
   const p = r.p||{};
   const pickKo = r.pick_ko || (r.pick==='h'?'홈승':(r.pick==='d'?'무':'원정승'));
-  const market = (r.market_hit==null) ? '' : ` · 시장 ${r.market_hit?'적중':'실패'}`;
+  const pickCls = (r.pick==='h'||r.pick==='d'||r.pick==='a') ? r.pick : 'd';
+  const market = (r.market_hit==null) ? '' : `<span class="mktres"> · 시장 ${r.market_hit?'적중':'실패'}</span>`;
+  const meta = [r.gw_label||'', r.kickoff_kst||'', r.state==='lineup'?'선발 반영':''].filter(Boolean).map(esc).join(' · ');
   return `<div class="res">
-    <div class="l">
-      <div class="t">${esc(r.gw_label||'')}${r.gw_label?' · ':''}${esc(r.kickoff_kst||'')}${r.state==='lineup'?' · 선발 반영':''}</div>
-      <div class="m"><b>${esc(koName(r.home_team))}</b> ${fmt(r.home_goals)} : ${fmt(r.away_goals)} <b>${esc(koName(r.away_team))}</b> <span style="color:var(--ink3)">(${esc(r.actual_ko||'')})</span></div>
-      <div class="sub2">예측 ${esc(pickKo)} — 홈 승 ${pct(p.h)}% · 무승부 ${pct(p.d)}% · 원정팀 승 ${pct(p.a)}% · 스코어 ${esc(r.predicted_score||'-')} → ${fmt(r.home_goals)}-${fmt(r.away_goals)} · log-loss ${f3(r.log_loss)}${market}</div>
-    </div>
-    <div class="r"><span class="hit ${r.hit?'y':'n'}">${r.hit?'O 적중':'X 실패'}</span></div>
+      <div class="t"><b>${esc(koName(r.home_team))}</b><span class="vsw">vs</span><b>${esc(koName(r.away_team))}</b>${meta?` <span class="meta">· ${meta}</span>`:''}</div>
+      <div class="pred">예측 · <span class="pp">홈 승 ${pct(p.h)}% · 무승부 ${pct(p.d)}% · 원정팀 승 ${pct(p.a)}%</span> · 최빈 스코어 <b>${esc(r.predicted_score||'-')}</b> <span class="pick ${pickCls}">예측 픽 ${esc(pickKo)}</span></div>
+      <div class="actual"><span class="rl">실제 결과</span> <span class="sc">${fmt(r.home_goals)} : ${fmt(r.away_goals)}</span> <span>(${esc(r.actual_ko||'')})</span> <span class="hit ${r.hit?'y':'n'}">${r.hit?'O 적중':'X 실패'}</span> <span>· log-loss ${f3(r.log_loss)}${market}</span></div>
   </div>`;
+}
+
+/* 날짜 라벨 — kickoff_kst '12.19 (토) 02:30' → '12.19 (토)'. 없으면 kickoff_utc 에서 만든다. */
+function resDateLabel(r){
+  const k = String(r.kickoff_kst||'');
+  const m = k.match(/^(\d{1,2}\.\d{1,2})\s*(\([^)]*\))?/);
+  if(m) return (m[1] + (m[2] ? ' ' + m[2] : '')).trim();
+  const u = String(r.kickoff_utc||'').match(/^\d{4}-(\d{2})-(\d{2})/);
+  if(u) return `${parseInt(u[1],10)}.${parseInt(u[2],10)}`;
+  return '날짜 미상';
+}
+
+/* 채점 내역을 날짜별로 묶고 최신 날짜가 먼저 오게 정렬 */
+function resDateGroups(rows){
+  const map = new Map();
+  const groups = [];
+  for(const r of (rows||[])){
+    const label = resDateLabel(r);
+    let g = map.get(label);
+    if(!g){ g = {label, rows: [], hits: 0, order: ''}; map.set(label, g); groups.push(g); }
+    g.rows.push(r);
+    if(r.hit) g.hits += 1;
+    const ord = String(r.kickoff_utc||'');
+    if(ord > g.order) g.order = ord;
+  }
+  groups.sort((a,b)=> (b.order||'').localeCompare(a.order||''));
+  return groups;
 }
 
 function trackBlock(T){
@@ -932,8 +986,13 @@ function trackBlock(T){
 
   let list = '';
   if(nEv){
+    const groups = resDateGroups(rows);
+    const days = groups.map((g,i)=>`<details class="resday"${i===0?' open':''}>
+        <summary><span class="dsum"><b>${esc(g.label)}</b> · ${g.rows.length}경기 · ${g.hits}적중</span><span class="dchev" aria-hidden="true">▾</span></summary>
+        <div class="resbody">${g.rows.map(resRow).join('')}</div>
+      </details>`).join('');
     list = `<details class="more" ${nEv<=10?'open':''}><summary><span>경기별 채점 내역 (${nEv}경기)</span><span>▾</span></summary>
-      ${rows.map(resRow).join('')}
+      <div class="resdays">${days}</div>
     </details>`;
   } else {
     list = `<div class="small">완료된 경기가 쌓이면 경기별 예측 확률·예상 스코어·실제 스코어·적중 여부가 여기에 표시됩니다.</div>`;
@@ -964,7 +1023,7 @@ function renderTabs(){
 function renderPage(){
   D = ALL.leagues[ACTIVE];
   const lg = D.league || {};
-  document.title = '유럽 3대 축구 리그 승부 예측 · ' + (D.gameweek && D.gameweek.name ? D.gameweek.name + ' ' : '') + (D.season || '');
+  document.title = '유럽 4대 축구 리그 승부 예측 · ' + (D.gameweek && D.gameweek.name ? D.gameweek.name + ' ' : '') + (D.season || '');
   document.getElementById('sub').textContent = (lg.ko ? lg.ko + ' · ' : '') + (D.subtitle || '');
   document.getElementById('upd').textContent = '마지막 갱신 ' + D.updated_kst + ' (KST) · ' + (D.mode==='auto'?'자동 갱신':'수동 빌드');
   document.getElementById('strip').innerHTML = (D.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
@@ -1426,7 +1485,7 @@ def _league_pitches(payload: dict) -> dict:
 
 def render_multi(payloads: dict[str, dict]) -> str:
     """리그별 페이로드를 탭으로 묶은 index.html 한 장."""
-    order = [c for c in ("eng.1", "esp.1", "ita.1") if c in payloads]
+    order = [c for c in ("eng.1", "esp.1", "ita.1", "ger.1") if c in payloads]
     order += [c for c in payloads if c not in order]
     leagues = {c: payloads[c] for c in order}
     data = json.dumps({"leagues": leagues, "order": order}, ensure_ascii=False, separators=(",", ":"))

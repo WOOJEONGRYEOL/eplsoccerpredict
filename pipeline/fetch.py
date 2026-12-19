@@ -1,11 +1,11 @@
 """외부 데이터 수집 (API 키 불필요).
 
 소스
-- Football-Data.co.uk E0/SP1/I1.csv : 결과·슈팅·코너·배당(최신 시즌은 xG 포함)
+- Football-Data.co.uk E0/SP1/I1/D1.csv : 결과·슈팅·코너·배당(최신 시즌은 xG 포함)
 - FPL 공식 API (EPL)                 : 팀/선수 상태(부상·출전가능률·xGI), 경기 일정
 - ClubElo 미러(xgabora)              : 일자별 Elo (ENG·ESP·ITA 등 국가별 필터)
 - ESPN 공개 API                     : 일정·선발 XI·포메이션, 참고 배당
-- SportsGambler (라리가·세리에 A)    : 부상·징계 목록(포지션·경기/골/도움·결장 사유·복귀일)
+- SportsGambler (라리가·세리에 A·분데스리가) : 부상·징계 목록(포지션·경기/골/도움·결장 사유·복귀일)
 """
 from __future__ import annotations
 
@@ -28,13 +28,15 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/125.0 Safari/537.36")
 
 FPL_API = "https://fantasy.premierleague.com/api"
-ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer/{league}"
+# site.api.espn.com 은 AkamaiGHost 403 을 돌려줄 때가 있어 web 호스트로 통일한다(둘은 같은 응답).
+ESPN_BASE = "https://site.web.api.espn.com/apis/site/v2/sports/soccer/{league}"
 ESPN_CORE = "https://sports.core.api.espn.com/v2/sports/soccer/leagues/{league}/events"
 FD_URL = "https://www.football-data.co.uk/mmz4281/{code}/{slug}.csv"
 ELO_URL = "https://raw.githubusercontent.com/xgabora/Club-Football-Match-Data/main/data/EloRatings.csv"
 
 # Football-Data 팀명 -> ClubElo 팀명 (다른 이름만)
-CLUBELO_ALIAS = {"Nott'm Forest": "Nottm Forest", "Coventry": "Coventry", "Hull": "Hull"}
+CLUBELO_ALIAS = {"Nott'm Forest": "Nottm Forest", "Coventry": "Coventry", "Hull": "Hull",
+                 "MGladbach": "M'gladbach"}          # ClubElo 는 뮌헨글라트바흐를 옛 표기(MGladbach)로도 적는다
 
 
 class SourceError(RuntimeError):

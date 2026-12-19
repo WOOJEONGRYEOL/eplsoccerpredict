@@ -16,7 +16,7 @@ import pandas as pd
 from . import config as C
 
 
-# 라리가·세리에 A 는 2025-26 이전 시즌에 Opta xG 컬럼이 없다 — 2026-27 의 실제 HxG/AxG 로
+# 라리가·세리에 A·분데스리가는 2025-26 이전 시즌에 Opta xG 컬럼이 없다 — 2026-27 의 실제 HxG/AxG 로
 # 맞춘 슈팅 기반 추정식(유효슈팅 0.22, 그 외 슈팅 0.07). 2026-27 은 실제 HxG/AxG 를 그대로 쓴다.
 XG_SOT, XG_OTHER = 0.22, 0.07
 STAT_COLS = ("hst", "ast", "hs", "as", "hc", "ac", "odds_h", "odds_d", "odds_a")
@@ -40,7 +40,7 @@ def load_history(path: str | None = None) -> pd.DataFrame:
 
 
 def proxy_xg(sot, shots) -> float:
-    """슈팅·유효슈팅에서 추정한 기대득점(라리가·세리에 A 과거 시즌용)."""
+    """슈팅·유효슈팅에서 추정한 기대득점(라리가·세리에 A·분데스리가 과거 시즌용)."""
     try:
         s = float(sot)
         sh = float(shots) if shots is not None and not pd.isna(shots) else s
@@ -81,7 +81,7 @@ def _season_of(day: pd.Timestamp) -> str:
 
 
 def backfill_history(league: str, frames: list[pd.DataFrame], calib: dict) -> pd.DataFrame:
-    """여러 시즌 Football-Data CSV -> history DataFrame(라리가·세리에 A 최초 구축용)."""
+    """여러 시즌 Football-Data CSV -> history DataFrame(라리가·세리에 A·분데스리가 최초 구축용)."""
     rows = []
     seen = set()
     for fd in frames:
@@ -102,7 +102,7 @@ def update_history(hist: pd.DataFrame, fd: pd.DataFrame, calib: dict,
                    league: str = "eng.1") -> tuple[pd.DataFrame, list[dict]]:
     """Football-Data 결과 중 history 에 없는 경기를 추가한다.
 
-    EPL 은 xG 를 Opta→Understat 스케일로 보정하고, 라리가·세리에 A 는 실제 xG 가 있는
+    EPL 은 xG 를 Opta→Understat 스케일로 보정하고, 라리가·세리에 A·분데스리가는 실제 xG 가 있는
     2026-27 외에는 슈팅·유효슈팅 기반 추정 xG 를 쓴다.
     """
     known = set(zip(hist["date"].dt.strftime("%Y-%m-%d"), hist["home"], hist["away"]))
@@ -228,7 +228,7 @@ FEATS = [
     "h_season_matches", "a_season_matches",
     "att_home", "att_away",
 ]
-# 라리가·세리에 A 는 슈팅(유효슈팅)·코너 최근 5경기 피처를 더한다.
+# 라리가·세리에 A·분데스리가는 슈팅(유효슈팅)·코너 최근 5경기 피처를 더한다.
 FEATS_ESP = FEATS + ["h_sot_5", "a_sot_5", "h_cor_5", "a_cor_5"]
 
 
@@ -277,7 +277,7 @@ def _rolling(lg: pd.DataFrame) -> pd.DataFrame:
     for c, w in (("xgf", 5), ("xga", 5)):
         out[f"venue_{c}_{w}"] = (lg[c].astype(float).groupby(key, sort=False)
                                  .transform(lambda x: x.shift(1).rolling(w, min_periods=1).mean()))
-    # 슈팅(유효슈팅)·코너 최근 5경기 — 라리가·세리에 A 추가 피처
+    # 슈팅(유효슈팅)·코너 최근 5경기 — 라리가·세리에 A·분데스리가 추가 피처
     for c in ("sot", "cor"):
         out[f"{c}_5"] = (lg[c].astype(float).groupby(lg["team"], sort=False).transform(
             lambda x: x.shift(1).rolling(5, min_periods=1).mean()))

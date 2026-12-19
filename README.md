@@ -1,12 +1,12 @@
-# 축구 승부예측 대시보드 (EPL · 라리가 · 세리에 A)
+# 축구 승부예측 대시보드 (EPL · 라리가 · 세리에 A · 분데스리가)
 
-**프리미어리그(EPL) · 스페인 라리가 · 이탈리아 세리에 A** 20개 팀의 **다음 라운드
+**프리미어리그(EPL) · 스페인 라리가 · 이탈리아 세리에 A · 독일 분데스리가** 각 리그 팀의 **다음 라운드
 승/무/패 확률·기대득점·스코어 분포**를 해외 공개 지표로 계산해 자동 갱신하는
 GitHub Pages 대시보드. 헤더 아래 탭으로 리그를 바꾼다.
 
 - 대시보드: <https://woojeongryeol.github.io/eplsoccerpredict/>
 - 기반 모델·백테스트(EPL): `/workspace/epl-model` (6시즌 2,040경기 워크포워드 검증)
-- 라리가·세리에 A 백테스트: `python3 -m pipeline.backtest esp.1 ita.1` → `data/backtest_*.json`
+- 라리가·세리에 A·분데스리가 백테스트: `python3 -m pipeline.backtest esp.1 ita.1 ger.1` → `data/backtest_*.json` (분데스리가 1,341경기: 앙상블 log-loss 0.9951·적중률 51.7% vs 시장 0.9726·53.5%)
 
 ## 무엇을 반영하나
 
@@ -17,9 +17,9 @@ GitHub Pages 대시보드. 헤더 아래 탭으로 리그를 바꾼다.
 | FPL 공식 API | 다가오는 라운드 일정·킥오프 | KST 변환 표시 |
 | ESPN 공개 API | 경기 1시간 전 선발 XI·포메이션, DraftKings 참고 배당 | 선발 공개 시 '선발 반영' 2차 업데이트 |
 | ClubElo 미러 | 일자별 Elo(클럽) | api.clubelo.com 직접 접속 불가 → 미러 사용, 2026-09-01 이후는 동일 규칙으로 연장 |
-| Football-Data `SP1.csv`·`I1.csv` | 라리가·세리에 A 결과·슈팅·코너·배당(2026-27 은 xG 포함) | 2021-22~2026-27 6시즌. 2025-26 이전 공개 xG 가 없어 `0.22×유효슈팅 + 0.07×그 외 슈팅` 추정 xG 사용(2026-27 실제 HxG/AxG 와 맞춤) |
-| ESPN `esp.1`·`ita.1` | 라리가·세리에 A 일정·선발 XI·포메이션·배당 | EPL 과 같은 방식, 경기 ID 는 ESPN event id |
-| SportsGambler 부상·징계 | 라리가·세리에 A 결장 사유·복귀일·포지션·경기/골/도움 | 결장(부상·징계)=0% · 의심=50% 가중치 → 팀 결손 전력 비율 |
+| Football-Data `SP1.csv`·`I1.csv`·`D1.csv` | 라리가·세리에 A·분데스리가 결과·슈팅·코너·배당(2026-27 은 xG 포함) | 2021-22~2026-27 6시즌. 2025-26 이전 공개 xG 가 없어 `0.22×유효슈팅 + 0.07×그 외 슈팅` 추정 xG 사용(2026-27 실제 HxG/AxG 와 맞춤) |
+| ESPN `esp.1`·`ita.1`·`ger.1` | 라리가·세리에 A·분데스리가 일정·선발 XI·포메이션·배당 | EPL 과 같은 방식, 경기 ID 는 ESPN event id |
+| SportsGambler 부상·징계 | 라리가·세리에 A·분데스리가(`germany-bundesliga`) 결장 사유·복귀일·포지션·경기/골/도움 | 결장(부상·징계)=0% · 의심=50% 가중치 → 팀 결손 전력 비율 |
 
 데이터 출처 링크: [Football-Data.co.uk](https://www.football-data.co.uk/englandm.php)(과거 경기 결과·xG·배당 이력) ·
 [Fantasy Premier League](https://fantasy.premierleague.com/)(부상·출전가능률·xGI·일정) ·
@@ -98,7 +98,7 @@ Dixon-Coles 와 LightGBM 은 **베팅 사이트가 아니라 이 저장소가 �
 
 ```
 pipeline/fetch.py     수집 (Football-Data · FPL · ClubElo · ESPN · SportsGambler) — FPL·SportsGambler 실패 시 캐시 대체
-pipeline/backtest.py  라리가·세리에 A 월별 시간순 out-of-sample 백테스트(시장 배당 비교 포함)
+pipeline/backtest.py  라리가·세리에 A·분데스리가 월별 시간순 out-of-sample 백테스트(시장 배당 비교 포함)
 pipeline/data.py      이력 갱신 · Elo(as-of) · 폼 피처
 pipeline/injuries.py  FPL 부상 집계 · ESPN 선발 XI · λ 보정
 pipeline/model.py     Dixon-Coles · LightGBM · 앙상블
@@ -112,7 +112,8 @@ tests/test_fetch_cache.py  FPL 403 캐시 폴백 · latest.json 폴백 테스트
 data/history.csv      EPL 끝난 경기 이력(2019-20~) — 결과/xG/Elo
 data/history_esp.csv  라리가 이력(2021-22~) — 결과/추정 xG/슈팅/코너/배당/Elo
 data/history_ita.csv  세리에 A 이력(2021-22~)
-data/elo_eng.csv · elo_esp.csv · elo_ita.csv   ClubElo 국가별 스냅샷
+data/history_ger.csv  분데스리가 이력(2021-22~)
+data/elo_eng.csv · elo_esp.csv · elo_ita.csv · elo_ger.csv   ClubElo 국가별 스냅샷
 data/latest.json · latest_esp1.json · latest_ita1.json  리그별 대시보드 데이터
 data/backtest_esp1.json · backtest_ita1.json   리그별 백테스트 성적표
 data/cache/           FPL 마지막 성공 응답 캐시(저장소에는 올리지 않음)
