@@ -233,10 +233,7 @@ def run_epl(now: datetime) -> dict:
         summary = fetch.espn_summary(eid)
         markets[r["fpl_id"]] = market_prob(summary)
         lu = INJ.espn_lineup(summary, players_by_fd)
-        if lu:
-            for side_name, side in lu.items():
-                fd_name = C.ESPN2FD.get(side_name, side_name)
-                lineups[fd_name] = side
+        lineups.update(_fd_lineups(lu, C.ESPN2FD))
     log(f"[ESPN] 선발 XI 공개 {len(lineups)}팀 · 배당 {sum(1 for v in markets.values() if v)}경기")
 
     # 5) 부상·선발 -> λ 배수
@@ -291,8 +288,7 @@ def run_epl(now: datetime) -> dict:
         mkt = markets.get(fpl_id)
         ko = up.iloc[i]["kickoff"] + timedelta(hours=9)
         h, a = r["home"], r["away"]
-        lineup_ok = adj.get(h, {}).get("lineup") and adj.get(a, {}).get("lineup")
-        state = "lineup" if lineup_ok else "injury"
+        state = _lineup_state(adj, h, a)
         matches.append({
             "id": fpl_id, "gw": (gw_name.replace("Gameweek ", "") + "R") if gw_name else "",
             "kickoff_utc": up.iloc[i]["kickoff"].strftime("%Y-%m-%dT%H:%MZ"),
@@ -324,6 +320,25 @@ def run_epl(now: datetime) -> dict:
 
 
 # ---------------------------------------------------------------- 라리가 · 세리에 A
+def _fd_lineups(lu: dict | None, espn2fd: dict) -> dict[str, dict]:
+    """INJ.espn_lineup 결과를 Football-Data 팀명 키로 바꾼다.
+
+    espn_lineup 은 선수 명단 조회에 espn2fd 를 쓰지만 반환 키는 ESPN displayName
+    그대로다('FC Cologne'·'Bayer Leverkusen'·'Eintracht Frankfurt' …). adj 의 팀명은
+    Football-Data 표기('FC Koln'·'Leverkusen'·'Ein Frankfurt')이므로 여기서 맞춘다.
+    """
+    out: dict[str, dict] = {}
+    for side_name, side in (lu or {}).items():
+        out[espn2fd.get(side_name, side_name)] = side
+    return out
+
+
+def _lineup_state(adj: dict[str, dict], home: str, away: str) -> str:
+    """양 팀 선발 XI 가 모두 들어왔을 때만 'lineup', 아니면 'injury'."""
+    ok = adj.get(home, {}).get("lineup") and adj.get(away, {}).get("lineup")
+    return "lineup" if ok else "injury"
+
+
 def _team_totals(hist: pd.DataFrame, season: str) -> tuple[dict[str, int], dict[str, int]]:
     """시즌 팀별 경기 수·득점(결손 전력 분모용)."""
     m: dict[str, int] = {}
@@ -439,8 +454,7 @@ def run_other(league: str, now: datetime) -> dict:
         summary = fetch.espn_summary(str(r["fixture_id"]), league)
         markets[fid] = market_prob(summary)
         lu = INJ.espn_lineup(summary, {}, meta["espn2fd"])
-        if lu:
-            lineups.update(lu)
+        lineups.update(_fd_lineups(lu, meta["espn2fd"]))
     log(f"[ESPN:{league}] 선발 XI 공개 {len(lineups)}팀 · 배당 {sum(1 for v in markets.values() if v)}경기")
 
     # 5) 부상·징계 -> λ 배수
@@ -495,8 +509,7 @@ def run_other(league: str, now: datetime) -> dict:
         mkt = markets.get(fid)
         ko = up.iloc[i]["kickoff"] + timedelta(hours=9)
         h, a = r["home"], r["away"]
-        lineup_ok = adj.get(h, {}).get("lineup") and adj.get(a, {}).get("lineup")
-        state = "lineup" if lineup_ok else "injury"
+        state = _lineup_state(adj, h, a)
         matches.append({
             "id": fid, "gw": f"{gw_id}R",
             "kickoff_utc": up.iloc[i]["kickoff"].strftime("%Y-%m-%dT%H:%MZ"),

@@ -13,6 +13,7 @@ import unittest
 
 from pipeline import build_site as B
 from pipeline import config as C
+from pipeline import injuries as INJ
 from pipeline import run as R
 
 DATA = C.DATA
@@ -327,6 +328,93 @@ class ResultHistoryUiTest(unittest.TestCase):
         self.assertLess(html.index("12.18 (금)"), html.index("12.17 (목)"))
         # 각 아코디언 안에 경기 행이 들어 있다
         self.assertEqual(html.count('class="res"'), 3)
+
+
+def _xi_player(pos: str, place: int, full: str) -> dict:
+    """ESPN summary rosters[].roster 항목 모양(선발 11명 최소 필드)."""
+    return {
+        "starter": True, "jersey": str(place), "formationPlace": str(place),
+        "position": {"abbreviation": pos},
+        "athlete": {"displayName": full, "shortName": None, "lastName": full.split()[-1]},
+    }
+
+
+def _espn_side(team: str, formation: str = "4-2-3-1") -> dict:
+    positions = ["G", "RB", "LB", "CD-R", "CD-L", "RM", "CM-L", "CM-R", "AM-L", "AM", "F"]
+    roster = [_xi_player(pos, i, f"Player {i}") for i, pos in enumerate(positions, 1)]
+    return {"team": {"displayName": team}, "formation": formation, "roster": roster}
+
+
+class BundesligaLineupKeyMapTest(unittest.TestCase):
+    """ESPN displayName 과 Football-Data 팀명이 다른 분데스리가 팀의 선발 XI 키 매핑.
+
+    _run_other_league(run_other)가 espn_lineup 반환값을 espn2fd 로 변환하지 않고 그대로
+    lineups.update() 하던 버그(예: 'FC Cologne' → adj['FC Koln'] 에 안 들어가 injury 로 남음)의
+    회귀 방지다.
+    """
+
+    def setUp(self):
+        self.mp = C.LEAGUES["ger.1"]["espn2fd"]
+
+    def _lineups(self, espn_home: str, espn_away: str) -> dict:
+        summary = {"rosters": [_espn_side(espn_home), _espn_side(espn_away)]}
+        lu = INJ.espn_lineup(summary, {}, self.mp)
+        self.assertIsNotNone(lu)
+        # espn_lineup 의 반환 키는 ESPN displayName 그대로다.
+        self.assertIn(espn_home, lu)
+        self.assertIn(espn_away, lu)
+        return R._fd_lineups(lu, self.mp), lu
+
+    def _adj(self, teams: list[str], lineups: dict) -> dict:
+        return {t: {"lineup": lineups.get(t)} for t in teams}
+
+    def test_cologne_key_maps_to_fc_koln_and_state_becomes_lineup(self):
+        # 픽스처 401884695 'Mainz vs FC Koln' — ESPN 은 'FC Cologne' 로 내려온다.
+        lineups, lu = self._lineups("FC Cologne", "Mainz")
+        self.assertIn("FC Koln", lineups)
+        self.assertNotIn("FC Cologne", lineups)
+        self.assertIn("Mainz", lineups)
+        self.assertEqual(len(lineups["FC Koln"]["xi"]), 11)
+        adj = self._adj(["Mainz", "FC Koln"], lineups)
+        self.assertIsNotNone(adj["FC Koln"]["lineup"])
+        self.assertEqual(R._lineup_state(adj, "Mainz", "FC Koln"), "lineup")
+        # 예전처럼 ESPN 키 그대로 넣으면 FC Koln 이 비어 state 가 injury 로 남는다.
+        old = self._adj(["Mainz", "FC Koln"], lu)
+        self.assertIsNone(old["FC Koln"]["lineup"])
+        self.assertEqual(R._lineup_state(old, "Mainz", "FC Koln"), "injury")
+
+    def test_leverkusen_and_frankfurt_keys_map_to_fd_names(self):
+        # 픽스처 401884698 'Leverkusen vs Ein Frankfurt'.
+        lineups, _ = self._lineups("Bayer Leverkusen", "Eintracht Frankfurt")
+        self.assertEqual(set(lineups), {"Leverkusen", "Ein Frankfurt"})
+        adj = self._adj(["Leverkusen", "Ein Frankfurt"], lineups)
+        self.assertEqual(R._lineup_state(adj, "Leverkusen", "Ein Frankfurt"), "lineup")
+
+    def test_augsburg_and_paderborn_keys_map_to_fd_names(self):
+        # 픽스처 401884696 'Augsburg vs Paderborn'.
+        lineups, _ = self._lineups("FC Augsburg", "SC Paderborn 07")
+        self.assertEqual(set(lineups), {"Augsburg", "Paderborn"})
+        adj = self._adj(["Augsburg", "Paderborn"], lineups)
+        self.assertEqual(R._lineup_state(adj, "Augsburg", "Paderborn"), "lineup")
+
+    def test_other_leagues_map_their_espn_names_too(self):
+        for league, espn_home, espn_away, fd_home, fd_away in (
+            ("ita.1", "Internazionale", "AC Milan", "Inter", "Milan"),
+            ("esp.1", "Atlético Madrid", "Real Sociedad", "Ath Madrid", "Sociedad"),
+        ):
+            mp = C.LEAGUES[league]["espn2fd"]
+            summary = {"rosters": [_espn_side(espn_home), _espn_side(espn_away)]}
+            lu = INJ.espn_lineup(summary, {}, mp)
+            lineups = R._fd_lineups(lu, mp)
+            self.assertEqual(set(lineups), {fd_home, fd_away}, league)
+            adj = self._adj([fd_home, fd_away], lineups)
+            self.assertEqual(R._lineup_state(adj, fd_home, fd_away), "lineup", league)
+
+    def test_state_stays_injury_when_only_one_side_has_lineup(self):
+        lineups, _ = self._lineups("FC Cologne", "Mainz")
+        adj = self._adj(["Mainz", "FC Koln"], lineups)
+        adj["FC Koln"]["lineup"] = None
+        self.assertEqual(R._lineup_state(adj, "Mainz", "FC Koln"), "injury")
 
 
 if __name__ == "__main__":
