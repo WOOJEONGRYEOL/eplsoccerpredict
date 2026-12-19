@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_kst": "2026-12-19 23:10",
+ "updated_kst": "2026-12-19 23:40",
  "leagues": {
   "eng.1": {
    "fixtures": {
@@ -202,7 +202,7 @@
      "home_team": "Leeds",
      "away_team": "Fulham",
      "first_seen_kst": "2026-12-15 13:14",
-     "updated_kst": "2026-12-19 23:10",
+     "updated_kst": "2026-12-19 23:40",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
@@ -235,9 +235,9 @@
       },
       "lineup": {
        "state": "lineup",
-       "at_kst": "2026-12-19 23:10",
+       "at_kst": "2026-12-19 23:40",
        "p_ensemble": {
-        "h": 0.5142,
+        "h": 0.5141,
         "d": 0.2885,
         "a": 0.1973
        },
@@ -252,9 +252,9 @@
         "a": 0.2055
        },
        "p_market": {
-        "h": 0.5113,
-        "d": 0.2853,
-        "a": 0.2034
+        "h": 0.4993,
+        "d": 0.2889,
+        "a": 0.2118
        },
        "lambda_home": 1.435,
        "lambda_away": 0.769,
@@ -263,7 +263,7 @@
      },
      "state": "lineup",
      "p_ensemble": {
-      "h": 0.5142,
+      "h": 0.5141,
       "d": 0.2885,
       "a": 0.1973
      },
@@ -278,9 +278,9 @@
       "a": 0.2055
      },
      "p_market": {
-      "h": 0.5113,
-      "d": 0.2853,
-      "a": 0.2034
+      "h": 0.4993,
+      "d": 0.2889,
+      "a": 0.2118
      },
      "lambda_home": 1.435,
      "lambda_away": 0.769,
@@ -296,7 +296,7 @@
      "home_team": "Man City",
      "away_team": "Hull",
      "first_seen_kst": "2026-12-15 13:14",
-     "updated_kst": "2026-12-19 23:10",
+     "updated_kst": "2026-12-19 23:40",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
@@ -329,7 +329,7 @@
       },
       "lineup": {
        "state": "lineup",
-       "at_kst": "2026-12-19 23:10",
+       "at_kst": "2026-12-19 23:40",
        "p_ensemble": {
         "h": 0.5761,
         "d": 0.2661,
@@ -346,9 +346,9 @@
         "a": 0.1344
        },
        "p_market": {
-        "h": 0.7922,
-        "d": 0.1279,
-        "a": 0.0799
+        "h": 0.7937,
+        "d": 0.127,
+        "a": 0.0794
        },
        "lambda_home": 1.681,
        "lambda_away": 0.823,
@@ -372,9 +372,9 @@
       "a": 0.1344
      },
      "p_market": {
-      "h": 0.7922,
-      "d": 0.1279,
-      "a": 0.0799
+      "h": 0.7937,
+      "d": 0.127,
+      "a": 0.0794
      },
      "lambda_home": 1.681,
      "lambda_away": 0.823,
@@ -863,7 +863,7 @@
      "home_team": "Valencia",
      "away_team": "Espanol",
      "first_seen_kst": "2026-12-16 22:27",
-     "updated_kst": "2026-12-19 20:31",
+     "updated_kst": "2026-12-19 23:40",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
@@ -893,9 +893,36 @@
        "lambda_home": 1.244,
        "lambda_away": 0.964,
        "predicted_score": "1-1"
+      },
+      "lineup": {
+       "state": "lineup",
+       "at_kst": "2026-12-19 23:40",
+       "p_ensemble": {
+        "h": 0.4616,
+        "d": 0.2741,
+        "a": 0.2643
+       },
+       "p_dc": {
+        "h": 0.4174,
+        "d": 0.3051,
+        "a": 0.2774
+       },
+       "p_lgbm": {
+        "h": 0.5279,
+        "d": 0.2276,
+        "a": 0.2445
+       },
+       "p_market": {
+        "h": 0.434,
+        "d": 0.2893,
+        "a": 0.2767
+       },
+       "lambda_home": 1.244,
+       "lambda_away": 0.964,
+       "predicted_score": "1-1"
       }
      },
-     "state": "injury",
+     "state": "lineup",
      "p_ensemble": {
       "h": 0.4616,
       "d": 0.2741,
@@ -2199,8 +2226,8 @@
      "away_team": "Ein Frankfurt",
      "first_seen_kst": "2026-12-19 22:12",
      "updated_kst": "2026-12-19 22:44",
-     "locked": false,
-     "locked_at_kst": null,
+     "locked": true,
+     "locked_at_kst": "2026-12-19 22:44",
      "stages": {
       "injury": {
        "state": "injury",
@@ -2293,8 +2320,8 @@
      "away_team": "Paderborn",
      "first_seen_kst": "2026-12-19 22:12",
      "updated_kst": "2026-12-19 23:10",
-     "locked": false,
-     "locked_at_kst": null,
+     "locked": true,
+     "locked_at_kst": "2026-12-19 23:10",
      "stages": {
       "injury": {
        "state": "injury",
@@ -2387,8 +2414,8 @@
      "away_team": "FC Koln",
      "first_seen_kst": "2026-12-19 22:12",
      "updated_kst": "2026-12-19 23:10",
-     "locked": false,
-     "locked_at_kst": null,
+     "locked": true,
+     "locked_at_kst": "2026-12-19 23:10",
      "stages": {
       "injury": {
        "state": "injury",
@@ -2481,8 +2508,8 @@
      "away_team": "Hamburg",
      "first_seen_kst": "2026-12-19 22:12",
      "updated_kst": "2026-12-19 23:10",
-     "locked": false,
-     "locked_at_kst": null,
+     "locked": true,
+     "locked_at_kst": "2026-12-19 23:10",
      "stages": {
       "injury": {
        "state": "injury",
