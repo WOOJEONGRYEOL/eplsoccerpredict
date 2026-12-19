@@ -1,7 +1,7 @@
 {
  "build": "a3e09572c0",
- "generated_at": "2026-12-19T16:10:30Z",
- "updated_kst": "2026-12-20 01:10",
+ "generated_at": "2026-12-19T16:40:31Z",
+ "updated_kst": "2026-12-20 01:40",
  "mode": "auto",
  "league": {
   "code": "ger.1",
@@ -1062,9 +1062,9 @@
     }
    ],
    "market": {
-    "h": 0.5034308414590104,
-    "d": 0.22511135187191525,
-    "a": 0.27145780666907426,
+    "h": 0.5127388535031847,
+    "d": 0.21974522292993628,
+    "a": 0.267515923566879,
     "book": "DraftKings"
    },
    "state": "injury",
@@ -1153,17 +1153,17 @@
       "a": 0.35273328516485525
      },
      "market": {
-      "h": 0.5034308414590104,
-      "d": 0.22511135187191525,
-      "a": 0.27145780666907426
+      "h": 0.5127388535031847,
+      "d": 0.21974522292993628,
+      "a": 0.267515923566879
      },
      "edge": {
-      "h": -0.13124440493678868,
-      "d": 0.04996892644100784,
-      "a": 0.08127547849578098
+      "h": -0.140552416980963,
+      "d": 0.0553350553829868,
+      "a": 0.08521736159797627
      },
      "book": "DraftKings",
-     "note": "시장(마진 제거)은 홈승 50%, 모델은 37% — 모델이 13%p 낮게 봅니다. RB 라이프치히에 불리한 지표(Elo 1,743로 상대(1,865)보다 123 낮음, 시즌 승점 1.69/경기(5위)(상대 2.31(1위)))를 시장보다 무겁게 봤습니다."
+     "note": "시장(마진 제거)은 홈승 51%, 모델은 37% — 모델이 14%p 낮게 봅니다. RB 라이프치히에 불리한 지표(Elo 1,743로 상대(1,865)보다 123 낮음, 시즌 승점 1.69/경기(5위)(상대 2.31(1위)))를 시장보다 무겁게 봤습니다."
     },
     "dc_grid": {
      "n": 5,
@@ -2458,19 +2458,19 @@
  ],
  "track": {
   "live": {
-   "evaluated": 0,
-   "hits": null,
-   "accuracy": null,
-   "log_loss": null,
-   "brier": null,
-   "score_exact": null
+   "evaluated": 4,
+   "hits": 2,
+   "accuracy": 0.5,
+   "log_loss": 1.0174,
+   "brier": 0.5989,
+   "score_exact": 0
   },
   "by_outcome": {
    "h": {
     "label": "홈승",
-    "picks": 0,
-    "hits": 0,
-    "accuracy": null
+    "picks": 4,
+    "hits": 2,
+    "accuracy": 0.5
    },
    "d": {
     "label": "무",
@@ -2486,11 +2486,11 @@
    }
   },
   "market": {
-   "evaluated": 0,
-   "hits": null,
-   "accuracy": null,
-   "log_loss": null,
-   "model_log_loss": null
+   "evaluated": 4,
+   "hits": 2,
+   "accuracy": 0.5,
+   "log_loss": 0.9359,
+   "model_log_loss": 1.0174
   },
   "pending": {
    "unlocked": 4,
@@ -2503,7 +2503,7 @@
    ],
    "label": "14R 4경기 예측 기록 중 · 4경기 결과 반영 대기"
   },
-  "hint": "라운드가 끝나면 자동으로 채점이 시작됩니다. 지금은 킥오프 전 예측을 기록만 하고 있습니다.",
+  "hint": "",
   "backtest": {
    "league": "ger.1",
    "label": "1,341경기 실전형 테스트(그 경기 전에 예측)",
@@ -2524,6 +2524,151 @@
   "counts": {
    "archived": 8
   },
-  "results": []
+  "results": [
+   {
+    "fixture_id": 401884698,
+    "season": "2026-27",
+    "gameweek": 14,
+    "gw_label": "14R",
+    "kickoff_utc": "2026-12-19T14:30Z",
+    "kickoff_kst": "12.19 (토) 23:30",
+    "home_team": "Leverkusen",
+    "away_team": "Ein Frankfurt",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-19 22:44",
+    "p": {
+     "h": 0.6883,
+     "d": 0.1746,
+     "a": 0.1371
+    },
+    "predicted_score": "2-1",
+    "home_goals": 4,
+    "away_goals": 1,
+    "actual": "h",
+    "actual_ko": "홈승",
+    "pick": "h",
+    "pick_ko": "홈승",
+    "hit": true,
+    "log_loss": 0.3735,
+    "brier": 0.1464,
+    "score_exact": false,
+    "market": {
+     "h": 0.6622,
+     "d": 0.1766,
+     "a": 0.1612
+    },
+    "market_pick": "h",
+    "market_hit": true,
+    "market_log_loss": 0.4122
+   },
+   {
+    "fixture_id": 401884696,
+    "season": "2026-27",
+    "gameweek": 14,
+    "gw_label": "14R",
+    "kickoff_utc": "2026-12-19T14:30Z",
+    "kickoff_kst": "12.19 (토) 23:30",
+    "home_team": "Augsburg",
+    "away_team": "Paderborn",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-19 23:10",
+    "p": {
+     "h": 0.574,
+     "d": 0.2128,
+     "a": 0.2132
+    },
+    "predicted_score": "1-1",
+    "home_goals": 3,
+    "away_goals": 2,
+    "actual": "h",
+    "actual_ko": "홈승",
+    "pick": "h",
+    "pick_ko": "홈승",
+    "hit": true,
+    "log_loss": 0.5551,
+    "brier": 0.2722,
+    "score_exact": false,
+    "market": {
+     "h": 0.6223,
+     "d": 0.2013,
+     "a": 0.1764
+    },
+    "market_pick": "h",
+    "market_hit": true,
+    "market_log_loss": 0.4743
+   },
+   {
+    "fixture_id": 401884695,
+    "season": "2026-27",
+    "gameweek": 14,
+    "gw_label": "14R",
+    "kickoff_utc": "2026-12-19T14:30Z",
+    "kickoff_kst": "12.19 (토) 23:30",
+    "home_team": "Mainz",
+    "away_team": "FC Koln",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-19 23:10",
+    "p": {
+     "h": 0.4764,
+     "d": 0.2457,
+     "a": 0.2778
+    },
+    "predicted_score": "1-1",
+    "home_goals": 2,
+    "away_goals": 2,
+    "actual": "d",
+    "actual_ko": "무",
+    "pick": "h",
+    "pick_ko": "홈승",
+    "hit": false,
+    "log_loss": 1.4036,
+    "brier": 0.8731,
+    "score_exact": false,
+    "market": {
+     "h": 0.4314,
+     "d": 0.2541,
+     "a": 0.3144
+    },
+    "market_pick": "h",
+    "market_hit": false,
+    "market_log_loss": 1.37
+   },
+   {
+    "fixture_id": 401884692,
+    "season": "2026-27",
+    "gameweek": 14,
+    "gw_label": "14R",
+    "kickoff_utc": "2026-12-19T14:30Z",
+    "kickoff_kst": "12.19 (토) 23:30",
+    "home_team": "Elversberg",
+    "away_team": "Hamburg",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-19 23:10",
+    "p": {
+     "h": 0.6189,
+     "d": 0.176,
+     "a": 0.205
+    },
+    "predicted_score": "2-1",
+    "home_goals": 1,
+    "away_goals": 1,
+    "actual": "d",
+    "actual_ko": "무",
+    "pick": "h",
+    "pick_ko": "홈승",
+    "hit": false,
+    "log_loss": 1.7373,
+    "brier": 1.104,
+    "score_exact": false,
+    "market": {
+     "h": 0.5633,
+     "d": 0.226,
+     "a": 0.2106
+    },
+    "market_pick": "h",
+    "market_hit": false,
+    "market_log_loss": 1.4872
+   }
+  ]
  }
 }

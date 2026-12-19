@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_kst": "2026-12-20 01:10",
+ "updated_kst": "2026-12-20 01:40",
  "leagues": {
   "eng.1": {
    "results": [
@@ -191,6 +191,154 @@
      "market_pick": "a",
      "market_hit": true,
      "market_log_loss": 0.8639
+    }
+   ]
+  },
+  "ger.1": {
+   "results": [
+    {
+     "fixture_id": 401884698,
+     "season": "2026-27",
+     "gameweek": 14,
+     "gw_label": "14R",
+     "kickoff_utc": "2026-12-19T14:30Z",
+     "kickoff_kst": "12.19 (토) 23:30",
+     "home_team": "Leverkusen",
+     "away_team": "Ein Frankfurt",
+     "state": "lineup",
+     "locked_at_kst": "2026-12-19 22:44",
+     "p": {
+      "h": 0.6883,
+      "d": 0.1746,
+      "a": 0.1371
+     },
+     "predicted_score": "2-1",
+     "home_goals": 4,
+     "away_goals": 1,
+     "actual": "h",
+     "actual_ko": "홈승",
+     "pick": "h",
+     "pick_ko": "홈승",
+     "hit": true,
+     "log_loss": 0.3735,
+     "brier": 0.1464,
+     "score_exact": false,
+     "market": {
+      "h": 0.6622,
+      "d": 0.1766,
+      "a": 0.1612
+     },
+     "market_pick": "h",
+     "market_hit": true,
+     "market_log_loss": 0.4122
+    },
+    {
+     "fixture_id": 401884696,
+     "season": "2026-27",
+     "gameweek": 14,
+     "gw_label": "14R",
+     "kickoff_utc": "2026-12-19T14:30Z",
+     "kickoff_kst": "12.19 (토) 23:30",
+     "home_team": "Augsburg",
+     "away_team": "Paderborn",
+     "state": "lineup",
+     "locked_at_kst": "2026-12-19 23:10",
+     "p": {
+      "h": 0.574,
+      "d": 0.2128,
+      "a": 0.2132
+     },
+     "predicted_score": "1-1",
+     "home_goals": 3,
+     "away_goals": 2,
+     "actual": "h",
+     "actual_ko": "홈승",
+     "pick": "h",
+     "pick_ko": "홈승",
+     "hit": true,
+     "log_loss": 0.5551,
+     "brier": 0.2722,
+     "score_exact": false,
+     "market": {
+      "h": 0.6223,
+      "d": 0.2013,
+      "a": 0.1764
+     },
+     "market_pick": "h",
+     "market_hit": true,
+     "market_log_loss": 0.4743
+    },
+    {
+     "fixture_id": 401884695,
+     "season": "2026-27",
+     "gameweek": 14,
+     "gw_label": "14R",
+     "kickoff_utc": "2026-12-19T14:30Z",
+     "kickoff_kst": "12.19 (토) 23:30",
+     "home_team": "Mainz",
+     "away_team": "FC Koln",
+     "state": "lineup",
+     "locked_at_kst": "2026-12-19 23:10",
+     "p": {
+      "h": 0.4764,
+      "d": 0.2457,
+      "a": 0.2778
+     },
+     "predicted_score": "1-1",
+     "home_goals": 2,
+     "away_goals": 2,
+     "actual": "d",
+     "actual_ko": "무",
+     "pick": "h",
+     "pick_ko": "홈승",
+     "hit": false,
+     "log_loss": 1.4036,
+     "brier": 0.8731,
+     "score_exact": false,
+     "market": {
+      "h": 0.4314,
+      "d": 0.2541,
+      "a": 0.3144
+     },
+     "market_pick": "h",
+     "market_hit": false,
+     "market_log_loss": 1.37
+    },
+    {
+     "fixture_id": 401884692,
+     "season": "2026-27",
+     "gameweek": 14,
+     "gw_label": "14R",
+     "kickoff_utc": "2026-12-19T14:30Z",
+     "kickoff_kst": "12.19 (토) 23:30",
+     "home_team": "Elversberg",
+     "away_team": "Hamburg",
+     "state": "lineup",
+     "locked_at_kst": "2026-12-19 23:10",
+     "p": {
+      "h": 0.6189,
+      "d": 0.176,
+      "a": 0.205
+     },
+     "predicted_score": "2-1",
+     "home_goals": 1,
+     "away_goals": 1,
+     "actual": "d",
+     "actual_ko": "무",
+     "pick": "h",
+     "pick_ko": "홈승",
+     "hit": false,
+     "log_loss": 1.7373,
+     "brier": 1.104,
+     "score_exact": false,
+     "market": {
+      "h": 0.5633,
+      "d": 0.226,
+      "a": 0.2106
+     },
+     "market_pick": "h",
+     "market_hit": false,
+     "market_log_loss": 1.4872
     }
    ]
   }
