@@ -1,7 +1,7 @@
 {
  "build": "9f1bcf0298",
- "generated_at": "2026-12-20T12:49:47Z",
- "updated_kst": "2026-12-20 21:49",
+ "generated_at": "2026-12-20T13:19:34Z",
+ "updated_kst": "2026-12-20 22:19",
  "mode": "auto",
  "league": {
   "code": "ita.1",
@@ -21,7 +21,7 @@
   "<b>2,050</b>경기 학습",
   "다음 라운드 <b>4</b>경기",
   "SportsGambler 부상·징계 <b>20</b>팀 반영",
-  "ESPN 선발 <b>0</b>팀",
+  "ESPN 선발 <b>2</b>팀",
   "ClubElo · 슈팅 기반 xG"
  ],
  "note": "<b>적용</b> — 두 모델의 확률을 위 공식대로 합치고, SportsGambler 부상·징계(결장 0% · 의심 50%)를 Dixon-Coles의 기대득점(λ)에 최대 ±15% 반영합니다. 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 두 모델의 비중, 베팅 업체 배당과의 차이를 볼 수 있고, 어려운 지표는 페이지 아래 <b>용어 풀이</b>에 한 줄씩 정리해 두었습니다.<div class=\"bt-lead\">아래 표는 <b>과거 1,670경기를 사후에 몰래 보지 않고</b>(그 경기가 열리기 전에 예측해 두고) 채점한 세리에 A 결과입니다. <b>오차 점수(<button type='button' class='term-tip' aria-expanded='false' data-term='Log-loss' data-tip='예측 확률이 실제 결과에 얼마나 가까웠는지 재는 오차 점수입니다. 낮을수록 정확하고, 동전 던지기처럼 33%씩 찍으면 1.10입니다.'>Log-loss<span class='ti' aria-hidden='true'>?</span></button>)는 0에 가까울수록 정확</b>하고, 승·무·패를 <b>아무렇게나 동전 던지기(33%씩)로 찍으면 1.099점</b>이 나옵니다. 두 모델을 섞은 앙상블(0.9864)이 각 모델 단독(0.9860·1.0082)보다 오차가 작고, 베팅 시장 배당(0.9660)보다는 아직 오차가 큽니다.</div><table class=\"bt\"><tr><th>모델 / 비교 대상</th><th>예측 오차 ↓<br>(낮을수록 정확)</th><th>실제 적중률 ↑</th></tr><tr><td>Dixon-Coles(득점 통계) 단독</td><td>0.9860</td><td>52.8%</td></tr><tr><td>LightGBM(AI 지표) 단독</td><td>1.0082</td><td>50.4%</td></tr><tr class=\"ours\"><td>우리 최종 앙상블 (1,670경기 실전형 테스트)</td><td>0.9864</td><td>52.0%</td></tr><tr><td>시장 배당(마감, 베팅 업체) — 비교 기준</td><td>0.9660</td><td>53.9%</td></tr><tr class=\"ref\"><td>참고 · 동전 던지기처럼 33%씩 찍기</td><td>1.0986</td><td>—</td></tr></table><div class=\"scale\"><div class=\"sc-h\">Log-loss 눈금 — 이 숫자가 어느 정도인지</div><ul><li class=\"worst\"><span class=\"v\">1.10</span>아무렇게나 찍기(승·무·패 33%씩) — <em>꼴찌 기준</em></li><li class=\"ours\"><span class=\"v\">0.99</span><b>우리 앙상블</b>(0.9864 · 적중률 52.0%) — <em>단독 모델보다 개선</em></li><li class=\"best\"><span class=\"v\">0.97</span><b>베팅 시장 마감 배당</b>(0.9660 · 적중률 53.9%) — <em>현실 축구에서 사실상 최고치</em></li><li class=\"perfect\"><span class=\"v\">0.00</span>100% 전부 맞힘 — <em>이론상 완벽, 실제로는 불가능</em></li></ul><div class=\"sc-note\">1.10이 꼴찌 기준이고 0.97가 현실 최고치입니다. 우리 앙상블은 <b>0.99</b>입니다. 세리에 A는 2025-26 이전 공개 xG 가 없어 2026-27 실제 xG 로 맞춘 슈팅 기반 추정식(0.22×유효슈팅 + 0.07×그 외 슈팅)을 쓰며, LightGBM 에 유효슈팅·코너 최근 5경기 4개 지표를 더했습니다.</div></div>",
@@ -208,7 +208,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 1.0342653713413272,
-   "lineup": null
+   "lineup": {
+    "formation": "3-5-2",
+    "xi": [
+     {
+      "name": "Elia Caprile",
+      "pos": "G",
+      "jersey": "1",
+      "place": 1,
+      "short": "E. Caprile",
+      "xgi90": null
+     },
+     {
+      "name": "Zé Pedro",
+      "pos": "D",
+      "jersey": "2",
+      "place": 6,
+      "short": "Zé Pedro",
+      "xgi90": null
+     },
+     {
+      "name": "Yerry Mina",
+      "pos": "D",
+      "jersey": "26",
+      "place": 5,
+      "short": "Y. Mina",
+      "xgi90": null
+     },
+     {
+      "name": "Juan Rodríguez",
+      "pos": "D",
+      "jersey": "15",
+      "place": 4,
+      "short": "J. Rodríguez",
+      "xgi90": null
+     },
+     {
+      "name": "Alessandro Deiola",
+      "pos": "M",
+      "jersey": "14",
+      "place": 8,
+      "short": "A. Deiola",
+      "xgi90": null
+     },
+     {
+      "name": "Adam Obert",
+      "pos": "M",
+      "jersey": "33",
+      "place": 3,
+      "short": "A. Obert",
+      "xgi90": null
+     },
+     {
+      "name": "Michel Adopo",
+      "pos": "M",
+      "jersey": "8",
+      "place": 7,
+      "short": "M. Adopo",
+      "xgi90": null
+     },
+     {
+      "name": "Yukinari Sugawara",
+      "pos": "M",
+      "jersey": "28",
+      "place": 2,
+      "short": "Y. Sugawara",
+      "xgi90": null
+     },
+     {
+      "name": "Harry Winks",
+      "pos": "M",
+      "jersey": "6",
+      "place": 11,
+      "short": "H. Winks",
+      "xgi90": null
+     },
+     {
+      "name": "M'Bala Nzola",
+      "pos": "F",
+      "jersey": "18",
+      "place": 10,
+      "short": "M. Nzola",
+      "xgi90": null
+     },
+     {
+      "name": "Daniel Maldini",
+      "pos": "F",
+      "jersey": "70",
+      "place": 9,
+      "short": "D. Maldini",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "Como": {
    "name": "Como",
@@ -989,7 +1081,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 1.0190753634473526,
-   "lineup": null
+   "lineup": {
+    "formation": "4-3-1-2",
+    "xi": [
+     {
+      "name": "Lucas Perri",
+      "pos": "G",
+      "jersey": "20",
+      "place": 1,
+      "short": "L. Perri",
+      "xgi90": null
+     },
+     {
+      "name": "Saúl Coco",
+      "pos": "D",
+      "jersey": "23",
+      "place": 5,
+      "short": "S. Coco",
+      "xgi90": null
+     },
+     {
+      "name": "Gvidas Gineitis",
+      "pos": "D",
+      "jersey": "66",
+      "place": 3,
+      "short": "G. Gineitis",
+      "xgi90": null
+     },
+     {
+      "name": "Nathan Patterson",
+      "pos": "D",
+      "jersey": "2",
+      "place": 2,
+      "short": "N. Patterson",
+      "xgi90": null
+     },
+     {
+      "name": "Adrian Ismajli",
+      "pos": "D",
+      "jersey": "44",
+      "place": 6,
+      "short": "A. Ismajli",
+      "xgi90": null
+     },
+     {
+      "name": "Cesare Casadei",
+      "pos": "M",
+      "jersey": "22",
+      "place": 7,
+      "short": "C. Casadei",
+      "xgi90": null
+     },
+     {
+      "name": "Gaetano Oristanio",
+      "pos": "M",
+      "jersey": "11",
+      "place": 8,
+      "short": "G. Oristanio",
+      "xgi90": null
+     },
+     {
+      "name": "Rolando Mandragora",
+      "pos": "M",
+      "jersey": "8",
+      "place": 4,
+      "short": "R. Mandragora",
+      "xgi90": null
+     },
+     {
+      "name": "Daniel Bragança",
+      "pos": "M",
+      "jersey": "21",
+      "place": 11,
+      "short": "D. Bragança",
+      "xgi90": null
+     },
+     {
+      "name": "Giovanni Simeone",
+      "pos": "F",
+      "jersey": "18",
+      "place": 10,
+      "short": "G. Simeone",
+      "xgi90": null
+     },
+     {
+      "name": "Ché Adams",
+      "pos": "F",
+      "jersey": "19",
+      "place": 9,
+      "short": "C. Adams",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "Udinese": {
    "name": "Udinese",
@@ -1148,12 +1332,12 @@
     }
    ],
    "market": {
-    "h": 0.4535460647922949,
-    "d": 0.2951648993092713,
-    "a": 0.2512890358984337,
+    "h": 0.4498558791372627,
+    "d": 0.2974853394294802,
+    "a": 0.25265878143325715,
     "book": "DraftKings"
    },
-   "state": "injury",
+   "state": "lineup",
    "adj": {
     "home": 1.0190753634473526,
     "away": 1.0342653713413272,
@@ -1235,17 +1419,17 @@
       "a": 0.24199228510257348
      },
      "market": {
-      "h": 0.4535460647922949,
-      "d": 0.2951648993092713,
-      "a": 0.2512890358984337
+      "h": 0.4498558791372627,
+      "d": 0.2974853394294802,
+      "a": 0.25265878143325715
      },
      "edge": {
-      "h": 0.012873678623891327,
-      "d": -0.00357692782803104,
-      "a": -0.009296750795860231
+      "h": 0.016563864278923535,
+      "d": -0.005897367948239918,
+      "a": -0.010666496330683672
      },
      "book": "DraftKings",
-     "note": "시장과 차이가 1.3%p로 사실상 같은 확률입니다(시장 홈승 45.4% · 모델 46.6%)."
+     "note": "시장과 차이가 1.7%p로 사실상 같은 확률입니다(시장 홈승 45.0% · 모델 46.6%)."
     },
     "dc_grid": {
      "n": 5,
@@ -1448,9 +1632,9 @@
     "risks": [
      "토리노 결손 7% — Pietro Comuzzo(D·결장), Ivan Ilic(M·출전 가능 50%)",
      "칼리아리 결손 4% — Raphael Kofler(M·결장), Roberto Gagliardini(M·결장), Kingstone Mutandwa(F·결장)",
-     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+     "선발 XI 공개분이 반영된 상태입니다. 킥오프까지 라인업이 바뀌면 다시 계산합니다."
     ],
-    "state": "injury"
+    "state": "lineup"
    }
   },
   {
@@ -1506,9 +1690,9 @@
     }
    ],
    "market": {
-    "h": 0.3947230656475762,
-    "d": 0.2854151397759397,
-    "a": 0.31986179457648417,
+    "h": 0.38578680203045684,
+    "d": 0.2893401015228426,
+    "a": 0.3248730964467005,
     "book": "DraftKings"
    },
    "state": "injury",
@@ -1598,17 +1782,17 @@
       "a": 0.3490280809603071
      },
      "market": {
-      "h": 0.3947230656475762,
-      "d": 0.2854151397759397,
-      "a": 0.31986179457648417
+      "h": 0.38578680203045684,
+      "d": 0.2893401015228426,
+      "a": 0.3248730964467005
      },
      "edge": {
-      "h": -0.0024950073985743337,
-      "d": -0.026671278985248625,
-      "a": 0.029166286383822904
+      "h": 0.006441256218545022,
+      "d": -0.03059624073215156,
+      "a": 0.024154984513606592
      },
      "book": "DraftKings",
-     "note": "시장(마진 제거)은 원정승 32%, 모델은 35% — 모델이 3%p 높게 봅니다. 몬차 우위 지표(Elo -30, 승점 0.73 대 1.07/경기)를 시장보다 크게 반영했습니다."
+     "note": "시장(마진 제거)은 무승부 29%, 모델은 26% — 모델이 3%p 낮게 봅니다. 무승부는 양 팀 격차(최근 5경기 xG 1.56 대 1.11, 최근 2승2무1패 대 3승0무2패)가 작을수록 확률이 올라갑니다."
     },
     "dc_grid": {
      "n": 5,
