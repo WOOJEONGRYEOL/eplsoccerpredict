@@ -1,7 +1,7 @@
 {
  "build": "9f1bcf0298",
- "generated_at": "2026-12-20T14:49:34Z",
- "updated_kst": "2026-12-20 23:49",
+ "generated_at": "2026-12-20T15:49:32Z",
+ "updated_kst": "2026-12-21 00:49",
  "mode": "auto",
  "league": {
   "code": "ger.1",
@@ -21,7 +21,7 @@
   "<b>1,647</b>경기 학습",
   "다음 라운드 <b>2</b>경기",
   "SportsGambler 부상·징계 <b>18</b>팀 반영",
-  "ESPN 선발 <b>0</b>팀",
+  "ESPN 선발 <b>2</b>팀",
   "ClubElo · 슈팅 기반 xG"
  ],
  "note": "<b>적용</b> — 두 모델의 확률을 위 공식대로 합치고, SportsGambler 부상·징계(결장 0% · 의심 50%)를 Dixon-Coles의 기대득점(λ)에 최대 ±15% 반영합니다. 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 두 모델의 비중, 베팅 업체 배당과의 차이를 볼 수 있고, 어려운 지표는 페이지 아래 <b>용어 풀이</b>에 한 줄씩 정리해 두었습니다.<div class=\"bt-lead\">아래 표는 <b>과거 1,341경기를 사후에 몰래 보지 않고</b>(그 경기가 열리기 전에 예측해 두고) 채점한 분데스리가 결과입니다. <b>오차 점수(<button type='button' class='term-tip' aria-expanded='false' data-term='Log-loss' data-tip='예측 확률이 실제 결과에 얼마나 가까웠는지 재는 오차 점수입니다. 낮을수록 정확하고, 동전 던지기처럼 33%씩 찍으면 1.10입니다.'>Log-loss<span class='ti' aria-hidden='true'>?</span></button>)는 0에 가까울수록 정확</b>하고, 승·무·패를 <b>아무렇게나 동전 던지기(33%씩)로 찍으면 1.099점</b>이 나옵니다. 두 모델을 섞은 앙상블(0.9951)이 각 모델 단독(1.0130·1.0053)보다 오차가 작고, 베팅 시장 배당(0.9726)보다는 아직 오차가 큽니다.</div><table class=\"bt\"><tr><th>모델 / 비교 대상</th><th>예측 오차 ↓<br>(낮을수록 정확)</th><th>실제 적중률 ↑</th></tr><tr><td>Dixon-Coles(득점 통계) 단독</td><td>1.0130</td><td>51.6%</td></tr><tr><td>LightGBM(AI 지표) 단독</td><td>1.0053</td><td>50.6%</td></tr><tr class=\"ours\"><td>우리 최종 앙상블 (1,341경기 실전형 테스트)</td><td>0.9951</td><td>51.7%</td></tr><tr><td>시장 배당(마감, 베팅 업체) — 비교 기준</td><td>0.9726</td><td>53.5%</td></tr><tr class=\"ref\"><td>참고 · 동전 던지기처럼 33%씩 찍기</td><td>1.0986</td><td>—</td></tr></table><div class=\"scale\"><div class=\"sc-h\">Log-loss 눈금 — 이 숫자가 어느 정도인지</div><ul><li class=\"worst\"><span class=\"v\">1.10</span>아무렇게나 찍기(승·무·패 33%씩) — <em>꼴찌 기준</em></li><li class=\"ours\"><span class=\"v\">0.995</span><b>우리 앙상블</b>(0.9951 · 적중률 51.7%) — <em>단독 모델보다 개선</em></li><li class=\"best\"><span class=\"v\">0.97</span><b>베팅 시장 마감 배당</b>(0.9726 · 적중률 53.5%) — <em>현실 축구에서 사실상 최고치</em></li><li class=\"perfect\"><span class=\"v\">0.00</span>100% 전부 맞힘 — <em>이론상 완벽, 실제로는 불가능</em></li></ul><div class=\"sc-note\">1.10이 꼴찌 기준이고 0.97가 현실 최고치입니다. 우리 앙상블은 <b>0.995</b>입니다. 분데스리가는 2025-26 이전 공개 xG 가 없어 2026-27 실제 xG 로 맞춘 슈팅 기반 추정식(0.22×유효슈팅 + 0.07×그 외 슈팅)을 쓰며, LightGBM 에 유효슈팅·코너 최근 5경기 4개 지표를 더했습니다.</div></div>",
@@ -530,7 +530,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 0.9952150447701298,
-   "lineup": null
+   "lineup": {
+    "formation": "4-1-3-2",
+    "xi": [
+     {
+      "name": "Oliver Baumann",
+      "pos": "G",
+      "jersey": "1",
+      "place": 1,
+      "short": "O. Baumann",
+      "xgi90": null
+     },
+     {
+      "name": "Koki Machida",
+      "pos": "CD-L",
+      "jersey": "28",
+      "place": 6,
+      "short": "K. Machida",
+      "xgi90": null
+     },
+     {
+      "name": "Robin Hranác",
+      "pos": "CD-R",
+      "jersey": "2",
+      "place": 5,
+      "short": "R. Hranác",
+      "xgi90": null
+     },
+     {
+      "name": "Leon Avdullahu",
+      "pos": "SW",
+      "jersey": "7",
+      "place": 4,
+      "short": "L. Avdullahu",
+      "xgi90": null
+     },
+     {
+      "name": "Mats Rots",
+      "pos": "LB",
+      "jersey": "39",
+      "place": 3,
+      "short": "M. Rots",
+      "xgi90": null
+     },
+     {
+      "name": "Vladimír Coufal",
+      "pos": "RB",
+      "jersey": "34",
+      "place": 2,
+      "short": "V. Coufal",
+      "xgi90": null
+     },
+     {
+      "name": "Bambasé Conté",
+      "pos": "CM",
+      "jersey": "20",
+      "place": 8,
+      "short": "B. Conté",
+      "xgi90": null
+     },
+     {
+      "name": "Adam Daghim",
+      "pos": "LM",
+      "jersey": "14",
+      "place": 11,
+      "short": "A. Daghim",
+      "xgi90": null
+     },
+     {
+      "name": "Patrick Wimmer",
+      "pos": "RM",
+      "jersey": "8",
+      "place": 7,
+      "short": "P. Wimmer",
+      "xgi90": null
+     },
+     {
+      "name": "Fisnik Asllani",
+      "pos": "CF-L",
+      "jersey": "11",
+      "place": 10,
+      "short": "F. Asllani",
+      "xgi90": null
+     },
+     {
+      "name": "Adam Hlozek",
+      "pos": "CF-R",
+      "jersey": "10",
+      "place": 9,
+      "short": "A. Hlozek",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "Leverkusen": {
    "name": "Leverkusen",
@@ -930,7 +1022,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 1.0117577693256723,
-   "lineup": null
+   "lineup": {
+    "formation": "3-5-2",
+    "xi": [
+     {
+      "name": "Frederik Ronnow",
+      "pos": "G",
+      "jersey": "1",
+      "place": 1,
+      "short": "F. Ronnow",
+      "xgi90": null
+     },
+     {
+      "name": "Leopold Querfeld",
+      "pos": "CD",
+      "jersey": "14",
+      "place": 5,
+      "short": "L. Querfeld",
+      "xgi90": null
+     },
+     {
+      "name": "Zeno Van Den Bosch",
+      "pos": "CD-L",
+      "jersey": "4",
+      "place": 4,
+      "short": "Z. Van Den Bosch",
+      "xgi90": null
+     },
+     {
+      "name": "Marvin Friedrich",
+      "pos": "CD-R",
+      "jersey": "5",
+      "place": 6,
+      "short": "M. Friedrich",
+      "xgi90": null
+     },
+     {
+      "name": "Aljoscha Kemlein",
+      "pos": "CM-L",
+      "jersey": "6",
+      "place": 8,
+      "short": "A. Kemlein",
+      "xgi90": null
+     },
+     {
+      "name": "Jeong Woo-Yeong",
+      "pos": "CM-R",
+      "jersey": "11",
+      "place": 7,
+      "short": "J. Woo-Yeong",
+      "xgi90": null
+     },
+     {
+      "name": "Michel Aebischer",
+      "pos": "AM",
+      "jersey": "20",
+      "place": 11,
+      "short": "M. Aebischer",
+      "xgi90": null
+     },
+     {
+      "name": "Tom Rothe",
+      "pos": "LM",
+      "jersey": "15",
+      "place": 3,
+      "short": "T. Rothe",
+      "xgi90": null
+     },
+     {
+      "name": "Christopher Trimmel",
+      "pos": "RM",
+      "jersey": "28",
+      "place": 2,
+      "short": "C. Trimmel",
+      "xgi90": null
+     },
+     {
+      "name": "Emmanuel Latte Lath",
+      "pos": "CF-L",
+      "jersey": "29",
+      "place": 9,
+      "short": "E. Latte Lath",
+      "xgi90": null
+     },
+     {
+      "name": "Andrej Ilić",
+      "pos": "CF-R",
+      "jersey": "23",
+      "place": 10,
+      "short": "A. Ilić",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "Werder Bremen": {
    "name": "Werder Bremen",
@@ -1046,12 +1230,12 @@
     }
    ],
    "market": {
-    "h": 0.2457673054235883,
-    "d": 0.2247871695947454,
-    "a": 0.5294455249816663,
+    "h": 0.22591055786076533,
+    "d": 0.22591055786076533,
+    "a": 0.5481788842784694,
     "book": "DraftKings"
    },
-   "state": "injury",
+   "state": "lineup",
    "adj": {
     "home": 1.0117577693256723,
     "away": 0.9952150447701298,
@@ -1138,17 +1322,17 @@
       "a": 0.42721760580063217
      },
      "market": {
-      "h": 0.2457673054235883,
-      "d": 0.2247871695947454,
-      "a": 0.5294455249816663
+      "h": 0.22591055786076533,
+      "d": 0.22591055786076533,
+      "a": 0.5481788842784694
      },
      "edge": {
-      "h": 0.09740637481882428,
-      "d": 0.004821544362209967,
-      "a": -0.10222791918103413
+      "h": 0.11726312238164724,
+      "d": 0.003698156096190036,
+      "a": -0.12096127847783722
      },
      "book": "DraftKings",
-     "note": "시장(마진 제거)은 원정승 53%, 모델은 43% — 모델이 10%p 낮게 봅니다. 호펜하임에 불리한 지표(결손 9%(상대 6%), 휴식 7일로 상대(8일)보다 1일 적음)를 시장보다 무겁게 봤습니다."
+     "note": "시장(마진 제거)은 원정승 55%, 모델은 43% — 모델이 12%p 낮게 봅니다. 호펜하임에 불리한 지표(결손 9%(상대 6%), 휴식 7일로 상대(8일)보다 1일 적음)를 시장보다 무겁게 봤습니다."
     },
     "dc_grid": {
      "n": 5,
@@ -1351,9 +1535,9 @@
     "risks": [
      "우니온 베를린 결손 6% — Derrick Koehn(D·결장), Josip Juranovic(M·출전 가능 50%), Rani Khedira(M·출전 가능 50%)",
      "호펜하임 결손 9% — Ozan Kabak(D·결장), Wouter Burger(M·결장), Bernardo(D·출전 가능 50%)",
-     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+     "선발 XI 공개분이 반영된 상태입니다. 킥오프까지 라인업이 바뀌면 다시 계산합니다."
     ],
-    "state": "injury"
+    "state": "lineup"
    }
   },
   {
