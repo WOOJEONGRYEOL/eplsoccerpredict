@@ -1,7 +1,7 @@
 {
  "build": "9f1bcf0298",
- "generated_at": "2026-12-20T13:19:34Z",
- "updated_kst": "2026-12-20 22:19",
+ "generated_at": "2026-12-20T13:49:32Z",
+ "updated_kst": "2026-12-20 22:49",
  "mode": "auto",
  "league": {
   "code": "ger.1",
@@ -21,7 +21,7 @@
   "<b>1,647</b>경기 학습",
   "다음 라운드 <b>3</b>경기",
   "SportsGambler 부상·징계 <b>18</b>팀 반영",
-  "ESPN 선발 <b>0</b>팀",
+  "ESPN 선발 <b>2</b>팀",
   "ClubElo · 슈팅 기반 xG"
  ],
  "note": "<b>적용</b> — 두 모델의 확률을 위 공식대로 합치고, SportsGambler 부상·징계(결장 0% · 의심 50%)를 Dixon-Coles의 기대득점(λ)에 최대 ±15% 반영합니다. 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 두 모델의 비중, 베팅 업체 배당과의 차이를 볼 수 있고, 어려운 지표는 페이지 아래 <b>용어 풀이</b>에 한 줄씩 정리해 두었습니다.<div class=\"bt-lead\">아래 표는 <b>과거 1,341경기를 사후에 몰래 보지 않고</b>(그 경기가 열리기 전에 예측해 두고) 채점한 분데스리가 결과입니다. <b>오차 점수(<button type='button' class='term-tip' aria-expanded='false' data-term='Log-loss' data-tip='예측 확률이 실제 결과에 얼마나 가까웠는지 재는 오차 점수입니다. 낮을수록 정확하고, 동전 던지기처럼 33%씩 찍으면 1.10입니다.'>Log-loss<span class='ti' aria-hidden='true'>?</span></button>)는 0에 가까울수록 정확</b>하고, 승·무·패를 <b>아무렇게나 동전 던지기(33%씩)로 찍으면 1.099점</b>이 나옵니다. 두 모델을 섞은 앙상블(0.9951)이 각 모델 단독(1.0130·1.0053)보다 오차가 작고, 베팅 시장 배당(0.9726)보다는 아직 오차가 큽니다.</div><table class=\"bt\"><tr><th>모델 / 비교 대상</th><th>예측 오차 ↓<br>(낮을수록 정확)</th><th>실제 적중률 ↑</th></tr><tr><td>Dixon-Coles(득점 통계) 단독</td><td>1.0130</td><td>51.6%</td></tr><tr><td>LightGBM(AI 지표) 단독</td><td>1.0053</td><td>50.6%</td></tr><tr class=\"ours\"><td>우리 최종 앙상블 (1,341경기 실전형 테스트)</td><td>0.9951</td><td>51.7%</td></tr><tr><td>시장 배당(마감, 베팅 업체) — 비교 기준</td><td>0.9726</td><td>53.5%</td></tr><tr class=\"ref\"><td>참고 · 동전 던지기처럼 33%씩 찍기</td><td>1.0986</td><td>—</td></tr></table><div class=\"scale\"><div class=\"sc-h\">Log-loss 눈금 — 이 숫자가 어느 정도인지</div><ul><li class=\"worst\"><span class=\"v\">1.10</span>아무렇게나 찍기(승·무·패 33%씩) — <em>꼴찌 기준</em></li><li class=\"ours\"><span class=\"v\">0.995</span><b>우리 앙상블</b>(0.9951 · 적중률 51.7%) — <em>단독 모델보다 개선</em></li><li class=\"best\"><span class=\"v\">0.97</span><b>베팅 시장 마감 배당</b>(0.9726 · 적중률 53.5%) — <em>현실 축구에서 사실상 최고치</em></li><li class=\"perfect\"><span class=\"v\">0.00</span>100% 전부 맞힘 — <em>이론상 완벽, 실제로는 불가능</em></li></ul><div class=\"sc-note\">1.10이 꼴찌 기준이고 0.97가 현실 최고치입니다. 우리 앙상블은 <b>0.995</b>입니다. 분데스리가는 2025-26 이전 공개 xG 가 없어 2026-27 실제 xG 로 맞춘 슈팅 기반 추정식(0.22×유효슈팅 + 0.07×그 외 슈팅)을 쓰며, LightGBM 에 유효슈팅·코너 최근 5경기 4개 지표를 더했습니다.</div></div>",
@@ -396,7 +396,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 1.0216956944288,
-   "lineup": null
+   "lineup": {
+    "formation": "4-2-3-1",
+    "xi": [
+     {
+      "name": "Mio Backhaus",
+      "pos": "G",
+      "jersey": "1",
+      "place": 1,
+      "short": "M. Backhaus",
+      "xgi90": null
+     },
+     {
+      "name": "Lukas Kübler",
+      "pos": "D",
+      "jersey": "17",
+      "place": 2,
+      "short": "L. Kübler",
+      "xgi90": null
+     },
+     {
+      "name": "Philipp Lienhart",
+      "pos": "D",
+      "jersey": "3",
+      "place": 6,
+      "short": "P. Lienhart",
+      "xgi90": null
+     },
+     {
+      "name": "Philipp Treu",
+      "pos": "D",
+      "jersey": "29",
+      "place": 3,
+      "short": "P. Treu",
+      "xgi90": null
+     },
+     {
+      "name": "Matthias Ginter",
+      "pos": "D",
+      "jersey": "28",
+      "place": 5,
+      "short": "M. Ginter",
+      "xgi90": null
+     },
+     {
+      "name": "Vincenzo Grifo",
+      "pos": "M",
+      "jersey": "32",
+      "place": 11,
+      "short": "V. Grifo",
+      "xgi90": null
+     },
+     {
+      "name": "Yannick Engelhardt",
+      "pos": "M",
+      "jersey": "16",
+      "place": 4,
+      "short": "Y. Engelhardt",
+      "xgi90": null
+     },
+     {
+      "name": "Yuito Suzuki",
+      "pos": "M",
+      "jersey": "14",
+      "place": 10,
+      "short": "Y. Suzuki",
+      "xgi90": null
+     },
+     {
+      "name": "Niklas Beste",
+      "pos": "M",
+      "jersey": "19",
+      "place": 7,
+      "short": "N. Beste",
+      "xgi90": null
+     },
+     {
+      "name": "Maximilian Eggestein",
+      "pos": "M",
+      "jersey": "8",
+      "place": 8,
+      "short": "M. Eggestein",
+      "xgi90": null
+     },
+     {
+      "name": "Lucas Höler",
+      "pos": "F",
+      "jersey": "9",
+      "place": 9,
+      "short": "L. Höler",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "Hamburg": {
    "name": "Hamburg",
@@ -871,7 +963,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 1.0162831911643495,
-   "lineup": null
+   "lineup": {
+    "formation": "4-2-3-1",
+    "xi": [
+     {
+      "name": "Dennis Seimen",
+      "pos": "G",
+      "jersey": "41",
+      "place": 1,
+      "short": "D. Seimen",
+      "xgi90": null
+     },
+     {
+      "name": "Maximilian Mittelstädt",
+      "pos": "D",
+      "jersey": "7",
+      "place": 3,
+      "short": "M. Mittelstädt",
+      "xgi90": null
+     },
+     {
+      "name": "Luca Jaquez",
+      "pos": "D",
+      "jersey": "14",
+      "place": 6,
+      "short": "L. Jaquez",
+      "xgi90": null
+     },
+     {
+      "name": "Finn Jeltsch",
+      "pos": "D",
+      "jersey": "29",
+      "place": 5,
+      "short": "F. Jeltsch",
+      "xgi90": null
+     },
+     {
+      "name": "Lorenz Assignon",
+      "pos": "D",
+      "jersey": "22",
+      "place": 2,
+      "short": "L. Assignon",
+      "xgi90": null
+     },
+     {
+      "name": "Atakan Karazor",
+      "pos": "M",
+      "jersey": "16",
+      "place": 8,
+      "short": "A. Karazor",
+      "xgi90": null
+     },
+     {
+      "name": "Tiago Tomás",
+      "pos": "M",
+      "jersey": "8",
+      "place": 7,
+      "short": "T. Tomás",
+      "xgi90": null
+     },
+     {
+      "name": "Angelo Stiller",
+      "pos": "M",
+      "jersey": "6",
+      "place": 4,
+      "short": "A. Stiller",
+      "xgi90": null
+     },
+     {
+      "name": "Bilal El Khannouss",
+      "pos": "M",
+      "jersey": "11",
+      "place": 10,
+      "short": "B. El Khannouss",
+      "xgi90": null
+     },
+     {
+      "name": "Chris Führich",
+      "pos": "M",
+      "jersey": "10",
+      "place": 11,
+      "short": "C. Führich",
+      "xgi90": null
+     },
+     {
+      "name": "Ermedin Demirovic",
+      "pos": "F",
+      "jersey": "9",
+      "place": 9,
+      "short": "E. Demirovic",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "Union Berlin": {
    "name": "Union Berlin",
@@ -1051,7 +1235,7 @@
     "a": 0.2753195673549656,
     "book": "DraftKings"
    },
-   "state": "injury",
+   "state": "lineup",
    "adj": {
     "home": 1.0216956944288,
     "away": 1.0162831911643495,
@@ -1350,9 +1534,9 @@
     "risks": [
      "프라이부르크 결손 4% — Derry Scherhant(F·출전 가능 50%)",
      "슈투트가르트 결손 5% — Jeff Chabot(D·결장), Ramon Hendriks(D·출전 가능 50%)",
-     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+     "선발 XI 공개분이 반영된 상태입니다. 킥오프까지 라인업이 바뀌면 다시 계산합니다."
     ],
-    "state": "injury"
+    "state": "lineup"
    }
   },
   {
