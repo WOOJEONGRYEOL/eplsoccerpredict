@@ -111,6 +111,16 @@ def _jersey(value) -> str:
     return s if s else ""
 
 
+_BAD_POS = {"SUB", "?", "N/A", "NA", "-", "NONE"}
+
+
+def _valid_pos(value) -> str:
+    """선발 선수의 포지션 약어 — ESPN 이 세부 배치(formationPlace) 공개 전 과도기
+    응답에서 선발 11명 전원의 position.abbreviation 을 'SUB' 로 내려줄 때가 있다.
+    'SUB' 같은 자리표시자는 유효한 포지션으로 쓰지 않는다."""
+    s = str(value or "").strip()
+    return "" if s.upper() in _BAD_POS else s
+
 def _short_name(athlete: dict, full: str) -> str:
     """그라운드에 적을 짧은 이름 — shortName('B. Verbruggen'), 없으면 성, 그다음 마지막 토막."""
     for key in ("shortName", "lastName"):
@@ -158,7 +168,12 @@ def espn_lineup(summary: dict, players_by_fd: dict[str, list[Player]],
                 p = by_name.get(_norm(tok))
                 if p:
                     break
-            pos = (s.get("position") or {}).get("abbreviation") or (p.pos if p else "?")
+            # 경기 전 ESPN 이 세부 배치를 채우기 전에는 선발 선수의 position 이 "SUB"
+            # 로 내려온다 → 그때는 athlete.position(G·D·M·F) → FPL 포지션 순으로 대신한다.
+            pos = (_valid_pos((s.get("position") or {}).get("abbreviation"))
+                   or _valid_pos((athlete.get("position") or {}).get("abbreviation"))
+                   or _valid_pos(p.pos if p else "")
+                   or "?")
             xi.append({"name": full, "pos": pos,
                        "jersey": _jersey(s.get("jersey", athlete.get("jersey"))),
                        "place": _int_or_none(s.get("formationPlace")),

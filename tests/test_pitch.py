@@ -107,18 +107,93 @@ class LineSplitTest(unittest.TestCase):
         self.assertEqual(gk["name"], "Robert Sanchez")   # formationPlace 1 → 골키퍼
         self.assertEqual(sum(len(ln) for ln in lines), 10)
 
-    def test_unknown_position_still_placed(self):
+    def test_unknown_positions_do_not_mix_goalkeeper_into_outfield(self):
+        """포지션·formationPlace 가 모두 비어도 유일한 등번호 1번은 골키퍼로 빼낸다."""
         xi = xi_4231()
         for p in xi:
             p["pos"] = "?"
             p["place"] = None
+        gk, lines = B._lines("4-2-3-1", xi)
+        self.assertEqual(gk["name"], "Robert Sanchez")
+        self.assertEqual(sum(len(ln) for ln in lines), 10)   # 골키퍼가 야수 줄에 섞이지 않는다
+        self.assertEqual([len(ln) for ln in lines], [4, 2, 3, 1])
+
+    def test_truly_unknown_all_eleven_is_still_placed_safely(self):
+        """등번호 1번도 없을 만큼 정보가 없으면 전원을 잃지 않고 배치하되 줄 수는 유지."""
+        xi = xi_4231()
+        for p in xi:
+            p["pos"] = "?"
+            p["place"] = None
+        xi[0]["jersey"] = ""                             # 등번호 1번 단서도 없음
         gk, lines = B._lines("", xi)
-        self.assertEqual(sum(len(ln) for ln in lines), 11)   # GK 판별 불가 → 전원 야수 취급
+        self.assertIsNone(gk)
+        self.assertEqual(sum(len(ln) for ln in lines), 11)
+
+    def test_lone_unknown_position_is_goalkeeper(self):
+        """10명이 일반 포지션인데 한 명만 포지션 미상이면 그 선수가 골키퍼."""
+        xi = xi_4231()
+        xi[0]["pos"] = "?"                               # GK 약어만 지워짐
+        xi[0]["place"] = None
+        gk, lines = B._lines("4-2-3-1", xi)
+        self.assertEqual(gk["name"], "Robert Sanchez")
+        self.assertEqual(sum(len(ln) for ln in lines), 10)
+
+    def test_sub_placeholder_is_not_a_position(self):
+        """'SUB'·'?' 는 ESPN 과도기 자리표시자 — formationPlace 로 깊이를 지어내지 않는다."""
+        self.assertEqual(B._pos_layout("SUB", None), (2.0, 0.5))
+        self.assertEqual(B._pos_layout("SUB", 5), (2.0, 0.5))
+        self.assertEqual(B._pos_layout("?", None), (2.0, 0.5))
+        self.assertEqual(B._pos_layout("", None), (2.0, 0.5))
+        self.assertFalse(B._is_known_pos("SUB"))
+        self.assertFalse(B._is_known_pos("?"))
+        self.assertTrue(B._is_known_pos("G"))
+
+    def test_sub_with_place_one_is_goalkeeper(self):
+        """포지션이 'SUB' 로 지워져도 formationPlace 1 이면 골키퍼."""
+        xi = xi_4231()
+        xi[0]["pos"] = "SUB"
+        gk, lines = B._lines("4-2-3-1", xi)
+        self.assertEqual(gk["name"], "Robert Sanchez")
+        self.assertEqual(sum(len(ln) for ln in lines), 10)
 
     def test_no_players(self):
         gk, lines = B._lines("4-4-2", [])
         self.assertIsNone(gk)
         self.assertEqual(lines, [])
+
+
+def xi_transitional(team: str) -> list[dict]:
+    """ESPN 과도기 응답 — 선발 11명의 place 가 모두 None, pos 는 athlete.position(G·D·M·F)."""
+    rows = {
+        "fiorentina": [
+            ("G", "43", "D. de Gea", "David de Gea"),
+            ("D", "33", "Viery", "Viery"),
+            ("D", "3", "R. Dragusin", "Radu Dragusin"),
+            ("D", "20", "\u00c1. Jim\u00e9nez", "\u00c1lex Jim\u00e9nez"),
+            ("D", "2", "Dod\u00f4", "Dod\u00f4"),
+            ("M", "42", "C. Inao Oula\u00ef", "Christ Inao Oula\u00ef"),
+            ("M", "14", "A. Atta", "Arthur Atta"),
+            ("M", "4", "M. Brescianini", "Marco Brescianini"),
+            ("F", "32", "M. Pellegrino", "Mateo Pellegrino"),
+            ("M", "28", "P. Gon\u00e7alves", "Pedro Gon\u00e7alves"),
+            ("F", "29", "W. Gnonto", "Wilfried Gnonto"),
+        ],
+        "bologna": [
+            ("G", "1", "L. Skorupski", "Lukasz Skorupski"),
+            ("D", "16", "N. Casale", "Nicol\u00f3 Casale"),
+            ("D", "3", "A. Theate", "Arthur Theate"),
+            ("D", "36", "M. Darmian", "Matteo Darmian"),
+            ("M", "17", "O. El Azzouzi", "Oussama El Azzouzi"),
+            ("M", "6", "N. Moro", "Nikola Moro"),
+            ("D", "33", "J. Miranda", "Juan Miranda"),
+            ("D", "20", "N. Zortea", "Nadir Zortea"),
+            ("F", "21", "J. Odgaard", "Jens Odgaard"),
+            ("F", "11", "S. Mbangula", "Samuel Mbangula"),
+            ("F", "28", "N. Cambiaghi", "Nicol\u00f2 Cambiaghi"),
+        ],
+    }[team]
+    return [{"name": full, "pos": pos, "jersey": j, "place": None, "short": short, "xgi90": None}
+            for pos, j, short, full in rows]
 
 
 class SvgLayoutTest(unittest.TestCase):
@@ -215,6 +290,48 @@ class SvgLayoutTest(unittest.TestCase):
                 a, b = boxes[i][1], boxes[j][1]
                 hit = not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
                 self.assertFalse(hit, f"이름 겹침: {boxes[i][0]} ↔ {boxes[j][0]}")
+
+
+class TransitionalLineupLayoutTest(unittest.TestCase):
+    """ESPN 이 place=None·'SUB' 로 내려준 과도기 라인업도 골키퍼가 골문 앞에 선다."""
+
+    def setUp(self):
+        self.svg = B.pitch_svg(
+            {"formation": "4-3-3", "xi": xi_transitional("fiorentina")},
+            {"formation": "3-4-3", "xi": xi_transitional("bologna")},
+            uid="m401874836")
+        self.ps = {p["name"]: p for p in players(self.svg)}
+
+    def test_goalkeepers_stand_in_front_of_goals(self):
+        self.assertAlmostEqual(self.ps["David de Gea"]["x"], B.PX + B.GK_DEPTH * B.HALF, places=1)
+        self.assertAlmostEqual(self.ps["Lukasz Skorupski"]["x"], B.PX + B.PW - B.GK_DEPTH * B.HALF, places=1)
+        self.assertAlmostEqual(self.ps["David de Gea"]["x"], 40.0, places=1)
+        self.assertAlmostEqual(self.ps["Lukasz Skorupski"]["x"], 580.0, places=1)
+
+    def test_goalkeepers_are_ahead_of_their_back_lines(self):
+        self.assertLess(self.ps["David de Gea"]["x"], self.ps["Viery"]["x"])
+        self.assertGreater(self.ps["Lukasz Skorupski"]["x"], self.ps["Nicoló Casale"]["x"])
+
+    def test_formation_rows_are_kept(self):
+        gk_h, lines_h = B._lines("4-3-3", xi_transitional("fiorentina"))
+        self.assertEqual(gk_h["name"], "David de Gea")
+        self.assertEqual([len(ln) for ln in lines_h], [4, 3, 3])
+        gk_a, lines_a = B._lines("3-4-3", xi_transitional("bologna"))
+        self.assertEqual(gk_a["name"], "Lukasz Skorupski")
+        self.assertEqual([len(ln) for ln in lines_a], [3, 4, 3])
+
+    def test_twenty_two_players_and_no_sub_in_titles(self):
+        self.assertEqual(len(self.ps), 22)
+        for p in self.ps.values():
+            self.assertNotIn("SUB", p["pos"])
+            self.assertNotEqual(p["pos"], "?")
+
+    def test_all_players_inside_pitch(self):
+        for p in self.ps.values():
+            self.assertGreater(p["x"], B.PX + 8)
+            self.assertLess(p["x"], B.PX + B.PW - 8)
+            self.assertGreater(p["y"], B.PY + 8)
+            self.assertLess(p["y"], B.PY + B.PH - 8)
 
 
 class PitchBlockTest(unittest.TestCase):

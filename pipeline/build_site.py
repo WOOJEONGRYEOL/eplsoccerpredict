@@ -1220,9 +1220,20 @@ _D_FW = {"F", "FW", "ST"}
 _D_WING = {"W", "LW", "RW", "IF", "WF"}
 
 
+_UNKNOWN_POS = {"", "?", "SUB", "N/A", "NA", "-", "NONE"}
+
+
+def _is_known_pos(pos: str | None) -> bool:
+    """실제 포지션 약어인지 — ESPN 과도기 응답의 'SUB'·빈값·'?' 는 포지션 미상."""
+    return (pos or "").strip().upper().replace(" ", "") not in _UNKNOWN_POS
+
+
 def _pos_layout(pos: str, place: int | None) -> tuple[float, float]:
     """포지션 약어 → (깊이, 좌우). 깊이 0=골키퍼, 1=수비 … 4=최전방. 좌우 0=왼쪽, 0.5=중앙, 1=오른쪽."""
     s = (pos or "").strip().upper().replace(" ", "").replace("_", "-")
+    if not _is_known_pos(s):
+        # 포지션 미상('?'·'SUB'·빈값) — 골키퍼로도, formationPlace 로도 깊이를 지어내지 않는다
+        return 2.0, 0.5
     if s in {"G", "GK", "GOALKEEPER"}:
         return 0.0, 0.5
     lat = 0.5
@@ -1299,6 +1310,19 @@ def _lines(formation: str, xi: list[dict]) -> tuple[dict | None, list[list[dict]
     gk_idx = next((i for i, p in enumerate(players) if p["_depth"] == 0.0), None)
     if gk_idx is None:
         gk_idx = next((i for i, p in enumerate(players) if p.get("place") == 1), None)
+    if gk_idx is None and len(players) == 11:
+        # 방어: ESPN 과도기 응답처럼 골키퍼의 포지션이 지워진 경우
+        #  ① 포지션 미상(SUB·?·빈값)이 딱 한 명, 나머지 10명이 일반 포지션이면 그 한 명이 골키퍼
+        #  ② 그래도 없으면 등번호 1번이 유일한 한 명
+        unknown = [i for i, p in enumerate(players)
+                   if not _is_known_pos(p.get("pos")) and p.get("place") is None]
+        if len(unknown) == 1:
+            gk_idx = unknown[0]
+        else:
+            ones = [i for i, p in enumerate(players)
+                    if str(p.get("jersey") or "").strip() == "1"]
+            if len(ones) == 1:
+                gk_idx = ones[0]
     gk = {**players[gk_idx], "_depth": 0.0} if gk_idx is not None else None
     outfield = [p for i, p in enumerate(players) if i != gk_idx]
     if not outfield:

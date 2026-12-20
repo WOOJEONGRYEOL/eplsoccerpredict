@@ -93,6 +93,70 @@ class EspnLineupFieldsTest(unittest.TestCase):
     def test_no_rosters(self):
         self.assertIsNone(INJ.espn_lineup({}, {}))
 
+    def test_transitional_sub_falls_back_to_athlete_position(self):
+        """ESPN 과도기 응답: 선발 position 이 'SUB'·formationPlace None 이어도
+        athlete.position(G·D·M·F)으로 포지션을 잡고 'SUB' 는 저장하지 않는다."""
+        def p(athlete_pos, place, jersey, full, short):
+            x = _player("SUB", place, jersey, full, short)
+            x["athlete"]["position"] = {"abbreviation": athlete_pos}
+            return x
+        home = _side("Fiorentina", "4-3-3", [
+            p("G", None, "43", "David de Gea", "D. de Gea"),
+            p("D", None, "33", "Viery", "Viery"),
+            p("D", None, "3", "Radu Dragusin", "R. Dragusin"),
+            p("D", None, "20", "Álex Jiménez", "Á. Jiménez"),
+            p("D", None, "2", "Dodô", "Dodô"),
+            p("M", None, "42", "Christ Inao Oulaï", "C. Inao Oulaï"),
+            p("M", None, "14", "Arthur Atta", "A. Atta"),
+            p("M", None, "4", "Marco Brescianini", "M. Brescianini"),
+            p("F", None, "32", "Mateo Pellegrino", "M. Pellegrino"),
+            p("M", None, "28", "Pedro Gonçalves", "P. Gonçalves"),
+            p("F", None, "29", "Wilfried Gnonto", "W. Gnonto"),
+        ])
+        away = _side("Bologna", "3-4-3", [
+            p("G", None, "1", "Lukasz Skorupski", "L. Skorupski"),
+        ] + [p("D", None, str(i), f"Player {i}", f"P. {i}") for i in range(2, 12)])
+        lu = INJ.espn_lineup({"rosters": [home, away]}, {})
+        xi = lu["Fiorentina"]["xi"]
+        self.assertEqual(len(xi), 11)
+        self.assertEqual(xi[0]["name"], "David de Gea")
+        self.assertEqual(xi[0]["pos"], "G")             # athlete.position → 골키퍼
+        self.assertEqual(sorted({x["pos"] for x in xi}), ["D", "F", "G", "M"])
+        self.assertTrue(all(x["pos"] != "SUB" for x in xi))
+        self.assertTrue(all(x["place"] is None for x in xi))
+        self.assertEqual(lu["Bologna"]["xi"][0]["pos"], "G")
+
+    def test_empty_or_missing_position_falls_back_to_fpl_position(self):
+        """ESPN 포지션이 비어 있으면 FPL 포지션(GK·DF·MF·FW) → '?' 순으로 대신한다."""
+        squad = [INJ.Player(name="Salah", full="Mohamed Salah", last="Salah", pos="FW",
+                            status="a", chance=100, news="", xgi=5.0, minutes=900, strength=1.0)]
+        def p(pos_abbr, athlete_pos, place, jersey, full, short):
+            x = _player(pos_abbr, place, jersey, full, short)
+            x["athlete"]["position"] = ({"abbreviation": athlete_pos} if athlete_pos is not None else None)
+            return x
+        home = _side("Chelsea", "4-2-3-1", [
+            p("", "G", "1", "1", "Robert Sanchez", "R. Sanchez"),
+            p("", None, "2", "24", "Reece James", "R. James"),
+            p("", None, "3", "3", "Marc Cucurella", "M. Cucurella"),
+            p("", None, "4", "25", "Moises Caicedo", "M. Caicedo"),
+            p("", None, "5", "6", "Levi Colwill", "L. Colwill"),
+            p("", None, "6", "4", "Tosin Adarabioyo", "T. Adarabioyo"),
+            p("", None, "7", "11", "Noni Madueke", "N. Madueke"),
+            p("", None, "8", "8", "Enzo Fernandez", "E. Fernandez"),
+            p("", None, "9", "15", "Nicolas Jackson", "N. Jackson"),
+            p("", None, "10", "20", "Cole Palmer", "C. Palmer"),
+            p("", None, "11", "10", "Mykhailo Mudryk", "M. Mudryk"),
+        ])
+        away = _side("Everton", "4-4-2", [
+            p(None, None, None, None, "Mohamed Salah", ""),
+        ] + [p("SUB", "", None, None, f"Player {i}", "") for i in range(2, 12)])
+        lu = INJ.espn_lineup({"rosters": [home, away]}, {"Everton": squad})
+        xi_c = lu["Chelsea"]["xi"]
+        self.assertEqual(xi_c[0]["pos"], "G")                    # athlete.position
+        self.assertTrue(all(x["pos"] == "?" for x in xi_c[1:]))  # 비어 있고 fallback 도 없으면 '?'
+        self.assertEqual(lu["Everton"]["xi"][0]["pos"], "FW")   # FPL 포지션
+        self.assertTrue(all(x["pos"] == "?" for x in lu["Everton"]["xi"][1:]))
+
 
 class FplFullNameTest(unittest.TestCase):
     """부상자 목록은 화면용으로 풀네임(first_name + second_name)을 쓴다."""
