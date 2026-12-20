@@ -51,7 +51,8 @@ CURRENT_18 = set(SG_GER_TEAMS.values())
 class BundesligaConfigTest(unittest.TestCase):
     def test_league_registered_as_fourth_tab(self):
         self.assertIn("ger.1", C.LEAGUES)
-        self.assertEqual(C.LEAGUE_ORDER, ["eng.1", "esp.1", "ita.1", "ger.1"])
+        self.assertEqual(C.LEAGUE_ORDER[:4], ["eng.1", "esp.1", "ita.1", "ger.1"])
+        self.assertEqual(C.LEAGUE_ORDER[4:], ["uefa.champions", "uefa.europa"])
         m = C.LEAGUES["ger.1"]
         self.assertEqual(m["code"], "ger.1")
         self.assertEqual(m["ko"], "분데스리가")
@@ -177,7 +178,7 @@ class BundesligaDataTest(unittest.TestCase):
             r'<script id="payload" type="application/json">(.*?)</script>', html, re.S).group(1))
         self.assertEqual(data["order"], ["eng.1", "esp.1", "ita.1", "ger.1"])
         self.assertEqual(data["leagues"]["ger.1"]["league"]["ko"], "분데스리가")
-        self.assertIn("유럽 4대 축구 리그 승부 예측", html)
+        self.assertIn("유럽 4대 리그 · UEFA 승부 예측", html)
 
 
 def _js_funcs(template: str) -> str:

@@ -103,8 +103,17 @@ def shap_breakdown(raw_row, feats: list[str], top_k: int = 7) -> dict:
 
 
 class DixonColes:
-    def __init__(self, xi: float = C.XI):
+    def __init__(self, xi: float = C.XI, reg: float = 0.0, use_elo: bool = False,
+                 window_days: int | None = None):
         self.xi = xi
+        # UEFA 용 선택 인자 — 기본값(reg=0·use_elo=False·window 없음)은 기존 4대 리그 식과 똑같다.
+        self.reg = float(reg)
+        self.use_elo = bool(use_elo)
+        self.window_days = window_days
+        self.beta = 0.0
+        self.team_elo: dict[str, float] = {}
+        self.mean_a = 0.0
+        self.mean_d = 0.0
         self.teams: list[str] = []
         self.idx: dict[str, int] = {}
         self.attack = None
@@ -112,7 +121,111 @@ class DixonColes:
         self.gamma = 0.25
         self.rho = -0.05
 
-    def fit(self, matches: pd.DataFrame, teams: list[str] | None = None) -> "DixonColes":
+    def _fit_uefa(self, matches: pd.DataFrame, teams: list[str] | None, cutoff) -> "DixonColes":
+        """UEFA 백테스트(src/models.py DixonColes)와 같은 정규화·Elo 공변량·1500일 창 버전."""
+        d = matches.copy()
+        datecol = "kickoff" if "kickoff" in d.columns else "date"
+        dt = pd.to_datetime(d[datecol])
+        ref = pd.Timestamp(cutoff) if cutoff is not None else dt.max()
+        d = d[dt < ref]
+        dt = pd.to_datetime(d[datecol])
+        if self.window_days:
+            keep = dt >= ref - pd.Timedelta(days=self.window_days)
+            d = d[keep]
+            dt = dt[keep]
+        d = d[d.fthg.notna() & d.ftag.notna()]
+        dt = dt.loc[d.index]
+        if teams is not None:
+            d = d[d.home.isin(teams) & d.away.isin(teams)]
+            dt = dt.loc[d.index]
+        self.teams = sorted(teams if teams is not None else set(d.home) | set(d.away))
+        self.idx = {t: i for i, t in enumerate(self.teams)}
+        n = len(self.teams)
+        d = d[d.home.isin(self.idx) & d.away.isin(self.idx)]
+        dt = dt.loc[d.index]
+        hi = d.home.map(self.idx).to_numpy()
+        ai = d.away.map(self.idx).to_numpy()
+        x = d.fthg.to_numpy(float)
+        y = d.ftag.to_numpy(float)
+        days = (ref - dt).dt.total_seconds().to_numpy() / 86400.0
+        w = np.exp(-self.xi * days)
+        if self.use_elo:
+            z = (d["elo_h"].fillna(0.0).to_numpy(float) - d["elo_a"].fillna(0.0).to_numpy(float)) / 400.0
+        else:
+            z = np.zeros(len(d))
+        m00, m01 = (x == 0) & (y == 0), (x == 0) & (y == 1)
+        m10, m11 = (x == 1) & (y == 0), (x == 1) & (y == 1)
+        reg = self.reg
+        use_elo = self.use_elo
+
+        def unpack(p):
+            a, dd, gamma, rho = p[:n], p[n:2 * n], p[2 * n], p[2 * n + 1]
+            beta = p[2 * n + 2] if use_elo else 0.0
+            return a, dd, gamma, rho, beta
+
+        def nll_grad(p):
+            a, dd, gamma, rho, beta = unpack(p)
+            bz = beta * z if use_elo else 0.0
+            lh = np.exp(a[hi] + dd[ai] + gamma + bz)
+            la = np.exp(a[ai] + dd[hi] - bz)
+            t00 = np.clip(1.0 - lh * la * rho, 1e-10, None)
+            t01 = np.clip(1.0 + lh * rho, 1e-10, None)
+            t10 = np.clip(1.0 + la * rho, 1e-10, None)
+            t11 = np.full_like(lh, max(1e-10, 1.0 - rho))
+            ll = x * np.log(lh) - lh + y * np.log(la) - la
+            tau = np.ones_like(lh)
+            tau[m00] = t00[m00]
+            tau[m01] = t01[m01]
+            tau[m10] = t10[m10]
+            tau[m11] = t11[m11]
+            reg_term = reg * (np.sum(a * a) + np.sum(dd * dd)) + (reg * beta * beta if use_elo else 0.0)
+            nll = -np.sum(w * (ll + np.log(tau))) + reg_term
+            dlh = x / lh - 1.0
+            dla = y / la - 1.0
+            dlh[m00] += (-la[m00] * rho) / t00[m00]
+            dla[m00] += (-lh[m00] * rho) / t00[m00]
+            dlh[m01] += rho / t01[m01]
+            dla[m10] += rho / t10[m10]
+            dlogrho = np.zeros_like(lh)
+            dlogrho[m00] += (-lh[m00] * la[m00]) / t00[m00]
+            dlogrho[m01] += lh[m01] / t01[m01]
+            dlogrho[m10] += la[m10] / t10[m10]
+            dlogrho[m11] += -1.0 / t11[m11]
+            ga = np.zeros(n)
+            gd = np.zeros(n)
+            gh = -w * lh * dlh
+            gaa = -w * la * dla
+            np.add.at(ga, hi, gh)
+            np.add.at(gd, ai, gh)
+            np.add.at(ga, ai, gaa)
+            np.add.at(gd, hi, gaa)
+            gg = float(gh.sum())
+            gr = float((-w * dlogrho).sum())
+            if use_elo:
+                gb = float(np.sum(-w * lh * dlh * z) + np.sum(w * la * dla * z))
+                grad = np.concatenate([ga + 2 * reg * a, gd + 2 * reg * dd, [gg, gr, gb + 2 * reg * beta]])
+            else:
+                grad = np.concatenate([ga + 2 * reg * a, gd + 2 * reg * dd, [gg, gr]])
+            return nll, grad
+
+        p0 = np.concatenate([np.zeros(n), np.full(n, -0.1), [0.25, -0.05] + ([0.0] if use_elo else [])])
+        bounds = [(-3, 3)] * (2 * n) + [(0.0, 1.0), (-0.3, 0.3)] + ([(-2.0, 2.0)] if use_elo else [])
+        res = minimize(nll_grad, p0, jac=True, method="L-BFGS-B", bounds=bounds,
+                       options={"maxiter": 600, "ftol": 1e-10})
+        a, dd, gamma, rho, beta = unpack(res.x)
+        self.attack = a
+        self.defence = dd
+        self.gamma = float(gamma)
+        self.rho = float(rho)
+        self.beta = float(beta)
+        self.shift = 0.0
+        self.mean_a = float(a.mean())
+        self.mean_d = float(dd.mean())
+        return self
+
+    def fit(self, matches: pd.DataFrame, teams: list[str] | None = None, cutoff=None) -> "DixonColes":
+        if self.reg > 0 or self.use_elo or self.window_days is not None:
+            return self._fit_uefa(matches, teams, cutoff)
         d = matches
         if teams is not None:
             d = d[d.home.isin(teams) & d.away.isin(teams)]
@@ -184,12 +297,24 @@ class DixonColes:
         self.gamma = float(gamma)
         self.rho = float(rho)
         self.shift = m          # 식별 제약으로 옮긴 attack 평균(λ 수준 보정에 쓰임)
+        self.mean_a = float(self.attack.mean())
+        self.mean_d = float(self.defence.mean())
         return self
 
     def goal_rates(self, home: str, away: str) -> tuple[float, float]:
-        i, j = self.idx[home], self.idx[away]
-        return (float(np.exp(self.attack[i] + self.defence[j] + self.gamma)),
-                float(np.exp(self.attack[j] + self.defence[i])))
+        i, j = self.idx.get(home), self.idx.get(away)
+        ah = self.attack[i] if i is not None else getattr(self, "mean_a", 0.0)
+        dh = self.defence[i] if i is not None else getattr(self, "mean_d", 0.0)
+        aa = self.attack[j] if j is not None else getattr(self, "mean_a", 0.0)
+        da = self.defence[j] if j is not None else getattr(self, "mean_d", 0.0)
+        bz = 0.0
+        beta = float(getattr(self, "beta", 0.0) or 0.0)
+        if beta:
+            te = getattr(self, "team_elo", {}) or {}
+            if home in te and away in te:
+                bz = beta * (te[home] - te[away]) / 400.0
+        return (float(np.exp(ah + da + self.gamma + bz)),
+                float(np.exp(aa + dh - bz)))
 
     def team_rates(self) -> pd.DataFrame:
         """전체 팀의 경기당 득점·실점 기대값(중립 홈)."""
@@ -219,8 +344,13 @@ def train_lgbm(train: pd.DataFrame, feats: list[str] | None = None) -> "object":
 
 
 def predict(lgbm, dc: DixonColes, up: pd.DataFrame, adj: dict[str, dict],
-            feats: list[str] | None = None, shap_top: int = 7) -> list[dict]:
-    """다가오는 경기별 확률·기대득점·스코어 분포·스코어 격자·TreeSHAP 기여도."""
+            feats: list[str] | None = None, shap_top: int = 7,
+            weights: dict | None = None, p_elo=None) -> list[dict]:
+    """다가오는 경기별 확률·기대득점·스코어 분포·스코어 격자·TreeSHAP 기여도.
+
+    p_elo(하이브리드 Elo 로지스틱 확률)를 주면 UEFA 처럼 3모델 동일가중(weights) 앙상블을 쓴다.
+    주지 않으면 기존 4대 리그식 0.4×LightGBM + 0.6×Dixon-Coles.
+    """
     out = []
     fnames = list(feats or FEATS)
     X = up[fnames]
@@ -236,12 +366,21 @@ def predict(lgbm, dc: DixonColes, up: pd.DataFrame, adj: dict[str, dict],
         p_dc = probs_from_matrix(mat)
         p_lg = np.clip(P_lgbm[k], 1e-9, None)
         p_lg = p_lg / p_lg.sum()
-        p = C.BLEND_W * p_lg + (1 - C.BLEND_W) * p_dc
-        p = p / p.sum()
-        out.append({
-            "p": {"h": float(p[0]), "d": float(p[1]), "a": float(p[2])},
+        row = {
             "p_dc": {"h": float(p_dc[0]), "d": float(p_dc[1]), "a": float(p_dc[2])},
             "p_lgbm": {"h": float(p_lg[0]), "d": float(p_lg[1]), "a": float(p_lg[2])},
+        }
+        if p_elo is not None:
+            pe = np.clip(np.asarray(p_elo[k], dtype=float), 1e-9, None)
+            pe = pe / pe.sum()
+            w = weights or {"dc": 1 / 3, "elo": 1 / 3, "lgbm": 1 / 3}
+            p = w.get("dc", 0.0) * p_dc + w.get("elo", 0.0) * pe + w.get("lgbm", 0.0) * p_lg
+            row["p_elo"] = {"h": float(pe[0]), "d": float(pe[1]), "a": float(pe[2])}
+        else:
+            p = C.BLEND_W * p_lg + (1 - C.BLEND_W) * p_dc
+        p = p / p.sum()
+        row.update({
+            "p": {"h": float(p[0]), "d": float(p[1]), "a": float(p[2])},
             "lambda": {"h": float(lh_adj), "a": float(la_adj)},
             "lambda_raw": {"h": float(lh), "a": float(la)},
             "scores": top_scores(mat, 6),
@@ -250,6 +389,7 @@ def predict(lgbm, dc: DixonColes, up: pd.DataFrame, adj: dict[str, dict],
             "adj": {"home": float(mh), "away": float(ma),
                     "basis": [adj.get(h, {}).get("why", ""), adj.get(a, {}).get("why", "")]},
         })
+        out.append(row)
     return out
 
 

@@ -1,0 +1,1638 @@
+{
+ "build": "450016130d",
+ "generated_at": "2026-12-20T11:50:09Z",
+ "updated_kst": "2026-12-20 20:50",
+ "mode": "auto",
+ "league": {
+  "code": "uefa.champions",
+  "key": "ucl",
+  "name": "챔피언스리그",
+  "ko": "챔피언스리그",
+  "full_ko": "UEFA 챔피언스리그",
+  "inj_source": "SportsGambler"
+ },
+ "season": "2026-27",
+ "gameweek": {
+  "id": 7,
+  "name": "7라운드"
+ },
+ "subtitle": "2026-27 · 리그 페이즈 휴식기 · 다음 7R 1월 말 재개 예정",
+ "tags": [
+  "<b>4,480</b>UEFA 경기 학습",
+  "<b>7R</b> 1월 말 재개 예정",
+  "SportsGambler 부상·징계 <b>33</b>팀 반영",
+  "ESPN 선발 <b>0</b>팀",
+  "90분 정규시간 · ClubElo+자체 Elo 보완"
+ ],
+ "note": "<b>적용</b> — UEFA 대회는 <b>Dixon-Coles+Elo</b>(득점 통계 모델) · <b>Elo 로지스틱</b>(하이브리드 Elo 모델) · <b>LightGBM</b>(AI 지표 모델) 세 모델의 확률을 <b>1/3씩 동일가중</b>으로 평균하고, SportsGambler 부상·징계(결장 0% · 의심 50%)를 Dixon-Coles의 기대득점(λ)에 최대 ±15% 반영합니다. 모든 평가는 <b>90분 정규시간 승·무·패</b> 기준(연장·승부차기 골 제외)이고, ClubElo가 없는 구단은 UEFA 경기 결과로 계산한 자체 Elo를 ClubElo 스케일로 선형 보정해 대체했습니다. 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 세 모델의 비중, 베팅 업체 배당과의 차이를 볼 수 있습니다.<div class=\"bt-lead\">아래 표는 <b>과거 861경기를 사후에 몰래 보지 않고</b>(그 경기가 열리기 전에 예측해 두고) 채점한 챔피언스리그 결과입니다. <b>오차 점수(<button type='button' class='term-tip' aria-expanded='false' data-term='Log-loss' data-tip='예측 확률이 실제 결과에 얼마나 가까웠는지 재는 오차 점수입니다. 낮을수록 정확하고, 동전 던지기처럼 33%씩 찍으면 1.10입니다.'>Log-loss<span class='ti' aria-hidden='true'>?</span></button>)는 0에 가까울수록 정확</b>하고, 승·무·패를 <b>아무렇게나 동전 던지기(33%씩)로 찍으면 1.099점</b>이 나옵니다. 세 모델을 같은 비중으로 섞은 앙상블(0.9146)이 각 모델 단독(0.9247·0.9227·0.9365)보다 오차가 작고, 베팅 시장 배당(0.8883)보다는 아직 오차가 큽니다.</div><table class=\"bt\"><tr><th>모델 / 비교 대상</th><th>예측 오차 ↓<br>(낮을수록 정확)</th><th>실제 적중률 ↑</th></tr><tr><td>Dixon-Coles+Elo(득점 통계) 단독</td><td>0.9247</td><td>57.5%</td></tr><tr><td>Elo 로지스틱(하이브리드 Elo) 단독</td><td>0.9227</td><td>59.0%</td></tr><tr><td>LightGBM(AI 지표) 단독</td><td>0.9365</td><td>58.4%</td></tr><tr class=\"ours\"><td>우리 최종 앙상블 (3모델 동일가중 · 861경기 실전형 테스트)</td><td>0.9146</td><td>58.8%</td></tr><tr><td>시장 배당(마감, 베팅 업체) — 비교 기준</td><td>0.8883</td><td>61.0%</td></tr><tr class=\"ref\"><td>참고 · 동전 던지기처럼 33%씩 찍기</td><td>1.0986</td><td>—</td></tr></table><div class=\"scale\"><div class=\"sc-h\">Log-loss 눈금 — 이 숫자가 어느 정도인지</div><ul><li class=\"worst\"><span class=\"v\">1.10</span>아무렇게나 찍기(승·무·패 33%씩) — <em>꼴찌 기준</em></li><li class=\"ours\"><span class=\"v\">0.91</span><b>우리 앙상블</b>(0.9146 · 적중률 58.8%) — <em>단독 모델보다 개선</em></li><li class=\"best\"><span class=\"v\">0.89</span><b>베팅 시장 마감 배당</b>(0.8883 · 적중률 61.0%) — <em>UEFA 대회에서 특히 정교함</em></li><li class=\"perfect\"><span class=\"v\">0.00</span>100% 전부 맞힘 — <em>이론상 완벽, 실제로는 불가능</em></li></ul><div class=\"sc-note\">1.10이 꼴찌 기준이고 0.89가 현실 최고치입니다. 우리 앙상블은 <b>0.91</b>입니다. UEFA 경기는 90분 정규시간 결과 기준이며, ClubElo가 중소리그 구단을 다루지 않아 미매칭 구단은 자체 UEFA Elo 보완값을 씁니다(2026-27은 ClubElo 마지막 스냅샷이 9월 1일이라 지연이 있습니다).</div></div>",
+ "footer": "<div class=\"srch\">📚 데이터 출처 — 이 페이지의 예측에 쓴 자료</div><div class=\"src\"><div><a href=\"https://www.espn.com/soccer/league/_/name/uefa.champions\" target=\"_blank\" rel=\"noopener\">ESPN 챔피언스리그</a><span>일정 · 90분 정규시간 결과 · 선발 XI · 배당</span></div><div><a href=\"https://www.sportsgambler.com/injuries/football/uefa-champions-league/\" target=\"_blank\" rel=\"noopener\">SportsGambler</a><span>부상 · 징계 목록</span></div><div><a href=\"http://clubelo.com/\" target=\"_blank\" rel=\"noopener\">ClubElo</a><span>구단별 Elo 전력 점수 (미매칭 구단은 자체 UEFA Elo 보완)</span></div></div><div class=\"lic\">참고용 예측이며 결과를 보장하지 않습니다.</div><div class=\"repo\"><a href=\"https://github.com/WOOJEONGRYEOL/eplsoccerpredict\" target=\"_blank\" rel=\"noopener\">WOOJEONGRYEOL/eplsoccerpredict</a> · 모델·데이터 설명은 저장소 README</div>",
+ "howto": {
+  "ens": "과거 <b>861경기</b>를, 결과를 보기 전에 미리 예측해 채점한 실전형 테스트에서 세 모델 동일가중 앙상블의 오차(Log-loss)가 <b>0.9146</b>이었습니다 — <b>낮을수록 정확</b>하고, 세 확률을 1/3씩 찍으면 1.099입니다. UEFA 대회는 90분 정규시간 기준이며, Dixon-Coles+Elo·Elo 로지스틱(하이브리드)·LightGBM 세 모델을 1/3씩 평균합니다.",
+  "src": "<a href=\"https://www.espn.com/soccer/league/_/name/uefa.champions\" target=\"_blank\" rel=\"noopener\">ESPN 챔피언스리그</a> · <a href=\"https://www.sportsgambler.com/injuries/football/uefa-champions-league/\" target=\"_blank\" rel=\"noopener\">SportsGambler</a> · <a href=\"http://clubelo.com/\" target=\"_blank\" rel=\"noopener\">ClubElo</a> <span class=\"ht-ring\">(이 사이트들은 예측값을 주는 곳이 아니라 경기 일정·결과·선발·부상·Elo 같은 원본 데이터 출처입니다)</span>",
+  "text": "일정·선발 XI·배당·90분 정규시간 결과는 ESPN, 부상·징계는 SportsGambler, 팀 전력(Elo)은 ClubElo에서 가져옵니다. ClubElo가 다루지 않는 구단은 UEFA 경기 결과로 계산한 자체 Elo를 웜업 구간 ClubElo 매칭쌍으로 선형 보정해 대체하고, LightGBM은 하이브리드 Elo·휴식일·최근 5/10경기 성적·시즌 누적 등 46개 지표로 학습합니다."
+ },
+ "gloss_source": "부상·징계 목록은 SportsGambler 에서 가져오며, 결장(부상·징계)은 0% · 출전 의심은 50% 가중치로 결손 전력을 계산합니다. UEFA 대회는 90분 정규시간 승·무·패 기준(연장·승부차기 골 제외)이며 ClubElo가 없는 구단은 UEFA 경기 결과로 계산한 자체 Elo를 ClubElo 스케일로 보정해 대체합니다.",
+ "counts": {
+  "history": 4480,
+  "train": 4480,
+  "round": 0
+ },
+ "sources": {
+  "warnings": []
+ },
+ "teams": {
+  "AEK Athens": {
+   "name": "AEK Athens",
+   "ko": "AEK 아테네",
+   "badge": "",
+   "elo": 1613.91,
+   "form": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "D"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 4,
+   "rank": 33,
+   "inj": {
+    "missing_share": 0.03804347826086956,
+    "absences": [
+     {
+      "name": "Kervin Arriaga",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Other · 복귀 2027-01-25",
+      "weight": 0.0163
+     },
+     {
+      "name": "Barnabas Varga",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "Muscle",
+      "weight": 0.0136
+     },
+     {
+      "name": "Oleksandr Zubkov",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "Lower leg",
+      "weight": 0.0082
+     }
+    ],
+    "n_out": 1,
+    "n_doubt": 2,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0117074200661658,
+   "lineup": null
+  },
+  "AS Roma": {
+   "name": "AS Roma",
+   "ko": "AS 로마",
+   "badge": "",
+   "elo": 1834.12,
+   "form": [
+    "L",
+    "W",
+    "L",
+    "D",
+    "D"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 6,
+   "rank": 29,
+   "inj": {
+    "missing_share": 0.08662280701754385,
+    "absences": [
+     {
+      "name": "Nahuel Molina",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Thigh",
+      "weight": 0.0274
+     },
+     {
+      "name": "Gianluca Mancini",
+      "pos": "D",
+      "status": "i",
+      "chance": 0,
+      "news": "Ankle · 복귀 2027-01-05",
+      "weight": 0.0263
+     },
+     {
+      "name": "Wesley",
+      "pos": "D",
+      "status": "i",
+      "chance": 0,
+      "news": "Other · 복귀 2027-01-09",
+      "weight": 0.0219
+     },
+     {
+      "name": "Lorenzo Pellegrini",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh · 복귀 2027-01-17",
+      "weight": 0.011
+     }
+    ],
+    "n_out": 3,
+    "n_doubt": 2,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9858306014152346,
+   "lineup": null
+  },
+  "Arsenal": {
+   "name": "Arsenal",
+   "ko": "아스널",
+   "badge": "",
+   "elo": 2025.01,
+   "form": [
+    "W",
+    "D",
+    "W",
+    "D",
+    "L"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 11,
+   "rank": 9,
+   "inj": {
+    "missing_share": 0.07142857142857141,
+    "absences": [
+     {
+      "name": "Bukayo Saka",
+      "pos": "F",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh · 복귀 2026-12-30",
+      "weight": 0.0714
+     }
+    ],
+    "n_out": 1,
+    "n_doubt": 0,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9939965381271519,
+   "lineup": null
+  },
+  "Aston Villa": {
+   "name": "Aston Villa",
+   "ko": "아스톤 빌라",
+   "badge": "",
+   "elo": 1860.14,
+   "form": [
+    "W",
+    "W",
+    "L",
+    "L",
+    "D"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 10,
+   "rank": 10,
+   "inj": {
+    "missing_share": 0.07740585774058577,
+    "absences": [
+     {
+      "name": "Leon Goretzka",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh · 복귀 2027-01-16",
+      "weight": 0.0523
+     },
+     {
+      "name": "V. Nilsson Lindeloef",
+      "pos": "D",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh · 복귀 2027-01-02",
+      "weight": 0.0251
+     }
+    ],
+    "n_out": 3,
+    "n_doubt": 0,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9907921566802927,
+   "lineup": null
+  },
+  "Atlético Madrid": {
+   "name": "Atlético Madrid",
+   "ko": "아틀레티코 마드리드",
+   "badge": "",
+   "elo": 1815.89,
+   "form": [
+    "W",
+    "D",
+    "L",
+    "W",
+    "D"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 8,
+   "rank": 19,
+   "inj": {
+    "missing_share": 0.18786127167630057,
+    "absences": [
+     {
+      "name": "Ademola Lookman",
+      "pos": "F",
+      "status": "i",
+      "chance": 0,
+      "news": "Calf · 복귀 2027-01-02",
+      "weight": 0.0954
+     },
+     {
+      "name": "Alejandro Baena",
+      "pos": "F",
+      "status": "i",
+      "chance": 0,
+      "news": "Groin · 복귀 2027-01-16",
+      "weight": 0.0636
+     },
+     {
+      "name": "Morten Hjulmand",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh · 복귀 2027-01-16",
+      "weight": 0.0289
+     }
+    ],
+    "n_out": 3,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9295918855554066,
+   "lineup": null
+  },
+  "Barcelona": {
+   "name": "Barcelona",
+   "ko": "바르셀로나",
+   "badge": "",
+   "elo": 1970.35,
+   "form": [
+    "W",
+    "L",
+    "W",
+    "W",
+    "W"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 15,
+   "rank": 2,
+   "inj": {
+    "missing_share": 0.1962025316455696,
+    "absences": [
+     {
+      "name": "Lamine Yamal",
+      "pos": "F",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh · 복귀 2027-01-09",
+      "weight": 0.1472
+     },
+     {
+      "name": "Pau Cubarsi",
+      "pos": "D",
+      "status": "s",
+      "chance": 0,
+      "news": "Red card (direct)",
+      "weight": 0.0158
+     },
+     {
+      "name": "Rodri",
+      "pos": "M",
+      "status": "s",
+      "chance": 0,
+      "news": "2nd yellow (Red)",
+      "weight": 0.0158
+     },
+     {
+      "name": "Joan Garcia",
+      "pos": "G",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0095
+     },
+     {
+      "name": "Frenkie de Jong",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Calf · 복귀 2027-01-16",
+      "weight": 0.0079
+     }
+    ],
+    "n_out": 6,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9248057696191807,
+   "lineup": null
+  },
+  "Bayern Munich": {
+   "name": "Bayern Munich",
+   "ko": "바이에른 뮌헨",
+   "badge": "",
+   "elo": 1971.64,
+   "form": [
+    "D",
+    "D",
+    "W",
+    "L",
+    "L"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 8,
+   "rank": 18,
+   "inj": {
+    "missing_share": 0.4356617647058823,
+    "absences": [
+     {
+      "name": "Harry Kane",
+      "pos": "F",
+      "status": "i",
+      "chance": 0,
+      "news": "Ankle · 복귀 2027-03-06",
+      "weight": 0.1801
+     },
+     {
+      "name": "Michael Olise",
+      "pos": "F",
+      "status": "s",
+      "chance": 0,
+      "news": "Yellow cards",
+      "weight": 0.1158
+     },
+     {
+      "name": "Joshua Kimmich",
+      "pos": "D",
+      "status": "s",
+      "chance": 0,
+      "news": "Yellow cards",
+      "weight": 0.0551
+     },
+     {
+      "name": "Konrad Laimer",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0322
+     },
+     {
+      "name": "Min-Jae Kim",
+      "pos": "D",
+      "status": "s",
+      "chance": 0,
+      "news": "2nd yellow (Red)",
+      "weight": 0.0184
+     }
+    ],
+    "n_out": 5,
+    "n_doubt": 4,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.85,
+   "lineup": null
+  },
+  "Bodo/Glimt": {
+   "name": "Bodo/Glimt",
+   "ko": "보되/글림트",
+   "badge": "",
+   "elo": 1612.68,
+   "form": [
+    "W",
+    "L",
+    "D",
+    "W",
+    "L"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 7,
+   "rank": 28,
+   "inj": {
+    "missing_share": 0.0,
+    "absences": [],
+    "n_out": 2,
+    "n_doubt": 0,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0315189565103522,
+   "lineup": null
+  },
+  "Borussia Dortmund": {
+   "name": "Borussia Dortmund",
+   "ko": "도르트문트",
+   "badge": "",
+   "elo": 1846.71,
+   "form": [
+    "L",
+    "W",
+    "W",
+    "D",
+    "W"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 13,
+   "rank": 6,
+   "inj": {
+    "missing_share": 0.05946601941747572,
+    "absences": [
+     {
+      "name": "Gregor Kobel",
+      "pos": "G",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee · 복귀 2027-01-15",
+      "weight": 0.0291
+     },
+     {
+      "name": "Daniel Svensson",
+      "pos": "D",
+      "status": "s",
+      "chance": 0,
+      "news": "Red card (direct)",
+      "weight": 0.0243
+     },
+     {
+      "name": "Samuele Inacio",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "Knee",
+      "weight": 0.0061
+     }
+    ],
+    "n_out": 4,
+    "n_doubt": 3,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0003787524062926,
+   "lineup": null
+  },
+  "Club Brugge": {
+   "name": "Club Brugge",
+   "ko": "클럽 브뤼허",
+   "badge": "",
+   "elo": 1738.05,
+   "form": [
+    "W",
+    "W",
+    "W",
+    "L",
+    "L"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 9,
+   "rank": 15,
+   "inj": {
+    "missing_share": 0.0,
+    "absences": [],
+    "n_out": 0,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0315189565103522,
+   "lineup": null
+  },
+  "Como": {
+   "name": "Como",
+   "ko": "코모",
+   "badge": "",
+   "elo": 1780.61,
+   "form": [
+    "L",
+    "W",
+    "W",
+    "W",
+    "D"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 13,
+   "rank": 4,
+   "inj": {
+    "missing_share": 0.00791139240506329,
+    "absences": [
+     {
+      "name": "Jesus Rodriguez",
+      "pos": "F",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee · 복귀 2027-01-03",
+      "weight": 0.0079
+     }
+    ],
+    "n_out": 1,
+    "n_doubt": 0,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0274304784454382,
+   "lineup": null
+  },
+  "FC Porto": {
+   "name": "FC Porto",
+   "ko": "FC 포르투",
+   "badge": "",
+   "elo": 1769.9,
+   "form": [
+    "L",
+    "L",
+    "W",
+    "W",
+    "W"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 9,
+   "rank": 14,
+   "inj": {
+    "missing_share": 0.0,
+    "absences": [],
+    "n_out": 0,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0315189565103522,
+   "lineup": null
+  },
+  "Fenerbahce": {
+   "name": "Fenerbahce",
+   "ko": "페네르바흐체",
+   "badge": "",
+   "elo": 1658.28,
+   "form": [
+    "L",
+    "D",
+    "W",
+    "W",
+    "D"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 9,
+   "rank": 17,
+   "inj": {
+    "missing_share": 0.0,
+    "absences": [],
+    "n_out": 0,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0315189565103522,
+   "lineup": null
+  },
+  "Feyenoord Rotterdam": {
+   "name": "Feyenoord Rotterdam",
+   "ko": "페예노르트",
+   "badge": "",
+   "elo": 1675.27,
+   "form": [
+    "W",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 3,
+   "rank": 34,
+   "inj": {
+    "missing_share": 0.027777777777777776,
+    "absences": [
+     {
+      "name": "Oussama Targhalline",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0185
+     },
+     {
+      "name": "Jerry St. Juste",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0093
+     }
+    ],
+    "n_out": 1,
+    "n_doubt": 2,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0170914074158177,
+   "lineup": null
+  },
+  "Galatasaray": {
+   "name": "Galatasaray",
+   "ko": "갈라타사라이",
+   "badge": "",
+   "elo": 1675.36,
+   "form": [
+    "L",
+    "W",
+    "W",
+    "W",
+    "D"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 10,
+   "rank": 12,
+   "inj": {
+    "missing_share": 0.07017543859649122,
+    "absences": [
+     {
+      "name": "Davinson Sanchez",
+      "pos": "D",
+      "status": "s",
+      "chance": 0,
+      "news": "Yellow cards",
+      "weight": 0.0702
+     }
+    ],
+    "n_out": 1,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9946670249070211,
+   "lineup": null
+  },
+  "Internazionale": {
+   "name": "Internazionale",
+   "ko": "인터 밀란",
+   "badge": "",
+   "elo": 1943.41,
+   "form": [
+    "L",
+    "W",
+    "W",
+    "W",
+    "L"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 9,
+   "rank": 13,
+   "inj": {
+    "missing_share": 0.15783410138248846,
+    "absences": [
+     {
+      "name": "Carlos Augusto",
+      "pos": "D",
+      "status": "i",
+      "chance": 0,
+      "news": "Calf · 복귀 2027-01-06",
+      "weight": 0.0876
+     },
+     {
+      "name": "Piotr Zielinski",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Foot",
+      "weight": 0.0288
+     },
+     {
+      "name": "Andy Diouf",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Muscle · 복귀 2027-01-03",
+      "weight": 0.023
+     },
+     {
+      "name": "Hakan Calhanoglu",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Other · 복귀 2027-01-03",
+      "weight": 0.0184
+     }
+    ],
+    "n_out": 3,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9466207923261959,
+   "lineup": null
+  },
+  "LASK Linz": {
+   "name": "LASK Linz",
+   "ko": "LASK 린츠",
+   "badge": "",
+   "elo": 1458.06,
+   "form": [
+    "L",
+    "W",
+    "W",
+    "L",
+    "D"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 7,
+   "rank": 22,
+   "inj": {
+    "missing_share": 0.021929824561403508,
+    "absences": [
+     {
+      "name": "Melayro Bogarde",
+      "pos": "M",
+      "status": "s",
+      "chance": 0,
+      "news": "2nd yellow (Red) · 복귀 2027-01-23",
+      "weight": 0.0219
+     }
+    ],
+    "n_out": 1,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0201457428423275,
+   "lineup": null
+  },
+  "Lens": {
+   "name": "Lens",
+   "ko": "랑스",
+   "badge": "",
+   "elo": 1762.11,
+   "form": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "W"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 6,
+   "rank": 30,
+   "inj": {
+    "missing_share": 0.020512820512820513,
+    "absences": [
+     {
+      "name": "Odsonne Edouard",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0205
+     }
+    ],
+    "n_out": 1,
+    "n_doubt": 2,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.020884456430266,
+   "lineup": null
+  },
+  "Lille": {
+   "name": "Lille",
+   "ko": "릴",
+   "badge": "",
+   "elo": 1789.37,
+   "form": [
+    "L",
+    "L",
+    "D",
+    "W",
+    "W"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 7,
+   "rank": 27,
+   "inj": {
+    "missing_share": 0.03468208092485549,
+    "absences": [
+     {
+      "name": "Ethan Mbappe",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0202
+     },
+     {
+      "name": "Tanguy Nianzou",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0072
+     },
+     {
+      "name": "Tiago Santos",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0072
+     }
+    ],
+    "n_out": 0,
+    "n_doubt": 3,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0134735003876245,
+   "lineup": null
+  },
+  "Liverpool": {
+   "name": "Liverpool",
+   "ko": "리버풀",
+   "badge": "",
+   "elo": 1895.2,
+   "form": [
+    "W",
+    "W",
+    "L",
+    "W",
+    "L"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 12,
+   "rank": 7,
+   "inj": {
+    "missing_share": 0.01020408163265306,
+    "absences": [
+     {
+      "name": "Ryan Gravenberch",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Calf · 복귀 2027-01-02",
+      "weight": 0.0102
+     }
+    ],
+    "n_out": 5,
+    "n_doubt": 0,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0262426101108562,
+   "lineup": null
+  },
+  "Manchester City": {
+   "name": "Manchester City",
+   "ko": "맨체스터 시티",
+   "badge": "",
+   "elo": 1988.64,
+   "form": [
+    "L",
+    "W",
+    "W",
+    "D",
+    "L"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 10,
+   "rank": 11,
+   "inj": {
+    "missing_share": 0.009578544061302681,
+    "absences": [
+     {
+      "name": "Mateo Kovacic",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Calf · 복귀 2027-01-03",
+      "weight": 0.0096
+     }
+    ],
+    "n_out": 1,
+    "n_doubt": 0,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0265668445836547,
+   "lineup": null
+  },
+  "Manchester United": {
+   "name": "Manchester United",
+   "ko": "맨체스터 유나이티드",
+   "badge": "",
+   "elo": 1888.56,
+   "form": [
+    "L",
+    "L",
+    "W",
+    "D",
+    "D"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 8,
+   "rank": 20,
+   "inj": {
+    "missing_share": 0.07142857142857141,
+    "absences": [
+     {
+      "name": "Benjamin Sesko",
+      "pos": "F",
+      "status": "i",
+      "chance": 0,
+      "news": "Calf · 복귀 2027-01-02",
+      "weight": 0.0392
+     },
+     {
+      "name": "Leny Yoro",
+      "pos": "D",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh · 복귀 2027-01-02",
+      "weight": 0.0184
+     },
+     {
+      "name": "Carlos Baleba",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh · 복귀 2026-12-30",
+      "weight": 0.0138
+     }
+    ],
+    "n_out": 3,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9939965381271519,
+   "lineup": null
+  },
+  "Napoli": {
+   "name": "Napoli",
+   "ko": "나폴리",
+   "badge": "",
+   "elo": 1831.15,
+   "form": [
+    "L",
+    "W",
+    "L",
+    "D",
+    "W"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 7,
+   "rank": 25,
+   "inj": {
+    "missing_share": 0.0970873786407767,
+    "absences": [
+     {
+      "name": "Kevin De Bruyne",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Ankle",
+      "weight": 0.0449
+     },
+     {
+      "name": "Alex Meret",
+      "pos": "G",
+      "status": "i",
+      "chance": 0,
+      "news": "Low back · 복귀 2027-01-30",
+      "weight": 0.0146
+     },
+     {
+      "name": "Antonio Vergara",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Muscle · 복귀 2027-01-17",
+      "weight": 0.0121
+     },
+     {
+      "name": "Giovane Nascimento",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "Muscle",
+      "weight": 0.0097
+     },
+     {
+      "name": "Sam Beukema",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Thigh",
+      "weight": 0.0097
+     }
+    ],
+    "n_out": 3,
+    "n_doubt": 5,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9801669971669785,
+   "lineup": null
+  },
+  "PSV Eindhoven": {
+   "name": "PSV Eindhoven",
+   "ko": "PSV 에인트호번",
+   "badge": "",
+   "elo": 1799.09,
+   "form": [
+    "L",
+    "W",
+    "L",
+    "L",
+    "D"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 5,
+   "rank": 31,
+   "inj": {
+    "missing_share": 0.05629139072847682,
+    "absences": [
+     {
+      "name": "Sven Mijnans",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0331
+     },
+     {
+      "name": "Yarek Gasiorowski",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0132
+     },
+     {
+      "name": "Mauro Junior",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0099
+     }
+    ],
+    "n_out": 1,
+    "n_doubt": 6,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0020656429296084,
+   "lineup": null
+  },
+  "Paris Saint-Germain": {
+   "name": "Paris Saint-Germain",
+   "ko": "파리 생제르맹",
+   "badge": "",
+   "elo": 1919.61,
+   "form": [
+    "W",
+    "W",
+    "W",
+    "D",
+    "D"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 14,
+   "rank": 3,
+   "inj": {
+    "missing_share": 0.10888252148997135,
+    "absences": [
+     {
+      "name": "Desire Doue",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Cruciate ligame · 복귀 2027-07-17",
+      "weight": 0.1017
+     },
+     {
+      "name": "Khvicha Kvaratskhelia",
+      "pos": "F",
+      "status": "i",
+      "chance": 0,
+      "news": "Cruciate ligame",
+      "weight": 0.0072
+     }
+    ],
+    "n_out": 2,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9737437755775094,
+   "lineup": null
+  },
+  "RB Leipzig": {
+   "name": "RB Leipzig",
+   "ko": "RB 라이프치히",
+   "badge": "",
+   "elo": 1766.14,
+   "form": [
+    "W",
+    "L",
+    "L",
+    "W",
+    "D"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 7,
+   "rank": 26,
+   "inj": {
+    "missing_share": 0.032051282051282055,
+    "absences": [
+     {
+      "name": "Nicolas Seiwald",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Calf",
+      "weight": 0.0128
+     },
+     {
+      "name": "Marc Guiu",
+      "pos": "F",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring",
+      "weight": 0.0128
+     },
+     {
+      "name": "F. Assan Ouedraogo",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Shoulder · 복귀 2026-12-25",
+      "weight": 0.0064
+     }
+    ],
+    "n_out": 1,
+    "n_doubt": 3,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0148535798257161,
+   "lineup": null
+  },
+  "Real Betis": {
+   "name": "Real Betis",
+   "ko": "레알 베티스",
+   "badge": "",
+   "elo": 1763.1,
+   "form": [
+    "W",
+    "W",
+    "L",
+    "W",
+    "D"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 13,
+   "rank": 5,
+   "inj": {
+    "missing_share": 0.08616504854368932,
+    "absences": [
+     {
+      "name": "Antony",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0267
+     },
+     {
+      "name": "Pablo Fornals",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0218
+     },
+     {
+      "name": "Natan",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0121
+     },
+     {
+      "name": "Valentin Gomez",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Low back",
+      "weight": 0.0097
+     },
+     {
+      "name": "Dani Ceballos",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0097
+     }
+    ],
+    "n_out": 0,
+    "n_doubt": 6,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9860776054941771,
+   "lineup": null
+  },
+  "Real Madrid": {
+   "name": "Real Madrid",
+   "ko": "레알 마드리드",
+   "badge": "",
+   "elo": 1932.27,
+   "form": [
+    "W",
+    "W",
+    "W",
+    "W",
+    "W"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 18,
+   "rank": 1,
+   "inj": {
+    "missing_share": 0.026627218934911243,
+    "absences": [
+     {
+      "name": "Dean Huijsen",
+      "pos": "D",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee · 복귀 2027-01-03",
+      "weight": 0.0266
+     }
+    ],
+    "n_out": 3,
+    "n_doubt": 0,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.017693058700269,
+   "lineup": null
+  },
+  "Sabah FK": {
+   "name": "Sabah FK",
+   "ko": "사바흐 FK",
+   "badge": "",
+   "elo": 1628.1834290068039,
+   "form": [
+    "W",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 3,
+   "rank": 35,
+   "inj": {
+    "missing_share": 0.0,
+    "absences": [],
+    "n_out": 0,
+    "n_doubt": 0,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0315189565103522,
+   "lineup": null
+  },
+  "Shakhtar Donetsk": {
+   "name": "Shakhtar Donetsk",
+   "ko": "샤흐타르 도네츠크",
+   "badge": "",
+   "elo": 1689.0460554836686,
+   "form": [
+    "W",
+    "L",
+    "L",
+    "L",
+    "W"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 7,
+   "rank": 21,
+   "inj": {
+    "missing_share": 0.0,
+    "absences": [],
+    "n_out": 0,
+    "n_doubt": 0,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0315189565103522,
+   "lineup": null
+  },
+  "Slavia Prague": {
+   "name": "Slavia Prague",
+   "ko": "슬라비아 프라하",
+   "badge": "",
+   "elo": 1636.2364167552435,
+   "form": [
+    "L",
+    "D",
+    "L",
+    "L",
+    "W"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 4,
+   "rank": 32,
+   "inj": {
+    "missing_share": 0.05825242718446603,
+    "absences": [
+     {
+      "name": "Lukas Provod",
+      "pos": "F",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee · 복귀 2026-12-31",
+      "weight": 0.0461
+     },
+     {
+      "name": "Stepan Chaloupek",
+      "pos": "D",
+      "status": "i",
+      "chance": 0,
+      "news": "Muscle · 복귀 2026-12-31",
+      "weight": 0.0121
+     }
+    ],
+    "n_out": 2,
+    "n_doubt": 3,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0010239499918479,
+   "lineup": null
+  },
+  "Slovan Bratislava": {
+   "name": "Slovan Bratislava",
+   "ko": "슬로반 브라티슬라바",
+   "badge": "",
+   "elo": 1479.3391850136845,
+   "form": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "L"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 0,
+   "rank": 36,
+   "inj": {
+    "missing_share": 0.0,
+    "absences": [],
+    "n_out": 0,
+    "n_doubt": 0,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0315189565103522,
+   "lineup": null
+  },
+  "Sporting CP": {
+   "name": "Sporting CP",
+   "ko": "스포르팅 CP",
+   "badge": "",
+   "elo": 1796.32,
+   "form": [
+    "W",
+    "L",
+    "W",
+    "D",
+    "D"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 11,
+   "rank": 8,
+   "inj": {
+    "missing_share": 0.0,
+    "absences": [],
+    "n_out": 0,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0315189565103522,
+   "lineup": null
+  },
+  "VfB Stuttgart": {
+   "name": "VfB Stuttgart",
+   "ko": "슈투트가르트",
+   "badge": "",
+   "elo": 1757.93,
+   "form": [
+    "W",
+    "D",
+    "L",
+    "L",
+    "L"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 7,
+   "rank": 23,
+   "inj": {
+    "missing_share": 0.046242774566473986,
+    "absences": [
+     {
+      "name": "Jeff Chabot",
+      "pos": "D",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh · 복귀 2027-01-08",
+      "weight": 0.0289
+     },
+     {
+      "name": "Ramon Hendriks",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Foot",
+      "weight": 0.0173
+     }
+    ],
+    "n_out": 2,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0073865173989527,
+   "lineup": null
+  },
+  "Viking FK": {
+   "name": "Viking FK",
+   "ko": "비킹 FK",
+   "badge": "",
+   "elo": 1519.5,
+   "form": [
+    "D",
+    "L",
+    "W",
+    "L",
+    "W"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 7,
+   "rank": 24,
+   "inj": {
+    "missing_share": 0.0,
+    "absences": [],
+    "n_out": 2,
+    "n_doubt": 0,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 1.0315189565103522,
+   "lineup": null
+  },
+  "Villarreal": {
+   "name": "Villarreal",
+   "ko": "비야레알",
+   "badge": "",
+   "elo": 1780.79,
+   "form": [
+    "W",
+    "L",
+    "L",
+    "W",
+    "W"
+   ],
+   "xgf5": null,
+   "xga5": null,
+   "pts": 9,
+   "rank": 16,
+   "inj": {
+    "missing_share": 0.07008368200836819,
+    "absences": [
+     {
+      "name": "Nathan Saliba",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Ankle · 복귀 2027-03-06",
+      "weight": 0.0335
+     },
+     {
+      "name": "Tajon Buchanan",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Hamstring",
+      "weight": 0.0262
+     },
+     {
+      "name": "Alassane Diatta",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring · 복귀 2027-04-03",
+      "weight": 0.0105
+     }
+    ],
+    "n_out": 2,
+    "n_doubt": 1,
+    "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
+   },
+   "mult": 0.9947161013698418,
+   "lineup": null
+  }
+ },
+ "matches": [],
+ "track": {
+  "live": {
+   "evaluated": 0,
+   "hits": null,
+   "accuracy": null,
+   "log_loss": null,
+   "brier": null,
+   "score_exact": null
+  },
+  "by_outcome": {
+   "h": {
+    "label": "홈승",
+    "picks": 0,
+    "hits": 0,
+    "accuracy": null
+   },
+   "d": {
+    "label": "무",
+    "picks": 0,
+    "hits": 0,
+    "accuracy": null
+   },
+   "a": {
+    "label": "원정승",
+    "picks": 0,
+    "hits": 0,
+    "accuracy": null
+   }
+  },
+  "market": {
+   "evaluated": 0,
+   "hits": null,
+   "accuracy": null,
+   "log_loss": null,
+   "model_log_loss": null
+  },
+  "pending": {
+   "unlocked": 0,
+   "locked_pending": 0,
+   "rounds": [],
+   "label": ""
+  },
+  "hint": "아직 기록된 예측이 없습니다. 다음 라운드 일정이 잡히면 자동으로 쌓입니다.",
+  "backtest": {
+   "league": "uefa.champions",
+   "label": "861경기 실전형 테스트(그 경기 전에 예측)",
+   "seasons": "2021-22 ~ 2026-27",
+   "n": 861,
+   "log_loss": 0.9146,
+   "accuracy": 0.5877,
+   "brier": 0.5353,
+   "dc_log_loss": 0.9247,
+   "dc_accuracy": 0.5749,
+   "elo_log_loss": 0.9227,
+   "elo_accuracy": 0.59,
+   "lgbm_log_loss": 0.9365,
+   "lgbm_accuracy": 0.5842,
+   "market_log_loss": 0.8883,
+   "market_accuracy": 0.6098,
+   "market_n": 861,
+   "blend": "equal3",
+   "generated_at": "2026-12-20T12:00Z"
+  },
+  "counts": {
+   "archived": 0
+  },
+  "results": []
+ },
+ "empty_html": "<div class=\"breakbox\"><div class=\"bt-h\">다음 라운드(7R) 1월 말 재개 예정</div><div class=\"bt-d\">리그 페이즈 6라운드가 끝나 휴식기입니다. 경기 일정이 열리면 자동으로 예측과 선발 라인업이 올라옵니다.</div><div class=\"bt-sec\"><div class=\"bt-k\">백테스트 기준선 — 챔피언스리그 과거 경기 실전형 테스트(그 경기 전에 예측)</div><table><tr><th>모델 / 비교 대상</th><th>Log-loss ↓</th><th>적중률 ↑</th></tr><tr><td>Dixon-Coles+Elo (득점 통계)</td><td>0.9247</td><td>57.5%</td></tr><tr><td>Elo 로지스틱 (하이브리드 Elo)</td><td>0.9227</td><td>59.0%</td></tr><tr><td>LightGBM (AI 지표)</td><td>0.9365</td><td>58.4%</td></tr><tr class=\"ours\"><td>우리 앙상블 — 3모델 동일가중 (861경기 실전형 테스트)</td><td>0.9146</td><td>58.8%</td></tr><tr><td>시장 배당(마감, 베팅 업체) — 비교 기준</td><td>0.8883</td><td>61.0%</td></tr></table><div class=\"bt-n\">90분 정규시간 승·무·패 기준(연장·승부차기 골 제외) · ClubElo가 없는 구단은 UEFA 경기 결과로 계산한 자체 Elo를 ClubElo 스케일로 보정해 대체 · Dixon-Coles+Elo·Elo 로지스틱·LightGBM 세 모델 동일가중(1/3씩).</div></div><div class=\"bt-sec\"><div class=\"bt-k\">최근 채점 요약</div><div class=\"bt-d\">아직 채점된 경기가 없습니다. 다음 라운드가 열리면 예측이 쌓이고 결과가 확정되면 자동으로 채점됩니다.</div></div></div>"
+}

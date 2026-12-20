@@ -1,8 +1,8 @@
-# 축구 승부예측 대시보드 (EPL · 라리가 · 세리에 A · 분데스리가)
+# 축구 승부예측 대시보드 (EPL · 라리가 · 세리에 A · 분데스리가 · UEFA 챔피언스리그 · 유로파리그)
 
-**프리미어리그(EPL) · 스페인 라리가 · 이탈리아 세리에 A · 독일 분데스리가** 각 리그 팀의 **다음 라운드
-승/무/패 확률·기대득점·스코어 분포**를 해외 공개 지표로 계산해 자동 갱신하는
-GitHub Pages 대시보드. 헤더 아래 탭으로 리그를 바꾼다.
+**프리미어리그(EPL) · 스페인 라리가 · 이탈리아 세리에 A · 독일 분데스리가**와
+**UEFA 챔피언스리그 · UEFA 유로파리그** 팀의 **다음 라운드 승/무/패 확률·기대득점·스코어 분포**를
+해외 공개 지표로 계산해 자동 갱신하는 GitHub Pages 대시보드. 헤더 아래 탭으로 리그를 바꾼다.
 
 - 대시보드: <https://woojeongryeol.github.io/eplsoccerpredict/>
 - 기반 모델·백테스트(EPL): `/workspace/epl-model` (6시즌 2,040경기 워크포워드 검증)
@@ -54,6 +54,24 @@ Dixon-Coles 와 LightGBM 은 **베팅 사이트가 아니라 이 저장소가 �
 3. **앙상블** = 0.6 × Dixon-Coles + 0.4 × LightGBM.
    6시즌 2,040경기 out-of-sample log-loss: 앙상블 **0.9836**, Dixon-Coles 0.9913,
    LightGBM(지표만) 0.9943, 시장 배당(마감) 0.9616.
+
+### UEFA 챔피언스리그 · 유로파리그 (`uefa.champions` · `uefa.europa`)
+
+- 백테스트(`/workspace/uefa-backtest`, 2021-22~2026-27 시즌 월별 walk-forward)와 같은 방식으로 계산한다.
+  **90분 정규시간 승·무·패** 기준 — 연장·승부차기 골은 ESPN summary 의 keyEvents(period 1·2) 또는
+  linescores(전·후반 합)로 따로 뽑아 제외한다.
+- **하이브리드 Elo**: ClubElo 미러(클럽 필터)를 그대로 쓰고, ClubElo 가 다루지 않는 구단은
+  UEFA 경기 결과로 계산한 자체 Elo(K=20, 홈 보정 60)를 웜업(2021년 이전) ClubElo 매칭쌍으로
+  선형 보정(`a0 + b·int_elo`)한 값으로 대체한다.
+- **모델**: Dixon-Coles+Elo(ξ=0.0008, L2=0.2, 1500일 창) · Elo 로지스틱(하이브리드) ·
+  LightGBM(46 지표) **3모델 동일가중(1/3씩) 앙상블**. 학습은 UCL·UEL·UECL 과거 경기 전체(`data/uefa_history.csv`).
+  백테스트: UCL log-loss **0.9146**·적중률 58.77% (시장 0.8883·60.98%, 861경기) /
+  UEL **0.9805**·54.69% (시장 0.9372·58.39%, 907경기).
+- 데이터: ESPN `uefa.champions`·`uefa.europa`(일정·90분 결과·선발 XI·배당), SportsGambler(`uefa-champions-league`·`uefa-europa-league`, 부상·징계), ClubElo.
+- 휴식기(다가오는 경기 0건)에도 정상 완료하며, 탭에 다음 라운드(7R 1월 말 재개) 안내와
+  백테스트 기준선·최근 채점 요약을 보여 준다. ESPN 에 일정이 잡히면 자동으로 예측·선발 라인업이 올라온다.
+- 이력·아카이브: `data/uefa_history.csv`, `data/latest_ucl.json` · `data/latest_uel.json`,
+  `predictions_archive.json` · `predictions_results.json` 의 `leagues.uefa.champions` · `leagues.uefa.europa`.
 4. **부상·선발 보정** — 팀 결손 전력 비중 `Σ(1-출전가능률)×선수 기여도 / Σ기여도` 와
    선발 XI 전력비를 λ 에 반영(리그 평균 대비, 제곱근 감쇠, 최대 ±15%).
 

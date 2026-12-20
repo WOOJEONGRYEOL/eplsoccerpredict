@@ -12,18 +12,18 @@ TEMPLATE = r"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>유럽 4대 축구 리그 승부 예측</title>
-<meta name="description" content="EPL(잉글랜드) · 라리가(스페인) · 세리에 A(이탈리아) · 분데스리가(독일) — 유럽 4대 축구 리그 다음 경기의 승·무·패 확률과 예상 스코어를 Dixon-Coles·LightGBM 자체 모델로 계산해 보여 줍니다.">
+<title>유럽 4대 리그 · UEFA 승부 예측</title>
+<meta name="description" content="EPL(잉글랜드) · 라리가(스페인) · 세리에 A(이탈리아) · 분데스리가(독일) · 챔피언스리그 · 유로파리그 — 유럽 4대 리그와 UEFA 대회 다음 경기의 승·무·패 확률과 예상 스코어를 Dixon-Coles·LightGBM 자체 모델로 계산해 보여 줍니다.">
 <link rel="canonical" href="https://woojeongryeol.github.io/eplsoccerpredict/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="유럽 4대 축구 리그 승부 예측">
-<meta property="og:title" content="유럽 4대 축구 리그 승부 예측">
-<meta property="og:description" content="EPL · 라리가 · 세리에 A · 분데스리가 — 유럽 4대 축구 리그 다음 경기의 승·무·패 확률과 예상 스코어를 직접 돌리는 자체 모델(Dixon-Coles · LightGBM)로 계산해 보여 줍니다.">
+<meta property="og:site_name" content="유럽 4대 리그 · UEFA 승부 예측">
+<meta property="og:title" content="유럽 4대 리그 · UEFA 승부 예측">
+<meta property="og:description" content="EPL · 라리가 · 세리에 A · 분데스리가 · 챔피언스리그 · 유로파리그 — 유럽 4대 리그와 UEFA 대회 다음 경기의 승·무·패 확률과 예상 스코어를 직접 돌리는 자체 모델(Dixon-Coles · LightGBM)로 계산해 보여 줍니다.">
 <meta property="og:url" content="https://woojeongryeol.github.io/eplsoccerpredict/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="유럽 4대 축구 리그 승부 예측">
-<meta name="twitter:description" content="EPL · 라리가 · 세리에 A · 분데스리가 — 유럽 4대 축구 리그 다음 경기의 승·무·패 확률과 예상 스코어.">
+<meta name="twitter:title" content="유럽 4대 리그 · UEFA 승부 예측">
+<meta name="twitter:description" content="EPL · 라리가 · 세리에 A · 분데스리가 · 챔피언스리그 · 유로파리그 — 유럽 4대 리그와 UEFA 대회 다음 경기의 승·무·패 확률과 예상 스코어.">
 <meta name="theme-color" content="#0b1220">
 <style>
 :root{
@@ -232,6 +232,19 @@ details.howto[open]>summary{color:var(--ink);margin-bottom:6px}
 .ht-lead b{color:var(--ink)}
 .ht-note{font-size:10.5px;color:var(--ink3);margin-top:7px;border-top:1px solid var(--line);padding-top:6px}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--ink2);font-size:13px}
+/* UEFA 휴식기 안내 — 다음 라운드 예정 + 백테스트 기준선 + 최근 채점 요약 */
+.breakbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;box-shadow:var(--shadow)}
+.breakbox .bt-h{font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.breakbox .bt-d{font-size:12.5px;color:var(--ink2);margin-top:5px;line-height:1.6}
+.breakbox .bt-sec{margin-top:13px;border-top:1px dashed var(--line);padding-top:11px}
+.breakbox .bt-k{font-size:11px;color:var(--ink3);font-weight:600}
+.breakbox table{width:100%;border-collapse:collapse;margin-top:6px;font-size:11.5px;font-variant-numeric:tabular-nums}
+.breakbox th{text-align:left;color:var(--ink3);font-weight:600;padding:4px 0;border-bottom:1px solid var(--line)}
+.breakbox td{padding:5px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+.breakbox td:last-child,.breakbox th:last-child{text-align:right}
+.breakbox tr.ours td{color:var(--ink);font-weight:700}
+.breakbox .bt-n{font-size:11px;color:var(--ink3);margin-top:6px;line-height:1.55}
+@media (max-width:560px){ .tabs{flex-wrap:wrap;overflow-x:visible} }
 /* 누적 적중도 */
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media (max-width:560px){ .metrics{grid-template-columns:repeat(2,1fr)} }
@@ -507,7 +520,7 @@ details.why.play .why-stage{animation:stageIn .42s cubic-bezier(.2,.85,.3,1) bot
 <div class="wrap">
   <header class="top">
     <div>
-      <h1><span class="ball">⚽</span>유럽 4대 축구 리그 승부 예측</h1>
+      <h1><span class="ball">⚽</span>유럽 4대 리그 · UEFA 승부 예측</h1>
       <div class="sub" id="sub"></div>
       <div class="updated" id="upd"></div>
     </div>
@@ -651,9 +664,11 @@ function calcChain(side, ko, L){
     {op:'', v:L.base[side], label:'리그 평균'},
     {op:'×', v:L.att[side], label:'공격', mult:true},
     {op:'×', v:L.dfn[side], label:'상대 수비', mult:true},
-    {op:'×', v:L.adj[side], label:'보정', mult:true},
-    {op:'=', v:L.final[side], label:'최종 λ', fin:true},
   ];
+  if(L.elo) items.push({op:'×', v:L.elo[side], label:'Elo', mult:true});
+  items.push(
+    {op:'×', v:L.adj[side], label:'보정', mult:true},
+    {op:'=', v:L.final[side], label:'최종 λ', fin:true});
   const cells = items.map((it, i) => {
     let tag = it.label;
     if(it.mult){
@@ -766,6 +781,27 @@ function shapBlock(e){
 
 /* 최종 앙상블: 결과별로 0.6 × 통계 모델 + 0.4 × AI 모델 = 최종 확률 (λ 계산 체인과 같은 토큰 UX) */
 function ensembleBlock(M){
+  if(M.elo){
+    /* UEFA — 3모델 동일가중(1/3 씩): Dixon-Coles+Elo · Elo 로지스틱 · LightGBM */
+    const rows = K3.map(k => {
+      const tok = (v, lbl, cls) => `<span class="${cls}"><b>${v}</b><i>${lbl}</i></span>`;
+      const op = t => `<span class="cop">${t}</span>`;
+      return `<div class="calc-row"><span class="calc-lbl">${OUT_LBL[k]}</span><span class="calc-chain">`
+        + tok('1/3','DC+Elo 비중','ctok') + op('×')
+        + tok(pct1(M.dc[k])+'%','Dixon-Coles+Elo','ctok') + op('+')
+        + tok('1/3','Elo 비중','ctok') + op('×')
+        + tok(pct1(M.elo[k])+'%','Elo 로지스틱','ctok') + op('+')
+        + tok('1/3','AI 비중','ctok') + op('×')
+        + tok(pct1(M.lgbm[k])+'%','LightGBM','ctok') + op('=')
+        + tok(pct1(M.blend[k])+'%','최종 확률','ctok ctok-final')
+        + '</span></div>';
+    }).join('');
+    return `<div class="why-formula">P<sub>최종</sub> = ⅓ × P<sub>Dixon-Coles+Elo</sub> + ⅓ × P<sub>Elo 로지스틱</sub> + ⅓ × P<sub>LightGBM</sub></div>
+      <div class="calc">
+        <div class="calc-top"><span class="calc-h">앙상블 계산 — 세 모델 동일가중(1/3씩)<span class="calc-hs">Dixon-Coles+Elo(통계) · Elo 로지스틱(전력) · LightGBM(AI)의 확률을 같은 비중으로 평균하면 최종 확률이 됩니다(합계 100%)</span></span></div>
+        ${rows}
+      </div>`;
+  }
   const rows = K3.map(k => {
     const tok = (v, lbl, cls) => `<span class="${cls}"><b>${v}</b><i>${lbl}</i></span>`;
     const op = t => `<span class="cop">${t}</span>`;
@@ -813,6 +849,7 @@ function whyBlock(m, h, a){
       <tr><td>리그 평균 기준</td><td>${L.base.h.toFixed(2)}</td><td>${L.base.a.toFixed(2)}</td></tr>
       <tr><td>공격 강도</td><td>${fac(L.att.h)}</td><td>${fac(L.att.a)}</td></tr>
       <tr><td>상대 수비 강도</td><td>${fac(L.dfn.h)}</td><td>${fac(L.dfn.a)}</td></tr>
+      ${L.elo?`<tr><td>Elo 보정 (β·z)</td><td>${fac(L.elo.h)}</td><td>${fac(L.elo.a)}</td></tr>`:''}
       <tr><td>부상·선발 보정</td><td>${fac(L.adj.h)}</td><td>${fac(L.adj.a)}</td></tr>
       <tr class="tot"><td>최종 λ</td><td>${L.final.h.toFixed(2)}</td><td>${L.final.a.toFixed(2)}</td></tr>
     </table>`;
@@ -838,7 +875,7 @@ function whyBlock(m, h, a){
       <div class="why-h">2-3. 모델 내부 비교 · 최종 앙상블</div>
       <table class="why-t">
         <tr><th></th>${OUT_TH}</tr>
-        ${probRow('Dixon-Coles<span class="mo2">(득점 통계 모델)</span>', M.dc)}${probRow('LightGBM<span class="mo2">(AI 지표 모델)</span>', M.lgbm)}${probRow('앙상블<span class="mo2">(0.6 × 통계 + 0.4 × AI)</span>', M.blend)}
+        ${probRow(M.elo?'Dixon-Coles+Elo<span class="mo2">(득점 통계 모델)</span>':'Dixon-Coles<span class="mo2">(득점 통계 모델)</span>', M.dc)}${M.elo?probRow('Elo 로지스틱<span class="mo2">(하이브리드 Elo 모델)</span>', M.elo):''}${probRow('LightGBM<span class="mo2">(AI 지표 모델)</span>', M.lgbm)}${probRow(M.elo?'앙상블<span class="mo2">(세 모델 동일가중 1/3)</span>':'앙상블<span class="mo2">(0.6 × 통계 + 0.4 × AI)</span>', M.blend)}
       </table>
       ${ensembleBlock(M)}
       <div class="why-note">${esc(M.note)}</div>
@@ -888,6 +925,7 @@ function card(m){
     <div class="mprobs">
       <div class="mprow"><span class="mplabel"><button type="button" class="term-tip" aria-expanded="false" data-term="Dixon-Coles" data-tip="<b>베팅 사이트가 아닌 우리 득점 통계 모델</b>입니다. 공격·수비 강도(λ)로 스코어별 확률을 계산하고, 이를 합쳐 승무패 확률도 냅니다(앙상블 60%).">Dixon-Coles<span class="mt">(득점통계)</span><span class="ti" aria-hidden="true">?</span></button></span>${pch('h','홈 승',m.p_dc.h)}${pch('d','무승부',m.p_dc.d)}${pch('a','원정팀 승',m.p_dc.a)}</div>
       <div class="mprow"><span class="mplabel"><button type="button" class="term-tip" aria-expanded="false" data-term="LightGBM" data-tip="<b>베팅 사이트가 아닌 우리 AI(머신러닝) 모델</b>입니다. Elo·최근 xG·휴식일 등 32개 경기 지표를 과거 경기에서 학습해 승무패 확률을 냅니다(앙상블 40%).">LightGBM<span class="mt">(AI모델)</span><span class="ti" aria-hidden="true">?</span></button></span>${pch('h','홈 승',m.p_lgbm.h)}${pch('d','무승부',m.p_lgbm.d)}${pch('a','원정팀 승',m.p_lgbm.a)}</div>
+      ${m.p_elo ? `<div class="mprow elo"><span class="mplabel"><button type="button" class="term-tip" aria-expanded="false" data-term="Elo 로지스틱" data-tip="<b>우리 UEFA 모델</b>입니다. 하이브리드 Elo 격차로 승·무·패 확률을 계산합니다(3모델 동일가중 1/3).">Elo 모델<span class="mt">(하이브리드 Elo)</span><span class="ti" aria-hidden="true">?</span></button></span>${pch('h','홈 승',m.p_elo.h)}${pch('d','무승부',m.p_elo.d)}${pch('a','원정팀 승',m.p_elo.a)}</div>` : ''}
     </div>
     <div class="chips">${scores}</div>
     ${S.short ? `<div class="scorehint">${esc(S.short)}</div>` : ''}
@@ -1023,7 +1061,7 @@ function renderTabs(){
 function renderPage(){
   D = ALL.leagues[ACTIVE];
   const lg = D.league || {};
-  document.title = '유럽 4대 축구 리그 승부 예측 · ' + (D.gameweek && D.gameweek.name ? D.gameweek.name + ' ' : '') + (D.season || '');
+  document.title = '유럽 4대 리그 · UEFA 승부 예측 · ' + (D.gameweek && D.gameweek.name ? D.gameweek.name + ' ' : '') + (D.season || '');
   document.getElementById('sub').textContent = (lg.ko ? lg.ko + ' · ' : '') + (D.subtitle || '');
   document.getElementById('upd').textContent = '마지막 갱신 ' + D.updated_kst + ' (KST) · ' + (D.mode==='auto'?'자동 갱신':'수동 빌드');
   document.getElementById('strip').innerHTML = (D.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
@@ -1031,7 +1069,7 @@ function renderPage(){
   document.getElementById('track').innerHTML = trackBlock(D.track);
   const list = document.getElementById('list');
   list.innerHTML = (D.matches||[]).length ? D.matches.map(card).join('')
-    : '<div class="empty">지금은 예측할 다음 라운드 경기가 없습니다. 라운드 일정이 잡히면 자동으로 채워집니다.</div>';
+    : (D.empty_html || '<div class="empty">지금은 예측할 다음 라운드 경기가 없습니다. 라운드 일정이 잡히면 자동으로 채워집니다.</div>');
   document.getElementById('foot').innerHTML = D.footer || '';
   const gs = document.getElementById('gloss-src');
   if(gs) gs.textContent = D.gloss_source || '';
@@ -1509,7 +1547,8 @@ def _league_pitches(payload: dict) -> dict:
 
 def render_multi(payloads: dict[str, dict]) -> str:
     """리그별 페이로드를 탭으로 묶은 index.html 한 장."""
-    order = [c for c in ("eng.1", "esp.1", "ita.1", "ger.1") if c in payloads]
+    order = [c for c in ("eng.1", "esp.1", "ita.1", "ger.1", "uefa.champions", "uefa.europa")
+             if c in payloads]
     order += [c for c in payloads if c not in order]
     leagues = {c: payloads[c] for c in order}
     data = json.dumps({"leagues": leagues, "order": order}, ensure_ascii=False, separators=(",", ":"))

@@ -103,6 +103,40 @@ SG2FD_GER = {
     "Stuttgart": "Stuttgart", "Union Berlin": "Union Berlin", "Werder Bremen": "Werder Bremen",
 }
 
+# UEFA 챔피언스리그·유로파리그 — 팀명은 ESPN displayName 을 그대로 표준으로 쓴다(백테스트 데이터와 동일).
+# SportsGambler 페이지 표기 -> ESPN displayName (2026-27 시즌 로스터 기준, 페이지에 실제로 올라오는 이름).
+SG2FD_UCL = {
+    "AEK": "AEK Athens", "Arsenal": "Arsenal", "Aston Villa": "Aston Villa",
+    "Atlético Madrid": "Atlético Madrid", "Barcelona": "Barcelona", "Bayern Munich": "Bayern Munich",
+    "Bodo/Glimt": "Bodo/Glimt", "Club Brugge": "Club Brugge", "Como": "Como",
+    "Dortmund": "Borussia Dortmund", "Fenerbahce": "Fenerbahce",
+    "Feyenoord": "Feyenoord Rotterdam", "Galatasaray": "Galatasaray",
+    "Inter Milan": "Internazionale", "LASK": "LASK Linz", "Lens": "Lens", "Lille": "Lille",
+    "Liverpool": "Liverpool", "Man City": "Manchester City", "Man United": "Manchester United",
+    "Napoli": "Napoli", "PSG": "Paris Saint-Germain", "PSV": "PSV Eindhoven",
+    "Porto": "FC Porto", "RB Leipzig": "RB Leipzig", "Real Betis": "Real Betis",
+    "Real Madrid": "Real Madrid", "Roma": "AS Roma", "Sh. Donetsk": "Shakhtar Donetsk",
+    "Slavia Prague": "Slavia Prague", "Slovan Bratislava": "Slovan Bratislava",
+    "Sporting": "Sporting CP", "Stuttgart": "VfB Stuttgart", "Viking": "Viking FK",
+    "Villarreal": "Villarreal",
+}
+SG2FD_UEL = {
+    "AC Milan": "AC Milan", "AZ Alkmaar": "AZ Alkmaar", "Anderlecht": "Anderlecht",
+    "Benfica": "Benfica", "Besiktas": "Besiktas", "Bournemouth": "AFC Bournemouth",
+    "Celta Vigo": "Celta Vigo", "Celtic": "Celtic", "Crystal Palace": "Crystal Palace",
+    "Dinamo Zagreb": "Dinamo Zagreb", "Ferencvaros": "Ferencvaros",
+    "Hapoel Be'er-Sheva": "Hapoel Be'er", "Hoffenheim": "TSG Hoffenheim",
+    "Jagiellonia": "Jagiellonia Bialystok", "Juventus": "Juventus", "Lech": "Lech Poznan",
+    "Leverkusen": "Bayer Leverkusen", "Levski Sofia": "Levski Sofia", "Lillestrom": "Lillestrom",
+    "Lyon": "Lyon", "Marseille": "Marseille", "NEC Nijmegen": "NEC Nijmegen",
+    "OFI Crete": "OFI Crete", "Olympiacos": "Olympiacos", "Omonia Nicosia": "Omonia Nicosia",
+    "RB Salzburg": "RB Salzburg", "Real Sociedad": "Real Sociedad", "Rennes": "Stade Rennais",
+    "Sparta Prague": "Sparta Prague", "Sturm Graz": "SK Sturm Graz", "Sunderland": "Sunderland",
+    "Union S-G": "Union St.-Gilloise", "Viktoria Plzeň": "Viktoria Plzen",
+}
+# UEFA 팀명은 ESPN displayName 그대로 쓴다 — 매핑은 항등(확인된 별칭만 추가).
+ESPN2FD_UEFA = {}
+
 # 리그 메타데이터 — EPL(eng.1)은 기존 파이프라인 그대로, 나머지는 같은 구조에 소스만 교체
 LEAGUES = {
     "eng.1": {
@@ -139,8 +173,25 @@ LEAGUES = {
         "sg_url": "https://www.sportsgambler.com/injuries/football/germany-bundesliga/",
         "sg_slug": "germany-bundesliga", "sg2fd": SG2FD_GER,
     },
+    "uefa.champions": {
+        "code": "uefa.champions", "key": "ucl", "name": "챔피언스리그", "ko": "챔피언스리그", "full_ko": "UEFA 챔피언스리그",
+        "history": "uefa_history.csv", "elo": "elo_uefa.csv", "competition": "UCL", "stage": "league-phase",
+        "latest": "latest_ucl.json", "backtest": "backtest_ucl.json", "inj_source": "SportsGambler",
+        "espn2fd": ESPN2FD_UEFA, "espn_url": "https://www.espn.com/soccer/league/_/name/uefa.champions",
+        "sg_url": "https://www.sportsgambler.com/injuries/football/uefa-champions-league/",
+        "sg_slug": "uefa-champions-league", "sg2fd": SG2FD_UCL,
+    },
+    "uefa.europa": {
+        "code": "uefa.europa", "key": "uel", "name": "유로파리그", "ko": "유로파리그", "full_ko": "UEFA 유로파리그",
+        "history": "uefa_history.csv", "elo": "elo_uefa.csv", "competition": "UEL", "stage": "league-phase",
+        "latest": "latest_uel.json", "backtest": "backtest_uel.json", "inj_source": "SportsGambler",
+        "espn2fd": ESPN2FD_UEFA, "espn_url": "https://www.espn.com/soccer/league/_/name/uefa.europa",
+        "sg_url": "https://www.sportsgambler.com/injuries/football/uefa-europa-league/",
+        "sg_slug": "uefa-europa-league", "sg2fd": SG2FD_UEL,
+    },
 }
-LEAGUE_ORDER = ["eng.1", "esp.1", "ita.1", "ger.1"]
+LEAGUE_ORDER = ["eng.1", "esp.1", "ita.1", "ger.1", "uefa.champions", "uefa.europa"]
+UEFA_LEAGUES = ["uefa.champions", "uefa.europa"]
 
 # 한글 팀명 (대시보드 표시용)
 KO_NAME = {
@@ -179,6 +230,28 @@ KO_NAME = {
     "Mainz": "마인츠", "Paderborn": "파더보른", "RB Leipzig": "RB 라이프치히",
     "Schalke 04": "샬케 04", "St Pauli": "장크트 파울리", "Stuttgart": "슈투트가르트",
     "Union Berlin": "우니온 베를린", "Werder Bremen": "베르더 브레멘", "Wolfsburg": "볼프스부르크",
+    # UEFA 챔피언스리그 · 유로파리그 (ESPN displayName 기준)
+    "AEK Athens": "AEK 아테네", "AS Roma": "AS 로마", "Atlético Madrid": "아틀레티코 마드리드",
+    "Bodo/Glimt": "보되/글림트", "Borussia Dortmund": "도르트문트", "Club Brugge": "클럽 브뤼허",
+    "FC Porto": "FC 포르투", "Fenerbahce": "페네르바흐체", "Feyenoord Rotterdam": "페예노르트",
+    "Galatasaray": "갈라타사라이", "Internazionale": "인터 밀란", "LASK Linz": "LASK 린츠",
+    "Lens": "랑스", "Lille": "릴", "Manchester City": "맨체스터 시티",
+    "Manchester United": "맨체스터 유나이티드", "Paris Saint-Germain": "파리 생제르맹",
+    "PSV Eindhoven": "PSV 에인트호번", "RB Leipzig": "RB 라이프치히", "Real Betis": "레알 베티스",
+    "Sabah FK": "사바흐 FK", "Shakhtar Donetsk": "샤흐타르 도네츠크", "Slavia Prague": "슬라비아 프라하",
+    "Slovan Bratislava": "슬로반 브라티슬라바", "Sporting CP": "스포르팅 CP",
+    "VfB Stuttgart": "슈투트가르트", "Viking FK": "비킹 FK", "AC Milan": "AC 밀란",
+    "AFC Bournemouth": "본머스", "AZ Alkmaar": "AZ 알크마르", "Anderlecht": "안데를레흐트",
+    "Ararat-Armenia": "아라라트-아르메니아", "Bayer Leverkusen": "레버쿠젠", "Benfica": "벤피카",
+    "Besiktas": "베식타시", "Celta Vigo": "셀타 비고", "Celtic": "셀틱", "Dinamo Zagreb": "디나모 자그레브",
+    "Ferencvaros": "페렌츠바로시", "Hapoel Be'er": "하포엘 베르셰바",
+    "Jagiellonia Bialystok": "야기엘로니아", "Lech Poznan": "레흐 포즈난", "Levski Sofia": "레프스키 소피아",
+    "Lillestrom": "릴레스트룀", "Lyon": "리옹", "Marseille": "마르세유", "NEC Nijmegen": "NEC 네이메헌",
+    "NK Celje": "NK 첼레", "OFI Crete": "OFI 크레타", "Olympiacos": "올림피아코스",
+    "Omonia Nicosia": "오모니아 니코시아", "RB Salzburg": "RB 잘츠부르크", "Real Sociedad": "레알 소시에다드",
+    "SK Sturm Graz": "슈투름 그라츠", "Sparta Prague": "스파르타 프라하", "Stade Rennais": "스타드 렌",
+    "TSG Hoffenheim": "호펜하임", "Torreense": "토레엔세", "Union St.-Gilloise": "위니옹 생질루아즈",
+    "Viktoria Plzen": "빅토리아 플젠",
 }
 
 BADGE = "https://resources.premierleague.com/premierleague/badges/70/t{code}.png"

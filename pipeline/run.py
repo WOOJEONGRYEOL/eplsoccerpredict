@@ -17,7 +17,7 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-from . import build_site, config as C, data as D, explain as EX, fetch, injuries as INJ, model as M, track as TR
+from . import build_site, config as C, data as D, explain as EX, fetch, injuries as INJ, model as M, track as TR, uefa as UEFA
 
 KST = timezone(timedelta(hours=9))
 WEEKDAY = ["월", "화", "수", "목", "금", "토", "일"]
@@ -101,6 +101,8 @@ def main() -> int:
         try:
             if league == "eng.1":
                 payload = run_epl(now)
+            elif league in C.UEFA_LEAGUES:
+                payload = UEFA.run(league, now)
             else:
                 payload = run_other(league, now)
             payloads[league] = payload
@@ -764,6 +766,8 @@ def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, mark
 
 def footer_html(league: str = "eng.1") -> str:
     """하단 데이터 출처 — 어느 사이트에서 무엇을 가져왔는지 링크와 역할까지 적는다."""
+    if league in C.UEFA_LEAGUES:
+        return UEFA.footer_html(league)
     if league == "eng.1":
         rows = [
             ("Football-Data.co.uk", "https://www.football-data.co.uk/englandm.php",
@@ -800,6 +804,8 @@ def footer_html(league: str = "eng.1") -> str:
 
 def howto_for(league: str) -> dict:
     """상단 '모델 원리·공식 & 출처' 안에서 리그마다 달라지는 두 문단(앙상블 성적·데이터 출처)."""
+    if league in C.UEFA_LEAGUES:
+        return UEFA.howto_for(league)
     if league == "eng.1":
         return {
             "ens": ("과거 <b>2,040경기</b>를, 결과를 보기 전에 미리 예측해 채점한 실전형 테스트에서 "
@@ -845,6 +851,8 @@ def model_note(league: str = "eng.1", bt: dict | None = None) -> str:
     표는 3열(모델 · 오차 · 적중률)로, 숫자를 모르는 사람도 기준선(동전 던지기 1.099)과
     비교해 읽을 수 있게 쓴다. EPL 수치는 /workspace/epl-model/backtest_report.md(2,040경기) 그대로.
     """
+    if league in C.UEFA_LEAGUES:
+        return UEFA.model_note(league, bt or _load_backtest(league) or {})
     if league != "eng.1":
         return _model_note_league(league, bt or _load_backtest(league) or {})
     return (

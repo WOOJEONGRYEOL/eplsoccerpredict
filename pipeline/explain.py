@@ -40,6 +40,30 @@ FEATURE_KO = {
     "h_sot_5": "홈 최근 5경기 유효슈팅", "a_sot_5": "원정 최근 5경기 유효슈팅",
     "h_cor_5": "홈 최근 5경기 코너킥", "a_cor_5": "원정 최근 5경기 코너킥",
 }
+# UEFA 3모델 앙상블의 LightGBM 지표(46개) 한국어 이름 — 기존 4대 리그 FEATURE_KO 는 그대로 두고 여기서 합친다.
+FEATURE_KO_UEFA = {
+    "elo_h": "홈 하이브리드 Elo", "elo_a": "원정 하이브리드 Elo", "elo_diff": "Elo 격차",
+    "elo_sum": "Elo 합(평균)", "elo_exp_home": "Elo 홈 승률", "elo_hyb_is_estimated": "Elo 자체 추정 여부",
+    "h_rest_days": "홈 휴식일", "a_rest_days": "원정 휴식일", "rest_diff": "휴식일 차",
+    "h_cong14": "홈 최근 14일 경기 수", "a_cong14": "원정 최근 14일 경기 수",
+    "h_pts5": "홈 최근 5경기 승점", "a_pts5": "원정 최근 5경기 승점",
+    "h_pts10": "홈 최근 10경기 승점", "a_pts10": "원정 최근 10경기 승점",
+    "h_gd5": "홈 최근 5경기 득실차", "a_gd5": "원정 최근 5경기 득실차",
+    "h_gd10": "홈 최근 10경기 득실차", "a_gd10": "원정 최근 10경기 득실차",
+    "h_gf5": "홈 최근 5경기 득점", "a_gf5": "원정 최근 5경기 득점",
+    "h_ga5": "홈 최근 5경기 실점", "a_ga5": "원정 최근 5경기 실점",
+    "h_team_home_pts5": "홈 홈경기 최근 5경기 승점", "a_team_away_pts5": "원정 원정경기 최근 5경기 승점",
+    "h_team_away_pts5": "홈 원정경기 최근 5경기 승점", "a_team_home_pts5": "원정 홈경기 최근 5경기 승점",
+    "h_opp_elo5": "홈 최근 5경기 상대 평균 Elo", "a_opp_elo5": "원정 최근 5경기 상대 평균 Elo",
+    "h_season_n": "홈 시즌 경기 수", "a_season_n": "원정 시즌 경기 수",
+    "h_season_ppg": "홈 시즌 승점", "a_season_ppg": "원정 시즌 승점",
+    "h_ko_exp": "홈 토너먼트 경험", "a_ko_exp": "원정 토너먼트 경험",
+    "h_n_prev": "홈 UEFA 경기 경험", "a_n_prev": "원정 UEFA 경기 경험",
+    "is_knockout": "토너먼트 여부", "is_league": "리그 페이즈 여부", "leg2": "2차전 여부",
+    "is_final": "결승(중립) 여부", "tie_agg_diff": "1차전 합산 리드",
+    "tie_first_total": "1차전 합계 득점", "is_UCL": "챔피언스리그 여부", "is_UEL": "유로파리그 여부",
+    "is_UECL": "컨퍼런스리그 여부",
+}
 # 요약/이유 문장에 반대 신호를 넣는 기준(정규화된 격차)
 COUNTER_AT = 0.35
 # 시장과 '사실상 같음'으로 보는 오차
@@ -112,13 +136,28 @@ def lambda_split(dc, home: str, away: str, pred: dict, adj: dict | None = None) 
     dfn = {"h": math.exp(defence[j] - dbar), "a": math.exp(defence[i] - dbar)}
     mult = {"h": _n((pred.get("adj") or {}).get("home"), 1.0),
             "a": _n((pred.get("adj") or {}).get("away"), 1.0)}
-    raw = {"h": base["h"] * att["h"] * dfn["h"], "a": base["a"] * att["a"] * dfn["a"]}
+    # UEFA Dixon-Coles+Elo: log λ 에 하이브리드 Elo 격차 공변량 β·z 를 더한다.
+    beta = _n(getattr(dc, "beta", 0.0), 0.0) or 0.0
+    elo = None
+    if beta:
+        te = getattr(dc, "team_elo", {}) or {}
+        if home in te and away in te:
+            z = (float(te[home]) - float(te[away])) / 400.0
+            elo = {"h": math.exp(beta * z), "a": math.exp(-beta * z)}
+        else:
+            elo = {"h": 1.0, "a": 1.0}
+    ef = elo or {"h": 1.0, "a": 1.0}
+    raw = {"h": base["h"] * att["h"] * dfn["h"] * ef["h"],
+           "a": base["a"] * att["a"] * dfn["a"] * ef["a"]}
     final = {"h": raw["h"] * mult["h"], "a": raw["a"] * mult["a"]}
-    return {
+    out = {
         "base": base, "att": att, "dfn": dfn, "adj": mult, "raw": raw, "final": final,
         "params": {"gamma": gamma, "rho": float(dc.rho), "dbar": dbar,
-                   "teams": len(getattr(dc, "teams", []) or [])},
+                   "teams": len(getattr(dc, "teams", []) or []), "beta": beta},
     }
+    if elo is not None:
+        out["elo"] = elo
+    return out
 
 
 # ---------------------------------------------------------------- 2) 비교 지표
@@ -230,9 +269,10 @@ def score_explanation(p: dict, pick: str, scores: list[dict] | None, pred: dict,
 
     o = modal["o"]
     lh, la = lam["final"]["h"], lam["final"]["a"]
+    blend_txt = ("앙상블(Dixon-Coles+Elo·Elo·LightGBM 동일가중)" if pred.get("p_elo")
+                 else "앙상블(0.6×Dixon-Coles + 0.4×LightGBM)")
     lines = [
-        "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + "
-        "0.4×LightGBM)에서 계산합니다.",
+        f"최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 {blend_txt}에서 계산합니다.",
         f"{modal['s']}({_pct(modal['p'])})는 {OUTCOME_KO[o]} 스코어 하나의 확률일 뿐이고, "
         f"{OUTCOME_KO[o]} 시나리오를 모두 합치면 {_pct(p[o])}로 "
         f"{OUTCOME_KO[pick]} {_pct(p[pick])}보다 낮습니다.",
@@ -256,7 +296,16 @@ def score_explanation(p: dict, pick: str, scores: list[dict] | None, pred: dict,
         lines.append(f"{OUTCOME_KO[pick]} 쪽에서 가장 높은 스코어는 {pick_score}입니다.")
     best_dc = max(SIDES, key=lambda s: pred["p_dc"][s])
     best_lg = max(SIDES, key=lambda s: pred["p_lgbm"][s])
-    if best_dc != best_lg:
+    if pred.get("p_elo"):
+        best_elo = max(SIDES, key=lambda s: pred["p_elo"][s])
+        if len({best_dc, best_lg, best_elo}) > 1:
+            lines.append(
+                f"모델도 갈렸습니다 — Dixon-Coles는 {OUTCOME_KO[best_dc]} {_pct(pred['p_dc'][best_dc])}, "
+                f"Elo 모델은 {OUTCOME_KO[best_elo]} {_pct(pred['p_elo'][best_elo])}, "
+                f"LightGBM은 {OUTCOME_KO[best_lg]} {_pct(pred['p_lgbm'][best_lg])}로 봐서 "
+                f"앙상블이 {OUTCOME_KO[pick]} {_pct(p[pick])}로 정해졌습니다."
+            )
+    elif best_dc != best_lg:
         lines.append(
             f"모델도 갈렸습니다 — Dixon-Coles는 {OUTCOME_KO[best_dc]} {_pct(pred['p_dc'][best_dc])}, "
             f"LightGBM은 {OUTCOME_KO[best_lg]} {_pct(pred['p_lgbm'][best_lg])}로 봐서 "
@@ -291,9 +340,20 @@ def _summary(p: dict, pick: str, drv: list[dict], home: str, away: str, meta: di
 # ---------------------------------------------------------------- 4) 모델 비교
 def _models(pred: dict, home: str, away: str, meta: dict) -> dict:
     dc, lg, bl = pred["p_dc"], pred["p_lgbm"], pred["p"]
+    elo = pred.get("p_elo")
 
     def best(q):
         return max(SIDES, key=lambda s: q[s])
+
+    if elo:
+        note = (f"Dixon-Coles+Elo(득점 통계 모델)는 {OUTCOME_KO[best(dc)]} {_pct(dc[best(dc)])}, "
+                f"Elo 로지스틱(하이브리드 Elo 모델)은 {OUTCOME_KO[best(elo)]} {_pct(elo[best(elo)])}, "
+                f"LightGBM(AI 지표 모델)은 {OUTCOME_KO[best(lg)]} {_pct(lg[best(lg)])}로 봤습니다.")
+        gap_side = max(SIDES, key=lambda s: max(abs(dc[s] - lg[s]), abs(dc[s] - elo[s])))
+        note += (f" 가장 크게 갈린 항목은 {OUTCOME_KO[gap_side]}입니다 — Dixon-Coles+Elo {_pct(dc[gap_side])} "
+                 f"vs Elo {_pct(elo[gap_side])} vs LightGBM {_pct(lg[gap_side])}.")
+        note += (f" 세 모델 동일가중(1/3씩) 앙상블은 {OUTCOME_KO[best(bl)]} {_pct(bl[best(bl)])}입니다.")
+        return {"dc": dc, "lgbm": lg, "elo": elo, "blend": bl, "note": note}
 
     gap_side = max(SIDES, key=lambda s: abs(dc[s] - lg[s]))
     gap = dc[gap_side] - lg[gap_side]
@@ -364,6 +424,10 @@ def _dc_grid(pred: dict, dc) -> dict | None:
     }
 
 
+def _feature_ko(key: str) -> str:
+    return FEATURE_KO.get(key) or FEATURE_KO_UEFA.get(key) or key
+
+
 def _lgbm_shap(pred: dict) -> dict | None:
     """LightGBM TreeSHAP 기여도 — 홈 승·무승부·원정팀 승 쪽으로 민 %p."""
     s = pred.get("shap")
@@ -372,9 +436,9 @@ def _lgbm_shap(pred: dict) -> dict | None:
     items = []
     for it in s.get("items") or []:
         k = it.get("k", "")
-        items.append({"k": k, "label": FEATURE_KO.get(k, k), "e": it.get("e") or {}})
+        items.append({"k": k, "label": _feature_ko(k), "e": it.get("e") or {}})
     # '나머지 N개 지표 합' 행을 누르면 보여 줄 한국어 지표 이름 목록(개별 수치는 뺀다).
-    rest_features = [FEATURE_KO.get(k, k) for k in (s.get("rest_features") or [])]
+    rest_features = [_feature_ko(k) for k in (s.get("rest_features") or [])]
     return {
         "base": s["base"], "final": s["final"],
         "items": items, "rest": s.get("rest") or {}, "rest_n": int(s.get("rest_n", 0)),

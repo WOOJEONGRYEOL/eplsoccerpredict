@@ -169,6 +169,17 @@ def clubelo(country: str = "ENG") -> pd.DataFrame:
     return df.sort_values(["club", "date"]).reset_index(drop=True)
 
 
+def clubelo_clubs(clubs: set[str]) -> pd.DataFrame:
+    """ClubElo 미러에서 지정한 클럽들만 골라 돌려준다(UEFA 구단 Elo — 국가 필터 대신 클럽 필터)."""
+    txt = get(ELO_URL, timeout=90).lstrip("\ufeff")
+    df = pd.read_csv(io.StringIO(txt))
+    df.columns = [c.strip('"') for c in df.columns]
+    df["club"] = df["club"].astype(str).str.strip()
+    df = df[df["club"].isin(clubs)][["date", "club", "elo"]].copy()
+    df["date"] = pd.to_datetime(df["date"])
+    return df.sort_values(["club", "date"]).reset_index(drop=True)
+
+
 # ---------------------------------------------------------------- ESPN
 def espn_scoreboard(date_str: str, league: str = "eng.1") -> list[dict]:
     try:
@@ -216,6 +227,8 @@ def _parse_espn_event(ev: dict, league: str) -> dict | None:
             "completed": bool(st.get("completed")),
             "home_score": sides["home"].get("score"), "away_score": sides["away"].get("score"),
             "short": ev.get("shortName") or ev.get("name") or "",
+            "season_year": (ev.get("season") or {}).get("year"),
+            "stage_slug": (ev.get("season") or {}).get("slug") or "",
         }
     except (KeyError, IndexError, TypeError):
         return None
@@ -240,6 +253,179 @@ def espn_upcoming_round(league: str, now: datetime, horizon_days: int = 12,
             events[p["id"]] = p
     out = sorted(events.values(), key=lambda x: x["kickoff_utc"])
     return out[:size]
+
+
+def espn_regular_score(summary: dict, final_home: int, final_away: int) -> tuple[int, int] | None:
+    """연장(AET)·승부차기(PEN) 경기의 90분 정규시간 스코어를 summary 에서 뽑는다.
+
+    ESPN 의 competitors[].score 는 연장 골까지 더해져 있어 그대로 쓰면 승무패가 왜곡된다.
+    1) keyEvents 의 득점(period 1·2=정규, 3·4=연장, shootout 제외) 합이 최종 점수와 맞으면 그 정규시간 득점.
+    2) 아니면 linescores(전·후반 합)가 최종 점수와 맞을 때 그 합.
+    둘 다 맞지 않으면 None(해석 불가).
+    """
+    hdr = (summary.get("header") or {}).get("competitions") or []
+    if not hdr:
+        return None
+    c0 = hdr[0]
+    ids: dict[str, str] = {}
+    sides: dict[str, dict] = {}
+    for c in c0.get("competitors") or []:
+        ha = c.get("homeAway")
+        if ha not in ("home", "away"):
+            continue
+        tid = str((c.get("team") or {}).get("id") or "")
+        if tid:
+            ids[tid] = ha
+        sides[ha] = c
+    if "home" not in sides or "away" not in sides:
+        return None
+    # 1) keyEvents
+    reg = {"home": 0, "away": 0}
+    et = {"home": 0, "away": 0}
+    has_keys = False
+    for k in summary.get("keyEvents") or []:
+        if not k.get("scoringPlay"):
+            continue
+        has_keys = True
+        side = ids.get(str((k.get("team") or {}).get("id") or ""))
+        if side not in reg:
+            continue
+        per = (k.get("period") or {}).get("number")
+        if k.get("shootout"):
+            continue
+        if per in (1, 2):
+            reg[side] += 1
+        elif per in (3, 4):
+            et[side] += 1
+    if has_keys and reg["home"] + et["home"] == final_home and reg["away"] + et["away"] == final_away:
+        return reg["home"], reg["away"]
+    # 2) linescores
+    ls = {}
+    for ha in ("home", "away"):
+        vals = []
+        for x in sides[ha].get("linescores") or []:
+            try:
+                vals.append(float(x.get("displayValue")))
+            except (TypeError, ValueError):
+                vals.append(None)
+        ls[ha] = vals
+    hl, al = ls["home"], ls["away"]
+    if (len(hl) >= 4 and len(al) >= 4
+            and all(v is not None and v >= 0 for v in hl[:4] + al[:4])
+            and sum(hl[:4]) == final_home and sum(al[:4]) == final_away):
+        return int(sum(hl[:2])), int(sum(al[:2]))
+    return None
+
+
+def _stage_group(slug: str) -> str:
+    s = str(slug or "").lower()
+    if s in ("knockout-round-playoffs", "round-of-32", "round-of-16", "quarterfinals", "semifinals",
+             "final", "round-of-16-playoffs", "third-place") or any(w in s for w in ("round-of", "quarter", "semi", "final", "knockout")):
+        return "knockout"
+    if any(w in s for w in ("qualifying", "preliminary", "playoff", "play-off")):
+        return "qualifying"
+    if any(w in s for w in ("group-stage", "league-phase")):
+        return "league"
+    return "other"
+
+
+def _leg_of(comp: dict) -> int:
+    notes = comp.get("notes") or []
+    note = ""
+    if notes:
+        note = str(notes[0].get("headline") or notes[0].get("text") or "")
+    if note.startswith("1st Leg"):
+        return 1
+    if note.startswith("2nd Leg"):
+        return 2
+    return 0
+
+
+def espn_uefa_results(league: str, now: datetime, days_back: int = 10) -> list[dict]:
+    """최근 며칠 사이 끝난 UEFA 경기 — 90분 정규시간 스코어로. history 갱신과 채점에 같이 쓴다.
+
+    track.grade 가 받는 FPL 모양 키(id·kickoff_time·team_h_score·team_a_score·finished)와
+    history 에 넣을 팀명·단계 정보를 함께 담는다.
+    """
+    mp = C.LEAGUES[league]["espn2fd"]
+    days = [(now - timedelta(days=d)).strftime("%Y%m%d") for d in range(0, days_back + 1)]
+    seen: dict[str, dict] = {}
+    for day in days:
+        for ev in espn_scoreboard(day, league):
+            p = _parse_espn_event(ev, league)
+            if not p or p["id"] in seen:
+                continue
+            if p["state"] != "post" or not p["completed"]:
+                continue
+            if p["home_score"] in (None, "") or p["away_score"] in (None, ""):
+                continue
+            try:
+                fh, fa = int(float(p["home_score"])), int(float(p["away_score"]))
+            except (TypeError, ValueError):
+                continue
+            status = ((ev.get("status") or {}).get("type") or {}).get("name") or "STATUS_FULL_TIME"
+            rh, ra = fh, fa
+            if status != "STATUS_FULL_TIME":
+                summary = espn_summary(p["id"], league)
+                rs = espn_regular_score(summary, fh, fa)
+                if rs is None:
+                    continue          # 90분 스코어 해석 불가 — 건너뛴다(지어내지 않는다)
+                rh, ra = rs
+            comp = (ev.get("competitions") or [{}])[0]
+            season = ev.get("season") or {}
+            notes = comp.get("notes") or []
+            note = ""
+            if notes:
+                note = str(notes[0].get("headline") or notes[0].get("text") or "")
+            try:
+                ko = datetime.fromisoformat(p["kickoff_utc"].replace("Z", "+00:00")).astimezone(timezone.utc).replace(tzinfo=None)
+            except (TypeError, ValueError):
+                continue
+            seen[p["id"]] = {
+                "id": p["id"],
+                "kickoff_time": p["kickoff_utc"],
+                "kickoff": ko,
+                "team_h_score": int(rh), "team_a_score": int(ra),
+                "final_home": fh, "final_away": fa,
+                "finished": True, "started": True,
+                "status": status,
+                "home": mp.get(p["home"], p["home"]), "away": mp.get(p["away"], p["away"]),
+                "stage_slug": season.get("slug") or "",
+                "stage_group": _stage_group(season.get("slug") or ""),
+                "leg": _leg_of(comp), "note": note,
+                "season_year": int(season.get("year") or ko.year),
+            }
+    return list(seen.values())
+
+
+def espn_upcoming_uefa(league: str, now: datetime, horizon_days: int = 12,
+                       round_span_days: int = 3) -> list[dict]:
+    """UEFA 다가오는 라운드 — ESPN 스코어보드를 하루씩 조회해 가장 이른 경기일 묶음(한 라운드)만 돌려준다.
+
+    휴식기에는 응답이 정상적으로 비어 있을 수 있어 빈 목록을 돌려준다(오류와 구분).
+    통신 오류는 SourceError 로 올린다 — 부르는 쪽이 저장된 페이로드로 대체하게.
+    """
+    days = [(now + timedelta(days=d)).strftime("%Y%m%d") for d in range(0, horizon_days + 1)]
+    events: dict[str, tuple[datetime, dict]] = {}
+    for day in days:
+        txt = get(ESPN_BASE.format(league=league) + f"/scoreboard?dates={day}")
+        d = json.loads(txt)
+        for ev in d.get("events") or []:
+            p = _parse_espn_event(ev, league)
+            if not p:
+                continue
+            try:
+                ko = datetime.fromisoformat(p["kickoff_utc"].replace("Z", "+00:00"))
+            except (TypeError, ValueError):
+                continue
+            if ko < now or p["state"] != "pre":
+                continue
+            events[p["id"]] = (ko.astimezone(timezone.utc), p)
+    if not events:
+        return []
+    ordered = sorted(events.values(), key=lambda x: x[0])
+    first = ordered[0][0]
+    return [p for ko, p in ordered if ko - first <= timedelta(days=round_span_days)]
 
 
 def espn_results(league: str, now: datetime, days_back: int = 3) -> list[dict]:
@@ -277,15 +463,16 @@ def parse_sportsgambler(html: str, league: str) -> dict[str, list[dict]]:
 
     inj-type 클래스로 상태를 가른다 — injury-plus=부상(결장), redcard=징계(결장),
     injury-questionmark=출전 의심. 경기·골·도움은 올 시즌 누적값이다.
+    리그 페이지는 팀 제목이 <a> 링크이고 UEFA 페이지는 제목 글자만 있다 — 둘 다 받는다.
     """
     mp = C.LEAGUES[league].get("sg2fd") or {}
     out: dict[str, list[dict]] = {}
     blocks = re.split(r'<div class="injury-block">', html)[1:]
     for b in blocks:
-        m = re.search(r'<h3 class="injuries-title"[^>]*>\s*<a[^>]*>(.*?)</a>', b, re.S)
+        m = re.search(r'<h3 class="injuries-title"[^>]*>\s*(?:<a[^>]*>(.*?)</a>|([^<]+))', b, re.S)
         if not m:
             continue
-        team_raw = _sg_text(m.group(1))
+        team_raw = _sg_text(m.group(1) if m.group(1) is not None else m.group(2))
         team = mp.get(team_raw, team_raw)
         rows = re.split(r'<div class="inj-row">', b)[1:]
         players: list[dict] = []
