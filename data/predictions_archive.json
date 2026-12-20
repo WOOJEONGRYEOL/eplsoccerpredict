@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_kst": "2026-12-21 02:19",
+ "updated_kst": "2026-12-21 02:49",
  "leagues": {
   "eng.1": {
    "fixtures": {
@@ -860,13 +860,13 @@
      "home_team": "Chelsea",
      "away_team": "Aston Villa",
      "first_seen_kst": "2026-12-15 13:14",
-     "updated_kst": "2026-12-21 01:49",
+     "updated_kst": "2026-12-21 02:49",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
       "injury": {
        "state": "injury",
-       "at_kst": "2026-12-21 01:49",
+       "at_kst": "2026-12-21 02:49",
        "p_ensemble": {
         "h": 0.3825,
         "d": 0.2545,
@@ -874,7 +874,7 @@
        },
        "p_dc": {
         "h": 0.4128,
-        "d": 0.2417,
+        "d": 0.2418,
         "a": 0.3455
        },
        "p_lgbm": {
@@ -900,7 +900,7 @@
      },
      "p_dc": {
       "h": 0.4128,
-      "d": 0.2417,
+      "d": 0.2418,
       "a": 0.3455
      },
      "p_lgbm": {
@@ -1469,8 +1469,8 @@
      "away_team": "Elche",
      "first_seen_kst": "2026-12-16 22:27",
      "updated_kst": "2026-12-21 02:19",
-     "locked": false,
-     "locked_at_kst": null,
+     "locked": true,
+     "locked_at_kst": "2026-12-21 02:19",
      "stages": {
       "injury": {
        "state": "injury",
@@ -1563,8 +1563,8 @@
      "away_team": "Levante",
      "first_seen_kst": "2026-12-16 22:27",
      "updated_kst": "2026-12-21 02:19",
-     "locked": false,
-     "locked_at_kst": null,
+     "locked": true,
+     "locked_at_kst": "2026-12-21 02:19",
      "stages": {
       "injury": {
        "state": "injury",
@@ -3342,7 +3342,7 @@
      "home_team": "Schalke 04",
      "away_team": "M'gladbach",
      "first_seen_kst": "2026-12-19 22:12",
-     "updated_kst": "2026-12-20 22:19",
+     "updated_kst": "2026-12-21 02:49",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
@@ -3372,9 +3372,36 @@
        "lambda_home": 1.083,
        "lambda_away": 1.236,
        "predicted_score": "1-1"
+      },
+      "lineup": {
+       "state": "lineup",
+       "at_kst": "2026-12-21 02:49",
+       "p_ensemble": {
+        "h": 0.3234,
+        "d": 0.287,
+        "a": 0.3897
+       },
+       "p_dc": {
+        "h": 0.3093,
+        "d": 0.3061,
+        "a": 0.3847
+       },
+       "p_lgbm": {
+        "h": 0.3445,
+        "d": 0.2584,
+        "a": 0.3971
+       },
+       "p_market": {
+        "h": 0.3959,
+        "d": 0.2658,
+        "a": 0.3383
+       },
+       "lambda_home": 1.083,
+       "lambda_away": 1.236,
+       "predicted_score": "1-1"
       }
      },
-     "state": "injury",
+     "state": "lineup",
      "p_ensemble": {
       "h": 0.3234,
       "d": 0.287,
