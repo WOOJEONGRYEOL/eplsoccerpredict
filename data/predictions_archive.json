@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_kst": "2026-12-20 19:32",
+ "updated_kst": "2026-12-20 20:02",
  "leagues": {
   "eng.1": {
    "fixtures": {
@@ -2021,7 +2021,7 @@
      "home_team": "Fiorentina",
      "away_team": "Bologna",
      "first_seen_kst": "2026-12-16 22:27",
-     "updated_kst": "2026-12-20 19:32",
+     "updated_kst": "2026-12-20 20:02",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
@@ -2051,9 +2051,36 @@
        "lambda_home": 1.196,
        "lambda_away": 1.266,
        "predicted_score": "1-1"
+      },
+      "lineup": {
+       "state": "lineup",
+       "at_kst": "2026-12-20 20:02",
+       "p_ensemble": {
+        "h": 0.3323,
+        "d": 0.2905,
+        "a": 0.3771
+       },
+       "p_dc": {
+        "h": 0.3508,
+        "d": 0.2646,
+        "a": 0.3845
+       },
+       "p_lgbm": {
+        "h": 0.3046,
+        "d": 0.3294,
+        "a": 0.366
+       },
+       "p_market": {
+        "h": 0.4512,
+        "d": 0.2846,
+        "a": 0.2643
+       },
+       "lambda_home": 1.196,
+       "lambda_away": 1.266,
+       "predicted_score": "1-1"
       }
      },
-     "state": "injury",
+     "state": "lineup",
      "p_ensemble": {
       "h": 0.3323,
       "d": 0.2905,
@@ -2070,9 +2097,9 @@
       "a": 0.366
      },
      "p_market": {
-      "h": 0.4417,
-      "d": 0.2854,
-      "a": 0.2728
+      "h": 0.4512,
+      "d": 0.2846,
+      "a": 0.2643
      },
      "lambda_home": 1.196,
      "lambda_away": 1.266,
