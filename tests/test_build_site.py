@@ -18,7 +18,7 @@ class TemplateExplainTest(unittest.TestCase):
 
     def test_top_box_names_our_models(self):
         """상단 요약: 두 모델이 '우리가 직접 돌리는' 모델이고 '베팅 사이트가 아니다'라고 밝힌다."""
-        self.assertIn("우리가 직접 돌리는 두 가지 예측 모델", self.t)
+        self.assertIn("우리가 직접 돌리는 자체 예측 모델", self.t)
         self.assertIn("베팅 사이트가 아닙니다", self.t)
         self.assertIn("Dixon-Coles", self.t)
         self.assertIn("LightGBM", self.t)
@@ -300,7 +300,7 @@ class LayoutOrderTest(unittest.TestCase):
         start = self._idx('<div class="note" id="models">')
         end = self._idx('<footer id="foot"></footer>')
         note = self.t[start:end]
-        self.assertIn("우리가 직접 돌리는 두 가지 예측 모델", note)
+        self.assertIn("우리가 직접 돌리는 자체 예측 모델", note)
         self.assertIn("모델 원리·공식 &amp; 출처", note)
         self.assertIn('<div id="note" class="notebody"></div>', note)
 

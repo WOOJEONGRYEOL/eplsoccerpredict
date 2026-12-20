@@ -545,7 +545,7 @@ details.why.play .why-stage{animation:stageIn .42s cubic-bezier(.2,.85,.3,1) bot
       <dt>LightGBM</dt>
       <dd><b>역시 베팅 사이트가 아닌 자체 AI 예측 모델</b>입니다. Elo·최근 xG·휴식일·시즌 승점 등 32개 경기 지표를 과거 2,000여 경기에서 학습한 <b>그래디언트 부스팅 결정 트리(GBDT) 250그루</b>에 소프트맥스를 적용해 승·무·패 확률을 내는 <b>머신러닝(AI) 모델</b>. 앙상블에서 40% 비중입니다.</dd>
       <dt>앙상블</dt>
-      <dd>두 모델 확률의 가중 평균 — <b>P<sub>최종</sub> = 0.6 × Dixon-Coles + 0.4 × LightGBM</b>. 서로 다른 방식(득점 통계·AI)의 오차가 겹치지 않게 섞어 단독 모델보다 오차 점수(log-loss)가 낮습니다. 결과별로 0.6 × 통계 모델 확률 + 0.4 × AI 모델 확률을 계산합니다.</dd>
+      <dd>두 모델 확률의 가중 평균 — <b>P<sub>최종</sub> = 0.6 × Dixon-Coles + 0.4 × LightGBM</b>. 서로 다른 방식(득점 통계·AI)의 오차가 겹치지 않게 섞어 단독 모델보다 오차 점수(log-loss)가 낮습니다. 결과별로 0.6 × 통계 모델 확률 + 0.4 × AI 모델 확률을 계산합니다. <b>UEFA 대회</b>는 Dixon-Coles+Elo · Elo 로지스틱 · LightGBM 세 모델을 <b>1/3씩 동일가중</b>으로 섞습니다.</dd>
       <dt>포아송 분포 (Poisson)</dt>
       <dd>골처럼 드물게 일어나는 사건이 일정 시간에 평균 λ번 일어날 때 0골·1골·2골…이 나올 확률을 주는 분포입니다. Dixon-Coles는 홈·원정 골 수를 각각의 기대득점(λ)으로 따로 계산해 곱하고, 0-0·1-0·0-1·1-1 네 칸에만 저득점 보정(τ)을 붙입니다.</dd>
       <dt>ρ (저득점 보정)</dt>
@@ -573,10 +573,10 @@ details.why.play .why-stage{animation:stageIn .42s cubic-bezier(.2,.85,.3,1) bot
   </details>
   <section id="track"></section>
   <div class="note" id="models">
-    <div class="mh">이 페이지의 예측은 <b>우리가 직접 돌리는 두 가지 예측 모델</b>로 만듭니다 — <b>베팅 사이트가 아닙니다</b>.</div>
+    <div class="mh">이 페이지의 예측은 <b>우리가 직접 돌리는 자체 예측 모델</b>로 만듭니다 — <b>베팅 사이트가 아닙니다</b>.</div>
     <div class="mh2">이 값은 <b>외부 예측 사이트에서 결과값을 가져온 게 아닙니다</b> — <b>논문 공식과 오픈소스 알고리즘을 코드로 직접 구현</b>하고, 과거 <b><span class="n-train">2,050</span>경기</b>로 학습해 <b>매번 새로 계산</b>하는 <b>자체 모델</b>입니다. 카드에서 점선이 깔린 용어를 <b>탭(클릭)</b>하면 설명이 바로 뜹니다.</div>
-    <div class="mrow"><span class="mtag">Dixon-Coles</span><span class="mkind self">우리 모델 · 득점 통계</span>양 팀의 공격·수비 강도(λ)로 0-0, 1-0 같은 <b>스코어별 확률</b>을 계산하는 축구 통계 모델입니다. 앙상블 비중 60%.</div>
-    <div class="mrow"><span class="mtag">LightGBM</span><span class="mkind self">우리 모델 · AI</span>Elo·최근 xG·휴식일·시즌 승점 등 32개 경기 지표를 과거 2,000여 경기에서 학습해 <b>승·무·패 확률</b>을 내는 AI(머신러닝) 모델입니다. 앙상블 비중 40%.</div>
+    <div class="mrow"><span class="mtag">Dixon-Coles</span><span class="mkind self">우리 모델 · 득점 통계</span>양 팀의 공격·수비 강도(λ)로 0-0, 1-0 같은 <b>스코어별 확률</b>을 계산하는 축구 통계 모델입니다. 4대 리그 앙상블 비중 60% (UEFA는 Elo 모델과 함께 3모델 동일가중).</div>
+    <div class="mrow"><span class="mtag">LightGBM</span><span class="mkind self">우리 모델 · AI</span>Elo·최근 xG·휴식일·시즌 승점 등 32개 경기 지표를 과거 2,000여 경기에서 학습해 <b>승·무·패 확률</b>을 내는 AI(머신러닝) 모델입니다. 4대 리그 앙상블 비중 40% (UEFA는 46개 지표·3모델 동일가중).</div>
     <div class="mrow"><span class="mtag">시장 배당</span><span class="mkind">베팅 업체</span>DraftKings 같은 <b>실제 북메이커(베팅 업체)</b>가 매긴 배당으로, 우리 모델과 나란히 놓고 비교하는 참고값입니다.</div>
     <details class="howto" id="howto">
       <summary><span>⚙️ 모델 원리·공식 &amp; 출처</span><span>▾</span></summary>
