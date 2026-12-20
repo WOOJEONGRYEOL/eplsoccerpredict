@@ -9,6 +9,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import re
 import tempfile
 import unittest
 from datetime import datetime
@@ -167,12 +168,22 @@ class TestRealData(unittest.TestCase):
             if d["_code"].startswith("uefa"):
                 self.assertTrue(d.get("matches"))   # 경기 없는 UEFA 파일은 load_leagues 가 건너뛴다
 
-    def test_picks_include_all_upcoming_matches_in_kickoff_order(self):
+    def test_picks_grouped_by_league_then_kickoff(self):
         self.assertEqual(len(self.picks), self.total)
         keys = [B.match_key(p["league"], p["match"]) for p in self.picks]
         self.assertEqual(len(keys), len(set(keys)))
-        kos = [p["match"]["kickoff_utc"] for p in self.picks]
-        self.assertEqual(kos, sorted(kos))
+        # 리그 순서(EPL → 라리가 → 세리에 A → 분데스리가 → UCL → UEL)대로 묶여 있다
+        ranks = [B.league_rank(p["league"]["_code"]) for p in self.picks]
+        self.assertEqual(ranks, sorted(ranks))
+        # 같은 리그는 한 묶음으로만 나온다(시간순으로 리그가 섞이지 않는다)
+        codes = [p["league"]["_code"] for p in self.picks]
+        blocks = [c for i, c in enumerate(codes) if i == 0 or codes[i - 1] != c]
+        self.assertEqual(len(blocks), len(set(blocks)))
+        self.assertEqual(blocks, [c for c in B.LEAGUE_ORDER if c in set(blocks)])
+        # 리그 안에서는 킥오프 시간순
+        for _lg, items in B.group_picks_by_league(self.picks):
+            kos = [p["match"]["kickoff_utc"] for p in items]
+            self.assertEqual(kos, sorted(kos))
         # 태그는 핵심 6경기에만 붙는다
         tagged = [p for p in self.picks if p["tag"]]
         self.assertEqual(len(tagged), len(self.highlights))
@@ -182,8 +193,9 @@ class TestRealData(unittest.TestCase):
     def test_highlight_rule(self):
         self.assertEqual(len(self.highlights), min(6, self.total))
         self.assertEqual(len({id(p["match"]) for p in self.highlights}), len(self.highlights))
-        kos = [p["match"]["kickoff_utc"] for p in self.highlights]
-        self.assertEqual(kos, sorted(kos))
+        # 미리보기 순서도 리그별 묶음 → 리그 안 킥오프 순
+        order = [B.pick_order_key(p) for p in self.highlights]
+        self.assertEqual(order, sorted(order))
         # 리그별 빅매치(Elo 합 최고)가 빠짐없이 들어간다
         big = [p for p in self.highlights if p["tag"] == "리그 빅매치"]
         self.assertEqual(len(big), len(self.leagues))
@@ -206,14 +218,153 @@ class TestRealData(unittest.TestCase):
         five = B.build_picks(self.leagues, limit=5)
         self.assertEqual(len(five), 5)
         self.assertTrue(all(p["tag"] for p in five))
-        kos = [p["match"]["kickoff_utc"] for p in five]
-        self.assertEqual(kos, sorted(kos))
+        order = [B.pick_order_key(p) for p in five]
+        self.assertEqual(order, sorted(order))
         code = self.leagues[0]["_code"]
         fid = self.leagues[0]["matches"][0]["id"]
         picks = B.build_picks(self.leagues, fixtures=[f"{code}:{fid}"])
         self.assertEqual(len(picks), 1)
         self.assertEqual(picks[0]["match"]["id"], fid)
         self.assertEqual(picks[0]["tag"], "직접 지정")
+
+
+def _rel_lum(c):
+    def ch(v):
+        v = v / 255.0
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = (ch(x) for x in c[:3])
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contrast(a, b):
+    la, lb = _rel_lum(a), _rel_lum(b)
+    hi, lo = max(la, lb), min(la, lb)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+class TestLeagueGroupingAndTheme(unittest.TestCase):
+    """리그별 그룹핑 정렬 · 리그 컬러 테마 · 말머리 표시."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.leagues = B.load_leagues()
+        cls.picks = B.build_picks(cls.leagues)
+
+    def _league(self, code):
+        return next(d for d in self.leagues if d["_code"] == code)
+
+    def test_league_march_format(self):
+        self.assertEqual(B.league_march(self._league("eng.1"), 1, 5), "[EPL 1/5]")
+        self.assertEqual(B.league_march(self._league("esp.1"), 1, 6), "[라리가 1/6]")
+        self.assertEqual(B.league_march(self._league("ita.1"), 4, 4), "[세리에A 4/4]")
+        self.assertEqual(B.league_march(self._league("ger.1"), 2, 3), "[분데스리가 2/3]")
+        d, _m = _synthetic_uefa_league()
+        self.assertEqual(B.league_march(d, 1, 1), "[UCL 1/1]")
+
+    def test_league_order_constant(self):
+        self.assertEqual(B.LEAGUE_ORDER,
+                         ["eng.1", "esp.1", "ita.1", "ger.1", "uefa.champions", "uefa.europa"])
+        self.assertLess(B.league_rank("eng.1"), B.league_rank("esp.1"))
+        self.assertLess(B.league_rank("esp.1"), B.league_rank("ita.1"))
+        self.assertLess(B.league_rank("ita.1"), B.league_rank("ger.1"))
+        self.assertLess(B.league_rank("ger.1"), B.league_rank("uefa.champions"))
+        self.assertLess(B.league_rank("uefa.champions"), B.league_rank("uefa.europa"))
+
+    def test_groups_skip_empty_leagues_and_count_positions(self):
+        groups = B.group_picks_by_league(self.picks)
+        self.assertEqual([d["_code"] for d, _ in groups], ["eng.1", "esp.1", "ita.1", "ger.1"])
+        self.assertEqual([len(items) for _, items in groups], [5, 6, 4, 3])
+        self.assertEqual(sum(len(items) for _, items in groups), len(self.picks))
+        for _d, items in groups:
+            self.assertTrue(all(i["league"]["_code"] == items[0]["league"]["_code"] for i in items))
+        # 경기가 없는 리그(휴식기 UEFA 등)는 묶음에 나오지 않는다
+        group_codes = [d["_code"] for d, _ in groups]
+        for d in self.leagues:
+            if not (d.get("matches") or []):
+                self.assertNotIn(d["_code"], group_codes)
+        only_esp = [p for p in self.picks if p["league"]["_code"] == "esp.1"]
+        self.assertEqual([d["_code"] for d, _ in B.group_picks_by_league(only_esp)], ["esp.1"])
+        self.assertEqual(B.group_picks_by_league([]), [])
+
+    def test_league_themes_distinct_and_tints_subtle(self):
+        codes = ["eng.1", "esp.1", "ita.1", "ger.1", "uefa.champions", "uefa.europa"]
+        themes = [B.league_theme(c) for c in codes]
+        self.assertEqual(len({t["accent"] for t in themes}), len(codes))
+        self.assertEqual(len({t["tint"] for t in themes}), len(codes))
+        # 요약 예시 틴트 (아주 연하고 깔끔한 수준)
+        self.assertEqual(B.hex_color(B.league_theme("eng.1")["tint"]), "#f5f3ff")
+        self.assertEqual(B.hex_color(B.league_theme("esp.1")["tint"]), "#fff5f5")
+        self.assertEqual(B.hex_color(B.league_theme("ita.1")["tint"]), "#f0f9ff")
+        self.assertEqual(B.hex_color(B.league_theme("ger.1")["tint"]), "#fef7f0")
+        for t in themes:
+            # 바탕 틴트는 흰 카드와 구분되지만 아주 연하다 (흰색과의 대비가 1.2 미만)
+            self.assertLess(_contrast((255, 255, 255), t["tint"]), 1.2)
+            self.assertGreater(_contrast((255, 255, 255), t["tint"]), 1.02)
+            # 본문 잉크 글자는 틴트 위에서도 아주 높은 대비
+            self.assertGreaterEqual(_contrast(B.INK, t["tint"]), 12.0)
+            # 흰 글씨 배지(리그 배지 · [EPL 1/5] 말머리)로 쓸 수 있을 만큼 어두운 포인트 색
+            self.assertGreaterEqual(_contrast((255, 255, 255), t["accent"]), 4.0)
+            # 리그 이름 글자색(accent)이 틴트 위에서도 읽힌다
+            self.assertGreaterEqual(_contrast(t["accent"], t["tint"]), 3.0)
+        self.assertEqual(B.league_theme("unknown.league"), B.DEFAULT_THEME)
+
+    def test_match_card_applies_league_theme_and_march_chip(self):
+        eng = self._league("eng.1")
+        esp = self._league("esp.1")
+        th_e, th_s = B.league_theme("eng.1"), B.league_theme("esp.1")
+        img_e, end_e = B.render_match_card(eng, eng["matches"][0], 2, 18, page=3, total=20,
+                                           league_pos=2, league_count=5)
+        img_s, end_s = B.render_match_card(esp, esp["matches"][0], 7, 18, page=8, total=20,
+                                           league_pos=1, league_count=6)
+        self.assertLessEqual(end_e, B.CONTENT_LIMIT)
+        self.assertLessEqual(end_s, B.CONTENT_LIMIT)
+        # 바탕 틴트 · 상단 포인트 바
+        self.assertEqual(img_e.getpixel((8, 600)), th_e["tint"])
+        self.assertEqual(img_s.getpixel((8, 600)), th_s["tint"])
+        self.assertEqual(img_e.getpixel((B.W // 2, 4)), th_e["accent"])
+        self.assertEqual(img_s.getpixel((B.W // 2, 4)), th_s["accent"])
+        self.assertNotEqual(th_e["tint"], th_s["tint"])
+        # 흰 카드 패널은 그대로 흰색 (가독성)
+        self.assertEqual(img_e.getpixel((300, 450)), (255, 255, 255))
+        self.assertEqual(img_s.getpixel((300, 450)), (255, 255, 255))
+        # 헤더의 리그 말머리 배지가 리그 테마 색으로 들어간다
+        header_colors = {c for _, c in img_e.crop((600, 40, 960, 82)).getcolors(maxcolors=200000)}
+        self.assertIn(th_e["accent"], header_colors)
+        # 기본 인자를 주면 그 리그 경기 수로 말머리를 채운다
+        img_def, _ = B.render_match_card(esp, esp["matches"][0], 1, 1, page=2, total=3)
+        self.assertEqual(img_def.size, (B.W, B.H))
+
+    def test_post_sections_grouped_by_league(self):
+        live = B.aggregate_live(self.leagues)
+        backtest = B.aggregate_backtest(self.leagues)
+        post = B.build_post(self.leagues, self.picks, live, backtest,
+                            now=datetime(2026, 12, 20, 22, 0, tzinfo=B.KST), total_cards=20)
+        txt, html = post["txt"], post["html"]
+        secs = re.findall(r"^## (.+)$", txt, re.M)
+        self.assertEqual(secs[0], "1. EPL (16라운드 · 5경기)")
+        self.assertEqual(secs[1], "2. 라리가 (17라운드 · 6경기)")
+        self.assertEqual(secs[2], "3. 세리에 A (16라운드 · 4경기)")
+        self.assertEqual(secs[3], "4. 분데스리가 (14라운드 · 3경기)")
+        # HTML도 같은 리그 섹션 + 리그 테마 색 경계선
+        self.assertIn("<h2 style='border-left-color:#4f46e5'>1. EPL (16라운드 · 5경기)</h2>", html)
+        self.assertIn("<h2 style='border-left-color:#d63050'>2. 라리가 (17라운드 · 6경기)</h2>", html)
+        self.assertIn("<h2 style='border-left-color:#0a78b8'>3. 세리에 A (16라운드 · 4경기)</h2>", html)
+        self.assertIn("<h2 style='border-left-color:#b45309'>4. 분데스리가 (14라운드 · 3경기)</h2>", html)
+        # 각 경기 제목이 [리그 순번/총수] 말머리로, 리그 순서대로 나온다
+        expected = []
+        for d, items in B.group_picks_by_league(self.picks):
+            for j, pk in enumerate(items, 1):
+                m = pk["match"]
+                expected.append(f"{B.league_march(d, j, len(items))} {B.team_ko(d, m['home'])} vs {B.team_ko(d, m['away'])}")
+        pos = [txt.index(f"\n{e} · ") for e in expected]
+        self.assertEqual(pos, sorted(pos))
+        hpos = [html.index(f"<h3>{e} ") for e in expected]
+        self.assertEqual(hpos, sorted(hpos))
+        # 섹션 제목 뒤에는 그 리그 경기만 나온다
+        ep_iter = txt.split("## 1. EPL", 1)[1].split("## 2. 라리가", 1)[0]
+        self.assertIn("[EPL 1/5]", ep_iter)
+        self.assertIn("[EPL 5/5]", ep_iter)
+        self.assertNotIn("[라리가", ep_iter)
 
 
 class TestGenerate(unittest.TestCase):
@@ -258,8 +409,26 @@ class TestGenerate(unittest.TestCase):
                 man = json.load(fp)
             self.assertEqual(man["cards"], n_cards)
             self.assertEqual(man["matches"], total)
+            self.assertEqual(man["league_order"], ["EPL", "라리가", "세리에 A", "분데스리가"])
             self.assertEqual(len(man["picks"]), total)
             self.assertEqual(len(man["highlights"]), min(6, total))
+            # 카드 순서 · 말머리 — 리그별 묶음, 리그 안 킥오프 순
+            codes = [p["code"] for p in man["picks"]]
+            self.assertEqual(codes, sorted(codes, key=B.league_rank))
+            self.assertEqual(man["picks"][0]["march"], "[EPL 1/5]")
+            self.assertEqual(man["picks"][4]["march"], "[EPL 5/5]")
+            self.assertEqual(man["picks"][5]["march"], "[라리가 1/6]")
+            self.assertEqual(man["picks"][-1]["march"], "[분데스리가 3/3]")
+            self.assertTrue(match_pngs[0].startswith("02_match_eng.1_"))
+            self.assertTrue(match_pngs[-1].startswith(f"{1 + total:02d}_match_ger.1_"))
+            for body in (txt, html):
+                self.assertIn("## 1. EPL" if body is txt else "1. EPL (16라운드 · 5경기)", body)
+                self.assertIn("분데스리가 (14라운드 · 3경기)", body)
+                self.assertIn("[EPL 4/5] 아스널 vs 맨체스터 유나이티드", body)
+                self.assertIn("[분데스리가 3/3]", body)
+            # 미리보기(highlights)도 같은 순서
+            hl_order = [B.league_rank(h["code"]) for h in man["highlights"]]
+            self.assertEqual(hl_order, sorted(hl_order))
             self.assertEqual(set(man["files"]), set(names) - {"manifest.json"})
             for pk in man["picks"]:
                 self.assertIn(pk["file"], names)
@@ -322,6 +491,24 @@ class TestGenerate(unittest.TestCase):
             self.assertIn("post.html", names)
             self.assertIn("post.txt", names)
             self.assertNotIn("01_cover.png", names)
+
+    def test_regenerate_removes_stale_card_files_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            B.generate(tmp, do_cards=True, do_posts=False, limit=3,
+                       now=datetime(2026, 12, 20, 19, 0, tzinfo=B.KST))
+            stale = os.path.join(tmp, "02_match_esp.1_999999.png")   # 옛 순서로 남았을 카드
+            keep = os.path.join(tmp, "my_note.txt")                   # 생성기가 만든 파일이 아님
+            for p in (stale, keep):
+                with open(p, "w", encoding="utf-8") as fp:
+                    fp.write("x")
+            res = B.generate(tmp, do_cards=True, do_posts=False, limit=3,
+                             now=datetime(2026, 12, 20, 19, 0, tzinfo=B.KST))
+            self.assertFalse(os.path.exists(stale))
+            self.assertTrue(os.path.exists(keep))
+            self.assertEqual(res["manifest"]["league_order"][0], "EPL")
+            for pk in res["manifest"]["picks"]:
+                self.assertTrue(pk["march"].startswith("["))
+                self.assertTrue(pk["march"].endswith(f"{pk['league_pos']}/{pk['league_count']}]"))
 
 
 if __name__ == "__main__":

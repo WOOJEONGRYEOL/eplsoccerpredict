@@ -15,10 +15,14 @@
 
 카드 선정 규칙(자동):
   · 기본은 `latest*.json`(EPL·라리가·세리에 A·분데스리가 + 경기가 있는 UEFA 파일)의
-    남은 모든 경기를 킥오프 순으로 한 경기 1장씩 만든다.
+    남은 모든 경기를 리그 순서(EPL → 라리가 → 세리에 A → 분데스리가 → UCL → UEL)대로 묶어
+    한 경기 1장씩 만든다. 각 리그 안에서는 킥오프 시간순.
+  · 리그마다 고유한 컬러 테마(상단 포인트 바 · 바탕 틴트 · 리그 배지)를 쓰고,
+    헤더에 `[EPL 1/5]` 처럼 리그 내 순서 말머리를 붙인다.
   · `--limit N` 이면 핵심 경기만 N개 고른다 — 리그별 빅매치(두 팀 Elo 합 최고)를 먼저,
     그다음 남은 경기 중 모델-시장 배당 격차(|%p|)가 큰 순서.
-  · 표지의 미리보기(기본 6경기)도 같은 규칙(리그 빅매치 + 최대 격차)으로 뽑는다.
+  · 표지의 미리보기(기본 6경기)도 같은 규칙(리그 빅매치 + 최대 격차)으로 뽑고,
+    블로그 본문(post.txt · post.html)도 리그별 섹션(`## 1. EPL (16라운드 · 5경기)`)으로 묶는다.
 
 경기 카드(1080×1350)의 판단 근거 5단계(대시보드 '판단 근거 보기'와 같은 데이터):
   ① 모델별 확률 비교 — Dixon-Coles(통계 60%) vs LightGBM(AI 40%), UEFA는 Elo 포함 3모델 1/3씩
@@ -69,6 +73,13 @@ LEAGUE_FILES = [
     ("uefa.champions", "latest_ucl.json"),
     ("uefa.europa", "latest_uel.json"),
 ]
+# 카드·본문 정렬 순서: 이 순서대로 리그를 묶고, 리그 안에서만 킥오프 시간순.
+LEAGUE_ORDER = [code for code, _ in LEAGUE_FILES]
+# 카드 말머리([EPL 1/5] · [라리가 1/6] …)에 쓰는 짧은 리그 이름
+LEAGUE_SHORT = {
+    "eng.1": "EPL", "esp.1": "라리가", "ita.1": "세리에A", "ger.1": "분데스리가",
+    "uefa.champions": "UCL", "uefa.europa": "UEL",
+}
 
 # 한글 팀명 (pipeline/config.py 와 같은 표 — 순환 import 를 피하려고 여기에도 둔다)
 TEAM_KO = {
@@ -133,6 +144,33 @@ AWAY_ON = (255, 160, 108)
 HERO_TOP = (13, 21, 37)
 HERO_BOT = (23, 35, 60)
 
+# ------------------------------------------------------------------ 리그별 컬러 테마
+# 매 경기 카드 = 상단 포인트 바 · 바탕 틴트 · 리그 배지/말머리 색.
+# 틴트는 흰 카드 박스(#fff)와 글자 대비를 해치지 않을 만큼 아주 연하게(#f5f3ff 수준) 유지한다.
+DEFAULT_THEME = {
+    "accent": ACCENT, "tint": BG, "edge": LINE, "chip": CHIP, "on_dark": HOME_ON,
+}
+LEAGUE_THEMES = {
+    # EPL — 인디고/보라
+    "eng.1": {"accent": (79, 70, 229), "tint": (245, 243, 255), "edge": (224, 216, 252),
+              "chip": (234, 231, 253), "on_dark": (165, 180, 252)},
+    # 라리가 — 웜 코랄/레드
+    "esp.1": {"accent": (214, 48, 80), "tint": (255, 245, 245), "edge": (252, 216, 222),
+              "chip": (254, 232, 235), "on_dark": (253, 164, 175)},
+    # 세리에 A — 아주르/스카이 블루
+    "ita.1": {"accent": (10, 120, 184), "tint": (240, 249, 255), "edge": (204, 232, 248),
+              "chip": (222, 241, 253), "on_dark": (125, 211, 252)},
+    # 분데스리가 — 다크 레드/앰버
+    "ger.1": {"accent": (180, 83, 9), "tint": (254, 247, 240), "edge": (247, 222, 198),
+              "chip": (251, 235, 221), "on_dark": (252, 211, 77)},
+    # UEFA 챔피언스리그 — 네이비
+    "uefa.champions": {"accent": (30, 58, 138), "tint": (243, 245, 251), "edge": (212, 220, 238),
+                       "chip": (228, 234, 246), "on_dark": (147, 197, 253)},
+    # UEFA 유로파리그 — 오렌지
+    "uefa.europa": {"accent": (217, 72, 15), "tint": (255, 247, 237), "edge": (250, 219, 188),
+                    "chip": (253, 233, 212), "on_dark": (253, 186, 116)},
+}
+
 W, H = 1080, 1350
 M = 64                 # 좌우 여백
 CW = W - 2 * M         # 952
@@ -148,6 +186,58 @@ def lighten(c, f):
 def mix(a, b, f):
     """a 에서 b 로 f(0..1) 만큼 섞는다."""
     return tuple(int(round(a[i] + (b[i] - a[i]) * f)) for i in range(3))
+
+
+def hex_color(c):
+    return "#%02x%02x%02x" % tuple(int(v) for v in c[:3])
+
+
+def league_theme(league_or_code):
+    """리그 코드(또는 league dict)에 맞는 컬러 테마. 모르는 리그는 기본 테마."""
+    code = league_or_code.get("_code") if isinstance(league_or_code, dict) else league_or_code
+    return LEAGUE_THEMES.get(str(code or ""), DEFAULT_THEME)
+
+
+def league_short(league):
+    """카드 말머리용 짧은 리그 이름 — EPL · 라리가 · 세리에A · 분데스리가 · UCL · UEL."""
+    code = str(league.get("_code") or "")
+    if code in LEAGUE_SHORT:
+        return LEAGUE_SHORT[code]
+    return (league.get("league") or {}).get("ko") or code
+
+
+def league_march(league, pos, count):
+    """리그 내 순서 말머리 — '[EPL 1/5]', '[라리가 1/6]'."""
+    return f"[{league_short(league)} {int(pos)}/{int(count)}]"
+
+
+def league_rank(code):
+    """정렬용 리그 순번 (EPL → 라리가 → 세리에 A → 분데스리가 → UCL → UEL)."""
+    try:
+        return LEAGUE_ORDER.index(str(code or ""))
+    except ValueError:
+        return len(LEAGUE_ORDER)
+
+
+def pick_order_key(p):
+    """리그 순서대로 묶고, 각 리그 안에서만 킥오프 시간순."""
+    return (league_rank(p["league"].get("_code")), p["match"].get("kickoff_utc") or "")
+
+
+def group_picks_by_league(picks):
+    """picks 를 리그 순서대로 묶어 [(league, [pick, ...]), ...] 로 돌려준다.
+
+    각 리그 안은 킥오프 시간순이고, 경기가 없는 리그는 자동으로 빠진다.
+    """
+    buckets = {}
+    for p in picks:
+        code = p["league"].get("_code")
+        buckets.setdefault(code, []).append(p)
+    out = []
+    for code in sorted(buckets, key=league_rank):
+        items = sorted(buckets[code], key=lambda p: p["match"].get("kickoff_utc") or "")
+        out.append((items[0]["league"], items))
+    return out
 
 
 # ------------------------------------------------------------------ 글꼴·텍스트 도우미
@@ -321,18 +411,28 @@ def brand_mark(img, d, x, y, size=34, on_dark=False):
         bx += bw + gap
 
 
-def draw_header(img, d, right_text, on_dark=False, brand=None):
+def draw_header(img, d, right_text, on_dark=False, brand=None, chip=None, divider=None):
+    """상단 헤더. chip=(문자열, 배경색, 글자색) 이면 우측 문구 왼쪽에 색 배지를 붙인다."""
     ink = (255, 255, 255) if on_dark else INK
     sub = (150, 166, 196) if on_dark else INK3
     brand_mark(img, d, M, 42, 34, on_dark=on_dark)
     put(d, M + 46, 47, brand or BRAND, 24, "SemiBold", ink)
     put(d, W - M, 50, right_text, 22, "SemiBold", sub, anchor="ra")
+    if chip:
+        chip_text, chip_bg, chip_fg = chip
+        f_ch = font(22, "Bold")
+        tw = f_ch.getlength(chip_text) + 28
+        rw = font(22, "SemiBold").getlength(right_text)
+        cx1 = W - M - rw - 14
+        cx0 = cx1 - tw
+        d.rounded_rectangle([cx0, 41, cx1, 79], radius=19, fill=chip_bg)
+        put(d, (cx0 + cx1) / 2, 60, chip_text, 22, "Bold", chip_fg, anchor="mm")
     if not on_dark:
-        d.line([(M, 100), (W - M, 100)], fill=LINE, width=2)
+        d.line([(M, 100), (W - M, 100)], fill=divider or LINE, width=2)
 
 
-def draw_footer(d, page, total, left_parts):
-    d.line([(M, FOOTER_Y), (W - M, FOOTER_Y)], fill=LINE, width=2)
+def draw_footer(d, page, total, left_parts, line_fill=None):
+    d.line([(M, FOOTER_Y), (W - M, FOOTER_Y)], fill=line_fill or LINE, width=2)
     x = M
     for s, wt, col in left_parts:
         x += put_w(d, x, 1278, s, 20, wt, col)
@@ -429,7 +529,8 @@ def select_highlights(leagues, n=6):
 
     ① 리그별 빅매치(남은 경기 중 두 팀 Elo 합 최고)를 Elo 합이 큰 리그부터
     ② 남은 자리는 나머지 경기 중 모델-시장 배당 격차(|%p|)가 가장 큰 경기로 채운다.
-    결과는 킥오프 오름차순.
+    결과는 리그 순서(EPL → 라리가 → 세리에 A → 분데스리가 → UCL → UEL)로 묶고,
+    리그 안에서만 킥오프 오름차순.
     """
     if not n or n <= 0:
         return []
@@ -453,14 +554,15 @@ def select_highlights(leagues, n=6):
             edge = max_edge(m) * 100
             picks.append({"league": d, "match": m, "tag": f"최대 격차 {edge:.1f}%p",
                           "why": f"모델-시장 배당 격차 최대({edge:.1f}%p)"})
-    picks.sort(key=lambda p: p["match"].get("kickoff_utc") or "")
+    picks.sort(key=pick_order_key)
     return picks
 
 
 def build_picks(leagues, limit=None, fixtures=None):
     """생성할 경기 목록.
 
-    · 기본(limit=None): 이번 라운드 남은 모든 경기(리그 파일에 있는 matches 전부)를 킥오프 순으로.
+    · 기본(limit=None): 이번 라운드 남은 모든 경기(리그 파일에 있는 matches 전부)를
+      리그 순서(EPL → 라리가 → 세리에 A → 분데스리가 → UCL → UEL)대로 묶고 리그 안에서 킥오프 순으로.
       표지 미리보기·`--limit` 기준 핵심 경기(6개)에는 안내 태그를 붙인다.
     · limit=N: 핵심 경기만 N개(`select_highlights`).
     · fixtures=[code:id]: 지정한 경기만.
@@ -472,18 +574,17 @@ def build_picks(leagues, limit=None, fixtures=None):
             for m in d.get("matches") or []:
                 if match_key(d, m) in want:
                     picks.append({"league": d, "match": m, "tag": "직접 지정", "why": ""})
-        picks.sort(key=lambda p: p["match"].get("kickoff_utc") or "")
+        picks.sort(key=pick_order_key)
         return picks
     highlights = select_highlights(leagues, n=6)
     if limit is not None:
         return select_highlights(leagues, n=limit)
     tags = {match_key(p["league"], p["match"]): (p["tag"], p.get("why", "")) for p in highlights}
     picks = []
-    for d in leagues:
-        for m in d.get("matches") or []:
+    for d in sorted(leagues, key=lambda x: league_rank(x.get("_code"))):
+        for m in sorted(d.get("matches") or [], key=lambda m: m.get("kickoff_utc") or ""):
             tg, why = tags.get(match_key(d, m), ("", ""))
             picks.append({"league": d, "match": m, "tag": tg, "why": why})
-    picks.sort(key=lambda p: p["match"].get("kickoff_utc") or "")
     return picks
 
 
@@ -745,8 +846,8 @@ def render_cover(leagues, highlights, live, backtest, now=None, total=7, covered
     put(d, M, sy + 36, cover_issue_line(total_matches), 27, "Bold", (240, 244, 252))
     put(d, M, sy + 74, cover_detail_line(), 21, "Medium", (170, 184, 211))
 
-    # 이번 호 핵심 미리보기
-    picks = list(highlights or [])
+    # 이번 호 핵심 미리보기 (리그 순서대로 묶고 리그 안에서 킥오프 순)
+    picks = sorted(list(highlights or []), key=pick_order_key)
     ly = sy + 112
     put(d, M, ly, preview_note(picks), 21, "Bold", (143, 160, 192))
     put(d, W - M, ly, "승 / 무 / 패 확률(%)", 21, "SemiBold", (143, 160, 192), anchor="ra")
@@ -758,7 +859,7 @@ def render_cover(leagues, highlights, live, backtest, now=None, total=7, covered
         f_name = font(24, "SemiBold")
         f_pct = font(23, "Bold")
         time_w = max(f_time.getlength(p["match"].get("kst") or "") for p in picks) + 14
-        lg_w = max(f_lg.getlength(p["league"]["league"]["ko"]) for p in picks) + 14
+        lg_w = max(f_lg.getlength(p["league"]["league"]["ko"]) for p in picks) + 4 + 18 + 12
         pct_w = f_pct.getlength("100% · 100% · 100%") + 8
         lx = M + time_w
         nx = lx + lg_w
@@ -766,12 +867,15 @@ def render_cover(leagues, highlights, live, backtest, now=None, total=7, covered
         for i, p in enumerate(picks):
             m = p["match"]
             lg = p["league"]
+            lg_theme = league_theme(lg)
             pi = pct_int(m["p"])
             yb = ly + i * row_h
             if i:
                 d.line([(M, yb - 6), (W - M, yb - 6)], fill=(255, 255, 255, 34), width=1)
             put(d, M, yb + 8, m.get("kst") or "", 19, "SemiBold", (143, 160, 192))
-            put(d, lx, yb + 7, lg["league"]["ko"], 19, "Bold", (143, 160, 192))
+            # 리그 컬러 점 + 리그명 (어두운 히어로 위에 밝게 뜨는 변형색)
+            dot(d, lx + 4, yb + 19, 5, lg_theme["on_dark"])
+            put(d, lx + 18, yb + 7, lg["league"]["ko"], 19, "Bold", lg_theme["on_dark"])
             name = ellipsize(f"{team_ko(lg, m['home'])} vs {team_ko(lg, m['away'])}", f_name, name_max)
             put(d, nx, yb + 4, name, 24, "SemiBold", (255, 255, 255))
             xs = W - M
@@ -780,22 +884,24 @@ def render_cover(leagues, highlights, live, backtest, now=None, total=7, covered
 
     # ---------- 아래 밝은 영역 ----------
     y = 886
-    # 리그별 라운드·경기 수 타일 (리그가 5개 이상이면 한 줄에 촘촘히)
+    # 리그별 라운드·경기 수 타일 (리그가 5개 이상이면 한 줄에 촘촘히) — 리그 테마 색 적용
     gap = 12
     n_lg = max(1, len(leagues))
     tw_ = (CW - gap * (n_lg - 1)) // n_lg
     for i, dd in enumerate(leagues):
         tx = M + i * (tw_ + gap)
-        panel(d, tx, y, tx + tw_, y + 112, radius=20)
+        th = league_theme(dd)
+        panel(d, tx, y, tx + tw_, y + 112, radius=20, fill=th["tint"], outline=th["edge"])
+        d.rounded_rectangle([tx + 18, y + 10, tx + 18 + 34, y + 15], radius=2, fill=th["accent"])
         lg = dd["league"]
         ko = lg["ko"]
         if n_lg <= 4:
             ksz = 28
         else:
             ksz = fit_size([ko], tw_ - 28, "Bold", 22, 15)
-        put(d, tx + 16, y + 16, ko, ksz, "Bold", INK)
-        put(d, tx + 16, y + 56, round_ko(dd), 21 if n_lg <= 4 else 18, "SemiBold", INK2)
-        put(d, tx + 16, y + 82, f"남은 경기 {len(dd.get('matches') or [])}", 21 if n_lg <= 4 else 17, "Medium", INK3)
+        put(d, tx + 16, y + 20, ko, ksz, "Bold", th["accent"])
+        put(d, tx + 16, y + 58, round_ko(dd), 21 if n_lg <= 4 else 18, "SemiBold", INK2)
+        put(d, tx + 16, y + 84, f"남은 경기 {len(dd.get('matches') or [])}", 21 if n_lg <= 4 else 17, "Medium", INK3)
 
     y = 1014
     sh = 178
@@ -833,14 +939,29 @@ def render_cover(leagues, highlights, live, backtest, now=None, total=7, covered
 
 
 # ------------------------------------------------------------------ 경기 카드
-def render_match_card(league, m, idx, n_matches, page, total, tag=None):
-    img = Image.new("RGB", (W, H), BG)
+def render_match_card(league, m, idx, n_matches, page, total, tag=None,
+                      league_pos=1, league_count=None):
+    """경기 카드 1장. 리그 테마(바탕 틴트 · 상단 포인트 바 · 배지/말머리 색)를 적용한다.
+
+    league_pos/league_count 는 그 리그 안에서의 순번·전체 경기 수 — 헤더에 [EPL 1/5] 로 표시.
+    """
+    theme = league_theme(league)
+    accent = theme["accent"]
+    if not league_count:
+        league_count = max(1, len(league.get("matches") or []))
+    img = Image.new("RGB", (W, H), theme["tint"])
     d = ImageDraw.Draw(img)
     pi = pct_int(m["p"])
     G = match_grounds(league, m)
     side_col = {"h": HOME, "d": DRAW_TXT, "a": AWAY}
-    ribbon(img, d, [(pi["h"], HOME), (pi["d"], DRAW), (pi["a"], AWAY)], h=12)
-    draw_header(img, d, f"MATCH {idx} / {n_matches}", brand=brand_for_league(league))
+    # 상단 포인트 바 = 리그 컬러
+    d.rectangle([0, 0, W, 12], fill=accent)
+    march = league_march(league, league_pos, league_count)
+    draw_header(img, d, f"MATCH {idx} / {n_matches}", brand=brand_for_league(league),
+                chip=(march, accent, (255, 255, 255)), divider=theme["edge"])
+
+    def pnl(x0, y0, x1, y1, radius=20):
+        panel(d, x0, y0, x1, y1, radius=radius, fill=CARD, outline=theme["edge"])
 
     # ---- 1) 리그·라운드 · 태그 · 킥오프
     y = 112
@@ -848,7 +969,7 @@ def render_match_card(league, m, idx, n_matches, page, total, tag=None):
     label = f"{lg_ko} · {round_ko(league)}"
     f22 = font(22, "SemiBold")
     pw = f22.getlength(label) + 34
-    d.rounded_rectangle([M, y, M + pw, y + 40], radius=20, fill=INK)
+    d.rounded_rectangle([M, y, M + pw, y + 40], radius=20, fill=accent)
     put(d, M + pw / 2, y + 20, label, 22, "SemiBold", (255, 255, 255), anchor="mm")
     if tag:
         f21 = font(21, "SemiBold")
@@ -891,7 +1012,7 @@ def render_match_card(league, m, idx, n_matches, page, total, tag=None):
 
     # ---- 4) 기대득점(λ) · 최빈 스코어
     sy, sh = 420, 108
-    panel(d, M, sy, W - M, sy + sh, radius=22)
+    pnl(M, sy, W - M, sy + sh, radius=22)
     lam = m.get("lambda") or {}
     put(d, M + 22, sy + 10, "기대득점 λ (홈 – 원정 · Dixon-Coles)", 19, "Medium", INK3)
     ly = sy + 64
@@ -918,14 +1039,14 @@ def render_match_card(league, m, idx, n_matches, page, total, tag=None):
         cwid = int(f_sc.getlength(sc) + 10 + f_sp.getlength(f"{sp:.1f}%") + 26)
         if cx + cwid > W - M - 18:
             break
-        d.rounded_rectangle([cx, chip_y, cx + cwid, chip_y + chip_h], radius=12, fill=CHIP)
+        d.rounded_rectangle([cx, chip_y, cx + cwid, chip_y + chip_h], radius=12, fill=theme["chip"])
         put(d, cx + 13, chip_y + chip_h / 2, sc, 24, "ExtraBold", INK, anchor="lm")
         put(d, cx + 13 + f_sc.getlength(sc) + 10, chip_y + chip_h / 2 + 1, f"{sp:.1f}%", 18, "SemiBold", INK2, anchor="lm")
         cx += cwid + 8
 
     # ---- 5) 판단 근거 헤더
     hy = 540
-    d.rounded_rectangle([M, hy + 5, M + 6, hy + 33], radius=3, fill=ACCENT)
+    d.rounded_rectangle([M, hy + 5, M + 6, hy + 33], radius=3, fill=accent)
     put(d, M + 18, hy, "판단 근거", 30, "Black", INK)
     put(d, W - M, hy + 8, "왜 이 확률이 나왔나 — 모델 내부 계산", 19, "Medium", INK3, anchor="ra")
 
@@ -937,7 +1058,7 @@ def render_match_card(league, m, idx, n_matches, page, total, tag=None):
     n_mod = max(1, len(models))
     hb1 = 72 + (n_mod - 1) * 28
     lx0, lx1 = M, M + 500
-    panel(d, lx0, y, lx1, y + hb1, radius=20)
+    pnl(lx0, y, lx1, y + hb1, radius=20)
     put(d, lx0 + 14, y + 10, "① 모델별 확률 비교", 19, "SemiBold", INK2)
     cols = (lx0 + 318, lx0 + 396, lx0 + 486)
     for cx_, lbl in zip(cols, ("홈승", "무승부", "원정승")):
@@ -953,7 +1074,7 @@ def render_match_card(league, m, idx, n_matches, page, total, tag=None):
                 side_col[k], anchor="rm")
 
     rx0, rx1 = M + 512, W - M
-    panel(d, rx0, y, rx1, y + hb1, radius=20)
+    pnl(rx0, y, rx1, y + hb1, radius=20)
     put(d, rx0 + 14, y + 10, "② Elo · 최근 5경기 폼", 19, "SemiBold", INK2)
     chip_sz, chip_gap = 20, 3
     chips_w = 5 * chip_sz + 4 * chip_gap
@@ -973,7 +1094,7 @@ def render_match_card(league, m, idx, n_matches, page, total, tag=None):
     # ---- ② 기대득점(λ) 분해
     y += hb1 + GAP
     hb2 = 92
-    panel(d, M, y, W - M, y + hb2, radius=20)
+    pnl(M, y, W - M, y + hb2, radius=20)
     put(d, M + 14, y + 10, "② 기대득점(λ) 분해 — 기준 × 공격 × 상대 수비 × 보정", 19, "SemiBold", INK2)
     pg = G["lam"]
     rho_txt = f"{pg['rho']:.3f}".replace("-", "−")
@@ -1008,7 +1129,7 @@ def render_match_card(league, m, idx, n_matches, page, total, tag=None):
     top = G["shap"]
     rows_shap = max(1, len(top))
     hb3 = 67 + (rows_shap - 1) * 27
-    panel(d, M, y, W - M, y + hb3, radius=20)
+    pnl(M, y, W - M, y + hb3, radius=20)
     put(d, M + 14, y + 10, f"③ LightGBM TreeSHAP 상위 {len(top)}개 지표 — 기준 확률에서 밀어 올린 폭",
         19, "SemiBold", INK2)
     max_v = max([abs(t["val"]) for t in top] + [1e-9])
@@ -1042,7 +1163,7 @@ def render_match_card(league, m, idx, n_matches, page, total, tag=None):
     b_line_h = 27
     total_lines = sum(len(x) for x in team_lines)
     hb4 = 38 + b_line_h * total_lines + 8
-    panel(d, M, y, W - M, y + hb4, radius=20)
+    pnl(M, y, W - M, y + hb4, radius=20)
     put(d, M + 14, y + 10, "④ 결장자 요약 — 부상·징계로 빠지는 전력 (출전 가능 % 포함)", 19, "SemiBold", INK2)
     yy = y + 38
     for lines in team_lines:
@@ -1076,7 +1197,7 @@ def render_match_card(league, m, idx, n_matches, page, total, tag=None):
     delta_extra = 26 if (avail and not delta_inline) else 0
     bars_h = 38 if avail else 0
     hb5 = 38 + delta_extra + bars_h + note_lh * len(note_lines) + 6
-    panel(d, M, y, W - M, y + hb5, radius=20)
+    pnl(M, y, W - M, y + hb5, radius=20)
     put(d, M + 14, y + 10, head_txt, 19, "SemiBold", INK2)
     if avail:
         if delta_inline:
@@ -1102,7 +1223,7 @@ def render_match_card(league, m, idx, n_matches, page, total, tag=None):
     draw_footer(d, page, total, [
         (brand_for_league(league) + " · ", "Regular", INK3),
         (DASHBOARD_HOST, "SemiBold", ACCENT),
-    ])
+    ], line_fill=theme["edge"])
     return img, end_y
 
 
@@ -1277,14 +1398,23 @@ def build_post(leagues, picks, live, backtest, now=None, total_cards=7):
     date_kr = fmt_date_kr(now)
     total_matches = sum(len(d.get("matches") or []) for d in leagues)
 
-    info = [_match_post_lines(p["league"], p["match"], p.get("tag"), p.get("why", "")) for p in picks]
+    # 리그 순서(EPL → 라리가 → 세리에 A → 분데스리가 → UCL → UEL)로 묶고 리그 안에서 킥오프 순
+    entries = []
+    for i in sorted(range(len(picks)), key=lambda k: pick_order_key(picks[k])):
+        pk = picks[i]
+        entries.append((pk, _match_post_lines(pk["league"], pk["match"], pk.get("tag"), pk.get("why", ""))))
+    info = [it for _, it in entries]
     all_covered = len(info) == total_matches
+    groups = []
+    for pk, it in entries:
+        if not groups or groups[-1][0].get("_code") != pk["league"].get("_code"):
+            groups.append((pk["league"], []))
+        groups[-1][1].append((pk, it))
 
     # 제목 후보 — 가장 무거운 경기(두 팀 Elo 합 최고)를 앞세운다
     head = None
-    if info:
-        best_i = max(range(len(info)), key=lambda i: elo_sum(picks[i]["league"], picks[i]["match"]))
-        head = info[best_i]
+    if entries:
+        head = max(entries, key=lambda e: elo_sum(e[0]["league"], e[0]["match"]))[1]
     scope_txt = f"전체 {len(info)}경기" if all_covered else f"핵심 {len(info)}경기"
     if head:
         title = (f"유럽 4대 축구 리그 승부예측 — {head['home']} vs {head['away']} 등 "
@@ -1349,52 +1479,57 @@ def build_post(leagues, picks, live, backtest, now=None, total_cards=7):
 
     h.append(f"<p>📰 <b>카드뉴스 {total_cards}장</b>으로도 같은 내용을 정리했습니다 — 표지 1장 + 경기 {len(info)}장 + 대시보드 안내 1장.</p>")
 
-    # 경기별 확률과 판단 근거
+    # 경기별 확률과 판단 근거 — 리그별 섹션으로 묶는다
     h.append(f"<h2>이번 라운드 {scope_txt} — 확률과 판단 근거</h2>")
-    for i, it in enumerate(info, 1):
-        h.append(f"<h3>{i}. [{esc(it['league'])} · {esc(it['round'])}] {esc(it['home'])} vs {esc(it['away'])} "
-                 f"<span class='note'>· {esc(it['kst'])} KST</span></h3>")
-        if it["tag"]:
-            h.append(f"<p class='note'>선정 이유: {esc(it['tag'])}" + (f" — {esc(it['why'])}" if it["why"] else "") + "</p>")
-        h.append("<table><tr><th></th><th>홈승</th><th>무승부</th><th>원정승</th></tr>")
-        h.append(f"<tr><td class='l'><b>앙상블(최종)</b></td><td class='h'>{it['pi']['h']}%</td>"
-                 f"<td class='d'>{it['pi']['d']}%</td><td class='a'>{it['pi']['a']}%</td></tr>")
-        for md in it["models"]:
-            sub = f" ({md['sub']})" if md.get("sub") else ""
-            h.append(f"<tr><td class='l'>{esc(md['name'])}{esc(sub)}</td><td>{md['p']['h']}%</td>"
-                     f"<td>{md['p']['d']}%</td><td>{md['p']['a']}%</td></tr>")
-        if it["market_available"] and it["market"]:
-            h.append(f"<tr><td class='l'>시장 배당 비교 ({esc(it['book'])}, 마진 제거)</td><td>{it['market']['h']}%</td>"
-                     f"<td>{it['market']['d']}%</td><td>{it['market']['a']}%</td></tr>")
-            ed = it["edge"]
-            h.append("<tr><td class='l'>모델 − 시장 차이</td>" + "".join(
-                f"<td>{_signed_pp(ed[k])}</td>" for k in SIDES) + "</tr>")
-        h.append("</table>")
-        h.append(f"<p>⚽ <b>기대득점(λ)</b> {esc(it['home'])} {it['lam_h']:.2f} – {esc(it['away'])} {it['lam_a']:.2f} · "
-                 f"<b>최빈 스코어</b> {esc(it['modal'])}</p>")
-        h.append(f"<p class='note'><b>λ 분해</b> — 홈 {esc(it['lam_break_h'])} / 원정 {esc(it['lam_break_a'])} "
-                 f"(Dixon-Coles 홈 이점 γ +{it['lam_gamma']:.2f} · 저득점 보정 ρ {it['lam_rho_txt']})</p>")
-        h.append(f"<p class='note'><b>Elo · 최근 5경기</b> — 홈 {esc(it['form_h'])} / 원정 {esc(it['form_a'])}</p>")
-        if it["summary"]:
-            h.append(f"<blockquote>{esc(it['summary'])}</blockquote>")
-        h.append("<p><b>판단 근거</b></p><ul>")
-        if it["shap"]:
-            sh = " / ".join(f"{esc(x['label'])} → {OUTCOME_KO[x['side']]} {_signed_pp(x['val'])}" for x in it["shap"])
-            h.append(f"<li><b>LightGBM TreeSHAP 상위 {len(it['shap'])}개 지표</b>: {sh}</li>")
-        for a in it["absences"]:
-            h.append(f"<li><b>결장자</b>: {esc(a)}</li>")
-        if it["edge"]:
-            ed = it["edge"]
-            h.append("<li><b>시장 배당 대비 차이</b>: " + " · ".join(
-                f"{OUTCOME_KO[k]} {_signed_pp(ed[k])}" for k in SIDES) + f" — {esc(it['market_note'])}</li>")
-        if it["risks"]:
-            h.append(f"<li><b>변수·리스크</b>: {esc(' / '.join(it['risks']))}</li>")
-        h.append("</ul>")
+    for gi, (lgd, items) in enumerate(groups, 1):
+        lg_border = hex_color(league_theme(lgd)["accent"])
+        h.append(f"<h2 style='border-left-color:{lg_border}'>{gi}. {esc(lgd['league']['ko'])} "
+                 f"({esc(round_ko(lgd))} · {len(items)}경기)</h2>")
+        for j, (pk, it) in enumerate(items, 1):
+            march = league_march(pk["league"], j, len(items))
+            h.append(f"<h3>{esc(march)} {esc(it['home'])} vs {esc(it['away'])} "
+                     f"<span class='note'>· {esc(it['kst'])} KST</span></h3>")
+            if it["tag"]:
+                h.append(f"<p class='note'>선정 이유: {esc(it['tag'])}" + (f" — {esc(it['why'])}" if it["why"] else "") + "</p>")
+            h.append("<table><tr><th></th><th>홈승</th><th>무승부</th><th>원정승</th></tr>")
+            h.append(f"<tr><td class='l'><b>앙상블(최종)</b></td><td class='h'>{it['pi']['h']}%</td>"
+                     f"<td class='d'>{it['pi']['d']}%</td><td class='a'>{it['pi']['a']}%</td></tr>")
+            for md in it["models"]:
+                sub = f" ({md['sub']})" if md.get("sub") else ""
+                h.append(f"<tr><td class='l'>{esc(md['name'])}{esc(sub)}</td><td>{md['p']['h']}%</td>"
+                         f"<td>{md['p']['d']}%</td><td>{md['p']['a']}%</td></tr>")
+            if it["market_available"] and it["market"]:
+                h.append(f"<tr><td class='l'>시장 배당 비교 ({esc(it['book'])}, 마진 제거)</td><td>{it['market']['h']}%</td>"
+                         f"<td>{it['market']['d']}%</td><td>{it['market']['a']}%</td></tr>")
+                ed = it["edge"]
+                h.append("<tr><td class='l'>모델 − 시장 차이</td>" + "".join(
+                    f"<td>{_signed_pp(ed[k])}</td>" for k in SIDES) + "</tr>")
+            h.append("</table>")
+            h.append(f"<p>⚽ <b>기대득점(λ)</b> {esc(it['home'])} {it['lam_h']:.2f} – {esc(it['away'])} {it['lam_a']:.2f} · "
+                     f"<b>최빈 스코어</b> {esc(it['modal'])}</p>")
+            h.append(f"<p class='note'><b>λ 분해</b> — 홈 {esc(it['lam_break_h'])} / 원정 {esc(it['lam_break_a'])} "
+                     f"(Dixon-Coles 홈 이점 γ +{it['lam_gamma']:.2f} · 저득점 보정 ρ {it['lam_rho_txt']})</p>")
+            h.append(f"<p class='note'><b>Elo · 최근 5경기</b> — 홈 {esc(it['form_h'])} / 원정 {esc(it['form_a'])}</p>")
+            if it["summary"]:
+                h.append(f"<blockquote>{esc(it['summary'])}</blockquote>")
+            h.append("<p><b>판단 근거</b></p><ul>")
+            if it["shap"]:
+                sh = " / ".join(f"{esc(x['label'])} → {OUTCOME_KO[x['side']]} {_signed_pp(x['val'])}" for x in it["shap"])
+                h.append(f"<li><b>LightGBM TreeSHAP 상위 {len(it['shap'])}개 지표</b>: {sh}</li>")
+            for a in it["absences"]:
+                h.append(f"<li><b>결장자</b>: {esc(a)}</li>")
+            if it["edge"]:
+                ed = it["edge"]
+                h.append("<li><b>시장 배당 대비 차이</b>: " + " · ".join(
+                    f"{OUTCOME_KO[k]} {_signed_pp(ed[k])}" for k in SIDES) + f" — {esc(it['market_note'])}</li>")
+            if it["risks"]:
+                h.append(f"<li><b>변수·리스크</b>: {esc(' / '.join(it['risks']))}</li>")
+            h.append("</ul>")
 
     # 전체 일정 표
     h.append("<h2>4대 리그 전체 예정 경기 — 승·무·패 확률 요약</h2>")
-    for d_ in leagues:
-        ms = d_.get("matches") or []
+    for d_ in sorted(leagues, key=lambda x: league_rank(x.get("_code"))):
+        ms = sorted(d_.get("matches") or [], key=lambda m: m.get("kickoff_utc") or "")
         if not ms:
             continue
         h.append(f"<h3>{esc(d_['league']['ko'])} · {esc(round_ko(d_))} · {len(ms)}경기</h3>")
@@ -1458,38 +1593,42 @@ def build_post(leagues, picks, live, backtest, now=None, total_cards=7):
     t.append("")
     t.append(f"■ 이번 라운드 {scope_txt} — 확률과 판단 근거")
     t.append("")
-    for i, it in enumerate(info, 1):
-        t.append(f"[{i}] {it['league']} · {it['round']} — {it['home']} vs {it['away']} · {it['kst']} KST")
-        if it["tag"]:
-            t.append(f"    · 선정 이유: {it['tag']}" + (f" — {it['why']}" if it["why"] else ""))
-        t.append(f"    · 앙상블 확률(모델 최종): 홈승 {it['pi']['h']}% · 무승부 {it['pi']['d']}% · 원정승 {it['pi']['a']}%")
-        for md in it["models"]:
-            sub = f" {md['sub']}" if md.get("sub") else ""
-            t.append(f"    · {md['name']}{sub}: 홈 {md['p']['h']}% · 무 {md['p']['d']}% · 원정 {md['p']['a']}%")
-        if it["market_available"] and it["market"]:
-            t.append(f"    · 시장 배당 비교({it['book']}, 마진 제거): 홈 {it['market']['h']}% · 무 {it['market']['d']}% · 원정 {it['market']['a']}%")
-            t.append("    · 모델 − 시장 차이: " + " · ".join(f"{OUTCOME_KO[k]} {_signed_pp(it['edge'][k])}" for k in SIDES))
-        t.append(f"    · 기대득점(λ): {it['home']} {it['lam_h']:.2f} – {it['away']} {it['lam_a']:.2f}")
-        t.append(f"    · λ 분해: 홈 {it['lam_break_h']} / 원정 {it['lam_break_a']} (홈 이점 γ +{it['lam_gamma']:.2f} · ρ {it['lam_rho_txt']})")
-        t.append(f"    · Elo·최근 5경기: 홈 {it['form_h']} / 원정 {it['form_a']}")
-        t.append(f"    · 최빈 스코어 Top 3: {it['modal']}")
-        if it["summary"]:
-            t.append(f"    · 요약: {it['summary']}")
-        t.append("    · 판단 근거")
-        if it["shap"]:
-            t.append(f"        - LightGBM TreeSHAP 상위 {len(it['shap'])}개 지표: " +
-                     " / ".join(f"{x['label']} → {OUTCOME_KO[x['side']]} {_signed_pp(x['val'])}" for x in it["shap"]))
-        for a in it["absences"]:
-            t.append(f"        - 결장자: {a}")
-        if it["edge"]:
-            t.append("        - 시장 대비 차이: " + " · ".join(f"{OUTCOME_KO[k]} {_signed_pp(it['edge'][k])}" for k in SIDES) +
-                     f" — {it['market_note']}")
-        if it["risks"]:
-            t.append(f"        - 변수·리스크: {' / '.join(it['risks'])}")
+    for gi, (lgd, items) in enumerate(groups, 1):
+        t.append(f"## {gi}. {lgd['league']['ko']} ({round_ko(lgd)} · {len(items)}경기)")
         t.append("")
+        for j, (pk, it) in enumerate(items, 1):
+            march = league_march(pk["league"], j, len(items))
+            t.append(f"{march} {it['home']} vs {it['away']} · {it['kst']} KST")
+            if it["tag"]:
+                t.append(f"    · 선정 이유: {it['tag']}" + (f" — {it['why']}" if it["why"] else ""))
+            t.append(f"    · 앙상블 확률(모델 최종): 홈승 {it['pi']['h']}% · 무승부 {it['pi']['d']}% · 원정승 {it['pi']['a']}%")
+            for md in it["models"]:
+                sub = f" {md['sub']}" if md.get("sub") else ""
+                t.append(f"    · {md['name']}{sub}: 홈 {md['p']['h']}% · 무 {md['p']['d']}% · 원정 {md['p']['a']}%")
+            if it["market_available"] and it["market"]:
+                t.append(f"    · 시장 배당 비교({it['book']}, 마진 제거): 홈 {it['market']['h']}% · 무 {it['market']['d']}% · 원정 {it['market']['a']}%")
+                t.append("    · 모델 − 시장 차이: " + " · ".join(f"{OUTCOME_KO[k]} {_signed_pp(it['edge'][k])}" for k in SIDES))
+            t.append(f"    · 기대득점(λ): {it['home']} {it['lam_h']:.2f} – {it['away']} {it['lam_a']:.2f}")
+            t.append(f"    · λ 분해: 홈 {it['lam_break_h']} / 원정 {it['lam_break_a']} (홈 이점 γ +{it['lam_gamma']:.2f} · ρ {it['lam_rho_txt']})")
+            t.append(f"    · Elo·최근 5경기: 홈 {it['form_h']} / 원정 {it['form_a']}")
+            t.append(f"    · 최빈 스코어 Top 3: {it['modal']}")
+            if it["summary"]:
+                t.append(f"    · 요약: {it['summary']}")
+            t.append("    · 판단 근거")
+            if it["shap"]:
+                t.append(f"        - LightGBM TreeSHAP 상위 {len(it['shap'])}개 지표: " +
+                         " / ".join(f"{x['label']} → {OUTCOME_KO[x['side']]} {_signed_pp(x['val'])}" for x in it["shap"]))
+            for a in it["absences"]:
+                t.append(f"        - 결장자: {a}")
+            if it["edge"]:
+                t.append("        - 시장 대비 차이: " + " · ".join(f"{OUTCOME_KO[k]} {_signed_pp(it['edge'][k])}" for k in SIDES) +
+                         f" — {it['market_note']}")
+            if it["risks"]:
+                t.append(f"        - 변수·리스크: {' / '.join(it['risks'])}")
+            t.append("")
     t.append("■ 4대 리그 전체 예정 경기 — 승·무·패 확률 요약")
-    for d_ in leagues:
-        ms = d_.get("matches") or []
+    for d_ in sorted(leagues, key=lambda x: league_rank(x.get("_code"))):
+        ms = sorted(d_.get("matches") or [], key=lambda m: m.get("kickoff_utc") or "")
         if not ms:
             continue
         t.append("")
@@ -1557,6 +1696,13 @@ def generate(out_dir=DEFAULT_OUT, data_dir=DATA_DIR, do_cards=True, do_posts=Tru
     os.makedirs(out_dir, exist_ok=True)
     files = []
     card_files = {}
+    # 리그 내 순서 말머리([EPL 1/5] …) — 리그별로 묶고 그 안에서 킥오프 순
+    groups = group_picks_by_league(picks)
+    pos_in_league = {}
+    for _lg, items in groups:
+        for j, pk in enumerate(items, 1):
+            pos_in_league[match_key(pk["league"], pk["match"])] = (j, len(items))
+    highlights = sorted(list(highlights), key=pick_order_key)
 
     if do_cards:
         img = render_cover(leagues, highlights, live, backtest, now=now, total=total_cards,
@@ -1565,8 +1711,10 @@ def generate(out_dir=DEFAULT_OUT, data_dir=DATA_DIR, do_cards=True, do_posts=Tru
         img.save(p)
         files.append(p)
         for i, pk in enumerate(picks, 1):
+            lpos, lcnt = pos_in_league.get(match_key(pk["league"], pk["match"]), (1, 1))
             img, end_y = render_match_card(pk["league"], pk["match"], i, len(picks), page=i + 1,
-                                           total=total_cards, tag=pk["tag"])
+                                           total=total_cards, tag=pk["tag"],
+                                           league_pos=lpos, league_count=lcnt)
             if end_y > CONTENT_LIMIT:
                 raise RuntimeError(f"카드 내용이 너무 길어 하단을 넘칩니다: {pk['match']['home']} end_y={end_y}")
             name = f"{i + 1:02d}_match_{pk['league']['_code']}_{pk['match']['id']}.png"
@@ -1581,6 +1729,11 @@ def generate(out_dir=DEFAULT_OUT, data_dir=DATA_DIR, do_cards=True, do_posts=Tru
         p = os.path.join(out_dir, f"{total_cards:02d}_guide.png")
         img.save(p)
         files.append(p)
+        # 재생성 때 이전 순서로 남은 카드 PNG(이름이 바뀐 파일)를 정리한다
+        keep = {os.path.basename(f) for f in files}
+        for fn in sorted(os.listdir(out_dir)):
+            if re.match(r"^\d{2}_(cover|match_.+|guide)\.png$", fn) and fn not in keep:
+                os.remove(os.path.join(out_dir, fn))
 
     post = build_post(leagues, picks, live, backtest, now=now, total_cards=total_cards)
     if do_posts:
@@ -1615,6 +1768,10 @@ def generate(out_dir=DEFAULT_OUT, data_dir=DATA_DIR, do_cards=True, do_posts=Tru
             "edge": ({k: round(v * 100, 1) for k, v in g["market"]["edge"].items()} if g["market"]["available"] else None),
             "tag": pk["tag"], "why": pk.get("why", ""),
         }
+        lpos, lcnt = pos_in_league.get(match_key(pk["league"], m), (1, 1))
+        entry["league_pos"] = lpos
+        entry["league_count"] = lcnt
+        entry["march"] = league_march(pk["league"], lpos, lcnt)
         fname = card_files.get(match_key(pk["league"], m))
         if fname:
             entry["file"] = fname
@@ -1625,6 +1782,7 @@ def generate(out_dir=DEFAULT_OUT, data_dir=DATA_DIR, do_cards=True, do_posts=Tru
         "data_updated_kst": fmt_updated(leagues),
         "cards": total_cards,
         "matches": len(picks),
+        "league_order": [lg["league"]["ko"] for lg, _items in groups],
         "picks": [_pick_entry(pk) for pk in picks],
         "highlights": [
             {"league": pk["league"]["league"]["ko"], "code": pk["league"]["_code"],
@@ -1664,7 +1822,8 @@ def main(argv=None):
         print("saved", f)
     for i, pk in enumerate(res["picks"], 1):
         m = pk["match"]
-        print(f"pick {i}: [{pk['league']['league']['ko']}] {m['home']} vs {m['away']} "
+        march = res["manifest"]["picks"][i - 1].get("march", "")
+        print(f"pick {i}: {march} [{pk['league']['league']['ko']}] {m['home']} vs {m['away']} "
               f"({m.get('kst')}) — {pk['tag'] or '-'}")
     return 0
 
