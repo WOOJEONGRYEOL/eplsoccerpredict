@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_kst": "2026-12-20 20:32",
+ "updated_kst": "2026-12-20 21:19",
  "leagues": {
   "eng.1": {
    "fixtures": {
@@ -1172,7 +1172,7 @@
      "home_team": "Vallecano",
      "away_team": "Malaga",
      "first_seen_kst": "2026-12-16 22:27",
-     "updated_kst": "2026-12-20 19:32",
+     "updated_kst": "2026-12-20 21:19",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
@@ -1202,9 +1202,36 @@
        "lambda_home": 2.019,
        "lambda_away": 0.713,
        "predicted_score": "2-0"
+      },
+      "lineup": {
+       "state": "lineup",
+       "at_kst": "2026-12-20 21:19",
+       "p_ensemble": {
+        "h": 0.6837,
+        "d": 0.2119,
+        "a": 0.1044
+       },
+       "p_dc": {
+        "h": 0.6734,
+        "d": 0.2114,
+        "a": 0.1152
+       },
+       "p_lgbm": {
+        "h": 0.6991,
+        "d": 0.2127,
+        "a": 0.0883
+       },
+       "p_market": {
+        "h": 0.6316,
+        "d": 0.2105,
+        "a": 0.1579
+       },
+       "lambda_home": 2.019,
+       "lambda_away": 0.713,
+       "predicted_score": "2-0"
       }
      },
-     "state": "injury",
+     "state": "lineup",
      "p_ensemble": {
       "h": 0.6837,
       "d": 0.2119,
