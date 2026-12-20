@@ -1,7 +1,7 @@
 {
  "build": "9f1bcf0298",
- "generated_at": "2026-12-20T15:19:31Z",
- "updated_kst": "2026-12-21 00:19",
+ "generated_at": "2026-12-20T16:49:29Z",
+ "updated_kst": "2026-12-21 01:49",
  "mode": "auto",
  "league": {
   "code": "esp.1",
@@ -21,7 +21,7 @@
   "<b>2,062</b>경기 학습",
   "다음 라운드 <b>4</b>경기",
   "SportsGambler 부상·징계 <b>20</b>팀 반영",
-  "ESPN 선발 <b>0</b>팀",
+  "ESPN 선발 <b>4</b>팀",
   "ClubElo · 슈팅 기반 xG"
  ],
  "note": "<b>적용</b> — 두 모델의 확률을 위 공식대로 합치고, SportsGambler 부상·징계(결장 0% · 의심 50%)를 Dixon-Coles의 기대득점(λ)에 최대 ±15% 반영합니다. 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 두 모델의 비중, 베팅 업체 배당과의 차이를 볼 수 있고, 어려운 지표는 페이지 아래 <b>용어 풀이</b>에 한 줄씩 정리해 두었습니다.<div class=\"bt-lead\">아래 표는 <b>과거 1,682경기를 사후에 몰래 보지 않고</b>(그 경기가 열리기 전에 예측해 두고) 채점한 라리가 결과입니다. <b>오차 점수(<button type='button' class='term-tip' aria-expanded='false' data-term='Log-loss' data-tip='예측 확률이 실제 결과에 얼마나 가까웠는지 재는 오차 점수입니다. 낮을수록 정확하고, 동전 던지기처럼 33%씩 찍으면 1.10입니다.'>Log-loss<span class='ti' aria-hidden='true'>?</span></button>)는 0에 가까울수록 정확</b>하고, 승·무·패를 <b>아무렇게나 동전 던지기(33%씩)로 찍으면 1.099점</b>이 나옵니다. 두 모델을 섞은 앙상블(0.9760)이 각 모델 단독(0.9813·0.9887)보다 오차가 작고, 베팅 시장 배당(0.9592)보다는 아직 오차가 큽니다.</div><table class=\"bt\"><tr><th>모델 / 비교 대상</th><th>예측 오차 ↓<br>(낮을수록 정확)</th><th>실제 적중률 ↑</th></tr><tr><td>Dixon-Coles(득점 통계) 단독</td><td>0.9813</td><td>52.7%</td></tr><tr><td>LightGBM(AI 지표) 단독</td><td>0.9887</td><td>52.4%</td></tr><tr class=\"ours\"><td>우리 최종 앙상블 (1,682경기 실전형 테스트)</td><td>0.9760</td><td>52.8%</td></tr><tr><td>시장 배당(마감, 베팅 업체) — 비교 기준</td><td>0.9592</td><td>54.8%</td></tr><tr class=\"ref\"><td>참고 · 동전 던지기처럼 33%씩 찍기</td><td>1.0986</td><td>—</td></tr></table><div class=\"scale\"><div class=\"sc-h\">Log-loss 눈금 — 이 숫자가 어느 정도인지</div><ul><li class=\"worst\"><span class=\"v\">1.10</span>아무렇게나 찍기(승·무·패 33%씩) — <em>꼴찌 기준</em></li><li class=\"ours\"><span class=\"v\">0.98</span><b>우리 앙상블</b>(0.9760 · 적중률 52.8%) — <em>단독 모델보다 개선</em></li><li class=\"best\"><span class=\"v\">0.96</span><b>베팅 시장 마감 배당</b>(0.9592 · 적중률 54.8%) — <em>현실 축구에서 사실상 최고치</em></li><li class=\"perfect\"><span class=\"v\">0.00</span>100% 전부 맞힘 — <em>이론상 완벽, 실제로는 불가능</em></li></ul><div class=\"sc-note\">1.10이 꼴찌 기준이고 0.96가 현실 최고치입니다. 우리 앙상블은 <b>0.98</b>입니다. 라리가는 2025-26 이전 공개 xG 가 없어 2026-27 실제 xG 로 맞춘 슈팅 기반 추정식(0.22×유효슈팅 + 0.07×그 외 슈팅)을 쓰며, LightGBM 에 유효슈팅·코너 최근 5경기 4개 지표를 더했습니다.</div></div>",
@@ -106,7 +106,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 0.9888129125421162,
-   "lineup": null
+   "lineup": {
+    "formation": "4-4-2",
+    "xi": [
+     {
+      "name": "Adrián Rodríguez",
+      "pos": "G",
+      "jersey": "13",
+      "place": 1,
+      "short": "A. Rodríguez",
+      "xgi90": null
+     },
+     {
+      "name": "Nahuel Tenaglia",
+      "pos": "D",
+      "jersey": "14",
+      "place": 5,
+      "short": "N. Tenaglia",
+      "xgi90": null
+     },
+     {
+      "name": "Jonny",
+      "pos": "D",
+      "jersey": "17",
+      "place": 2,
+      "short": "Jonny",
+      "xgi90": null
+     },
+     {
+      "name": "Ville Koski",
+      "pos": "D",
+      "jersey": "16",
+      "place": 6,
+      "short": "V. Koski",
+      "xgi90": null
+     },
+     {
+      "name": "Abde Rebbach",
+      "pos": "D",
+      "jersey": "21",
+      "place": 3,
+      "short": "A. Rebbach",
+      "xgi90": null
+     },
+     {
+      "name": "Antonio Blanco",
+      "pos": "M",
+      "jersey": "8",
+      "place": 8,
+      "short": "A. Blanco",
+      "xgi90": null
+     },
+     {
+      "name": "Ángel Pérez",
+      "pos": "M",
+      "jersey": "7",
+      "place": 7,
+      "short": "Á. Pérez",
+      "xgi90": null
+     },
+     {
+      "name": "Denis Suárez",
+      "pos": "M",
+      "jersey": "4",
+      "place": 11,
+      "short": "D. Suárez",
+      "xgi90": null
+     },
+     {
+      "name": "Pablo Ibáñez",
+      "pos": "M",
+      "jersey": "19",
+      "place": 4,
+      "short": "P. Ibáñez",
+      "xgi90": null
+     },
+     {
+      "name": "Toni Martínez",
+      "pos": "F",
+      "jersey": "11",
+      "place": 10,
+      "short": "T. Martínez",
+      "xgi90": null
+     },
+     {
+      "name": "Lucas Boyé",
+      "pos": "F",
+      "jersey": "15",
+      "place": 9,
+      "short": "L. Boyé",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "Ath Bilbao": {
    "name": "Ath Bilbao",
@@ -500,7 +592,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 1.0052156918603026,
-   "lineup": null
+   "lineup": {
+    "formation": "4-3-3",
+    "xi": [
+     {
+      "name": "Matías Dituro",
+      "pos": "G",
+      "jersey": "1",
+      "place": 1,
+      "short": "M. Dituro",
+      "xgi90": null
+     },
+     {
+      "name": "Víctor Chust",
+      "pos": "D",
+      "jersey": "23",
+      "place": 5,
+      "short": "V. Chust",
+      "xgi90": null
+     },
+     {
+      "name": "Buba Sangaré",
+      "pos": "D",
+      "jersey": "2",
+      "place": 2,
+      "short": "B. Sangaré",
+      "xgi90": null
+     },
+     {
+      "name": "Pedro Bigas",
+      "pos": "D",
+      "jersey": "6",
+      "place": 6,
+      "short": "P. Bigas",
+      "xgi90": null
+     },
+     {
+      "name": "Roy Revivo",
+      "pos": "D",
+      "jersey": "3",
+      "place": 3,
+      "short": "R. Revivo",
+      "xgi90": null
+     },
+     {
+      "name": "Martim Neto",
+      "pos": "M",
+      "jersey": "16",
+      "place": 8,
+      "short": "M. Neto",
+      "xgi90": null
+     },
+     {
+      "name": "Marc Aguado",
+      "pos": "M",
+      "jersey": "8",
+      "place": 4,
+      "short": "M. Aguado",
+      "xgi90": null
+     },
+     {
+      "name": "Javier Morcillo",
+      "pos": "M",
+      "jersey": "47",
+      "place": 7,
+      "short": "J. Morcillo",
+      "xgi90": null
+     },
+     {
+      "name": "Fer Niño",
+      "pos": "F",
+      "jersey": "14",
+      "place": 9,
+      "short": "F. Niño",
+      "xgi90": null
+     },
+     {
+      "name": "José Antonio Morente",
+      "pos": "F",
+      "jersey": "20",
+      "place": 10,
+      "short": "J. Morente",
+      "xgi90": null
+     },
+     {
+      "name": "Germán Valera",
+      "pos": "F",
+      "jersey": "11",
+      "place": 11,
+      "short": "G. Valera",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "Espanol": {
    "name": "Espanol",
@@ -626,7 +810,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 0.9261745853997603,
-   "lineup": null
+   "lineup": {
+    "formation": "5-4-1",
+    "xi": [
+     {
+      "name": "David Soria",
+      "pos": "G",
+      "jersey": "13",
+      "place": 1,
+      "short": "D. Soria",
+      "xgi90": null
+     },
+     {
+      "name": "Djené",
+      "pos": "CD",
+      "jersey": "2",
+      "place": 5,
+      "short": "Djené",
+      "xgi90": null
+     },
+     {
+      "name": "Zaid Romero",
+      "pos": "CD-L",
+      "jersey": "24",
+      "place": 4,
+      "short": "Z. Romero",
+      "xgi90": null
+     },
+     {
+      "name": "Sebastián Boselli",
+      "pos": "CD-R",
+      "jersey": "15",
+      "place": 6,
+      "short": "S. Boselli",
+      "xgi90": null
+     },
+     {
+      "name": "Johan Mojica",
+      "pos": "LB",
+      "jersey": "22",
+      "place": 3,
+      "short": "J. Mojica",
+      "xgi90": null
+     },
+     {
+      "name": "Dani Carvajal",
+      "pos": "RB",
+      "jersey": "14",
+      "place": 2,
+      "short": "D. Carvajal",
+      "xgi90": null
+     },
+     {
+      "name": "Mario Martín",
+      "pos": "CM-L",
+      "jersey": "6",
+      "place": 10,
+      "short": "M. Martín",
+      "xgi90": null
+     },
+     {
+      "name": "Nemanja Gudelj",
+      "pos": "CM-R",
+      "jersey": "8",
+      "place": 8,
+      "short": "N. Gudelj",
+      "xgi90": null
+     },
+     {
+      "name": "Martín Satriano",
+      "pos": "LM",
+      "jersey": "10",
+      "place": 11,
+      "short": "M. Satriano",
+      "xgi90": null
+     },
+     {
+      "name": "Andrés García",
+      "pos": "RM",
+      "jersey": "21",
+      "place": 7,
+      "short": "A. García",
+      "xgi90": null
+     },
+     {
+      "name": "Ivan Azón",
+      "pos": "F",
+      "jersey": "20",
+      "place": 9,
+      "short": "I. Azón",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "La Coruna": {
    "name": "La Coruna",
@@ -687,7 +963,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 1.0602603047604455,
-   "lineup": null
+   "lineup": {
+    "formation": "4-4-2",
+    "xi": [
+     {
+      "name": "Mathew Ryan",
+      "pos": "G",
+      "jersey": "13",
+      "place": 1,
+      "short": "M. Ryan",
+      "xgi90": null
+     },
+     {
+      "name": "Adrián de la Fuente",
+      "pos": "D",
+      "jersey": "4",
+      "place": 5,
+      "short": "A. de la Fuente",
+      "xgi90": null
+     },
+     {
+      "name": "Marc Santos Gavilán",
+      "pos": "D",
+      "jersey": "33",
+      "place": 3,
+      "short": "M. Santos Gavilán",
+      "xgi90": null
+     },
+     {
+      "name": "Nacho Pérez",
+      "pos": "D",
+      "jersey": "29",
+      "place": 2,
+      "short": "N. Pérez",
+      "xgi90": null
+     },
+     {
+      "name": "Aïssa Mandi",
+      "pos": "D",
+      "jersey": "2",
+      "place": 6,
+      "short": "A. Mandi",
+      "xgi90": null
+     },
+     {
+      "name": "Jon Ander Olasagasti",
+      "pos": "M",
+      "jersey": "8",
+      "place": 8,
+      "short": "J. Olasagasti",
+      "xgi90": null
+     },
+     {
+      "name": "Roger Brugué",
+      "pos": "M",
+      "jersey": "7",
+      "place": 11,
+      "short": "R. Brugué",
+      "xgi90": null
+     },
+     {
+      "name": "Enzo Bardeli",
+      "pos": "M",
+      "jersey": "18",
+      "place": 7,
+      "short": "E. Bardeli",
+      "xgi90": null
+     },
+     {
+      "name": "Hugo Sotelo",
+      "pos": "M",
+      "jersey": "5",
+      "place": 4,
+      "short": "H. Sotelo",
+      "xgi90": null
+     },
+     {
+      "name": "Petar Ratkov",
+      "pos": "F",
+      "jersey": "10",
+      "place": 10,
+      "short": "P. Ratkov",
+      "xgi90": null
+     },
+     {
+      "name": "Iván Romero",
+      "pos": "F",
+      "jersey": "9",
+      "place": 9,
+      "short": "I. Romero",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "Malaga": {
    "name": "Malaga",
@@ -1240,7 +1608,7 @@
     "a": 0.21128798842257596,
     "book": "DraftKings"
    },
-   "state": "injury",
+   "state": "lineup",
    "adj": {
     "home": 0.9888129125421162,
     "away": 1.0052156918603026,
@@ -1540,9 +1908,9 @@
     "risks": [
      "알라베스 결손 15% — Lucas Boye(F·출전 가능 50%), Antonio Sivera(G·결장), Mikel Rodriguez(M·결장)",
      "엘체 결손 12% — Federico Redondo(M·결장), Buba Sangare(D·출전 가능 50%), Gonzalo Villar(M·출전 가능 50%)",
-     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+     "선발 XI 공개분이 반영된 상태입니다. 킥오프까지 라인업이 바뀌면 다시 계산합니다."
     ],
-    "state": "injury"
+    "state": "lineup"
    }
   },
   {
@@ -1598,12 +1966,12 @@
     }
    ],
    "market": {
-    "h": 0.4157455885204577,
-    "d": 0.298817141749079,
-    "a": 0.28543726973046346,
+    "h": 0.4134954884268341,
+    "d": 0.3067869752844253,
+    "a": 0.2797175362887407,
     "book": "DraftKings"
    },
-   "state": "injury",
+   "state": "lineup",
    "adj": {
     "home": 0.9261745853997603,
     "away": 1.0602603047604455,
@@ -1685,17 +2053,17 @@
       "a": 0.2661004811387499
      },
      "market": {
-      "h": 0.4157455885204577,
-      "d": 0.298817141749079,
-      "a": 0.28543726973046346
+      "h": 0.4134954884268341,
+      "d": 0.3067869752844253,
+      "a": 0.2797175362887407
      },
      "edge": {
-      "h": -0.058288877724996524,
-      "d": 0.07762566631671003,
-      "a": -0.01933678859171356
+      "h": -0.05603877763137294,
+      "d": 0.06965583278136372,
+      "a": -0.013617055149990787
      },
      "book": "DraftKings",
-     "note": "시장(마진 제거)은 무승부 30%, 모델은 38% — 모델이 8%p 높게 봅니다. 무승부는 양 팀 격차(Elo -5, 최근 0승1무4패 대 0승3무2패)가 작을수록 확률이 올라갑니다."
+     "note": "시장(마진 제거)은 무승부 31%, 모델은 38% — 모델이 7%p 높게 봅니다. 무승부는 양 팀 격차(Elo -5, 최근 0승1무4패 대 0승3무2패)가 작을수록 확률이 올라갑니다."
     },
     "dc_grid": {
      "n": 5,
@@ -1898,9 +2266,9 @@
     "risks": [
      "헤타페 결손 25% — Martin Satriano(F·결장), Djene(D·결장), Ramon Terrats(M·출전 가능 50%)",
      "레반테 결손 2% — Oriol Rey(D·출전 가능 50%)",
-     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+     "선발 XI 공개분이 반영된 상태입니다. 킥오프까지 라인업이 바뀌면 다시 계산합니다."
     ],
-    "state": "injury"
+    "state": "lineup"
    }
   },
   {

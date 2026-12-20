@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_kst": "2026-12-21 01:19",
+ "updated_kst": "2026-12-21 01:49",
  "leagues": {
   "eng.1": {
    "fixtures": {
@@ -767,8 +767,8 @@
      "away_team": "Man United",
      "first_seen_kst": "2026-12-15 13:14",
      "updated_kst": "2026-12-21 01:19",
-     "locked": false,
-     "locked_at_kst": null,
+     "locked": true,
+     "locked_at_kst": "2026-12-21 01:19",
      "stages": {
       "injury": {
        "state": "injury",
@@ -860,22 +860,22 @@
      "home_team": "Chelsea",
      "away_team": "Aston Villa",
      "first_seen_kst": "2026-12-15 13:14",
-     "updated_kst": "2026-12-21 01:19",
+     "updated_kst": "2026-12-21 01:49",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
       "injury": {
        "state": "injury",
-       "at_kst": "2026-12-21 01:19",
+       "at_kst": "2026-12-21 01:49",
        "p_ensemble": {
-        "h": 0.3826,
-        "d": 0.2544,
-        "a": 0.3631
+        "h": 0.3825,
+        "d": 0.2545,
+        "a": 0.363
        },
        "p_dc": {
-        "h": 0.413,
-        "d": 0.2415,
-        "a": 0.3456
+        "h": 0.4128,
+        "d": 0.2417,
+        "a": 0.3455
        },
        "p_lgbm": {
         "h": 0.337,
@@ -887,21 +887,21 @@
         "d": 0.2448,
         "a": 0.2894
        },
-       "lambda_home": 1.764,
-       "lambda_away": 1.603,
+       "lambda_home": 1.761,
+       "lambda_away": 1.6,
        "predicted_score": "1-1"
       }
      },
      "state": "injury",
      "p_ensemble": {
-      "h": 0.3826,
-      "d": 0.2544,
-      "a": 0.3631
+      "h": 0.3825,
+      "d": 0.2545,
+      "a": 0.363
      },
      "p_dc": {
-      "h": 0.413,
-      "d": 0.2415,
-      "a": 0.3456
+      "h": 0.4128,
+      "d": 0.2417,
+      "a": 0.3455
      },
      "p_lgbm": {
       "h": 0.337,
@@ -913,8 +913,8 @@
       "d": 0.2448,
       "a": 0.2894
      },
-     "lambda_home": 1.764,
-     "lambda_away": 1.603,
+     "lambda_home": 1.761,
+     "lambda_away": 1.6,
      "predicted_score": "1-1"
     }
    }
@@ -1468,7 +1468,7 @@
      "home_team": "Alaves",
      "away_team": "Elche",
      "first_seen_kst": "2026-12-16 22:27",
-     "updated_kst": "2026-12-20 19:32",
+     "updated_kst": "2026-12-21 01:49",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
@@ -1498,9 +1498,36 @@
        "lambda_home": 1.534,
        "lambda_away": 1.047,
        "predicted_score": "1-1"
+      },
+      "lineup": {
+       "state": "lineup",
+       "at_kst": "2026-12-21 01:49",
+       "p_ensemble": {
+        "h": 0.5017,
+        "d": 0.256,
+        "a": 0.2424
+       },
+       "p_dc": {
+        "h": 0.477,
+        "d": 0.2726,
+        "a": 0.2504
+       },
+       "p_lgbm": {
+        "h": 0.5387,
+        "d": 0.231,
+        "a": 0.2303
+       },
+       "p_market": {
+        "h": 0.5282,
+        "d": 0.2605,
+        "a": 0.2113
+       },
+       "lambda_home": 1.534,
+       "lambda_away": 1.047,
+       "predicted_score": "1-1"
       }
      },
-     "state": "injury",
+     "state": "lineup",
      "p_ensemble": {
       "h": 0.5017,
       "d": 0.256,
@@ -1535,7 +1562,7 @@
      "home_team": "Getafe",
      "away_team": "Levante",
      "first_seen_kst": "2026-12-16 22:27",
-     "updated_kst": "2026-12-21 00:19",
+     "updated_kst": "2026-12-21 01:49",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
@@ -1565,9 +1592,36 @@
        "lambda_home": 0.907,
        "lambda_away": 0.979,
        "predicted_score": "0-0"
+      },
+      "lineup": {
+       "state": "lineup",
+       "at_kst": "2026-12-21 01:49",
+       "p_ensemble": {
+        "h": 0.3575,
+        "d": 0.3764,
+        "a": 0.2661
+       },
+       "p_dc": {
+        "h": 0.3116,
+        "d": 0.338,
+        "a": 0.3504
+       },
+       "p_lgbm": {
+        "h": 0.4263,
+        "d": 0.4341,
+        "a": 0.1396
+       },
+       "p_market": {
+        "h": 0.4135,
+        "d": 0.3068,
+        "a": 0.2797
+       },
+       "lambda_home": 0.907,
+       "lambda_away": 0.979,
+       "predicted_score": "0-0"
       }
      },
-     "state": "injury",
+     "state": "lineup",
      "p_ensemble": {
       "h": 0.3575,
       "d": 0.3764,
@@ -1584,9 +1638,9 @@
       "a": 0.1396
      },
      "p_market": {
-      "h": 0.4157,
-      "d": 0.2988,
-      "a": 0.2854
+      "h": 0.4135,
+      "d": 0.3068,
+      "a": 0.2797
      },
      "lambda_home": 0.907,
      "lambda_away": 0.979,
@@ -2465,7 +2519,7 @@
      "home_team": "Genoa",
      "away_team": "Udinese",
      "first_seen_kst": "2026-12-16 22:27",
-     "updated_kst": "2026-12-20 23:19",
+     "updated_kst": "2026-12-21 01:49",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
@@ -2495,9 +2549,36 @@
        "lambda_home": 1.377,
        "lambda_away": 0.989,
        "predicted_score": "1-0"
+      },
+      "lineup": {
+       "state": "lineup",
+       "at_kst": "2026-12-21 01:49",
+       "p_ensemble": {
+        "h": 0.4652,
+        "d": 0.3009,
+        "a": 0.2339
+       },
+       "p_dc": {
+        "h": 0.4618,
+        "d": 0.2647,
+        "a": 0.2736
+       },
+       "p_lgbm": {
+        "h": 0.4703,
+        "d": 0.3552,
+        "a": 0.1745
+       },
+       "p_market": {
+        "h": 0.4205,
+        "d": 0.319,
+        "a": 0.2606
+       },
+       "lambda_home": 1.377,
+       "lambda_away": 0.989,
+       "predicted_score": "1-0"
       }
      },
-     "state": "injury",
+     "state": "lineup",
      "p_ensemble": {
       "h": 0.4652,
       "d": 0.3009,
@@ -2514,9 +2595,9 @@
       "a": 0.1745
      },
      "p_market": {
-      "h": 0.4306,
-      "d": 0.3086,
-      "a": 0.2608
+      "h": 0.4205,
+      "d": 0.319,
+      "a": 0.2606
      },
      "lambda_home": 1.377,
      "lambda_away": 0.989,
@@ -3168,8 +3249,8 @@
      "away_team": "Hoffenheim",
      "first_seen_kst": "2026-12-19 22:12",
      "updated_kst": "2026-12-21 00:49",
-     "locked": false,
-     "locked_at_kst": null,
+     "locked": true,
+     "locked_at_kst": "2026-12-21 00:49",
      "stages": {
       "injury": {
        "state": "injury",
