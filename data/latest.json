@@ -1,7 +1,7 @@
 {
  "build": "9f1bcf0298",
- "generated_at": "2026-12-20T13:49:32Z",
- "updated_kst": "2026-12-20 22:49",
+ "generated_at": "2026-12-20T14:19:41Z",
+ "updated_kst": "2026-12-20 23:19",
  "mode": "auto",
  "league": {
   "code": "eng.1",
@@ -16,12 +16,12 @@
   "id": 16,
   "name": "Gameweek 16"
  },
- "subtitle": "2026-27 · Gameweek 16 · 5경기",
+ "subtitle": "2026-27 · Gameweek 16 · 2경기",
  "tags": [
   "<b>2,050</b>경기 학습",
-  "다음 라운드 <b>5</b>경기",
+  "다음 라운드 <b>2</b>경기",
   "FPL 부상 <b>20</b>팀 반영",
-  "ESPN 선발 <b>6</b>팀",
+  "ESPN 선발 <b>0</b>팀",
   "ClubElo · xG 폼"
  ],
  "note": "<b>적용</b> — 두 모델의 확률을 위 공식대로 합치고, FPL 부상(출전가능률×xGI)과 ESPN 선발 XI를 Dixon-Coles의 기대득점(λ)에 최대 ±15% 반영합니다. 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 두 모델의 비중, 베팅 업체 배당과의 차이를 볼 수 있고, 어려운 지표는 페이지 아래 <b>용어 풀이</b>에 한 줄씩 정리해 두었습니다.<div class=\"bt-lead\">아래 표는 <b>과거 2,040경기를 사후에 몰래 보지 않고</b>(그 경기가 열리기 전에 예측해 두고) 채점한 결과입니다. <b>오차 점수(<button type='button' class='term-tip' aria-expanded='false' data-term='Log-loss' data-tip='예측 확률이 실제 결과에 얼마나 가까웠는지 재는 오차 점수입니다. 낮을수록 정확하고, 동전 던지기처럼 33%씩 찍으면 1.10입니다.'>Log-loss<span class='ti' aria-hidden='true'>?</span></button>)는 0에 가까울수록 정확</b>하고, 승·무·패를 <b>아무렇게나 동전 던지기(33%씩)로 찍으면 1.099점</b>이 나옵니다. 두 모델을 섞은 앙상블(0.9836)이 각 모델 단독(0.9913·0.9943)보다 오차가 작고, 베팅 시장 배당(0.9616)보다는 아직 오차가 큽니다.</div><table class=\"bt\"><tr><th>모델 / 비교 대상</th><th>예측 오차 ↓<br>(낮을수록 정확)</th><th>실제 적중률 ↑</th></tr><tr><td>Dixon-Coles(득점 통계) 단독</td><td>0.9913</td><td>52.3%</td></tr><tr><td>LightGBM(AI 지표) 단독</td><td>0.9943</td><td>53.2%</td></tr><tr class=\"ours\"><td>우리 최종 앙상블 (2,040경기 실전형 테스트)</td><td>0.9836</td><td>53.7%</td></tr><tr><td>시장 배당(마감, 베팅 업체) — 비교 기준</td><td>0.9616</td><td>55.3%</td></tr><tr class=\"ref\"><td>참고 · 동전 던지기처럼 33%씩 찍기</td><td>1.0986</td><td>—</td></tr></table><div class=\"scale\"><div class=\"sc-h\">Log-loss 눈금 — 이 숫자가 어느 정도인지</div><ul><li class=\"worst\"><span class=\"v\">1.10</span>아무렇게나 찍기(승·무·패 33%씩) — <em>꼴찌 기준</em></li><li class=\"ours\"><span class=\"v\">0.98</span><b>우리 앙상블</b>(0.9836 · 적중률 53.7%) — <em>단독 모델보다 개선</em></li><li class=\"best\"><span class=\"v\">0.96</span><b>베팅 시장 마감 배당</b>(0.9616 · 적중률 55.3%) — <em>현실 축구에서 사실상 최고치</em></li><li class=\"perfect\"><span class=\"v\">0.00</span>100% 전부 맞힘 — <em>이론상 완벽, 실제로는 불가능</em></li></ul><div class=\"sc-note\">1.10이 꼴찌 기준이고 0.96이 현실 최고치입니다. 우리 앙상블은 <b>0.98</b>이라 현실 최고치에 꽤 가까운 편입니다.</div></div>",
@@ -35,510 +35,86 @@
  "counts": {
   "history": 2810,
   "train": 2050,
-  "round": 5
+  "round": 2
  },
  "sources": {
   "warnings": []
  },
  "teams": {
-  "Nott'm Forest": {
-   "name": "Nott'm Forest",
-   "ko": "노팅엄 포리스트",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t17.png",
-   "elo": 1735.91,
+  "Ipswich": {
+   "name": "Ipswich",
+   "ko": "입스위치",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t40.png",
+   "elo": 1610.8,
    "form": [
     "L",
-    "W",
     "D",
-    "D",
-    "D"
+    "L",
+    "L",
+    "L"
    ],
-   "xgf5": 1.80799878013636,
-   "xga5": 2.1491589817469663,
-   "pts": 15,
-   "rank": 14,
+   "xgf5": 0.8375051401326041,
+   "xga5": 2.028723568385757,
+   "pts": 12,
+   "rank": 18,
    "inj": {
-    "missing_share": 0.18705106279012954,
+    "missing_share": 0.028585017835909634,
     "absences": [
      {
-      "name": "James McAtee",
+      "name": "Exequiel Palacios",
       "pos": "MF",
       "status": "i",
       "chance": 0,
-      "news": "Hamstring injury - Expected back 2 Jan",
-      "weight": 0.083
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0269
      },
      {
-      "name": "Murillo Costa dos Santos",
+      "name": "Darnell Furlong",
       "pos": "DF",
-      "status": "s",
-      "chance": 0,
-      "news": "Suspended until 27 Dec",
-      "weight": 0.0638
-     },
-     {
-      "name": "Chris Wood",
-      "pos": "FW",
       "status": "i",
       "chance": 0,
-      "news": "Hamstring injury - Expected back 5 Jan",
-      "weight": 0.0392
-     },
-     {
-      "name": "Nicolás Domínguez",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Muscular injury - Expected back 30 Dec",
-      "weight": 0.0011
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0017
      }
     ],
     "n_out": 10,
     "n_doubt": 0
    },
-   "mult": 0.9670976495119448,
-   "lineup": {
-    "formation": "3-4-2-1",
-    "xi": [
-     {
-      "name": "Matz Sels",
-      "pos": "G",
-      "jersey": "26",
-      "place": 1,
-      "short": "M. Sels",
-      "xgi90": 0.82
-     },
-     {
-      "name": "Nikola Milenkovic",
-      "pos": "D",
-      "jersey": "31",
-      "place": 4,
-      "short": "N. Milenkovic",
-      "xgi90": 0.75
-     },
-     {
-      "name": "Ousmane Diomande",
-      "pos": "D",
-      "jersey": "2",
-      "place": 5,
-      "short": "O. Diomande",
-      "xgi90": 0.821
-     },
-     {
-      "name": "Jair Cunha",
-      "pos": "D",
-      "jersey": "23",
-      "place": 6,
-      "short": "J. Cunha",
-      "xgi90": 1.507
-     },
-     {
-      "name": "Xaver Schlager",
-      "pos": "M",
-      "jersey": "21",
-      "place": 8,
-      "short": "X. Schlager",
-      "xgi90": 2.191
-     },
-     {
-      "name": "Dan Ndoye",
-      "pos": "M",
-      "jersey": "14",
-      "place": 10,
-      "short": "D. Ndoye",
-      "xgi90": 5.137
-     },
-     {
-      "name": "Luca Netz",
-      "pos": "M",
-      "jersey": "25",
-      "place": 3,
-      "short": "L. Netz",
-      "xgi90": 0.084
-     },
-     {
-      "name": "Daniel Muñoz",
-      "pos": "M",
-      "jersey": "27",
-      "place": 2,
-      "short": "D. Muñoz",
-      "xgi90": 2.718
-     },
-     {
-      "name": "Ibrahim Sangaré",
-      "pos": "M",
-      "jersey": "6",
-      "place": 7,
-      "short": "I. Sangaré",
-      "xgi90": 0.358
-     },
-     {
-      "name": "Morgan Gibbs-White",
-      "pos": "M",
-      "jersey": "10",
-      "place": 11,
-      "short": "M. Gibbs-White",
-      "xgi90": 9.1
-     },
-     {
-      "name": "Liam Delap",
-      "pos": "F",
-      "jersey": "19",
-      "place": 9,
-      "short": "L. Delap",
-      "xgi90": 5.562
-     }
-    ]
-   }
+   "mult": 1.04534922986458,
+   "lineup": null
   },
-  "Sunderland": {
-   "name": "Sunderland",
-   "ko": "선덜랜드",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t56.png",
-   "elo": 1724.3,
+  "Man City": {
+   "name": "Man City",
+   "ko": "맨체스터 시티",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t43.png",
+   "elo": 1987.81,
    "form": [
     "D",
-    "L",
-    "L",
+    "D",
     "W",
+    "D",
     "D"
    ],
-   "xgf5": 1.1274110994148732,
-   "xga5": 1.866138558446821,
-   "pts": 13,
-   "rank": 17,
+   "xgf5": 2.066335188711413,
+   "xga5": 1.5493767783917032,
+   "pts": 28,
+   "rank": 2,
    "inj": {
-    "missing_share": 0.26713354537804346,
+    "missing_share": 0.009350355104352752,
     "absences": [
      {
-      "name": "Enzo Le Fée",
-      "pos": "MF",
-      "status": "d",
-      "chance": 50,
-      "news": "Knee injury - 50% chance of playing",
-      "weight": 0.0835
-     },
-     {
-      "name": "Granit Xhaka",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Calf injury - Unknown return date",
-      "weight": 0.0622
-     },
-     {
-      "name": "Chemsdine Talbi",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Expected back 16 Jan",
-      "weight": 0.0336
-     },
-     {
-      "name": "Brian Brobbey",
-      "pos": "FW",
-      "status": "d",
-      "chance": 75,
-      "news": "Hamstring injury - 75% chance of playing",
-      "weight": 0.0303
-     },
-     {
-      "name": "Wilson Isidor",
-      "pos": "FW",
-      "status": "d",
-      "chance": 75,
-      "news": "Hamstring injury - 75% chance of playing",
-      "weight": 0.0276
-     }
-    ],
-    "n_out": 10,
-    "n_doubt": 5
-   },
-   "mult": 0.85,
-   "lineup": {
-    "formation": "3-4-2-1",
-    "xi": [
-     {
-      "name": "Robin Roefs",
-      "pos": "G",
-      "jersey": "22",
-      "place": 1,
-      "short": "R. Roefs",
-      "xgi90": 0.81
-     },
-     {
-      "name": "Nordi Mukiele",
-      "pos": "D",
-      "jersey": "20",
-      "place": 6,
-      "short": "N. Mukiele",
-      "xgi90": 2.588
-     },
-     {
-      "name": "Luke O'Nien",
-      "pos": "D",
-      "jersey": "13",
-      "place": 4,
-      "short": "L. O'Nien",
-      "xgi90": 2.074
-     },
-     {
-      "name": "Kevin Danso",
-      "pos": "D",
-      "jersey": "4",
-      "place": 5,
-      "short": "K. Danso",
-      "xgi90": 0.899
-     },
-     {
-      "name": "Reinildo Mandava",
-      "pos": "M",
-      "jersey": "17",
-      "place": 3,
-      "short": "R. Mandava",
-      "xgi90": 1.12
-     },
-     {
-      "name": "Nilson Angulo",
-      "pos": "M",
-      "jersey": "10",
-      "place": 11,
-      "short": "N. Angulo",
-      "xgi90": 1.511
-     },
-     {
-      "name": "Habib Diarra",
-      "pos": "M",
-      "jersey": "19",
-      "place": 7,
-      "short": "H. Diarra",
-      "xgi90": 0.286
-     },
-     {
-      "name": "Thomas Meunier",
-      "pos": "M",
-      "jersey": "12",
-      "place": 2,
-      "short": "T. Meunier",
-      "xgi90": 1.503
-     },
-     {
-      "name": "Trai Hume",
-      "pos": "M",
-      "jersey": "32",
-      "place": 10,
-      "short": "T. Hume",
-      "xgi90": 3.216
-     },
-     {
-      "name": "Jules Ahoka",
-      "pos": "M",
-      "jersey": "29",
-      "place": 8,
-      "short": "J. Ahoka",
-      "xgi90": 1.132
-     },
-     {
-      "name": "Tymur Tutierov",
-      "pos": "F",
-      "jersey": "57",
-      "place": 9,
-      "short": "T. Tutierov",
-      "xgi90": 0.071
-     }
-    ]
-   }
-  },
-  "Brighton": {
-   "name": "Brighton",
-   "ko": "브라이턴",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t36.png",
-   "elo": 1864.79,
-   "form": [
-    "L",
-    "L",
-    "D",
-    "D",
-    "W"
-   ],
-   "xgf5": 1.9225788185459085,
-   "xga5": 1.4975443359704805,
-   "pts": 27,
-   "rank": 3,
-   "inj": {
-    "missing_share": 0.05694870533049933,
-    "absences": [
-     {
-      "name": "Malick Yalcouyé",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Knee injury - Unknown return date",
-      "weight": 0.0426
-     },
-     {
-      "name": "Lewis Dunk",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hip injury - Unknown return date",
-      "weight": 0.0137
-     },
-     {
-      "name": "Zadok Yohanna",
+      "name": "Mateo Kovačić",
       "pos": "MF",
       "status": "i",
       "chance": 0,
       "news": "Unspecified injury - Unknown return date",
-      "weight": 0.0007
+      "weight": 0.0094
      }
     ],
-    "n_out": 10,
-    "n_doubt": 1
+    "n_out": 8,
+    "n_doubt": 0
    },
-   "mult": 1.0625461036085924,
-   "lineup": {
-    "formation": "4-2-3-1",
-    "xi": [
-     {
-      "name": "Bart Verbruggen",
-      "pos": "G",
-      "jersey": "1",
-      "place": 1,
-      "short": "B. Verbruggen",
-      "xgi90": 0.98
-     },
-     {
-      "name": "Ferdi Kadioglu",
-      "pos": "D",
-      "jersey": "24",
-      "place": 2,
-      "short": "F. Kadioglu",
-      "xgi90": null
-     },
-     {
-      "name": "Pascal Struijk",
-      "pos": "D",
-      "jersey": "4",
-      "place": 6,
-      "short": "P. Struijk",
-      "xgi90": 1.041
-     },
-     {
-      "name": "Luka Vuskovic",
-      "pos": "D",
-      "jersey": "44",
-      "place": 5,
-      "short": "L. Vuskovic",
-      "xgi90": 2.727
-     },
-     {
-      "name": "Olivier Boscagli",
-      "pos": "D",
-      "jersey": "21",
-      "place": 3,
-      "short": "O. Boscagli",
-      "xgi90": 2.251
-     },
-     {
-      "name": "Maxim De Cuyper",
-      "pos": "M",
-      "jersey": "29",
-      "place": 11,
-      "short": "M. De Cuyper",
-      "xgi90": 7.042
-     },
-     {
-      "name": "Diego Gómez",
-      "pos": "M",
-      "jersey": "25",
-      "place": 7,
-      "short": "D. Gómez",
-      "xgi90": 5.693
-     },
-     {
-      "name": "Pascal Gross",
-      "pos": "M",
-      "jersey": "13",
-      "place": 8,
-      "short": "P. Gross",
-      "xgi90": null
-     },
-     {
-      "name": "Chema Andrés",
-      "pos": "M",
-      "jersey": "14",
-      "place": 4,
-      "short": "C. Andrés",
-      "xgi90": 1.57
-     },
-     {
-      "name": "Jack Hinshelwood",
-      "pos": "M",
-      "jersey": "8",
-      "place": 10,
-      "short": "J. Hinshelwood",
-      "xgi90": 3.77
-     },
-     {
-      "name": "Charalambos Kostoulas",
-      "pos": "F",
-      "jersey": "19",
-      "place": 9,
-      "short": "C. Kostoulas",
-      "xgi90": 4.368
-     }
-    ]
-   }
-  },
-  "Liverpool": {
-   "name": "Liverpool",
-   "ko": "리버풀",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t14.png",
-   "elo": 1904.28,
-   "form": [
-    "W",
-    "D",
-    "W",
-    "L",
-    "D"
-   ],
-   "xgf5": 2.5324741491894533,
-   "xga5": 1.3635440139983361,
-   "pts": 26,
-   "rank": 4,
-   "inj": {
-    "missing_share": 0.07624915434425437,
-    "absences": [
-     {
-      "name": "Ronald Araujo",
-      "pos": "DF",
-      "status": "s",
-      "chance": 0,
-      "news": "Suspended until 30 Dec",
-      "weight": 0.0413
-     },
-     {
-      "name": "Virgil van Dijk",
-      "pos": "DF",
-      "status": "d",
-      "chance": 25,
-      "news": "Knee injury - 25% chance of playing",
-      "weight": 0.0257
-     },
-     {
-      "name": "Ryan Gravenberch",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Foot injury - Unknown return date",
-      "weight": 0.0092
-     }
-    ],
-    "n_out": 12,
-    "n_doubt": 1
-   },
-   "mult": 1.0195170310700197,
+   "mult": 1.0556478050993625,
    "lineup": null
   },
   "Bournemouth": {
@@ -588,239 +164,7 @@
     "n_out": 5,
     "n_doubt": 1
    },
-   "mult": 1.052858006105178,
-   "lineup": null
-  },
-  "Newcastle": {
-   "name": "Newcastle",
-   "ko": "뉴캐슬",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t4.png",
-   "elo": 1806.19,
-   "form": [
-    "D",
-    "W",
-    "W",
-    "L",
-    "W"
-   ],
-   "xgf5": 1.5688057921325238,
-   "xga5": 1.4356959483392542,
-   "pts": 22,
-   "rank": 10,
-   "inj": {
-    "missing_share": 0.12333234007395268,
-    "absences": [
-     {
-      "name": "Yoane Wissa",
-      "pos": "FW",
-      "status": "s",
-      "chance": 0,
-      "news": "Suspended until 30 Dec",
-      "weight": 0.1007
-     },
-     {
-      "name": "Dan Burn",
-      "pos": "DF",
-      "status": "d",
-      "chance": 75,
-      "news": "Ankle injury - 75% chance of playing",
-      "weight": 0.0071
-     },
-     {
-      "name": "Amar Dedic",
-      "pos": "DF",
-      "status": "d",
-      "chance": 75,
-      "news": "Hamstring injury - 75% chance of playing",
-      "weight": 0.0062
-     },
-     {
-      "name": "Sven Botman",
-      "pos": "DF",
-      "status": "d",
-      "chance": 75,
-      "news": "Back injury - 75% chance of playing",
-      "weight": 0.0051
-     },
-     {
-      "name": "Tino Livramento",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Unknown return date",
-      "weight": 0.0032
-     }
-    ],
-    "n_out": 7,
-    "n_doubt": 3
-   },
-   "mult": 0.9931950662374508,
-   "lineup": null
-  },
-  "Tottenham": {
-   "name": "Tottenham",
-   "ko": "토트넘",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t6.png",
-   "elo": 1770.0,
-   "form": [
-    "W",
-    "W",
-    "D",
-    "D",
-    "L"
-   ],
-   "xgf5": 1.715657156431299,
-   "xga5": 0.981624816859458,
-   "pts": 20,
-   "rank": 12,
-   "inj": {
-    "missing_share": 0.09623585467540204,
-    "absences": [
-     {
-      "name": "Luca Williams-Barnett",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Fatigue - Expected back 26 Dec",
-      "weight": 0.0437
-     },
-     {
-      "name": "Sávio Moreira de Oliveira",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Unknown return date",
-      "weight": 0.0372
-     },
-     {
-      "name": "Mikey Moore",
-      "pos": "MF",
-      "status": "u",
-      "chance": 0,
-      "news": "Has joined FC Köln on loan for the rest of the season",
-      "weight": 0.0101
-     },
-     {
-      "name": "Tosin Adarabioyo",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Calf injury - Unknown return date",
-      "weight": 0.0042
-     },
-     {
-      "name": "Richarlison de Andrade",
-      "pos": "FW",
-      "status": "u",
-      "chance": 0,
-      "news": "not included in squad.",
-      "weight": 0.0008
-     }
-    ],
-    "n_out": 15,
-    "n_doubt": 0
-   },
-   "mult": 1.0084273467647904,
-   "lineup": null
-  },
-  "Fulham": {
-   "name": "Fulham",
-   "ko": "풀럼",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t54.png",
-   "elo": 1760.8,
-   "form": [
-    "D",
-    "L",
-    "D",
-    "D",
-    "L"
-   ],
-   "xgf5": 1.5184935508401345,
-   "xga5": 1.8954861328431931,
-   "pts": 13,
-   "rank": 16,
-   "inj": {
-    "missing_share": 0.33798259725065805,
-    "absences": [
-     {
-      "name": "Josh King",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Ankle injury - Expected back 16 Jan",
-      "weight": 0.0957
-     },
-     {
-      "name": "Oscar Bobb",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Groin injury - Expected back 16 Jan",
-      "weight": 0.0951
-     },
-     {
-      "name": "Shea Charles",
-      "pos": "MF",
-      "status": "s",
-      "chance": 0,
-      "news": "Suspended until 30 Dec",
-      "weight": 0.069
-     },
-     {
-      "name": "Antonee Robinson",
-      "pos": "DF",
-      "status": "s",
-      "chance": 0,
-      "news": "Suspended until 30 Dec",
-      "weight": 0.0448
-     },
-     {
-      "name": "Ryan Sessegnon",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Thigh injury - Unknown return date",
-      "weight": 0.0264
-     }
-    ],
-    "n_out": 8,
-    "n_doubt": 2
-   },
-   "mult": 0.8630814124536885,
-   "lineup": null
-  },
-  "Man City": {
-   "name": "Man City",
-   "ko": "맨체스터 시티",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t43.png",
-   "elo": 1987.81,
-   "form": [
-    "D",
-    "D",
-    "W",
-    "D",
-    "D"
-   ],
-   "xgf5": 2.066335188711413,
-   "xga5": 1.5493767783917032,
-   "pts": 28,
-   "rank": 2,
-   "inj": {
-    "missing_share": 0.009350355104352752,
-    "absences": [
-     {
-      "name": "Mateo Kovačić",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Unspecified injury - Unknown return date",
-      "weight": 0.0094
-     }
-    ],
-    "n_out": 8,
-    "n_doubt": 0
-   },
-   "mult": 1.0557889314553943,
+   "mult": 1.0527172715232993,
    "lineup": null
   },
   "Brentford": {
@@ -886,73 +230,41 @@
     "n_out": 7,
     "n_doubt": 0
    },
-   "mult": 1.0212331050049799,
+   "mult": 1.021096597695162,
    "lineup": null
   },
-  "Chelsea": {
-   "name": "Chelsea",
-   "ko": "첼시",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t8.png",
-   "elo": 1841.21,
+  "Coventry": {
+   "name": "Coventry",
+   "ko": "코번트리",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t9.png",
+   "elo": 1623.0,
    "form": [
-    "L",
+    "W",
     "L",
     "W",
-    "W",
-    "D"
+    "L",
+    "L"
    ],
-   "xgf5": 1.7841258137738518,
-   "xga5": 1.9931855113411316,
-   "pts": 23,
-   "rank": 8,
+   "xgf5": 1.514264491749983,
+   "xga5": 2.415771032971885,
+   "pts": 15,
+   "rank": 15,
    "inj": {
-    "missing_share": 0.1279537015398198,
+    "missing_share": 0.08700285156836261,
     "absences": [
      {
-      "name": "Emmanuel Emegha",
+      "name": "Taiwo Awoniyi",
       "pos": "FW",
       "status": "i",
       "chance": 0,
-      "news": "Hamstring injury - Unknown return date",
-      "weight": 0.0767
-     },
-     {
-      "name": "João Pedro Junqueira de Jesus",
-      "pos": "FW",
-      "status": "d",
-      "chance": 75,
-      "news": "Thigh injury - 75% chance of playing",
-      "weight": 0.0213
-     },
-     {
-      "name": "Reece James",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Knee injury - Unknown return date",
-      "weight": 0.0176
-     },
-     {
-      "name": "Jorrel Hato",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Back injury - Unknown return date",
-      "weight": 0.011
-     },
-     {
-      "name": "Robert Lynch Sánchez",
-      "pos": "GK",
-      "status": "u",
-      "chance": 0,
-      "news": "Has joined Como on loan for the rest of the season",
-      "weight": 0.0014
+      "news": "Ankle injury - Unknown return date",
+      "weight": 0.087
      }
     ],
     "n_out": 11,
-    "n_doubt": 1
+    "n_doubt": 0
    },
-   "mult": 0.9905737887819182,
+   "mult": 1.013429904762502,
    "lineup": null
   },
   "Leeds": {
@@ -1002,142 +314,66 @@
     "n_out": 9,
     "n_doubt": 0
    },
-   "mult": 0.9945485641214787,
+   "mult": 0.994415623710219,
    "lineup": null
   },
-  "Everton": {
-   "name": "Everton",
-   "ko": "에버턴",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t11.png",
-   "elo": 1769.85,
+  "Nott'm Forest": {
+   "name": "Nott'm Forest",
+   "ko": "노팅엄 포리스트",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t17.png",
+   "elo": 1735.91,
    "form": [
     "L",
+    "W",
     "D",
-    "L",
     "D",
-    "L"
+    "D"
    ],
-   "xgf5": 1.4140449582875896,
-   "xga5": 2.076571396707108,
-   "pts": 18,
-   "rank": 13,
+   "xgf5": 1.80799878013636,
+   "xga5": 2.1491589817469663,
+   "pts": 15,
+   "rank": 14,
    "inj": {
-    "missing_share": 0.002804835924006908,
+    "missing_share": 0.18515562649640863,
     "absences": [
      {
-      "name": "Norberto Bercique Gomes Betuncal",
-      "pos": "FW",
-      "status": "u",
-      "chance": 0,
-      "news": "Has joined Fiorentina permanently",
-      "weight": 0.0027
-     },
-     {
-      "name": "Christian Nørgaard",
+      "name": "James McAtee",
       "pos": "MF",
       "status": "i",
       "chance": 0,
-      "news": "Achilles injury - Unknown return date",
-      "weight": 0.0001
+      "news": "Hamstring injury - Expected back 2 Jan",
+      "weight": 0.0821
+     },
+     {
+      "name": "Murillo Costa dos Santos",
+      "pos": "DF",
+      "status": "s",
+      "chance": 0,
+      "news": "Suspended until 27 Dec",
+      "weight": 0.0631
+     },
+     {
+      "name": "Chris Wood",
+      "pos": "FW",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Expected back 5 Jan",
+      "weight": 0.0388
+     },
+     {
+      "name": "Nicolás Domínguez",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Muscular injury - Expected back 30 Dec",
+      "weight": 0.0011
      }
     ],
-    "n_out": 4,
+    "n_out": 10,
     "n_doubt": 0
    },
-   "mult": 1.15,
-   "lineup": {
-    "formation": "4-2-3-1",
-    "xi": [
-     {
-      "name": "Jordan Pickford",
-      "pos": "G",
-      "jersey": "1",
-      "place": 1,
-      "short": "J. Pickford",
-      "xgi90": 0.84
-     },
-     {
-      "name": "Merlin Röhl",
-      "pos": "D",
-      "jersey": "34",
-      "place": 2,
-      "short": "M. Röhl",
-      "xgi90": 1.083
-     },
-     {
-      "name": "James Tarkowski",
-      "pos": "D",
-      "jersey": "6",
-      "place": 5,
-      "short": "J. Tarkowski",
-      "xgi90": 0.892
-     },
-     {
-      "name": "Jarrad Branthwaite",
-      "pos": "D",
-      "jersey": "4",
-      "place": 6,
-      "short": "J. Branthwaite",
-      "xgi90": 2.134
-     },
-     {
-      "name": "Vitaliy Mykolenko",
-      "pos": "D",
-      "jersey": "16",
-      "place": 3,
-      "short": "V. Mykolenko",
-      "xgi90": 1.751
-     },
-     {
-      "name": "Tyler Dibling",
-      "pos": "M",
-      "jersey": "20",
-      "place": 7,
-      "short": "T. Dibling",
-      "xgi90": 1.543
-     },
-     {
-      "name": "Hayden Hackney",
-      "pos": "M",
-      "jersey": "30",
-      "place": 8,
-      "short": "H. Hackney",
-      "xgi90": 0.942
-     },
-     {
-      "name": "Tyrique George",
-      "pos": "M",
-      "jersey": "19",
-      "place": 11,
-      "short": "T. George",
-      "xgi90": 2.247
-     },
-     {
-      "name": "James Garner",
-      "pos": "M",
-      "jersey": "37",
-      "place": 4,
-      "short": "J. Garner",
-      "xgi90": 3.109
-     },
-     {
-      "name": "Kiernan Dewsbury-Hall",
-      "pos": "M",
-      "jersey": "8",
-      "place": 10,
-      "short": "K. Dewsbury-Hall",
-      "xgi90": 5.624
-     },
-     {
-      "name": "Thierno Barry",
-      "pos": "F",
-      "jersey": "11",
-      "place": 9,
-      "short": "T. Barry",
-      "xgi90": 10.44
-     }
-    ]
-   }
+   "mult": 0.9574064313208943,
+   "lineup": null
   },
   "Arsenal": {
    "name": "Arsenal",
@@ -1178,7 +414,7 @@
     "n_out": 6,
     "n_doubt": 1
    },
-   "mult": 1.0098718604331247,
+   "mult": 1.0097368717706412,
    "lineup": null
   },
   "Crystal Palace": {
@@ -1198,7 +434,7 @@
    "pts": 11,
    "rank": 20,
    "inj": {
-    "missing_share": 0.08223781336557794,
+    "missing_share": 0.08175845680738048,
     "absences": [
      {
       "name": "Tyrick Mitchell",
@@ -1206,7 +442,7 @@
       "status": "d",
       "chance": 25,
       "news": "Knee injury - 25% chance of playing",
-      "weight": 0.0471
+      "weight": 0.0468
      },
      {
       "name": "Quinten Timber",
@@ -1214,7 +450,7 @@
       "status": "i",
       "chance": 0,
       "news": "Ankle injury - Expected back 2 Jan",
-      "weight": 0.0309
+      "weight": 0.0308
      },
      {
       "name": "Honest Ahanor",
@@ -1244,299 +480,7 @@
     "n_out": 11,
     "n_doubt": 2
    },
-   "mult": 1.0119715345352764,
-   "lineup": {
-    "formation": "3-4-2-1",
-    "xi": [
-     {
-      "name": "Dean Henderson",
-      "pos": "G",
-      "jersey": "1",
-      "place": 1,
-      "short": "D. Henderson",
-      "xgi90": 0.5
-     },
-     {
-      "name": "Jefferson Lerma",
-      "pos": "D",
-      "jersey": "8",
-      "place": 6,
-      "short": "J. Lerma",
-      "xgi90": 1.312
-     },
-     {
-      "name": "Chris Richards",
-      "pos": "D",
-      "jersey": "26",
-      "place": 4,
-      "short": "C. Richards",
-      "xgi90": 1.14
-     },
-     {
-      "name": "Axel Disasi",
-      "pos": "D",
-      "jersey": "5",
-      "place": 5,
-      "short": "A. Disasi",
-      "xgi90": 1.177
-     },
-     {
-      "name": "Darío Osorio",
-      "pos": "M",
-      "jersey": "24",
-      "place": 10,
-      "short": "D. Osorio",
-      "xgi90": 1.52
-     },
-     {
-      "name": "Ben Chilwell",
-      "pos": "M",
-      "jersey": "33",
-      "place": 3,
-      "short": "B. Chilwell",
-      "xgi90": 0.511
-     },
-     {
-      "name": "Óscar Mingueza",
-      "pos": "M",
-      "jersey": "30",
-      "place": 2,
-      "short": "Ó. Mingueza",
-      "xgi90": 0.428
-     },
-     {
-      "name": "Adam Wharton",
-      "pos": "M",
-      "jersey": "20",
-      "place": 7,
-      "short": "A. Wharton",
-      "xgi90": 2.859
-     },
-     {
-      "name": "Yéremy Pino",
-      "pos": "M",
-      "jersey": "10",
-      "place": 11,
-      "short": "Y. Pino",
-      "xgi90": 4.841
-     },
-     {
-      "name": "Daichi Kamada",
-      "pos": "M",
-      "jersey": "18",
-      "place": 8,
-      "short": "D. Kamada",
-      "xgi90": 3.047
-     },
-     {
-      "name": "Jean-Philippe Mateta",
-      "pos": "F",
-      "jersey": "14",
-      "place": 9,
-      "short": "J. Mateta",
-      "xgi90": 5.192
-     }
-    ]
-   }
-  },
-  "Ipswich": {
-   "name": "Ipswich",
-   "ko": "입스위치",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t40.png",
-   "elo": 1610.8,
-   "form": [
-    "L",
-    "D",
-    "L",
-    "L",
-    "L"
-   ],
-   "xgf5": 0.8375051401326041,
-   "xga5": 2.028723568385757,
-   "pts": 12,
-   "rank": 18,
-   "inj": {
-    "missing_share": 0.028649971397699103,
-    "absences": [
-     {
-      "name": "Exequiel Palacios",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Unknown return date",
-      "weight": 0.0269
-     },
-     {
-      "name": "Darnell Furlong",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Knee injury - Unknown return date",
-      "weight": 0.0017
-     }
-    ],
-    "n_out": 10,
-    "n_doubt": 0
-   },
-   "mult": 1.0298348609220187,
-   "lineup": {
-    "formation": "3-4-2-1",
-    "xi": [
-     {
-      "name": "Christian Walton",
-      "pos": "G",
-      "jersey": "28",
-      "place": 1,
-      "short": "C. Walton",
-      "xgi90": 0.59
-     },
-     {
-      "name": "Jacob Greaves",
-      "pos": "D",
-      "jersey": "24",
-      "place": 4,
-      "short": "J. Greaves",
-      "xgi90": 0.552
-     },
-     {
-      "name": "Dara O'Shea",
-      "pos": "D",
-      "jersey": "26",
-      "place": 6,
-      "short": "D. O'Shea",
-      "xgi90": 1.72
-     },
-     {
-      "name": "Issa Diop",
-      "pos": "D",
-      "jersey": "6",
-      "place": 5,
-      "short": "I. Diop",
-      "xgi90": 1.025
-     },
-     {
-      "name": "Abdoul Ouattara",
-      "pos": "M",
-      "jersey": "42",
-      "place": 2,
-      "short": "A. Ouattara",
-      "xgi90": 1.378
-     },
-     {
-      "name": "Julio Enciso",
-      "pos": "M",
-      "jersey": "10",
-      "place": 10,
-      "short": "J. Enciso",
-      "xgi90": 6.253
-     },
-     {
-      "name": "Florentino",
-      "pos": "M",
-      "jersey": "12",
-      "place": 8,
-      "short": "Florentino",
-      "xgi90": 1.094
-     },
-     {
-      "name": "Leif Davis",
-      "pos": "M",
-      "jersey": "3",
-      "place": 3,
-      "short": "L. Davis",
-      "xgi90": 3.586
-     },
-     {
-      "name": "Azor Matusiwa",
-      "pos": "M",
-      "jersey": "5",
-      "place": 7,
-      "short": "A. Matusiwa",
-      "xgi90": 0.09
-     },
-     {
-      "name": "Daizen Maeda",
-      "pos": "M",
-      "jersey": "38",
-      "place": 11,
-      "short": "D. Maeda",
-      "xgi90": 1.648
-     },
-     {
-      "name": "Zian Flemming",
-      "pos": "F",
-      "jersey": "9",
-      "place": 9,
-      "short": "Z. Flemming",
-      "xgi90": 2.318
-     }
-    ]
-   }
-  },
-  "Man United": {
-   "name": "Man United",
-   "ko": "맨체스터 유나이티드",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t1.png",
-   "elo": 1788.07,
-   "form": [
-    "L",
-    "L",
-    "L",
-    "W",
-    "L"
-   ],
-   "xgf5": 2.072606251293769,
-   "xga5": 2.554535457617658,
-   "pts": 11,
-   "rank": 19,
-   "inj": {
-    "missing_share": 0.06937273597868177,
-    "absences": [
-     {
-      "name": "Matheus Santos Carneiro da Cunha",
-      "pos": "MF",
-      "status": "d",
-      "chance": 75,
-      "news": "Unspecified injury - 75% chance of playing",
-      "weight": 0.0209
-     },
-     {
-      "name": "Leny Yoro",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Unknown return date",
-      "weight": 0.0172
-     },
-     {
-      "name": "Lisandro Martínez",
-      "pos": "DF",
-      "status": "d",
-      "chance": 50,
-      "news": "Unspecified injury - 50% chance of playing",
-      "weight": 0.0151
-     },
-     {
-      "name": "Benjamin Sesko",
-      "pos": "FW",
-      "status": "i",
-      "chance": 0,
-      "news": "Shin injury - Unknown return date",
-      "weight": 0.0083
-     },
-     {
-      "name": "Carlos Baleba",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Expected back 1 Feb",
-      "weight": 0.006
-     }
-    ],
-    "n_out": 8,
-    "n_doubt": 3
-   },
-   "mult": 1.0233046471778984,
+   "mult": 1.0163363848326195,
    "lineup": null
   },
   "Hull": {
@@ -1602,41 +546,479 @@
     "n_out": 16,
     "n_doubt": 1
    },
-   "mult": 0.884334892807967,
+   "mult": 0.8842166845589359,
    "lineup": null
   },
-  "Coventry": {
-   "name": "Coventry",
-   "ko": "코번트리",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t9.png",
-   "elo": 1623.0,
+  "Brighton": {
+   "name": "Brighton",
+   "ko": "브라이턴",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t36.png",
+   "elo": 1864.79,
    "form": [
-    "W",
     "L",
-    "W",
     "L",
-    "L"
+    "D",
+    "D",
+    "W"
    ],
-   "xgf5": 1.514264491749983,
-   "xga5": 2.415771032971885,
-   "pts": 15,
-   "rank": 15,
+   "xgf5": 1.9225788185459085,
+   "xga5": 1.4975443359704805,
+   "pts": 27,
+   "rank": 3,
    "inj": {
-    "missing_share": 0.08700285156836261,
+    "missing_share": 0.05561804646596858,
     "absences": [
      {
-      "name": "Taiwo Awoniyi",
+      "name": "Malick Yalcouyé",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0416
+     },
+     {
+      "name": "Lewis Dunk",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hip injury - Unknown return date",
+      "weight": 0.0134
+     },
+     {
+      "name": "Zadok Yohanna",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Unspecified injury - Unknown return date",
+      "weight": 0.0007
+     }
+    ],
+    "n_out": 10,
+    "n_doubt": 1
+   },
+   "mult": 1.0307013495034993,
+   "lineup": null
+  },
+  "Everton": {
+   "name": "Everton",
+   "ko": "에버턴",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t11.png",
+   "elo": 1769.85,
+   "form": [
+    "L",
+    "D",
+    "L",
+    "D",
+    "L"
+   ],
+   "xgf5": 1.4140449582875896,
+   "xga5": 2.076571396707108,
+   "pts": 18,
+   "rank": 13,
+   "inj": {
+    "missing_share": 0.002790569798611588,
+    "absences": [
+     {
+      "name": "Norberto Bercique Gomes Betuncal",
+      "pos": "FW",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Fiorentina permanently",
+      "weight": 0.0027
+     },
+     {
+      "name": "Christian Nørgaard",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Achilles injury - Unknown return date",
+      "weight": 0.0001
+     }
+    ],
+    "n_out": 4,
+    "n_doubt": 0
+   },
+   "mult": 1.0591371301433903,
+   "lineup": null
+  },
+  "Liverpool": {
+   "name": "Liverpool",
+   "ko": "리버풀",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t14.png",
+   "elo": 1904.28,
+   "form": [
+    "W",
+    "D",
+    "W",
+    "L",
+    "D"
+   ],
+   "xgf5": 2.5324741491894533,
+   "xga5": 1.3635440139983361,
+   "pts": 26,
+   "rank": 4,
+   "inj": {
+    "missing_share": 0.07624915434425437,
+    "absences": [
+     {
+      "name": "Ronald Araujo",
+      "pos": "DF",
+      "status": "s",
+      "chance": 0,
+      "news": "Suspended until 30 Dec",
+      "weight": 0.0413
+     },
+     {
+      "name": "Virgil van Dijk",
+      "pos": "DF",
+      "status": "d",
+      "chance": 25,
+      "news": "Knee injury - 25% chance of playing",
+      "weight": 0.0257
+     },
+     {
+      "name": "Ryan Gravenberch",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Foot injury - Unknown return date",
+      "weight": 0.0092
+     }
+    ],
+    "n_out": 12,
+    "n_doubt": 1
+   },
+   "mult": 1.01938075314626,
+   "lineup": null
+  },
+  "Fulham": {
+   "name": "Fulham",
+   "ko": "풀럼",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t54.png",
+   "elo": 1760.8,
+   "form": [
+    "D",
+    "L",
+    "D",
+    "D",
+    "L"
+   ],
+   "xgf5": 1.5184935508401345,
+   "xga5": 1.8954861328431931,
+   "pts": 13,
+   "rank": 16,
+   "inj": {
+    "missing_share": 0.33798259725065805,
+    "absences": [
+     {
+      "name": "Josh King",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Ankle injury - Expected back 16 Jan",
+      "weight": 0.0957
+     },
+     {
+      "name": "Oscar Bobb",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Groin injury - Expected back 16 Jan",
+      "weight": 0.0951
+     },
+     {
+      "name": "Shea Charles",
+      "pos": "MF",
+      "status": "s",
+      "chance": 0,
+      "news": "Suspended until 30 Dec",
+      "weight": 0.069
+     },
+     {
+      "name": "Antonee Robinson",
+      "pos": "DF",
+      "status": "s",
+      "chance": 0,
+      "news": "Suspended until 30 Dec",
+      "weight": 0.0448
+     },
+     {
+      "name": "Ryan Sessegnon",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh injury - Unknown return date",
+      "weight": 0.0264
+     }
+    ],
+    "n_out": 8,
+    "n_doubt": 2
+   },
+   "mult": 0.8629660451382437,
+   "lineup": null
+  },
+  "Sunderland": {
+   "name": "Sunderland",
+   "ko": "선덜랜드",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t56.png",
+   "elo": 1724.3,
+   "form": [
+    "D",
+    "L",
+    "L",
+    "W",
+    "D"
+   ],
+   "xgf5": 1.1274110994148732,
+   "xga5": 1.866138558446821,
+   "pts": 13,
+   "rank": 17,
+   "inj": {
+    "missing_share": 0.2661654776454538,
+    "absences": [
+     {
+      "name": "Enzo Le Fée",
+      "pos": "MF",
+      "status": "d",
+      "chance": 50,
+      "news": "Knee injury - 50% chance of playing",
+      "weight": 0.0832
+     },
+     {
+      "name": "Granit Xhaka",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Calf injury - Unknown return date",
+      "weight": 0.0619
+     },
+     {
+      "name": "Chemsdine Talbi",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Expected back 16 Jan",
+      "weight": 0.0335
+     },
+     {
+      "name": "Brian Brobbey",
+      "pos": "FW",
+      "status": "d",
+      "chance": 75,
+      "news": "Hamstring injury - 75% chance of playing",
+      "weight": 0.0302
+     },
+     {
+      "name": "Wilson Isidor",
+      "pos": "FW",
+      "status": "d",
+      "chance": 75,
+      "news": "Hamstring injury - 75% chance of playing",
+      "weight": 0.0275
+     }
+    ],
+    "n_out": 10,
+    "n_doubt": 5
+   },
+   "mult": 0.9085693337938334,
+   "lineup": null
+  },
+  "Chelsea": {
+   "name": "Chelsea",
+   "ko": "첼시",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t8.png",
+   "elo": 1841.21,
+   "form": [
+    "L",
+    "L",
+    "W",
+    "W",
+    "D"
+   ],
+   "xgf5": 1.7841258137738518,
+   "xga5": 1.9931855113411316,
+   "pts": 23,
+   "rank": 8,
+   "inj": {
+    "missing_share": 0.1279537015398198,
+    "absences": [
+     {
+      "name": "Emmanuel Emegha",
       "pos": "FW",
       "status": "i",
       "chance": 0,
-      "news": "Ankle injury - Unknown return date",
-      "weight": 0.087
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0767
+     },
+     {
+      "name": "João Pedro Junqueira de Jesus",
+      "pos": "FW",
+      "status": "d",
+      "chance": 75,
+      "news": "Thigh injury - 75% chance of playing",
+      "weight": 0.0213
+     },
+     {
+      "name": "Reece James",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0176
+     },
+     {
+      "name": "Jorrel Hato",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Back injury - Unknown return date",
+      "weight": 0.011
+     },
+     {
+      "name": "Robert Lynch Sánchez",
+      "pos": "GK",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Como on loan for the rest of the season",
+      "weight": 0.0014
      }
     ],
     "n_out": 11,
+    "n_doubt": 1
+   },
+   "mult": 0.9904413796752999,
+   "lineup": null
+  },
+  "Man United": {
+   "name": "Man United",
+   "ko": "맨체스터 유나이티드",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t1.png",
+   "elo": 1788.07,
+   "form": [
+    "L",
+    "L",
+    "L",
+    "W",
+    "L"
+   ],
+   "xgf5": 2.072606251293769,
+   "xga5": 2.554535457617658,
+   "pts": 11,
+   "rank": 19,
+   "inj": {
+    "missing_share": 0.06937273597868177,
+    "absences": [
+     {
+      "name": "Matheus Santos Carneiro da Cunha",
+      "pos": "MF",
+      "status": "d",
+      "chance": 75,
+      "news": "Unspecified injury - 75% chance of playing",
+      "weight": 0.0209
+     },
+     {
+      "name": "Leny Yoro",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0172
+     },
+     {
+      "name": "Lisandro Martínez",
+      "pos": "DF",
+      "status": "d",
+      "chance": 50,
+      "news": "Unspecified injury - 50% chance of playing",
+      "weight": 0.0151
+     },
+     {
+      "name": "Benjamin Sesko",
+      "pos": "FW",
+      "status": "i",
+      "chance": 0,
+      "news": "Shin injury - Unknown return date",
+      "weight": 0.0083
+     },
+     {
+      "name": "Carlos Baleba",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Expected back 1 Feb",
+      "weight": 0.006
+     }
+    ],
+    "n_out": 8,
+    "n_doubt": 3
+   },
+   "mult": 1.023167862966903,
+   "lineup": null
+  },
+  "Tottenham": {
+   "name": "Tottenham",
+   "ko": "토트넘",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t6.png",
+   "elo": 1770.0,
+   "form": [
+    "W",
+    "W",
+    "D",
+    "D",
+    "L"
+   ],
+   "xgf5": 1.715657156431299,
+   "xga5": 0.981624816859458,
+   "pts": 20,
+   "rank": 12,
+   "inj": {
+    "missing_share": 0.09623585467540204,
+    "absences": [
+     {
+      "name": "Luca Williams-Barnett",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Fatigue - Expected back 26 Dec",
+      "weight": 0.0437
+     },
+     {
+      "name": "Sávio Moreira de Oliveira",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0372
+     },
+     {
+      "name": "Mikey Moore",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined FC Köln on loan for the rest of the season",
+      "weight": 0.0101
+     },
+     {
+      "name": "Tosin Adarabioyo",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Calf injury - Unknown return date",
+      "weight": 0.0042
+     },
+     {
+      "name": "Richarlison de Andrade",
+      "pos": "FW",
+      "status": "u",
+      "chance": 0,
+      "news": "not included in squad.",
+      "weight": 0.0008
+     }
+    ],
+    "n_out": 15,
     "n_doubt": 0
    },
-   "mult": 1.0135653871353747,
+   "mult": 1.0082925511891487,
    "lineup": null
   },
   "Aston Villa": {
@@ -1686,1080 +1068,77 @@
     "n_out": 11,
     "n_doubt": 0
    },
-   "mult": 1.0253141418722849,
+   "mult": 1.025177089053943,
+   "lineup": null
+  },
+  "Newcastle": {
+   "name": "Newcastle",
+   "ko": "뉴캐슬",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t4.png",
+   "elo": 1806.19,
+   "form": [
+    "D",
+    "W",
+    "W",
+    "L",
+    "W"
+   ],
+   "xgf5": 1.5688057921325238,
+   "xga5": 1.4356959483392542,
+   "pts": 22,
+   "rank": 10,
+   "inj": {
+    "missing_share": 0.12333234007395268,
+    "absences": [
+     {
+      "name": "Yoane Wissa",
+      "pos": "FW",
+      "status": "s",
+      "chance": 0,
+      "news": "Suspended until 30 Dec",
+      "weight": 0.1007
+     },
+     {
+      "name": "Dan Burn",
+      "pos": "DF",
+      "status": "d",
+      "chance": 75,
+      "news": "Ankle injury - 75% chance of playing",
+      "weight": 0.0071
+     },
+     {
+      "name": "Amar Dedic",
+      "pos": "DF",
+      "status": "d",
+      "chance": 75,
+      "news": "Hamstring injury - 75% chance of playing",
+      "weight": 0.0062
+     },
+     {
+      "name": "Sven Botman",
+      "pos": "DF",
+      "status": "d",
+      "chance": 75,
+      "news": "Back injury - 75% chance of playing",
+      "weight": 0.0051
+     },
+     {
+      "name": "Tino Livramento",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0032
+     }
+    ],
+    "n_out": 7,
+    "n_doubt": 3
+   },
+   "mult": 0.9930623067470348,
    "lineup": null
   }
  },
  "matches": [
-  {
-   "id": 154,
-   "gw": "16R",
-   "kickoff_utc": "2026-12-20T14:00Z",
-   "kst": "12.20 (일) 23:00",
-   "home": "Brighton",
-   "away": "Ipswich",
-   "p": {
-    "h": 0.7243697688391355,
-    "d": 0.174755148555244,
-    "a": 0.10087508260562056
-   },
-   "p_dc": {
-    "h": 0.7485213466724158,
-    "d": 0.15786287767520918,
-    "a": 0.09361577565237515
-   },
-   "p_lgbm": {
-    "h": 0.6881424020892152,
-    "d": 0.20009355487529618,
-    "a": 0.11176404303548867
-   },
-   "lambda": {
-    "h": 2.671737133909695,
-    "a": 0.8769025214213515
-   },
-   "scores": [
-    {
-     "s": "2-0",
-     "p": 0.10284390859518844
-    },
-    {
-     "s": "3-0",
-     "p": 0.09159062986339314
-    },
-    {
-     "s": "2-1",
-     "p": 0.09018408275994773
-    },
-    {
-     "s": "3-1",
-     "p": 0.08031605426577917
-    },
-    {
-     "s": "1-1",
-     "p": 0.07253234091363159
-    },
-    {
-     "s": "1-0",
-     "p": 0.07196390379938632
-    }
-   ],
-   "market": {
-    "h": 0.7382930513595166,
-    "d": 0.1661631419939577,
-    "a": 0.09554380664652569,
-    "book": "DraftKings"
-   },
-   "state": "lineup",
-   "adj": {
-    "home": 1.0625461036085924,
-    "away": 1.0298348609220187,
-    "basis": [
-     "부상+선발",
-     "부상+선발"
-    ]
-   },
-   "explain": {
-    "pick": "h",
-    "summary": "홈승 72%로 가장 높습니다 — 브라이턴 우위 지표(Elo +254, 승점 1.80 대 0.80/경기)가 반영됐습니다. 다만 결손 6%(상대 3%).",
-    "score": {
-     "modal": {
-      "s": "2-0",
-      "p": 0.10284390859518844,
-      "o": "h"
-     },
-     "note": null,
-     "lines": [],
-     "short": null,
-     "pick_score": "2-0"
-    },
-    "lam": {
-     "base": {
-      "h": 1.4854814228222997,
-      "a": 1.2146108477361128
-     },
-     "att": {
-      "h": 1.1069589144348515,
-      "a": 0.7922796026296742
-     },
-     "dfn": {
-      "h": 1.5291398861661794,
-      "a": 0.8848468297170161
-     },
-     "adj": {
-      "h": 1.0625461036085924,
-      "a": 1.0298348609220187
-     },
-     "raw": {
-      "h": 2.514467019206046,
-      "a": 0.8514981913083174
-     },
-     "final": {
-      "h": 2.6717371339096956,
-      "a": 0.8769025214213515
-     },
-     "params": {
-      "gamma": 0.2013151746094076,
-      "rho": -0.074398844550932,
-      "dbar": 0.1944237355596122,
-      "teams": 20,
-      "beta": 0.0
-     }
-    },
-    "models": {
-     "dc": {
-      "h": 0.7485213466724158,
-      "d": 0.15786287767520918,
-      "a": 0.09361577565237515
-     },
-     "lgbm": {
-      "h": 0.6881424020892152,
-      "d": 0.20009355487529618,
-      "a": 0.11176404303548867
-     },
-     "blend": {
-      "h": 0.7243697688391355,
-      "d": 0.174755148555244,
-      "a": 0.10087508260562056
-     },
-     "note": "Dixon-Coles(득점 통계 모델)는 홈승 75%, LightGBM(AI 지표 모델)은 홈승 69%로 봤습니다. 가장 크게 갈린 항목은 홈승입니다 — Dixon-Coles(득점 통계) 75% vs LightGBM(AI 지표) 69%, 차이 6%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 72%입니다."
-    },
-    "market": {
-     "available": true,
-     "model": {
-      "h": 0.7243697688391355,
-      "d": 0.174755148555244,
-      "a": 0.10087508260562056
-     },
-     "market": {
-      "h": 0.7382930513595166,
-      "d": 0.1661631419939577,
-      "a": 0.09554380664652569
-     },
-     "edge": {
-      "h": -0.013923282520381108,
-      "d": 0.00859200656128628,
-      "a": 0.005331275959094869
-     },
-     "book": "DraftKings",
-     "note": "시장과 차이가 1.4%p로 사실상 같은 확률입니다(시장 홈승 73.8% · 모델 72.4%)."
-    },
-    "dc_grid": {
-     "n": 5,
-     "cells": [
-      [
-       0.03383780883422395,
-       0.020245447665478502,
-       0.011078826420546214,
-       0.003238350274188819,
-       0.0007099293801704253
-      ],
-      [
-       0.07196390379938632,
-       0.07253234091363159,
-       0.029599711947913145,
-       0.00865202068015691,
-       0.0018967446874548185
-      ],
-      [
-       0.10284390859518844,
-       0.09018408275994773,
-       0.03954132478213501,
-       0.011557962467264916,
-       0.0025338016075094885
-      ],
-      [
-       0.09159062986339314,
-       0.08031605426577917,
-       0.035214675248137935,
-       0.010293279172042065,
-       0.002256550614914393
-      ],
-      [
-       0.06117652173105143,
-       0.05364584615774709,
-       0.023521088879755177,
-       0.006875234048411006,
-       0.0015072275181033852
-      ]
-     ],
-     "sums": {
-      "h": 0.6173319453487974,
-      "d": 0.157711981220136,
-      "a": 0.09176934574559763
-     },
-     "tail": {
-      "h": 0.13118940132361834,
-      "d": 0.00015089645507318505,
-      "a": 0.0018464299067775247
-     },
-     "total": {
-      "h": 0.7485213466724158,
-      "d": 0.15786287767520918,
-      "a": 0.09361577565237515
-     },
-     "rho": -0.074398844550932,
-     "lambda": {
-      "h": 2.671737133909695,
-      "a": 0.8769025214213515
-     },
-     "tau_cells": [
-      [
-       0,
-       0
-      ],
-      [
-       0,
-       1
-      ],
-      [
-       1,
-       0
-      ],
-      [
-       1,
-       1
-      ]
-     ]
-    },
-    "shap": {
-     "base": {
-      "h": 0.43674405527694593,
-      "d": 0.26463525916179154,
-      "a": 0.2986206855612626
-     },
-     "final": {
-      "h": 0.6881424020892152,
-      "d": 0.20009355487529612,
-      "a": 0.11176404303548877
-     },
-     "items": [
-      {
-       "k": "elo_diff",
-       "label": "Elo 격차",
-       "e": {
-        "h": 0.07725577771397119,
-        "d": -0.010983488456581092,
-        "a": -0.06627228925739026
-       }
-      },
-      {
-       "k": "a_xga_10",
-       "label": "원정 최근 10경기 xGA",
-       "e": {
-        "h": 0.07351999697012102,
-        "d": -0.04320489267468683,
-        "a": -0.030315104295434325
-       }
-      },
-      {
-       "k": "elo_exp_home",
-       "label": "Elo 홈 승률",
-       "e": {
-        "h": 0.051560975688512256,
-        "d": -0.002042504380918575,
-        "a": -0.0495184713075939
-       }
-      },
-      {
-       "k": "a_gf_5",
-       "label": "원정 최근 5경기 득점",
-       "e": {
-        "h": -0.022968122439151084,
-        "d": 0.024600762561325984,
-        "a": -0.0016326401221748998
-       }
-      },
-      {
-       "k": "h_xga_5",
-       "label": "홈 최근 5경기 xGA",
-       "e": {
-        "h": -0.024109998799701715,
-        "d": 0.015127468422531098,
-        "a": 0.008982530377170561
-       }
-      },
-      {
-       "k": "a_xgf_10",
-       "label": "원정 최근 10경기 xG",
-       "e": {
-        "h": 0.021983815293875053,
-        "d": -0.017313155219584986,
-        "a": -0.004670660074290067
-       }
-      },
-      {
-       "k": "a_xga_5",
-       "label": "원정 최근 5경기 xGA",
-       "e": {
-        "h": 0.007167467109985726,
-        "d": 0.01090493690470129,
-        "a": -0.018072404014686905
-       }
-      }
-     ],
-     "rest": {
-      "h": 0.08685600991571363,
-      "d": -0.010305428072137357,
-      "a": -0.07655058184357699
-     },
-     "rest_n": 25,
-     "rest_features": [
-      "홈 최근 10경기 xGA",
-      "홈 최근 10경기 xG",
-      "홈 홈경기 xG",
-      "홈 휴식일",
-      "원정 시즌 승점",
-      "원정 Elo",
-      "홈 최근 10경기 승점",
-      "홈 홈경기 xGA",
-      "홈 최근 5경기 xG",
-      "홈 최근 5경기 실점",
-      "원정 휴식일",
-      "홈 Elo",
-      "홈 시즌 승점",
-      "원정 최근 5경기 xG",
-      "원정 원정경기 xGA",
-      "원정 xG 매치업",
-      "원정 최근 5경기 실점",
-      "홈 최근 5경기 승점",
-      "원정 시즌 경기 수",
-      "원정 최근 5경기 승점",
-      "원정 원정경기 xG",
-      "홈 시즌 경기 수",
-      "홈 최근 5경기 득점",
-      "홈 xG 매치업",
-      "원정 최근 10경기 승점"
-     ],
-     "interaction": {
-      "h": -0.019867574641056818,
-      "d": -0.03132540337114495,
-      "a": 0.05119297801220296
-     },
-     "n_features": 32
-    },
-    "risks": [
-     "브라이턴 결손 6% — Malick Yalcouyé(MF·결장), Lewis Dunk(DF·결장)",
-     "입스위치 결손 3% — Exequiel Palacios(MF·결장)",
-     "선발 XI 공개분이 반영된 상태입니다. 킥오프까지 라인업이 바뀌면 다시 계산합니다."
-    ],
-    "state": "lineup"
-   }
-  },
-  {
-   "id": 159,
-   "gw": "16R",
-   "kickoff_utc": "2026-12-20T14:00Z",
-   "kst": "12.20 (일) 23:00",
-   "home": "Nott'm Forest",
-   "away": "Everton",
-   "p": {
-    "h": 0.3764177266143167,
-    "d": 0.29417799185464477,
-    "a": 0.32940428153103857
-   },
-   "p_dc": {
-    "h": 0.37020701254397326,
-    "d": 0.297067365474607,
-    "a": 0.3327256219814198
-   },
-   "p_lgbm": {
-    "h": 0.38573379771983185,
-    "d": 0.28984393142470144,
-    "a": 0.3244222708554667
-   },
-   "lambda": {
-    "h": 1.2295706405894034,
-    "a": 1.1525292838345138
-   },
-   "scores": [
-    {
-     "s": "1-1",
-     "p": 0.14061842302065036
-    },
-    {
-     "s": "1-0",
-     "p": 0.10382242975396265
-    },
-    {
-     "s": "0-0",
-     "p": 0.10209469899845908
-    },
-    {
-     "s": "0-1",
-     "p": 0.09670709790963769
-    },
-    {
-     "s": "2-1",
-     "p": 0.08046373343990337
-    },
-    {
-     "s": "1-2",
-     "p": 0.07542210753478061
-    }
-   ],
-   "market": {
-    "h": 0.391304347826087,
-    "d": 0.3043478260869565,
-    "a": 0.3043478260869565,
-    "book": "DraftKings"
-   },
-   "state": "lineup",
-   "adj": {
-    "home": 0.9670976495119448,
-    "away": 1.15,
-    "basis": [
-     "부상+선발",
-     "부상+선발"
-    ]
-   },
-   "explain": {
-    "pick": "h",
-    "summary": "홈승 38%로 가장 높습니다 — 노팅엄 포리스트 우위 지표(최근 1승3무1패 대 0승2무3패, 최근 5경기 xG 1.81 대 1.41)가 반영됐습니다. 다만 결손 19%(상대 0%).",
-    "score": {
-     "modal": {
-      "s": "1-1",
-      "p": 0.14061842302065036,
-      "o": "d"
-     },
-     "note": "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다. 1-1(14%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 29%로 홈승 38%보다 낮습니다. 홈승 쪽에서 가장 높은 스코어는 1-0입니다.",
-     "lines": [
-      "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다.",
-      "1-1(14%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 29%로 홈승 38%보다 낮습니다.",
-      "홈승 쪽에서 가장 높은 스코어는 1-0입니다."
-     ],
-     "short": "최빈 스코어 1-1은 단일 스코어 기준입니다 — 무승부 전체 29% vs 홈승 38%.",
-     "pick_score": "1-0"
-    },
-    "lam": {
-     "base": {
-      "h": 1.4854814228222997,
-      "a": 1.2146108477361128
-     },
-     "att": {
-      "h": 0.880197465792063,
-      "a": 0.8304239746329903
-     },
-     "dfn": {
-      "h": 0.9723795531445671,
-      "a": 0.9936126090648818
-     },
-     "adj": {
-      "h": 0.9670976495119448,
-      "a": 1.15
-     },
-     "raw": {
-      "h": 1.2714027804843888,
-      "a": 1.0021993772474032
-     },
-     "final": {
-      "h": 1.2295706405894036,
-      "a": 1.1525292838345136
-     },
-     "params": {
-      "gamma": 0.2013151746094076,
-      "rho": -0.074398844550932,
-      "dbar": 0.1944237355596122,
-      "teams": 20,
-      "beta": 0.0
-     }
-    },
-    "models": {
-     "dc": {
-      "h": 0.37020701254397326,
-      "d": 0.297067365474607,
-      "a": 0.3327256219814198
-     },
-     "lgbm": {
-      "h": 0.38573379771983185,
-      "d": 0.28984393142470144,
-      "a": 0.3244222708554667
-     },
-     "blend": {
-      "h": 0.3764177266143167,
-      "d": 0.29417799185464477,
-      "a": 0.32940428153103857
-     },
-     "note": "Dixon-Coles(득점 통계 모델)는 홈승 37%, LightGBM(AI 지표 모델)은 홈승 39%로 봤습니다. 가장 크게 갈린 값도 2%p 차이라 두 모델이 사실상 같은 판단입니다. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 38%입니다."
-    },
-    "market": {
-     "available": true,
-     "model": {
-      "h": 0.3764177266143167,
-      "d": 0.29417799185464477,
-      "a": 0.32940428153103857
-     },
-     "market": {
-      "h": 0.391304347826087,
-      "d": 0.3043478260869565,
-      "a": 0.3043478260869565
-     },
-     "edge": {
-      "h": -0.014886621211770257,
-      "d": -0.010169834232311714,
-      "a": 0.025056455444082082
-     },
-     "book": "DraftKings",
-     "note": "시장(마진 제거)은 원정승 30%, 모델은 33% — 모델이 3%p 높게 봅니다. 에버턴 우위 지표(결손 19% 대 0%, Elo -34)를 시장보다 크게 반영했습니다."
-    },
-    "dc_grid": {
-     "n": 5,
-     "cells": [
-      [
-       0.10209469899845908,
-       0.09670709790963769,
-       0.061340198801938285,
-       0.023565458465154874,
-       0.00678997024201923
-      ],
-      [
-       0.10382242975396265,
-       0.14061842302065036,
-       0.07542210753478061,
-       0.028975395860783452,
-       0.00834874806006257
-      ],
-      [
-       0.0698149145262471,
-       0.08046373343990337,
-       0.04636840453807153,
-       0.01781364802493753,
-       0.005132687750165337
-      ],
-      [
-       0.0286141230589107,
-       0.032978614756639005,
-       0.019004409623661744,
-       0.0073010462044188675,
-       0.0021036673883053927
-      ],
-      [
-       0.008795771404862209,
-       0.010137384118017938,
-       0.005841816028747295,
-       0.0022442880146350337,
-       0.0006466519145564244
-      ]
-     ],
-     "sums": {
-      "h": 0.36171748472558707,
-      "d": 0.2970292246761562,
-      "a": 0.32619898003778497
-     },
-     "tail": {
-      "h": 0.008489527818386189,
-      "d": 3.8140798450769786e-05,
-      "a": 0.006526641943634837
-     },
-     "total": {
-      "h": 0.37020701254397326,
-      "d": 0.297067365474607,
-      "a": 0.3327256219814198
-     },
-     "rho": -0.074398844550932,
-     "lambda": {
-      "h": 1.2295706405894034,
-      "a": 1.1525292838345138
-     },
-     "tau_cells": [
-      [
-       0,
-       0
-      ],
-      [
-       0,
-       1
-      ],
-      [
-       1,
-       0
-      ],
-      [
-       1,
-       1
-      ]
-     ]
-    },
-    "shap": {
-     "base": {
-      "h": 0.43674405527694593,
-      "d": 0.26463525916179154,
-      "a": 0.2986206855612626
-     },
-     "final": {
-      "h": 0.3857337977198316,
-      "d": 0.28984393142470133,
-      "a": 0.32442227085546715
-     },
-     "items": [
-      {
-       "k": "a_xga_5",
-       "label": "원정 최근 5경기 xGA",
-       "e": {
-        "h": 0.030532770206635473,
-        "d": 0.0023606601747855893,
-        "a": -0.032893430381421174
-       }
-      },
-      {
-       "k": "h_xga_5",
-       "label": "홈 최근 5경기 xGA",
-       "e": {
-        "h": -0.025645014881440553,
-        "d": 0.025332919595570325,
-        "a": 0.0003120952858701731
-       }
-      },
-      {
-       "k": "elo_diff",
-       "label": "Elo 격차",
-       "e": {
-        "h": -0.020204776173546823,
-        "d": -0.0007537541837784878,
-        "a": 0.0209585303573252
-       }
-      },
-      {
-       "k": "elo_exp_home",
-       "label": "Elo 홈 승률",
-       "e": {
-        "h": -0.009476448721013775,
-        "d": -0.006195276294782559,
-        "a": 0.015671725015796112
-       }
-      },
-      {
-       "k": "h_rest_days",
-       "label": "홈 휴식일",
-       "e": {
-        "h": -0.007299505703756648,
-        "d": -0.008133793281653479,
-        "a": 0.015433298985410127
-       }
-      },
-      {
-       "k": "a_gf_5",
-       "label": "원정 최근 5경기 득점",
-       "e": {
-        "h": -0.015396834125033232,
-        "d": 0.011406575929979956,
-        "a": 0.003990258195053276
-       }
-      },
-      {
-       "k": "h_xgf_10",
-       "label": "홈 최근 10경기 xG",
-       "e": {
-        "h": 0.015021746559618354,
-        "d": -0.0024351504207302255,
-        "a": -0.01258659613888824
-       }
-      }
-     ],
-     "rest": {
-      "h": -0.02094976750530131,
-      "d": 0.00421814219800265,
-      "a": 0.01673162530729727
-     },
-     "rest_n": 25,
-     "rest_features": [
-      "원정 최근 10경기 xGA",
-      "원정 원정경기 xG",
-      "홈 Elo",
-      "홈 최근 5경기 실점",
-      "원정 xG 매치업",
-      "원정 원정경기 xGA",
-      "원정 최근 10경기 xG",
-      "원정 휴식일",
-      "홈 홈경기 xGA",
-      "홈 최근 10경기 xGA",
-      "원정 시즌 승점",
-      "원정 최근 5경기 실점",
-      "원정 최근 5경기 승점",
-      "원정 최근 5경기 xG",
-      "홈 최근 5경기 승점",
-      "원정 시즌 경기 수",
-      "홈 최근 5경기 xG",
-      "홈 최근 5경기 득점",
-      "홈 xG 매치업",
-      "원정 Elo",
-      "홈 홈경기 xG",
-      "홈 시즌 승점",
-      "홈 시즌 경기 수",
-      "홈 최근 10경기 승점",
-      "원정 최근 10경기 승점"
-     ],
-     "interaction": {
-      "h": 0.0024075727867241548,
-      "d": -0.0005916514544839768,
-      "a": -0.0018159213322381795
-     },
-     "n_features": 32
-    },
-    "risks": [
-     "노팅엄 포리스트 결손 19% — James McAtee(MF·결장), Murillo Costa dos Santos(DF·결장), Chris Wood(FW·결장)",
-     "선발 XI 공개분이 반영된 상태입니다. 킥오프까지 라인업이 바뀌면 다시 계산합니다."
-    ],
-    "state": "lineup"
-   }
-  },
-  {
-   "id": 160,
-   "gw": "16R",
-   "kickoff_utc": "2026-12-20T14:00Z",
-   "kst": "12.20 (일) 23:00",
-   "home": "Sunderland",
-   "away": "Crystal Palace",
-   "p": {
-    "h": 0.4135374991746591,
-    "d": 0.28961870086501873,
-    "a": 0.29684379996032223
-   },
-   "p_dc": {
-    "h": 0.3435059673797727,
-    "d": 0.31657808904922946,
-    "a": 0.3399159435709979
-   },
-   "p_lgbm": {
-    "h": 0.5185847968669888,
-    "d": 0.24917961858870252,
-    "a": 0.23223558454430868
-   },
-   "lambda": {
-    "h": 1.0714477446829838,
-    "a": 1.0644041126096602
-   },
-   "scores": [
-    {
-     "s": "1-1",
-     "p": 0.14476249454366127
-    },
-    {
-     "s": "0-0",
-     "p": 0.12816871943692504
-    },
-    {
-     "s": "1-0",
-     "p": 0.11656114452165037
-    },
-    {
-     "s": "0-1",
-     "p": 0.11572897913224896
-    },
-    {
-     "s": "2-1",
-     "p": 0.07218243442839807
-    },
-    {
-     "s": "1-2",
-     "p": 0.07170791151041772
-    }
-   ],
-   "market": {
-    "h": 0.3611892326235436,
-    "d": 0.3087585375652872,
-    "a": 0.33005222981116916,
-    "book": "DraftKings"
-   },
-   "state": "lineup",
-   "adj": {
-    "home": 0.85,
-    "away": 1.0119715345352764,
-    "basis": [
-     "부상+선발",
-     "부상+선발"
-    ]
-   },
-   "explain": {
-    "pick": "h",
-    "summary": "홈승 41%로 가장 높습니다 — 선덜랜드 우위 지표(Elo +17, 승점 0.87 대 0.73/경기)가 반영됐습니다. 다만 결손 27%(상대 8%).",
-    "score": {
-     "modal": {
-      "s": "1-1",
-      "p": 0.14476249454366127,
-      "o": "d"
-     },
-     "note": "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다. 1-1(14%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 29%로 홈승 41%보다 낮습니다. 홈승 쪽에서 가장 높은 스코어는 1-0입니다.",
-     "lines": [
-      "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다.",
-      "1-1(14%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 29%로 홈승 41%보다 낮습니다.",
-      "홈승 쪽에서 가장 높은 스코어는 1-0입니다."
-     ],
-     "short": "최빈 스코어 1-1은 단일 스코어 기준입니다 — 무승부 전체 29% vs 홈승 41%.",
-     "pick_score": "1-0"
-    },
-    "lam": {
-     "base": {
-      "h": 1.4854814228222997,
-      "a": 1.2146108477361128
-     },
-     "att": {
-      "h": 0.6907390636480267,
-      "a": 0.8840253353348395
-     },
-     "dfn": {
-      "h": 1.228487740360952,
-      "a": 0.9795720392594992
-     },
-     "adj": {
-      "h": 0.85,
-      "a": 1.0119715345352764
-     },
-     "raw": {
-      "h": 1.2605267584505693,
-      "a": 1.0518123052724624
-     },
-     "final": {
-      "h": 1.0714477446829838,
-      "a": 1.0644041126096604
-     },
-     "params": {
-      "gamma": 0.2013151746094076,
-      "rho": -0.074398844550932,
-      "dbar": 0.1944237355596122,
-      "teams": 20,
-      "beta": 0.0
-     }
-    },
-    "models": {
-     "dc": {
-      "h": 0.3435059673797727,
-      "d": 0.31657808904922946,
-      "a": 0.3399159435709979
-     },
-     "lgbm": {
-      "h": 0.5185847968669888,
-      "d": 0.24917961858870252,
-      "a": 0.23223558454430868
-     },
-     "blend": {
-      "h": 0.4135374991746591,
-      "d": 0.28961870086501873,
-      "a": 0.29684379996032223
-     },
-     "note": "Dixon-Coles(득점 통계 모델)는 홈승 34%, LightGBM(AI 지표 모델)은 홈승 52%로 봤습니다. 가장 크게 갈린 항목은 홈승입니다 — Dixon-Coles(득점 통계) 34% vs LightGBM(AI 지표) 52%, 차이 18%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 41%입니다."
-    },
-    "market": {
-     "available": true,
-     "model": {
-      "h": 0.4135374991746591,
-      "d": 0.28961870086501873,
-      "a": 0.29684379996032223
-     },
-     "market": {
-      "h": 0.3611892326235436,
-      "d": 0.3087585375652872,
-      "a": 0.33005222981116916
-     },
-     "edge": {
-      "h": 0.05234826655111552,
-      "d": -0.019139836700268476,
-      "a": -0.03320842985084693
-     },
-     "book": "DraftKings",
-     "note": "시장(마진 제거)은 홈승 36%, 모델은 41% — 모델이 5%p 높게 봅니다. 선덜랜드 우위 지표(Elo +17, 승점 0.87 대 0.73/경기)를 시장보다 크게 반영했습니다."
-    },
-    "dc_grid": {
-     "n": 5,
-     "cells": [
-      [
-       0.12816871943692504,
-       0.11572897913224896,
-       0.06692618642977724,
-       0.023745502692378576,
-       0.006318702680437874
-      ],
-      [
-       0.11656114452165037,
-       0.14476249454366127,
-       0.07170791151041772,
-       0.025442065306112743,
-       0.006770159736277485
-      ],
-      [
-       0.06781487742604103,
-       0.07218243442839807,
-       0.03841564003188202,
-       0.013629921746155842,
-       0.003626936190289027
-      ],
-      [
-       0.02422003249136156,
-       0.025779902191344836,
-       0.013720116957571117,
-       0.004867916305041413,
-       0.0012953575337314243
-      ],
-      [
-       0.006487624797254481,
-       0.006905454515266082,
-       0.0036750970927440824,
-       0.0013039294865855359,
-       0.0003469769770186615
-      ]
-     ],
-     "sums": {
-      "h": 0.33865061390821716,
-      "d": 0.3165617472945284,
-      "a": 0.3351917229578269
-     },
-     "tail": {
-      "h": 0.0048553534715555235,
-      "d": 1.63417547010547e-05,
-      "a": 0.004724220613171015
-     },
-     "total": {
-      "h": 0.3435059673797727,
-      "d": 0.31657808904922946,
-      "a": 0.3399159435709979
-     },
-     "rho": -0.074398844550932,
-     "lambda": {
-      "h": 1.0714477446829838,
-      "a": 1.0644041126096602
-     },
-     "tau_cells": [
-      [
-       0,
-       0
-      ],
-      [
-       0,
-       1
-      ],
-      [
-       1,
-       0
-      ],
-      [
-       1,
-       1
-      ]
-     ]
-    },
-    "shap": {
-     "base": {
-      "h": 0.43674405527694593,
-      "d": 0.26463525916179154,
-      "a": 0.2986206855612626
-     },
-     "final": {
-      "h": 0.5185847968669886,
-      "d": 0.24917961858870247,
-      "a": 0.2322355845443089
-     },
-     "items": [
-      {
-       "k": "a_xga_10",
-       "label": "원정 최근 10경기 xGA",
-       "e": {
-        "h": 0.08028289415937628,
-        "d": -0.048409453659106566,
-        "a": -0.0318734405002698
-       }
-      },
-      {
-       "k": "a_xga_5",
-       "label": "원정 최근 5경기 xGA",
-       "e": {
-        "h": 0.046690327097714424,
-        "d": 0.0011786820120254782,
-        "a": -0.0478690091097399
-       }
-      },
-      {
-       "k": "h_season_ppg",
-       "label": "홈 시즌 승점",
-       "e": {
-        "h": -0.014988362166541258,
-        "d": -0.007587704733986234,
-        "a": 0.02257606690052738
-       }
-      },
-      {
-       "k": "h_xga_5",
-       "label": "홈 최근 5경기 xGA",
-       "e": {
-        "h": -0.018580992185662004,
-        "d": 0.018973201983770616,
-        "a": -0.00039220979810866696
-       }
-      },
-      {
-       "k": "a_away_xga_5",
-       "label": "원정 원정경기 xGA",
-       "e": {
-        "h": -0.0024361932799655817,
-        "d": 0.016882768882315824,
-        "a": -0.014446575602350242
-       }
-      },
-      {
-       "k": "elo_exp_home",
-       "label": "Elo 홈 승률",
-       "e": {
-        "h": 0.009306238298458114,
-        "d": 0.005007780466787515,
-        "a": -0.014314018765245573
-       }
-      },
-      {
-       "k": "a_season_ppg",
-       "label": "원정 시즌 승점",
-       "e": {
-        "h": 0.012899392077843075,
-        "d": 0.00017880256017005491,
-        "a": -0.013078194638013185
-       }
-      }
-     ],
-     "rest": {
-      "h": -0.03250122832934782,
-      "d": 0.002523697153099247,
-      "a": 0.029977531176246575
-     },
-     "rest_n": 25,
-     "rest_features": [
-      "원정 Elo",
-      "홈 최근 10경기 승점",
-      "홈 최근 5경기 실점",
-      "홈 최근 10경기 xG",
-      "홈 휴식일",
-      "원정 최근 10경기 xG",
-      "홈 xG 매치업",
-      "원정 최근 5경기 xG",
-      "Elo 격차",
-      "홈 Elo",
-      "원정 최근 5경기 승점",
-      "홈 홈경기 xGA",
-      "홈 최근 10경기 xGA",
-      "원정 최근 5경기 득점",
-      "홈 최근 5경기 xG",
-      "원정 xG 매치업",
-      "원정 최근 5경기 실점",
-      "원정 휴식일",
-      "홈 홈경기 xG",
-      "홈 최근 5경기 승점",
-      "원정 시즌 경기 수",
-      "원정 원정경기 xG",
-      "홈 최근 5경기 득점",
-      "홈 시즌 경기 수",
-      "원정 최근 10경기 승점"
-     ],
-     "interaction": {
-      "h": 0.0011686659181673886,
-      "d": -0.004203415238165004,
-      "a": 0.0030347493199997244
-     },
-     "n_features": 32
-    },
-    "risks": [
-     "선덜랜드 결손 27% — Enzo Le Fée(MF·출전 가능 50%), Granit Xhaka(MF·결장), Chemsdine Talbi(MF·결장)",
-     "크리스털 팰리스 결손 8% — Tyrick Mitchell(DF·출전 가능 25%), Quinten Timber(MF·결장)",
-     "선발 XI 공개분이 반영된 상태입니다. 킥오프까지 라인업이 바뀌면 다시 계산합니다."
-    ],
-    "state": "lineup"
-   }
-  },
   {
    "id": 151,
    "gw": "16R",
@@ -2768,14 +1147,14 @@
    "home": "Arsenal",
    "away": "Man United",
    "p": {
-    "h": 0.6995877526500034,
-    "d": 0.19601796317407405,
-    "a": 0.10439428417592254
+    "h": 0.6995700552704489,
+    "d": 0.19603256186556,
+    "a": 0.1043973828639911
    },
    "p_dc": {
-    "h": 0.6991583487828015,
-    "d": 0.19012312152684943,
-    "a": 0.1107185296903491
+    "h": 0.6991288531502107,
+    "d": 0.19014745267932603,
+    "a": 0.11072369417046335
    },
    "p_lgbm": {
     "h": 0.7002318584508063,
@@ -2783,33 +1162,33 @@
     "a": 0.09490791590428274
    },
    "lambda": {
-    "h": 2.2752087790713884,
-    "a": 0.8055804499779123
+    "h": 2.2749046539620643,
+    "a": 0.8054727687643584
    },
    "scores": [
     {
      "s": "2-0",
-     "p": 0.118932682343389
+     "p": 0.11894979718647736
     },
     {
      "s": "1-0",
-     "p": 0.09828068676556925
+     "p": 0.09830880824254233
     },
     {
      "s": "2-1",
-     "p": 0.0958098437592674
+     "p": 0.09581082248375081
     },
     {
      "s": "1-1",
-     "p": 0.09048662819732586
+     "p": 0.09049964955035246
     },
     {
      "s": "3-0",
-     "p": 0.0901988943287291
+     "p": 0.09019981573578705
     },
     {
      "s": "3-1",
-     "p": 0.07266246588084775
+     "p": 0.07265349532273932
     }
    ],
    "market": {
@@ -2820,8 +1199,8 @@
    },
    "state": "injury",
    "adj": {
-    "home": 1.0098718604331247,
-    "away": 1.0233046471778984,
+    "home": 1.0097368717706412,
+    "away": 1.023167862966903,
     "basis": [
      "부상",
      "부상"
@@ -2833,7 +1212,7 @@
     "score": {
      "modal": {
       "s": "2-0",
-      "p": 0.118932682343389,
+      "p": 0.11894979718647736,
       "o": "h"
      },
      "note": null,
@@ -2855,16 +1234,16 @@
       "a": 0.599181404891414
      },
      "adj": {
-      "h": 1.0098718604331247,
-      "a": 1.0233046471778984
+      "h": 1.0097368717706412,
+      "a": 1.023167862966903
      },
      "raw": {
       "h": 2.252967795434534,
       "a": 0.7872342339102704
      },
      "final": {
-      "h": 2.2752087790713884,
-      "a": 0.8055804499779123
+      "h": 2.2749046539620643,
+      "a": 0.8054727687643584
      },
      "params": {
       "gamma": 0.2013151746094076,
@@ -2876,9 +1255,9 @@
     },
     "models": {
      "dc": {
-      "h": 0.6991583487828015,
-      "d": 0.19012312152684943,
-      "a": 0.1107185296903491
+      "h": 0.6991288531502107,
+      "d": 0.19014745267932603,
+      "a": 0.11072369417046335
      },
      "lgbm": {
       "h": 0.7002318584508063,
@@ -2886,18 +1265,18 @@
       "a": 0.09490791590428274
      },
      "blend": {
-      "h": 0.6995877526500034,
-      "d": 0.19601796317407405,
-      "a": 0.10439428417592254
+      "h": 0.6995700552704489,
+      "d": 0.19603256186556,
+      "a": 0.1043973828639911
      },
      "note": "Dixon-Coles(득점 통계 모델)는 홈승 70%, LightGBM(AI 지표 모델)은 홈승 70%로 봤습니다. 가장 크게 갈린 값도 2%p 차이라 두 모델이 사실상 같은 판단입니다. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 70%입니다."
     },
     "market": {
      "available": true,
      "model": {
-      "h": 0.6995877526500034,
-      "d": 0.19601796317407405,
-      "a": 0.10439428417592254
+      "h": 0.6995700552704489,
+      "d": 0.19603256186556,
+      "a": 0.1043973828639911
      },
      "market": {
       "h": 0.6973128139701777,
@@ -2905,9 +1284,9 @@
       "a": 0.1280599633203094
      },
      "edge": {
-      "h": 0.0022749386798256443,
-      "d": 0.021390740464561242,
-      "a": -0.023665679144386845
+      "h": 0.002257241300271162,
+      "d": 0.0214053391560472,
+      "a": -0.02366258045631829
      },
      "book": "DraftKings",
      "note": "시장과 차이가 2.4%p로 사실상 같은 확률입니다(시장 원정승 12.8% · 모델 10.4%)."
@@ -2916,60 +1295,60 @@
      "n": 5,
      "cells": [
       [
-       0.05221626004007112,
-       0.03075076993066382,
-       0.014909962131603161,
-       0.00400372466771017,
-       0.0008063305798504057
+       0.0522360626606465,
+       0.030760144439311944,
+       0.014912107729073155,
+       0.004003765566882981,
+       0.0008062310341601594
       ],
       [
-       0.09828068676556925,
-       0.09048662819732586,
-       0.03392327673744546,
-       0.009109309512958857,
-       0.0018345704141093664
+       0.09830880824254233,
+       0.09049964955035246,
+       0.03392362327325219,
+       0.009108184921475155,
+       0.0018340987317795945
       ],
       [
-       0.118932682343389,
-       0.0958098437592674,
-       0.03859126852395206,
-       0.010362790487581252,
-       0.0020870153560031313
+       0.11894979718647736,
+       0.09581082248375081,
+       0.038586504231788596,
+       0.010360126133505466,
+       0.0020861998703756595
       ],
       [
-       0.0901988943287291,
-       0.07266246588084775,
-       0.029267730980399018,
-       0.007859170631007445,
-       0.0015827985533450409
+       0.09019981573578705,
+       0.07265349532273932,
+       0.0292602060190076,
+       0.007856099718915198,
+       0.0015819685980708815
       ],
       [
-       0.05130532905981423,
-       0.04133057007027001,
-       0.016647549617525875,
-       0.00447031350397204,
-       0.0009002992910180325
+       0.05129899515096563,
+       0.04131994365907768,
+       0.016641044712132295,
+       0.004467969453137562,
+       0.0008997069315433225
       ]
      ],
      "sums": {
-      "h": 0.6189060663097836,
-      "d": 0.19005362668337453,
-      "a": 0.10937054837127068
+      "h": 0.6189108979656176,
+      "d": 0.1900780230932461,
+      "a": 0.10937645029788719
      },
      "tail": {
-      "h": 0.08025228247301786,
-      "d": 6.949484347490431e-05,
-      "a": 0.0013479813190784146
+      "h": 0.08021795518459307,
+      "d": 6.942958607994432e-05,
+      "a": 0.001347243872576162
      },
      "total": {
-      "h": 0.6991583487828015,
-      "d": 0.19012312152684943,
-      "a": 0.1107185296903491
+      "h": 0.6991288531502107,
+      "d": 0.19014745267932603,
+      "a": 0.11072369417046335
      },
      "rho": -0.074398844550932,
      "lambda": {
-      "h": 2.2752087790713884,
-      "a": 0.8055804499779123
+      "h": 2.2749046539620643,
+      "a": 0.8054727687643584
      },
      "tau_cells": [
       [
@@ -3122,14 +1501,14 @@
    "home": "Chelsea",
    "away": "Aston Villa",
    "p": {
-    "h": 0.3824495947949578,
-    "d": 0.2545249103615708,
-    "a": 0.36302549484347135
+    "h": 0.38244221585582683,
+    "d": 0.254536750118992,
+    "a": 0.36302103402518116
    },
    "p_dc": {
-    "h": 0.4127754064970749,
-    "d": 0.2417772393952776,
-    "a": 0.3454473541076475
+    "h": 0.4127631082651899,
+    "d": 0.24179697232431294,
+    "a": 0.34543991941049723
    },
    "p_lgbm": {
     "h": 0.33696087724178225,
@@ -3137,33 +1516,33 @@
     "a": 0.38939270594720715
    },
    "lambda": {
-    "h": 1.760790150273834,
-    "a": 1.5994325208247724
+    "h": 1.7605547870395344,
+    "a": 1.5992187261195452
    },
    "scores": [
     {
      "s": "1-1",
-     "p": 0.10509281288144738
+     "p": 0.10511190612520638
     },
     {
      "s": "2-1",
-     "p": 0.08611624571486196
+     "p": 0.08612037812686314
     },
     {
      "s": "1-2",
-     "p": 0.07822461066485781
+     "p": 0.0782283643853924
     },
     {
      "s": "2-2",
-     "p": 0.06886856198384358
+     "p": 0.0688626607004878
     },
     {
      "s": "1-0",
-     "p": 0.053878993679106355
+     "p": 0.053896959697761544
     },
     {
      "s": "2-0",
-     "p": 0.0538417498666682
+     "p": 0.05385153182631344
     }
    ],
    "market": {
@@ -3174,8 +1553,8 @@
    },
    "state": "injury",
    "adj": {
-    "home": 0.9905737887819182,
-    "away": 1.0253141418722849,
+    "home": 0.9904413796752999,
+    "away": 1.025177089053943,
     "basis": [
      "부상",
      "부상"
@@ -3187,7 +1566,7 @@
     "score": {
      "modal": {
       "s": "1-1",
-      "p": 0.10509281288144738,
+      "p": 0.10511190612520638,
       "o": "d"
      },
      "note": "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다. 1-1(11%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 25%로 홈승 38%보다 낮습니다. 홈승 쪽에서 가장 높은 스코어는 2-1입니다. 모델도 갈렸습니다 — Dixon-Coles는 홈승 41%, LightGBM은 원정승 39%로 봐서 앙상블이 홈승 38%로 정해졌습니다.",
@@ -3214,16 +1593,16 @@
       "a": 1.0809631384132032
      },
      "adj": {
-      "h": 0.9905737887819182,
-      "a": 1.0253141418722849
+      "h": 0.9904413796752999,
+      "a": 1.025177089053943
      },
      "raw": {
       "h": 1.7775456712205457,
       "a": 1.55994388013035
      },
      "final": {
-      "h": 1.760790150273834,
-      "a": 1.5994325208247722
+      "h": 1.7605547870395344,
+      "a": 1.599218726119545
      },
      "params": {
       "gamma": 0.2013151746094076,
@@ -3235,9 +1614,9 @@
     },
     "models": {
      "dc": {
-      "h": 0.4127754064970749,
-      "d": 0.2417772393952776,
-      "a": 0.3454473541076475
+      "h": 0.4127631082651899,
+      "d": 0.24179697232431294,
+      "a": 0.34543991941049723
      },
      "lgbm": {
       "h": 0.33696087724178225,
@@ -3245,18 +1624,18 @@
       "a": 0.38939270594720715
      },
      "blend": {
-      "h": 0.3824495947949578,
-      "d": 0.2545249103615708,
-      "a": 0.36302549484347135
+      "h": 0.38244221585582683,
+      "d": 0.254536750118992,
+      "a": 0.36302103402518116
      },
      "note": "Dixon-Coles(득점 통계 모델)는 홈승 41%, LightGBM(AI 지표 모델)은 원정승 39%로 봤습니다. 가장 크게 갈린 항목은 홈승입니다 — Dixon-Coles(득점 통계) 41% vs LightGBM(AI 지표) 34%, 차이 8%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 38%입니다."
     },
     "market": {
      "available": true,
      "model": {
-      "h": 0.3824495947949578,
-      "d": 0.2545249103615708,
-      "a": 0.36302549484347135
+      "h": 0.38244221585582683,
+      "d": 0.254536750118992,
+      "a": 0.36302103402518116
      },
      "market": {
       "h": 0.4657980456026059,
@@ -3264,9 +1643,9 @@
       "a": 0.2893593919652552
      },
      "edge": {
-      "h": -0.08334845080764808,
-      "d": 0.009682347929431845,
-      "a": 0.07366610287821618
+      "h": -0.08335582974677908,
+      "d": 0.00969418768685304,
+      "a": 0.07366164205992598
      },
      "book": "DraftKings",
      "note": "시장(마진 제거)은 홈승 47%, 모델은 38% — 모델이 8%p 낮게 봅니다. 첼시에 불리한 지표(결손 13%(상대 7%), Elo 1,841로 상대(1,879)보다 37 낮음)를 시장보다 무겁게 봤습니다."
@@ -3275,60 +1654,60 @@
      "n": 5,
      "cells": [
       [
-       0.04200969032456872,
-       0.04827466669312066,
-       0.04442585656938876,
-       0.02368538658752575,
-       0.009470794394098887
+       0.04202661146655172,
+       0.04829086515702424,
+       0.04443392785119599,
+       0.023686523164892483,
+       0.009469982850490107
       ],
       [
-       0.053878993679106355,
-       0.10509281288144738,
-       0.07822461066485781,
-       0.04170499540874331,
-       0.01667608148439796
+       0.053896959697761544,
+       0.10511190612520638,
+       0.0782283643853924,
+       0.04170142174627428,
+       0.016672423640612655
       ],
       [
-       0.0538417498666682,
-       0.08611624571486196,
-       0.06886856198384358,
-       0.036716872566465344,
-       0.014681540011445894
+       0.05385153182631344,
+       0.08612037812686314,
+       0.0688626607004878,
+       0.036708818840878864,
+       0.014676357626015855
       ],
       [
-       0.03160134094624563,
-       0.05054421241109673,
-       0.040421028534891594,
-       0.021550235854630576,
-       0.008617037014335041
+       0.031602857382075994,
+       0.05053988132430124,
+       0.04041216231484101,
+       0.02154262891229211,
+       0.008612843891595464
       ],
       [
-       0.013910832468398622,
-       0.022249437841701896,
-       0.017793237227043675,
-       0.009486360757227884,
-       0.003793198474846546
+       0.013909640462035392,
+       0.022244557500477123,
+       0.017786956454502997,
+       0.009481744614238037,
+       0.003790845885843151
       ]
      ],
      "sums": {
-      "h": 0.3798434394472425,
-      "d": 0.2413144995193368,
-      "a": 0.3224778413943794
+      "h": 0.37984666970340997,
+      "d": 0.24133465309038118,
+      "a": 0.32248152915437234
      },
      "tail": {
-      "h": 0.03293196704983237,
-      "d": 0.0004627398759407819,
-      "a": 0.02296951271326808
+      "h": 0.03291643856177995,
+      "d": 0.00046231923393175167,
+      "a": 0.022958390256124894
      },
      "total": {
-      "h": 0.4127754064970749,
-      "d": 0.2417772393952776,
-      "a": 0.3454473541076475
+      "h": 0.4127631082651899,
+      "d": 0.24179697232431294,
+      "a": 0.34543991941049723
      },
      "rho": -0.074398844550932,
      "lambda": {
-      "h": 1.760790150273834,
-      "a": 1.5994325208247724
+      "h": 1.7605547870395344,
+      "a": 1.5992187261195452
      },
      "tau_cells": [
       [
@@ -3511,15 +1890,15 @@
    "model_log_loss": 0.9584
   },
   "pending": {
-   "unlocked": 5,
-   "locked_pending": 5,
+   "unlocked": 2,
+   "locked_pending": 8,
    "rounds": [
     {
      "label": "16R",
-     "count": 5
+     "count": 2
     }
    ],
-   "label": "16R 5경기 예측 기록 중 · 5경기 결과 반영 대기"
+   "label": "16R 2경기 예측 기록 중 · 8경기 결과 반영 대기"
   },
   "hint": "",
   "backtest": {
