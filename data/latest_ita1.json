@@ -1,7 +1,7 @@
 {
  "build": "9f1bcf0298",
- "generated_at": "2026-12-20T14:19:41Z",
- "updated_kst": "2026-12-20 23:19",
+ "generated_at": "2026-12-20T16:19:31Z",
+ "updated_kst": "2026-12-21 01:19",
  "mode": "auto",
  "league": {
   "code": "ita.1",
@@ -1819,19 +1819,19 @@
  ],
  "track": {
   "live": {
-   "evaluated": 6,
-   "hits": 4,
-   "accuracy": 0.6667,
-   "log_loss": 0.9847,
-   "brier": 0.5826,
-   "score_exact": 1
+   "evaluated": 8,
+   "hits": 5,
+   "accuracy": 0.625,
+   "log_loss": 0.9655,
+   "brier": 0.571,
+   "score_exact": 2
   },
   "by_outcome": {
    "h": {
     "label": "홈승",
-    "picks": 3,
-    "hits": 1,
-    "accuracy": 0.3333
+    "picks": 5,
+    "hits": 2,
+    "accuracy": 0.4
    },
    "d": {
     "label": "무",
@@ -1847,11 +1847,11 @@
    }
   },
   "market": {
-   "evaluated": 6,
-   "hits": 3,
+   "evaluated": 8,
+   "hits": 4,
    "accuracy": 0.5,
-   "log_loss": 0.9506,
-   "model_log_loss": 0.9847
+   "log_loss": 0.9525,
+   "model_log_loss": 0.9655
   },
   "pending": {
    "unlocked": 2,
@@ -1886,6 +1886,78 @@
    "archived": 10
   },
   "results": [
+   {
+    "fixture_id": 401874785,
+    "season": "2026-27",
+    "gameweek": 16,
+    "gw_label": "16R",
+    "kickoff_utc": "2026-12-20T14:00Z",
+    "kickoff_kst": "12.20 (일) 23:00",
+    "home_team": "Torino",
+    "away_team": "Cagliari",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-20 22:49",
+    "p": {
+     "h": 0.4664,
+     "d": 0.2916,
+     "a": 0.242
+    },
+    "predicted_score": "1-0",
+    "home_goals": 1,
+    "away_goals": 0,
+    "actual": "h",
+    "actual_ko": "홈승",
+    "pick": "h",
+    "pick_ko": "홈승",
+    "hit": true,
+    "log_loss": 0.7627,
+    "brier": 0.4283,
+    "score_exact": true,
+    "market": {
+     "h": 0.4529,
+     "d": 0.2995,
+     "a": 0.2476
+    },
+    "market_pick": "h",
+    "market_hit": true,
+    "market_log_loss": 0.7921
+   },
+   {
+    "fixture_id": 401875118,
+    "season": "2026-27",
+    "gameweek": 16,
+    "gw_label": "16R",
+    "kickoff_utc": "2026-12-20T14:00Z",
+    "kickoff_kst": "12.20 (일) 23:00",
+    "home_team": "Venezia",
+    "away_team": "Monza",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-20 22:49",
+    "p": {
+     "h": 0.3922,
+     "d": 0.2587,
+     "a": 0.349
+    },
+    "predicted_score": "1-1",
+    "home_goals": 1,
+    "away_goals": 2,
+    "actual": "a",
+    "actual_ko": "원정승",
+    "pick": "h",
+    "pick_ko": "홈승",
+    "hit": false,
+    "log_loss": 1.0527,
+    "brier": 0.6445,
+    "score_exact": false,
+    "market": {
+     "h": 0.3858,
+     "d": 0.2893,
+     "a": 0.3249
+    },
+    "market_pick": "h",
+    "market_hit": false,
+    "market_log_loss": 1.1242
+   },
    {
     "fixture_id": 401874836,
     "season": "2026-27",
