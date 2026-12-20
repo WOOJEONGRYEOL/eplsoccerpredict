@@ -1,7 +1,7 @@
 {
  "build": "9f1bcf0298",
- "generated_at": "2026-12-20T19:19:32Z",
- "updated_kst": "2026-12-21 04:19",
+ "generated_at": "2026-12-20T19:49:35Z",
+ "updated_kst": "2026-12-21 04:49",
  "mode": "auto",
  "league": {
   "code": "esp.1",
@@ -2072,25 +2072,25 @@
  ],
  "track": {
   "live": {
-   "evaluated": 6,
-   "hits": 5,
-   "accuracy": 0.8333,
-   "log_loss": 0.6355,
-   "brier": 0.3403,
+   "evaluated": 8,
+   "hits": 6,
+   "accuracy": 0.75,
+   "log_loss": 0.6915,
+   "brier": 0.38,
    "score_exact": 1
   },
   "by_outcome": {
    "h": {
     "label": "홈승",
-    "picks": 4,
-    "hits": 3,
-    "accuracy": 0.75
+    "picks": 5,
+    "hits": 4,
+    "accuracy": 0.8
    },
    "d": {
     "label": "무",
-    "picks": 0,
+    "picks": 1,
     "hits": 0,
-    "accuracy": null
+    "accuracy": 0.0
    },
    "a": {
     "label": "원정승",
@@ -2100,11 +2100,11 @@
    }
   },
   "market": {
-   "evaluated": 6,
-   "hits": 5,
-   "accuracy": 0.8333,
-   "log_loss": 0.6464,
-   "model_log_loss": 0.6355
+   "evaluated": 8,
+   "hits": 7,
+   "accuracy": 0.875,
+   "log_loss": 0.675,
+   "model_log_loss": 0.6915
   },
   "pending": {
    "unlocked": 2,
@@ -2139,6 +2139,78 @@
    "archived": 10
   },
   "results": [
+   {
+    "fixture_id": 401882766,
+    "season": "2026-27",
+    "gameweek": 17,
+    "gw_label": "17R",
+    "kickoff_utc": "2026-12-20T17:30Z",
+    "kickoff_kst": "12.21 (월) 02:30",
+    "home_team": "Alaves",
+    "away_team": "Elche",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-21 02:19",
+    "p": {
+     "h": 0.5016,
+     "d": 0.256,
+     "a": 0.2424
+    },
+    "predicted_score": "1-1",
+    "home_goals": 2,
+    "away_goals": 0,
+    "actual": "h",
+    "actual_ko": "홈승",
+    "pick": "h",
+    "pick_ko": "홈승",
+    "hit": true,
+    "log_loss": 0.69,
+    "brier": 0.3727,
+    "score_exact": false,
+    "market": {
+     "h": 0.5282,
+     "d": 0.2605,
+     "a": 0.2113
+    },
+    "market_pick": "h",
+    "market_hit": true,
+    "market_log_loss": 0.6383
+   },
+   {
+    "fixture_id": 401882761,
+    "season": "2026-27",
+    "gameweek": 17,
+    "gw_label": "17R",
+    "kickoff_utc": "2026-12-20T17:30Z",
+    "kickoff_kst": "12.21 (월) 02:30",
+    "home_team": "Getafe",
+    "away_team": "Levante",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-21 02:19",
+    "p": {
+     "h": 0.3574,
+     "d": 0.3765,
+     "a": 0.2661
+    },
+    "predicted_score": "0-0",
+    "home_goals": 1,
+    "away_goals": 0,
+    "actual": "h",
+    "actual_ko": "홈승",
+    "pick": "d",
+    "pick_ko": "무",
+    "hit": false,
+    "log_loss": 1.0289,
+    "brier": 0.6255,
+    "score_exact": false,
+    "market": {
+     "h": 0.4135,
+     "d": 0.3068,
+     "a": 0.2797
+    },
+    "market_pick": "h",
+    "market_hit": true,
+    "market_log_loss": 0.8831
+   },
    {
     "fixture_id": 401882764,
     "season": "2026-27",
