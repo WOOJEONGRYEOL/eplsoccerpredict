@@ -153,3 +153,28 @@ Pickle의 GitHub 연결에 Workflows 쓰기 권한이 없어 `.github/workflows/
   · 매일 06:00 KST 정기 갱신
   · 각 경기 **킥오프 70분 전 ~ 종료 후 90분** 구간(선발 XI 공개·결과 반영)
 - 실행 내용: `sh /workspace/epl-forecast/publish.sh`
+
+## 블로그 카드뉴스·본문 생성 (`pipeline/make_blog_cards.py`)
+
+네이버 블로그에 라운드별로 올릴 **카드뉴스 PNG 7장 + 판단 근거 본문**을 `data/latest*.json` 에서
+한 번에 만든다. 대시보드 발행(`publish.sh`)과 독립적이며 데이터를 읽기만 한다.
+
+```bash
+python3 -m pipeline.make_blog_cards                  # → <workspace>/downloads/blog_cards_sample/
+python3 -m pipeline.make_blog_cards --out <폴더>      # 출력 위치 지정
+python3 -m pipeline.make_blog_cards --cards-only      # PNG 만
+python3 -m pipeline.make_blog_cards --posts-only      # post.txt · post.html 만
+python3 -m pipeline.make_blog_cards --fixture eng.1:151   # 경기 직접 지정(여러 번 가능)
+python3 -m unittest tests.test_blog_cards -v
+```
+
+- 카드: `1080×1350` PNG — `01_cover.png`(표지: 라운드·실전 채점·백테스트) → `02~06_match_*.png`
+  (경기별 확률 바·기대득점 λ·최빈 스코어 Top 3·TreeSHAP 상위 3지표·결장자·시장 배당 대비) → `07_guide.png`
+  (대시보드 주소·QR·모델·출처·면책). 색은 대시보드 토큰(`#2f6df6`·`#9aa4b8`·`#f4772e`)과 같다.
+- 선정 규칙: 리그별 1경기 = 남은 경기 중 두 팀 Elo 합 최고('리그 빅매치') + 와일드카드 1경기 =
+  리그 구분 없이 모델-시장 배당 격차(|%p|) 최대. 카드는 킥오프 시각 순.
+- 본문: `post.txt`(스마트에디터에 바로 붙여넣는 텍스트) · `post.html`(브라우저에서 열어 전체 선택·복사해
+  붙여넣으면 표까지 유지) · `manifest.json`(선정 경기·파일 목록).
+- 렌더러: 이 환경에는 Chromium/Playwright 가 없어 **Pillow + Pretendard 가변 폰트**(`pipeline/fonts/PretendardVariable.ttf`,
+  SIL OFL 1.1 — `pipeline/fonts/OFL.txt`)로 직접 그린다. QR 은 OpenCV(`cv2`)가 있으면 넣고 없으면 생략한다.
+- 표시 반올림: 카드·본문의 승·무·패 정수 %는 합이 100이 되도록 최대잔여법으로 맞춘다(대시보드 실수값 기준).
