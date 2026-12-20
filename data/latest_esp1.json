@@ -1,7 +1,7 @@
 {
  "build": "9f1bcf0298",
- "generated_at": "2026-12-20T20:19:34Z",
- "updated_kst": "2026-12-21 05:19",
+ "generated_at": "2026-12-20T22:05:06Z",
+ "updated_kst": "2026-12-21 07:05",
  "mode": "auto",
  "league": {
   "code": "esp.1",
@@ -1531,11 +1531,11 @@
  ],
  "track": {
   "live": {
-   "evaluated": 8,
-   "hits": 6,
-   "accuracy": 0.75,
-   "log_loss": 0.6915,
-   "brier": 0.38,
+   "evaluated": 9,
+   "hits": 7,
+   "accuracy": 0.7778,
+   "log_loss": 0.6575,
+   "brier": 0.3549,
    "score_exact": 1
   },
   "by_outcome": {
@@ -1553,17 +1553,17 @@
    },
    "a": {
     "label": "원정승",
-    "picks": 2,
-    "hits": 2,
+    "picks": 3,
+    "hits": 3,
     "accuracy": 1.0
    }
   },
   "market": {
-   "evaluated": 8,
-   "hits": 7,
-   "accuracy": 0.875,
-   "log_loss": 0.675,
-   "model_log_loss": 0.6915
+   "evaluated": 9,
+   "hits": 8,
+   "accuracy": 0.8889,
+   "log_loss": 0.625,
+   "model_log_loss": 0.6575
   },
   "pending": {
    "unlocked": 1,
@@ -1598,6 +1598,42 @@
    "archived": 10
   },
   "results": [
+   {
+    "fixture_id": 401882763,
+    "season": "2026-27",
+    "gameweek": 17,
+    "gw_label": "17R",
+    "kickoff_utc": "2026-12-20T20:00Z",
+    "kickoff_kst": "12.21 (월) 05:00",
+    "home_team": "La Coruna",
+    "away_team": "Real Madrid",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-21 04:19",
+    "p": {
+     "h": 0.1431,
+     "d": 0.1766,
+     "a": 0.6803
+    },
+    "predicted_score": "0-2",
+    "home_goals": 0,
+    "away_goals": 3,
+    "actual": "a",
+    "actual_ko": "원정승",
+    "pick": "a",
+    "pick_ko": "원정승",
+    "hit": true,
+    "log_loss": 0.3852,
+    "brier": 0.1539,
+    "score_exact": false,
+    "market": {
+     "h": 0.0737,
+     "d": 0.1278,
+     "a": 0.7985
+    },
+    "market_pick": "a",
+    "market_hit": true,
+    "market_log_loss": 0.225
+   },
    {
     "fixture_id": 401882766,
     "season": "2026-27",
