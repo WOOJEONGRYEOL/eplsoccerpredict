@@ -1,7 +1,7 @@
 {
  "build": "9f1bcf0298",
- "generated_at": "2026-12-20T17:19:35Z",
- "updated_kst": "2026-12-21 02:19",
+ "generated_at": "2026-12-21T19:05:05Z",
+ "updated_kst": "2026-12-22 04:05",
  "mode": "auto",
  "league": {
   "code": "uefa.europa",
@@ -105,7 +105,7 @@
     "n_doubt": 4,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9830895870783556,
+   "mult": 0.9845750849257304,
    "lineup": null
   },
   "AFC Bournemouth": {
@@ -140,7 +140,7 @@
     "n_doubt": 1,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0121678805664158,
+   "mult": 1.0136973171788326,
    "lineup": null
   },
   "AZ Alkmaar": {
@@ -199,7 +199,7 @@
     "n_doubt": 6,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9853306554943996,
+   "mult": 0.9868195397089495,
    "lineup": null
   },
   "Anderlecht": {
@@ -234,7 +234,7 @@
     "n_doubt": 3,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0027558025232741,
+   "mult": 1.0042710170120348,
    "lineup": null
   },
   "Ararat-Armenia": {
@@ -260,7 +260,7 @@
     "n_doubt": 0,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0170505325433614,
+   "mult": 1.018587347088671,
    "lineup": null
   },
   "Bayer Leverkusen": {
@@ -303,7 +303,7 @@
     "n_doubt": 3,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0104180780904641,
+   "mult": 1.0119448706632679,
    "lineup": null
   },
   "Benfica": {
@@ -338,7 +338,7 @@
     "n_doubt": 0,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.012873715994294,
+   "mult": 1.0144042191595686,
    "lineup": null
   },
   "Besiktas": {
@@ -373,7 +373,7 @@
     "n_doubt": 0,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.010647212649452,
+   "mult": 1.0121743514561072,
    "lineup": null
   },
   "Celta Vigo": {
@@ -393,7 +393,7 @@
    "pts": 4,
    "rank": 32,
    "inj": {
-    "missing_share": 0.10339506172839505,
+    "missing_share": 0.11111111111111109,
     "absences": [
      {
       "name": "Iago Aspas",
@@ -420,6 +420,14 @@
       "weight": 0.0093
      },
      {
+      "name": "Carl Starfelt",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0077
+     },
+     {
       "name": "Borja Iglesias",
       "pos": "F",
       "status": "d",
@@ -429,10 +437,10 @@
      }
     ],
     "n_out": 4,
-    "n_doubt": 2,
+    "n_doubt": 3,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9630372698956704,
+   "mult": 0.9603333604762866,
    "lineup": null
   },
   "Celtic": {
@@ -452,16 +460,8 @@
    "pts": 9,
    "rank": 19,
    "inj": {
-    "missing_share": 0.11520737327188939,
+    "missing_share": 0.07949308755760369,
     "absences": [
-     {
-      "name": "Callum Osmand",
-      "pos": "F",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring · 복귀 2026-12-28",
-      "weight": 0.0714
-     },
      {
       "name": "Mika Baur",
       "pos": "F",
@@ -469,13 +469,21 @@
       "chance": 50,
       "news": "Ankle",
       "weight": 0.0438
+     },
+     {
+      "name": "Callum Osmand",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "Hamstring · 복귀 2026-12-28",
+      "weight": 0.0357
      }
     ],
-    "n_out": 1,
-    "n_doubt": 4,
+    "n_out": 0,
+    "n_doubt": 5,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9566724753941834,
+   "mult": 0.9772637826337038,
    "lineup": null
   },
   "Crystal Palace": {
@@ -495,8 +503,16 @@
    "pts": 9,
    "rank": 13,
    "inj": {
-    "missing_share": 0.07531380753138076,
+    "missing_share": 0.12552301255230125,
     "absences": [
+     {
+      "name": "Jean-Philippe Mateta",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0502
+     },
      {
       "name": "Quinten Timber",
       "pos": "M",
@@ -523,10 +539,10 @@
      }
     ],
     "n_out": 3,
-    "n_doubt": 2,
+    "n_doubt": 3,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9780019437010155,
+   "mult": 0.9525164169785634,
    "lineup": null
   },
   "Dinamo Zagreb": {
@@ -552,7 +568,7 @@
     "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0170505325433614,
+   "mult": 1.018587347088671,
    "lineup": null
   },
   "Ferencvaros": {
@@ -587,7 +603,7 @@
     "n_doubt": 1,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0103372543429372,
+   "mult": 1.0118639247869905,
    "lineup": null
   },
   "Hapoel Be'er": {
@@ -613,7 +629,7 @@
     "n_doubt": 0,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0170505325433614,
+   "mult": 1.018587347088671,
    "lineup": null
   },
   "Jagiellonia Bialystok": {
@@ -639,7 +655,7 @@
     "n_doubt": 0,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0170505325433614,
+   "mult": 1.018587347088671,
    "lineup": null
   },
   "Juventus": {
@@ -682,7 +698,7 @@
     "n_doubt": 1,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0109978075002488,
+   "mult": 1.01252547607337,
    "lineup": null
   },
   "Lech Poznan": {
@@ -702,8 +718,24 @@
    "pts": 5,
    "rank": 30,
    "inj": {
-    "missing_share": 0.018518518518518517,
+    "missing_share": 0.07407407407407407,
     "absences": [
+     {
+      "name": "Patrik Waalemark",
+      "pos": "M",
+      "status": "s",
+      "chance": 0,
+      "news": "Yellow cards · 복귀 2027-02-06",
+      "weight": 0.0309
+     },
+     {
+      "name": "Antoni Kozubal",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Low back · 복귀 2027-02-14",
+      "weight": 0.0247
+     },
      {
       "name": "Wojciech Monka",
       "pos": "D",
@@ -713,11 +745,11 @@
       "weight": 0.0185
      }
     ],
-    "n_out": 2,
+    "n_out": 4,
     "n_doubt": 1,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0075893917201493,
+   "mult": 0.9801361317246517,
    "lineup": null
   },
   "Levski Sofia": {
@@ -743,7 +775,7 @@
     "n_doubt": 0,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0170505325433614,
+   "mult": 1.018587347088671,
    "lineup": null
   },
   "Lillestrom": {
@@ -794,7 +826,7 @@
     "n_doubt": 3,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9906069559184603,
+   "mult": 0.99210381288852,
    "lineup": null
   },
   "Lyon": {
@@ -861,7 +893,7 @@
     "n_doubt": 8,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.974713480172725,
+   "mult": 0.9761863213009754,
    "lineup": null
   },
   "Marseille": {
@@ -912,7 +944,7 @@
     "n_doubt": 3,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9968725924572301,
+   "mult": 0.9983789171194648,
    "lineup": null
   },
   "NEC Nijmegen": {
@@ -971,7 +1003,7 @@
     "n_doubt": 4,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9939034940013702,
+   "mult": 0.995405332206396,
    "lineup": null
   },
   "NK Celje": {
@@ -997,7 +1029,7 @@
     "n_doubt": 0,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0170505325433614,
+   "mult": 1.018587347088671,
    "lineup": null
   },
   "OFI Crete": {
@@ -1032,7 +1064,7 @@
     "n_doubt": 1,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0096751594305984,
+   "mult": 1.011200829415914,
    "lineup": null
   },
   "Olympiacos": {
@@ -1075,7 +1107,7 @@
     "n_doubt": 0,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9780914697685358,
+   "mult": 0.9795694152090879,
    "lineup": null
   },
   "Omonia Nicosia": {
@@ -1101,7 +1133,7 @@
     "n_doubt": 0,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0170505325433614,
+   "mult": 1.018587347088671,
    "lineup": null
   },
   "RB Salzburg": {
@@ -1149,10 +1181,10 @@
      }
     ],
     "n_out": 0,
-    "n_doubt": 4,
+    "n_doubt": 5,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9892026380107624,
+   "mult": 0.9906973729857809,
    "lineup": null
   },
   "Real Sociedad": {
@@ -1203,7 +1235,7 @@
     "n_doubt": 1,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9757867609162472,
+   "mult": 0.9772612238257219,
    "lineup": null
   },
   "SK Sturm Graz": {
@@ -1246,7 +1278,7 @@
     "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.001494186970931,
+   "mult": 1.003007495095092,
    "lineup": null
   },
   "Sparta Prague": {
@@ -1266,13 +1298,22 @@
    "pts": 4,
    "rank": 31,
    "inj": {
-    "missing_share": 0.0,
-    "absences": [],
+    "missing_share": 0.027173913043478264,
+    "absences": [
+     {
+      "name": "Jakub Surovcik",
+      "pos": "G",
+      "status": "d",
+      "chance": 50,
+      "news": "Shoulder",
+      "weight": 0.0272
+     }
+    ],
     "n_out": 0,
-    "n_doubt": 1,
+    "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0170505325433614,
+   "mult": 1.0046525271942541,
    "lineup": null
   },
   "Stade Rennais": {
@@ -1323,7 +1364,7 @@
     "n_doubt": 4,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.986461133155817,
+   "mult": 0.9879517255790129,
    "lineup": null
   },
   "Sunderland": {
@@ -1374,7 +1415,7 @@
     "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9705220502054246,
+   "mult": 0.9719885578720296,
    "lineup": null
   },
   "TSG Hoffenheim": {
@@ -1425,7 +1466,7 @@
     "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0063556976680863,
+   "mult": 1.0078763517796023,
    "lineup": null
   },
   "Torreense": {
@@ -1451,7 +1492,7 @@
     "n_doubt": 0,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0170505325433614,
+   "mult": 1.018587347088671,
    "lineup": null
   },
   "Union St.-Gilloise": {
@@ -1486,7 +1527,7 @@
     "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.006314840517645,
+   "mult": 1.0078354328919503,
    "lineup": null
   },
   "Viktoria Plzen": {
@@ -1512,7 +1553,7 @@
     "n_doubt": 0,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0170505325433614,
+   "mult": 1.018587347088671,
    "lineup": null
   }
  },
