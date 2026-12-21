@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_kst": "2026-12-22 04:35",
+ "updated_kst": "2026-12-22 05:07",
  "leagues": {
   "eng.1": {
    "fixtures": {
@@ -861,8 +861,8 @@
      "away_team": "Aston Villa",
      "first_seen_kst": "2026-12-15 13:14",
      "updated_kst": "2026-12-22 04:35",
-     "locked": false,
-     "locked_at_kst": null,
+     "locked": true,
+     "locked_at_kst": "2026-12-22 04:35",
      "stages": {
       "injury": {
        "state": "injury",
@@ -943,6 +943,676 @@
      "lambda_home": 1.638,
      "lambda_away": 1.722,
      "predicted_score": "1-1"
+    },
+    "161": {
+     "fixture_id": 161,
+     "season": "2026-27",
+     "gameweek": 17,
+     "gw_label": "17R",
+     "kickoff_utc": "2026-12-26T12:30Z",
+     "kickoff_kst": "12.26 (토) 21:30",
+     "home_team": "Aston Villa",
+     "away_team": "Leeds",
+     "first_seen_kst": "2026-12-22 05:07",
+     "updated_kst": "2026-12-22 05:07",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-22 05:07",
+       "p_ensemble": {
+        "h": 0.5573,
+        "d": 0.2228,
+        "a": 0.2198
+       },
+       "p_dc": {
+        "h": 0.4821,
+        "d": 0.264,
+        "a": 0.2538
+       },
+       "p_lgbm": {
+        "h": 0.6701,
+        "d": 0.161,
+        "a": 0.1688
+       },
+       "p_market": {
+        "h": 0.4184,
+        "d": 0.2729,
+        "a": 0.3087
+       },
+       "lambda_home": 1.623,
+       "lambda_away": 1.119,
+       "predicted_score": "1-1"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.5573,
+      "d": 0.2228,
+      "a": 0.2198
+     },
+     "p_dc": {
+      "h": 0.4821,
+      "d": 0.264,
+      "a": 0.2538
+     },
+     "p_lgbm": {
+      "h": 0.6701,
+      "d": 0.161,
+      "a": 0.1688
+     },
+     "p_market": {
+      "h": 0.4184,
+      "d": 0.2729,
+      "a": 0.3087
+     },
+     "lambda_home": 1.623,
+     "lambda_away": 1.119,
+     "predicted_score": "1-1"
+    },
+    "164": {
+     "fixture_id": 164,
+     "season": "2026-27",
+     "gameweek": 17,
+     "gw_label": "17R",
+     "kickoff_utc": "2026-12-26T15:00Z",
+     "kickoff_kst": "12.27 (일) 00:00",
+     "home_team": "Everton",
+     "away_team": "Sunderland",
+     "first_seen_kst": "2026-12-22 05:07",
+     "updated_kst": "2026-12-22 05:07",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-22 05:07",
+       "p_ensemble": {
+        "h": 0.4563,
+        "d": 0.2856,
+        "a": 0.2581
+       },
+       "p_dc": {
+        "h": 0.4645,
+        "d": 0.3176,
+        "a": 0.2179
+       },
+       "p_lgbm": {
+        "h": 0.4441,
+        "d": 0.2375,
+        "a": 0.3184
+       },
+       "p_market": {
+        "h": 0.5084,
+        "d": 0.2755,
+        "a": 0.216
+       },
+       "lambda_home": 1.225,
+       "lambda_away": 0.751,
+       "predicted_score": "1-0"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.4563,
+      "d": 0.2856,
+      "a": 0.2581
+     },
+     "p_dc": {
+      "h": 0.4645,
+      "d": 0.3176,
+      "a": 0.2179
+     },
+     "p_lgbm": {
+      "h": 0.4441,
+      "d": 0.2375,
+      "a": 0.3184
+     },
+     "p_market": {
+      "h": 0.5084,
+      "d": 0.2755,
+      "a": 0.216
+     },
+     "lambda_home": 1.225,
+     "lambda_away": 0.751,
+     "predicted_score": "1-0"
+    },
+    "165": {
+     "fixture_id": 165,
+     "season": "2026-27",
+     "gameweek": 17,
+     "gw_label": "17R",
+     "kickoff_utc": "2026-12-26T15:00Z",
+     "kickoff_kst": "12.27 (일) 00:00",
+     "home_team": "Fulham",
+     "away_team": "Brighton",
+     "first_seen_kst": "2026-12-22 05:07",
+     "updated_kst": "2026-12-22 05:07",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-22 05:07",
+       "p_ensemble": {
+        "h": 0.25,
+        "d": 0.2995,
+        "a": 0.4505
+       },
+       "p_dc": {
+        "h": 0.2482,
+        "d": 0.2934,
+        "a": 0.4585
+       },
+       "p_lgbm": {
+        "h": 0.2528,
+        "d": 0.3087,
+        "a": 0.4386
+       },
+       "p_market": {
+        "h": 0.2384,
+        "d": 0.258,
+        "a": 0.5036
+       },
+       "lambda_home": 0.942,
+       "lambda_away": 1.372,
+       "predicted_score": "1-1"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.25,
+      "d": 0.2995,
+      "a": 0.4505
+     },
+     "p_dc": {
+      "h": 0.2482,
+      "d": 0.2934,
+      "a": 0.4585
+     },
+     "p_lgbm": {
+      "h": 0.2528,
+      "d": 0.3087,
+      "a": 0.4386
+     },
+     "p_market": {
+      "h": 0.2384,
+      "d": 0.258,
+      "a": 0.5036
+     },
+     "lambda_home": 0.942,
+     "lambda_away": 1.372,
+     "predicted_score": "1-1"
+    },
+    "167": {
+     "fixture_id": 167,
+     "season": "2026-27",
+     "gameweek": 17,
+     "gw_label": "17R",
+     "kickoff_utc": "2026-12-26T15:00Z",
+     "kickoff_kst": "12.27 (일) 00:00",
+     "home_team": "Ipswich",
+     "away_team": "Brentford",
+     "first_seen_kst": "2026-12-22 05:07",
+     "updated_kst": "2026-12-22 05:07",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-22 05:07",
+       "p_ensemble": {
+        "h": 0.2229,
+        "d": 0.2298,
+        "a": 0.5473
+       },
+       "p_dc": {
+        "h": 0.1935,
+        "d": 0.2219,
+        "a": 0.5846
+       },
+       "p_lgbm": {
+        "h": 0.267,
+        "d": 0.2417,
+        "a": 0.4914
+       },
+       "p_market": {
+        "h": 0.2206,
+        "d": 0.2259,
+        "a": 0.5535
+       },
+       "lambda_home": 1.133,
+       "lambda_away": 2.082,
+       "predicted_score": "1-1"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.2229,
+      "d": 0.2298,
+      "a": 0.5473
+     },
+     "p_dc": {
+      "h": 0.1935,
+      "d": 0.2219,
+      "a": 0.5846
+     },
+     "p_lgbm": {
+      "h": 0.267,
+      "d": 0.2417,
+      "a": 0.4914
+     },
+     "p_market": {
+      "h": 0.2206,
+      "d": 0.2259,
+      "a": 0.5535
+     },
+     "lambda_home": 1.133,
+     "lambda_away": 2.082,
+     "predicted_score": "1-1"
+    },
+    "170": {
+     "fixture_id": 170,
+     "season": "2026-27",
+     "gameweek": 17,
+     "gw_label": "17R",
+     "kickoff_utc": "2026-12-26T15:00Z",
+     "kickoff_kst": "12.27 (일) 00:00",
+     "home_team": "Tottenham",
+     "away_team": "Bournemouth",
+     "first_seen_kst": "2026-12-22 05:07",
+     "updated_kst": "2026-12-22 05:07",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-22 05:07",
+       "p_ensemble": {
+        "h": 0.3902,
+        "d": 0.2589,
+        "a": 0.3509
+       },
+       "p_dc": {
+        "h": 0.3699,
+        "d": 0.2588,
+        "a": 0.3713
+       },
+       "p_lgbm": {
+        "h": 0.4207,
+        "d": 0.2589,
+        "a": 0.3204
+       },
+       "p_market": {
+        "h": 0.4314,
+        "d": 0.2673,
+        "a": 0.3013
+       },
+       "lambda_home": 1.507,
+       "lambda_away": 1.51,
+       "predicted_score": "1-1"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.3902,
+      "d": 0.2589,
+      "a": 0.3509
+     },
+     "p_dc": {
+      "h": 0.3699,
+      "d": 0.2588,
+      "a": 0.3713
+     },
+     "p_lgbm": {
+      "h": 0.4207,
+      "d": 0.2589,
+      "a": 0.3204
+     },
+     "p_market": {
+      "h": 0.4314,
+      "d": 0.2673,
+      "a": 0.3013
+     },
+     "lambda_home": 1.507,
+     "lambda_away": 1.51,
+     "predicted_score": "1-1"
+    },
+    "166": {
+     "fixture_id": 166,
+     "season": "2026-27",
+     "gameweek": 17,
+     "gw_label": "17R",
+     "kickoff_utc": "2026-12-26T17:30Z",
+     "kickoff_kst": "12.27 (일) 02:30",
+     "home_team": "Hull",
+     "away_team": "Liverpool",
+     "first_seen_kst": "2026-12-22 05:07",
+     "updated_kst": "2026-12-22 05:07",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-22 05:07",
+       "p_ensemble": {
+        "h": 0.2941,
+        "d": 0.3378,
+        "a": 0.3681
+       },
+       "p_dc": {
+        "h": 0.3506,
+        "d": 0.3094,
+        "a": 0.34
+       },
+       "p_lgbm": {
+        "h": 0.2095,
+        "d": 0.3804,
+        "a": 0.4101
+       },
+       "p_market": {
+        "h": 0.1645,
+        "d": 0.2102,
+        "a": 0.6253
+       },
+       "lambda_home": 1.122,
+       "lambda_away": 1.101,
+       "predicted_score": "1-1"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.2941,
+      "d": 0.3378,
+      "a": 0.3681
+     },
+     "p_dc": {
+      "h": 0.3506,
+      "d": 0.3094,
+      "a": 0.34
+     },
+     "p_lgbm": {
+      "h": 0.2095,
+      "d": 0.3804,
+      "a": 0.4101
+     },
+     "p_market": {
+      "h": 0.1645,
+      "d": 0.2102,
+      "a": 0.6253
+     },
+     "lambda_home": 1.122,
+     "lambda_away": 1.101,
+     "predicted_score": "1-1"
+    },
+    "169": {
+     "fixture_id": 169,
+     "season": "2026-27",
+     "gameweek": 17,
+     "gw_label": "17R",
+     "kickoff_utc": "2026-12-26T20:00Z",
+     "kickoff_kst": "12.27 (일) 05:00",
+     "home_team": "Newcastle",
+     "away_team": "Man City",
+     "first_seen_kst": "2026-12-22 05:07",
+     "updated_kst": "2026-12-22 05:07",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-22 05:07",
+       "p_ensemble": {
+        "h": 0.2448,
+        "d": 0.2481,
+        "a": 0.5071
+       },
+       "p_dc": {
+        "h": 0.2494,
+        "d": 0.2339,
+        "a": 0.5166
+       },
+       "p_lgbm": {
+        "h": 0.2379,
+        "d": 0.2694,
+        "a": 0.4927
+       },
+       "p_market": {
+        "h": 0.2486,
+        "d": 0.2362,
+        "a": 0.5153
+       },
+       "lambda_home": 1.317,
+       "lambda_away": 1.959,
+       "predicted_score": "1-1"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.2448,
+      "d": 0.2481,
+      "a": 0.5071
+     },
+     "p_dc": {
+      "h": 0.2494,
+      "d": 0.2339,
+      "a": 0.5166
+     },
+     "p_lgbm": {
+      "h": 0.2379,
+      "d": 0.2694,
+      "a": 0.4927
+     },
+     "p_market": {
+      "h": 0.2486,
+      "d": 0.2362,
+      "a": 0.5153
+     },
+     "lambda_home": 1.317,
+     "lambda_away": 1.959,
+     "predicted_score": "1-1"
+    },
+    "162": {
+     "fixture_id": 162,
+     "season": "2026-27",
+     "gameweek": 17,
+     "gw_label": "17R",
+     "kickoff_utc": "2026-12-27T14:00Z",
+     "kickoff_kst": "12.27 (일) 23:00",
+     "home_team": "Coventry",
+     "away_team": "Chelsea",
+     "first_seen_kst": "2026-12-22 05:07",
+     "updated_kst": "2026-12-22 05:07",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-22 05:07",
+       "p_ensemble": {
+        "h": 0.2156,
+        "d": 0.2375,
+        "a": 0.5469
+       },
+       "p_dc": {
+        "h": 0.1942,
+        "d": 0.2051,
+        "a": 0.6007
+       },
+       "p_lgbm": {
+        "h": 0.2477,
+        "d": 0.286,
+        "a": 0.4663
+       },
+       "p_market": {
+        "h": 0.2107,
+        "d": 0.2205,
+        "a": 0.5688
+       },
+       "lambda_home": 1.275,
+       "lambda_away": 2.317,
+       "predicted_score": "1-2"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.2156,
+      "d": 0.2375,
+      "a": 0.5469
+     },
+     "p_dc": {
+      "h": 0.1942,
+      "d": 0.2051,
+      "a": 0.6007
+     },
+     "p_lgbm": {
+      "h": 0.2477,
+      "d": 0.286,
+      "a": 0.4663
+     },
+     "p_market": {
+      "h": 0.2107,
+      "d": 0.2205,
+      "a": 0.5688
+     },
+     "lambda_home": 1.275,
+     "lambda_away": 2.317,
+     "predicted_score": "1-2"
+    },
+    "168": {
+     "fixture_id": 168,
+     "season": "2026-27",
+     "gameweek": 17,
+     "gw_label": "17R",
+     "kickoff_utc": "2026-12-27T16:30Z",
+     "kickoff_kst": "12.28 (월) 01:30",
+     "home_team": "Man United",
+     "away_team": "Nott'm Forest",
+     "first_seen_kst": "2026-12-22 05:07",
+     "updated_kst": "2026-12-22 05:07",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-22 05:07",
+       "p_ensemble": {
+        "h": 0.4682,
+        "d": 0.2485,
+        "a": 0.2833
+       },
+       "p_dc": {
+        "h": 0.4666,
+        "d": 0.2594,
+        "a": 0.274
+       },
+       "p_lgbm": {
+        "h": 0.4706,
+        "d": 0.2322,
+        "a": 0.2972
+       },
+       "p_market": {
+        "h": 0.4497,
+        "d": 0.2552,
+        "a": 0.2951
+       },
+       "lambda_home": 1.655,
+       "lambda_away": 1.222,
+       "predicted_score": "1-1"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.4682,
+      "d": 0.2485,
+      "a": 0.2833
+     },
+     "p_dc": {
+      "h": 0.4666,
+      "d": 0.2594,
+      "a": 0.274
+     },
+     "p_lgbm": {
+      "h": 0.4706,
+      "d": 0.2322,
+      "a": 0.2972
+     },
+     "p_market": {
+      "h": 0.4497,
+      "d": 0.2552,
+      "a": 0.2951
+     },
+     "lambda_home": 1.655,
+     "lambda_away": 1.222,
+     "predicted_score": "1-1"
+    },
+    "163": {
+     "fixture_id": 163,
+     "season": "2026-27",
+     "gameweek": 17,
+     "gw_label": "17R",
+     "kickoff_utc": "2026-12-27T19:00Z",
+     "kickoff_kst": "12.28 (월) 04:00",
+     "home_team": "Crystal Palace",
+     "away_team": "Arsenal",
+     "first_seen_kst": "2026-12-22 05:07",
+     "updated_kst": "2026-12-22 05:07",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2026-12-22 05:07",
+       "p_ensemble": {
+        "h": 0.129,
+        "d": 0.1948,
+        "a": 0.6762
+       },
+       "p_dc": {
+        "h": 0.1302,
+        "d": 0.2181,
+        "a": 0.6517
+       },
+       "p_lgbm": {
+        "h": 0.1272,
+        "d": 0.1598,
+        "a": 0.713
+       },
+       "p_market": {
+        "h": 0.1453,
+        "d": 0.2009,
+        "a": 0.6538
+       },
+       "lambda_home": 0.784,
+       "lambda_away": 2.003,
+       "predicted_score": "0-2"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.129,
+      "d": 0.1948,
+      "a": 0.6762
+     },
+     "p_dc": {
+      "h": 0.1302,
+      "d": 0.2181,
+      "a": 0.6517
+     },
+     "p_lgbm": {
+      "h": 0.1272,
+      "d": 0.1598,
+      "a": 0.713
+     },
+     "p_market": {
+      "h": 0.1453,
+      "d": 0.2009,
+      "a": 0.6538
+     },
+     "lambda_home": 0.784,
+     "lambda_away": 2.003,
+     "predicted_score": "0-2"
     }
    }
   },
@@ -1778,8 +2448,8 @@
      "away_team": "Betis",
      "first_seen_kst": "2026-12-16 22:27",
      "updated_kst": "2026-12-22 04:35",
-     "locked": false,
-     "locked_at_kst": null,
+     "locked": true,
+     "locked_at_kst": "2026-12-22 04:35",
      "stages": {
       "injury": {
        "state": "injury",
