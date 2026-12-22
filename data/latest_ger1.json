@@ -1,7 +1,7 @@
 {
  "build": "9f1bcf0298",
- "generated_at": "2026-12-21T19:05:05Z",
- "updated_kst": "2026-12-22 04:05",
+ "generated_at": "2026-12-22T21:01:55Z",
+ "updated_kst": "2026-12-23 06:01",
  "mode": "auto",
  "league": {
   "code": "ger.1",
@@ -13,12 +13,12 @@
  },
  "season": "2026-27",
  "gameweek": {
-  "id": 14,
-  "name": "14라운드"
+  "id": 15,
+  "name": "15라운드"
  },
- "subtitle": "2026-27 · 14라운드 · 0경기 · 일부 소스 대체",
+ "subtitle": "2026-27 · 15라운드 · 0경기 · 일부 소스 대체",
  "tags": [
-  "<b>1,647</b>경기 학습",
+  "<b>1,656</b>경기 학습",
   "다음 라운드 <b>0</b>경기",
   "SportsGambler 부상·징계 <b>18</b>팀 반영",
   "ESPN 선발 <b>0</b>팀",
@@ -33,8 +33,8 @@
  },
  "gloss_source": "부상·징계 목록은 SportsGambler 에서 가져오며, 결장(부상·징계)은 0% · 출전 의심은 50% 가중치로 결손 전력을 계산합니다. 라리가·세리에 A·분데스리가는 2025-26 이전 공개 xG 가 없어 슈팅 기반 추정 xG(0.22×유효슈팅 + 0.07×그 외 슈팅)를 쓰고, 2026-27 은 제공되는 실제 xG 를 씁니다.",
  "counts": {
-  "history": 1647,
-  "train": 1647,
+  "history": 1656,
+  "train": 1656,
   "round": 0
  },
  "sources": {
@@ -47,20 +47,20 @@
    "name": "Augsburg",
    "ko": "아우크스부르크",
    "badge": "",
-   "elo": 1677.08,
+   "elo": 1681.82,
    "form": [
+    "W",
+    "W",
+    "W",
     "L",
-    "W",
-    "W",
-    "W",
-    "L"
+    "W"
    ],
-   "xgf5": 2.1759999999999997,
-   "xga5": 1.392,
-   "pts": 18,
-   "rank": 9,
+   "xgf5": 2.248,
+   "xga5": 1.178,
+   "pts": 21,
+   "rank": 6,
    "inj": {
-    "missing_share": 0.009107468123861567,
+    "missing_share": 0.015050167224080268,
     "absences": [
      {
       "name": "Chrislain Matsima",
@@ -68,34 +68,42 @@
       "status": "d",
       "chance": 50,
       "news": "Other",
-      "weight": 0.0091
+      "weight": 0.0084
+     },
+     {
+      "name": "Noahkai Banks",
+      "pos": "D",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee · 복귀 2027-01-10",
+      "weight": 0.0067
      }
     ],
-    "n_out": 1,
+    "n_out": 2,
     "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0426461014402566,
+   "mult": 1.0477959831412327,
    "lineup": null
   },
   "Bayern Munich": {
    "name": "Bayern Munich",
    "ko": "바이에른 뮌헨",
    "badge": "",
-   "elo": 1937.65,
+   "elo": 1940.86,
    "form": [
-    "W",
     "D",
     "D",
     "W",
-    "L"
+    "L",
+    "W"
    ],
-   "xgf5": 1.6659999999999997,
-   "xga5": 1.952,
-   "pts": 26,
+   "xgf5": 1.5539999999999998,
+   "xga5": 2.038,
+   "pts": 29,
    "rank": 4,
    "inj": {
-    "missing_share": 0.2633928571428571,
+    "missing_share": 0.2466555183946488,
     "absences": [
      {
       "name": "Harry Kane",
@@ -103,7 +111,7 @@
       "status": "i",
       "chance": 0,
       "news": "Ankle · 복귀 2027-03-06",
-      "weight": 0.1339
+      "weight": 0.1254
      },
      {
       "name": "Joshua Kimmich",
@@ -111,7 +119,7 @@
       "status": "s",
       "chance": 0,
       "news": "Red card (direct) · 복귀 2027-01-09",
-      "weight": 0.058
+      "weight": 0.0543
      },
      {
       "name": "Ismael Saibari",
@@ -119,7 +127,7 @@
       "status": "d",
       "chance": 50,
       "news": "Ankle",
-      "weight": 0.0339
+      "weight": 0.0318
      },
      {
       "name": "Jamal Musiala",
@@ -127,7 +135,7 @@
       "status": "d",
       "chance": 50,
       "news": "Muscle",
-      "weight": 0.0147
+      "weight": 0.0138
      },
      {
       "name": "Konrad Laimer",
@@ -135,34 +143,34 @@
       "status": "d",
       "chance": 50,
       "news": "Other",
-      "weight": 0.0138
+      "weight": 0.013
      }
     ],
     "n_out": 3,
     "n_doubt": 4,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.8989625691143754,
+   "mult": 0.9163607509462562,
    "lineup": null
   },
   "Dortmund": {
    "name": "Dortmund",
    "ko": "도르트문트",
    "badge": "",
-   "elo": 1865.47,
+   "elo": 1848.21,
    "form": [
-    "W",
     "W",
     "L",
     "W",
-    "W"
+    "W",
+    "L"
    ],
-   "xgf5": 1.5180000000000002,
-   "xga5": 1.508,
+   "xgf5": 1.326,
+   "xga5": 2.1759999999999997,
    "pts": 30,
-   "rank": 1,
+   "rank": 3,
    "inj": {
-    "missing_share": 0.25704989154013014,
+    "missing_share": 0.2568134171907757,
     "absences": [
      {
       "name": "Felix Nmecha",
@@ -170,15 +178,15 @@
       "status": "s",
       "chance": 0,
       "news": "Yellow cards · 복귀 2027-01-08",
-      "weight": 0.1421
+      "weight": 0.1373
      },
      {
       "name": "Waldemar Anton",
       "pos": "D",
       "status": "s",
       "chance": 0,
-      "news": "Red card (direct) · 복귀 2027-01-12",
-      "weight": 0.039
+      "news": "Red card (direct) · 복귀 2027-01-23",
+      "weight": 0.0377
      },
      {
       "name": "Julian Ryerson",
@@ -186,7 +194,7 @@
       "status": "s",
       "chance": 0,
       "news": "2nd yellow (Red) · 복귀 2027-01-12",
-      "weight": 0.026
+      "weight": 0.0252
      },
      {
       "name": "Gregor Kobel",
@@ -194,7 +202,7 @@
       "status": "i",
       "chance": 0,
       "news": "Knee · 복귀 2027-01-15",
-      "weight": 0.026
+      "weight": 0.0252
      },
      {
       "name": "Giannis Konstantelias",
@@ -202,50 +210,58 @@
       "status": "i",
       "chance": 0,
       "news": "Cruciate ligame · 복귀 2027-06-01",
-      "weight": 0.0184
+      "weight": 0.0178
      }
     ],
     "n_out": 6,
-    "n_doubt": 3,
+    "n_doubt": 4,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9028247811674726,
+   "mult": 0.9101618001295568,
    "lineup": null
   },
   "Ein Frankfurt": {
    "name": "Ein Frankfurt",
    "ko": "아인트라흐트 프랑크푸르트",
    "badge": "",
-   "elo": 1694.85,
+   "elo": 1686.2,
    "form": [
-    "D",
     "W",
     "D",
     "W",
-    "D"
+    "D",
+    "L"
    ],
-   "xgf5": 1.94,
-   "xga5": 1.746,
+   "xgf5": 1.866,
+   "xga5": 1.6540000000000004,
    "pts": 20,
-   "rank": 6,
+   "rank": 8,
    "inj": {
-    "missing_share": 0.09166666666666665,
+    "missing_share": 0.14622641509433962,
     "absences": [
+     {
+      "name": "Raphael Onyedika",
+      "pos": "M",
+      "status": "s",
+      "chance": 0,
+      "news": "Yellow cards · 복귀 2027-01-13",
+      "weight": 0.0451
+     },
      {
       "name": "Elias Baum",
       "pos": "D",
       "status": "s",
       "chance": 0,
       "news": "Red card (direct) · 복귀 2027-01-13",
-      "weight": 0.04
+      "weight": 0.0377
      },
      {
       "name": "Fares Chaibi",
       "pos": "M",
       "status": "d",
       "chance": 50,
-      "news": "Other",
-      "weight": 0.0272
+      "news": "Ankle",
+      "weight": 0.0257
      },
      {
       "name": "Robin Koch",
@@ -253,34 +269,42 @@
       "status": "d",
       "chance": 50,
       "news": "Other",
-      "weight": 0.0244
+      "weight": 0.0231
+     },
+     {
+      "name": "Mario Goetze",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Illness",
+      "weight": 0.0147
      }
     ],
-    "n_out": 1,
-    "n_doubt": 2,
+    "n_out": 2,
+    "n_doubt": 3,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9982659823370142,
+   "mult": 0.9755309011472676,
    "lineup": null
   },
   "Elversberg": {
    "name": "Elversberg",
    "ko": "엘베르스베르크",
    "badge": "",
-   "elo": 1595.91,
+   "elo": 1593.56,
    "form": [
     "L",
     "L",
-    "L",
     "W",
-    "W"
+    "W",
+    "D"
    ],
-   "xgf5": 2.284,
-   "xga5": 1.8800000000000001,
-   "pts": 19,
-   "rank": 8,
+   "xgf5": 2.576,
+   "xga5": 1.672,
+   "pts": 20,
+   "rank": 7,
    "inj": {
-    "missing_share": 0.025303643724696356,
+    "missing_share": 0.04126679462571977,
     "absences": [
      {
       "name": "Cole Campbell",
@@ -288,50 +312,74 @@
       "status": "d",
       "chance": 50,
       "news": "Ankle",
-      "weight": 0.0253
+      "weight": 0.024
+     },
+     {
+      "name": "Nicholas Mickelson",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Illness",
+      "weight": 0.0096
+     },
+     {
+      "name": "Jan Gyamerah",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Illness",
+      "weight": 0.0077
      }
     ],
-    "n_out": 0,
-    "n_doubt": 1,
+    "n_out": 1,
+    "n_doubt": 3,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0340899499214702,
+   "mult": 1.0337572262829307,
    "lineup": null
   },
   "FC Koln": {
    "name": "FC Koln",
    "ko": "FC 쾰른",
    "badge": "",
-   "elo": 1595.05,
+   "elo": 1598.41,
    "form": [
-    "L",
     "D",
     "W",
     "L",
-    "W"
+    "W",
+    "D"
    ],
-   "xgf5": 2.4259999999999997,
-   "xga5": 1.814,
-   "pts": 16,
+   "xgf5": 2.2779999999999996,
+   "xga5": 1.7740000000000002,
+   "pts": 17,
    "rank": 11,
    "inj": {
-    "missing_share": 0.0952102803738318,
+    "missing_share": 0.12178111587982833,
     "absences": [
      {
       "name": "Joel Schmied",
       "pos": "D",
       "status": "i",
       "chance": 0,
-      "news": "Muscle · 복귀 2027-01-08",
-      "weight": 0.0304
+      "news": "Muscle · 복귀 2027-01-10",
+      "weight": 0.0279
      },
      {
       "name": "Alessio Castro-Montes",
       "pos": "M",
       "status": "i",
       "chance": 0,
-      "news": "Calf · 복귀 2027-01-08",
-      "weight": 0.0304
+      "news": "Calf · 복귀 2027-01-10",
+      "weight": 0.0279
+     },
+     {
+      "name": "Ragnar Ache",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0247
      },
      {
       "name": "Ellyes Skhiri",
@@ -339,7 +387,7 @@
       "status": "d",
       "chance": 50,
       "news": "Ankle",
-      "weight": 0.0175
+      "weight": 0.0161
      },
      {
       "name": "Marvin Schwaebe",
@@ -347,42 +395,34 @@
       "status": "d",
       "chance": 50,
       "news": "Low back",
-      "weight": 0.014
-     },
-     {
-      "name": "Imad Rondic",
-      "pos": "M",
-      "status": "d",
-      "chance": 50,
-      "news": "Hamstring",
-      "weight": 0.0029
+      "weight": 0.0129
      }
     ],
-    "n_out": 3,
-    "n_doubt": 3,
+    "n_out": 4,
+    "n_doubt": 5,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9963168488243621,
+   "mult": 0.9893980714370577,
    "lineup": null
   },
   "Freiburg": {
    "name": "Freiburg",
    "ko": "프라이부르크",
    "badge": "",
-   "elo": 1740.99,
+   "elo": 1748.59,
    "form": [
     "W",
+    "D",
+    "D",
     "W",
-    "D",
-    "D",
     "W"
    ],
-   "xgf5": 1.862,
-   "xga5": 1.1119999999999999,
-   "pts": 27,
-   "rank": 3,
+   "xgf5": 1.8039999999999998,
+   "xga5": 1.334,
+   "pts": 30,
+   "rank": 2,
    "inj": {
-    "missing_share": 0.044573643410852716,
+    "missing_share": 0.04151624548736462,
     "absences": [
      {
       "name": "Derry Scherhant",
@@ -390,34 +430,34 @@
       "status": "d",
       "chance": 50,
       "news": "Foot",
-      "weight": 0.0446
+      "weight": 0.0415
      }
     ],
-    "n_out": 2,
+    "n_out": 3,
     "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0238168075593472,
+   "mult": 1.0336227319286413,
    "lineup": null
   },
   "Hamburg": {
    "name": "Hamburg",
    "ko": "함부르크",
    "badge": "",
-   "elo": 1582.72,
+   "elo": 1585.07,
    "form": [
-    "W",
     "L",
     "D",
     "W",
-    "L"
+    "L",
+    "D"
    ],
-   "xgf5": 1.7920000000000003,
-   "xga5": 1.652,
-   "pts": 16,
+   "xgf5": 1.444,
+   "xga5": 1.7440000000000002,
+   "pts": 17,
    "rank": 14,
    "inj": {
-    "missing_share": 0.10185185185185185,
+    "missing_share": 0.125,
     "absences": [
      {
       "name": "Miro Muheim",
@@ -425,7 +465,7 @@
       "status": "d",
       "chance": 50,
       "news": "Calf",
-      "weight": 0.0477
+      "weight": 0.0443
      },
      {
       "name": "Warmed Omari",
@@ -433,7 +473,23 @@
       "status": "i",
       "chance": 0,
       "news": "Ankle",
-      "weight": 0.0285
+      "weight": 0.0265
+     },
+     {
+      "name": "Daniel Heuer Fernandes",
+      "pos": "G",
+      "status": "d",
+      "chance": 50,
+      "news": "Illness",
+      "weight": 0.0172
+     },
+     {
+      "name": "Kofi Amoako",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Other · 복귀 2027-01-10",
+      "weight": 0.0132
      },
      {
       "name": "Nicolai Remberg",
@@ -441,50 +497,34 @@
       "status": "i",
       "chance": 0,
       "news": "Knee",
-      "weight": 0.0142
-     },
-     {
-      "name": "Mario Vuskovic",
-      "pos": "D",
-      "status": "d",
-      "chance": 50,
-      "news": "Other",
-      "weight": 0.0057
-     },
-     {
-      "name": "Bilal Nadir",
-      "pos": "M",
-      "status": "d",
-      "chance": 50,
-      "news": "Thigh",
-      "weight": 0.0057
+      "weight": 0.0132
      }
     ],
-    "n_out": 2,
-    "n_doubt": 3,
+    "n_out": 3,
+    "n_doubt": 4,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9926534023070022,
+   "mult": 0.9875832156049882,
    "lineup": null
   },
   "Hoffenheim": {
    "name": "Hoffenheim",
    "ko": "호펜하임",
    "badge": "",
-   "elo": 1675.03,
+   "elo": 1692.07,
    "form": [
-    "W",
     "L",
     "L",
     "D",
+    "W",
     "W"
    ],
-   "xgf5": 2.2,
-   "xga5": 2.0100000000000002,
-   "pts": 16,
-   "rank": 13,
+   "xgf5": 2.306,
+   "xga5": 1.6760000000000002,
+   "pts": 19,
+   "rank": 9,
    "inj": {
-    "missing_share": 0.09345794392523364,
+    "missing_share": 0.08517034068136274,
     "absences": [
      {
       "name": "Ozan Kabak",
@@ -492,7 +532,7 @@
       "status": "s",
       "chance": 0,
       "news": "Red card (direct) · 복귀 2027-01-09",
-      "weight": 0.0409
+      "weight": 0.0351
      },
      {
       "name": "Wouter Burger",
@@ -500,7 +540,7 @@
       "status": "s",
       "chance": 0,
       "news": "Yellow cards · 복귀 2027-01-09",
-      "weight": 0.035
+      "weight": 0.0301
      },
      {
       "name": "Bernardo",
@@ -508,7 +548,15 @@
       "status": "d",
       "chance": 50,
       "news": "Other",
-      "weight": 0.007
+      "weight": 0.006
+     },
+     {
+      "name": "Nathan De Cat",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee · 복귀 2027-01-10",
+      "weight": 0.005
      },
      {
       "name": "Valentin Gendrey",
@@ -516,29 +564,21 @@
       "status": "i",
       "chance": 0,
       "news": "Lower leg",
-      "weight": 0.0058
-     },
-     {
-      "name": "Albian Hajdari",
-      "pos": "D",
-      "status": "d",
-      "chance": 50,
-      "news": "Knee",
-      "weight": 0.0047
+      "weight": 0.005
      }
     ],
-    "n_out": 3,
+    "n_out": 4,
     "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9972811821833448,
+   "mult": 1.0098102901377182,
    "lineup": null
   },
   "Leverkusen": {
    "name": "Leverkusen",
    "ko": "레버쿠젠",
    "badge": "",
-   "elo": 1818.31,
+   "elo": 1826.97,
    "form": [
     "W",
     "W",
@@ -546,20 +586,28 @@
     "W",
     "W"
    ],
-   "xgf5": 3.224,
-   "xga5": 1.034,
-   "pts": 28,
-   "rank": 2,
+   "xgf5": 3.2039999999999997,
+   "xga5": 0.9879999999999999,
+   "pts": 31,
+   "rank": 1,
    "inj": {
-    "missing_share": 0.04821428571428571,
+    "missing_share": 0.09233870967741935,
     "absences": [
+     {
+      "name": "Ibrahim Maza",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0488
+     },
      {
       "name": "Facundo Medina",
       "pos": "D",
       "status": "s",
       "chance": 0,
       "news": "Red card (direct) · 복귀 2027-01-13",
-      "weight": 0.033
+      "weight": 0.0298
      },
      {
       "name": "Robert Andrich",
@@ -567,7 +615,7 @@
       "status": "d",
       "chance": 50,
       "news": "Calf",
-      "weight": 0.0129
+      "weight": 0.0117
      },
      {
       "name": "Martin Terrier",
@@ -575,34 +623,34 @@
       "status": "d",
       "chance": 50,
       "news": "Hamstring",
-      "weight": 0.0022
+      "weight": 0.002
      }
     ],
     "n_out": 1,
-    "n_doubt": 4,
+    "n_doubt": 5,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0218643240979033,
+   "mult": 1.0058462031280628,
    "lineup": null
   },
   "M'gladbach": {
    "name": "M'gladbach",
    "ko": "묀헨글라트바흐",
    "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png",
-   "elo": 1591.6,
+   "elo": 1582.2,
    "form": [
-    "L",
     "L",
     "D",
     "L",
-    "D"
+    "D",
+    "L"
    ],
-   "xgf5": 1.508,
-   "xga5": 2.4259999999999997,
+   "xgf5": 1.5559999999999998,
+   "xga5": 2.25,
    "pts": 6,
    "rank": 18,
    "inj": {
-    "missing_share": 0.022167487684729065,
+    "missing_share": 0.026558891454965358,
     "absences": [
      {
       "name": "Lukas Ullrich",
@@ -610,42 +658,58 @@
       "status": "d",
       "chance": 50,
       "news": "Shoulder",
-      "weight": 0.0222
+      "weight": 0.0208
+     },
+     {
+      "name": "Fritz Fleck",
+      "pos": "M",
+      "status": "i",
+      "chance": 0,
+      "news": "Other · 복귀 2027-01-10",
+      "weight": 0.0058
      }
     ],
-    "n_out": 1,
+    "n_out": 2,
     "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0357522434700435,
+   "mult": 1.0416564685098202,
    "lineup": null
   },
   "Mainz": {
    "name": "Mainz",
    "ko": "마인츠",
    "badge": "",
-   "elo": 1646.46,
+   "elo": 1643.11,
    "form": [
     "L",
+    "W",
+    "W",
     "L",
-    "W",
-    "W",
-    "L"
+    "D"
    ],
-   "xgf5": 1.292,
-   "xga5": 2.124,
-   "pts": 16,
+   "xgf5": 1.5139999999999998,
+   "xga5": 1.7419999999999998,
+   "pts": 17,
    "rank": 12,
    "inj": {
-    "missing_share": 0.04554865424430641,
+    "missing_share": 0.10028790786948176,
     "absences": [
+     {
+      "name": "Anthony Caci",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Illness",
+      "weight": 0.0557
+     },
      {
       "name": "Kaishu Sano",
       "pos": "-",
       "status": "d",
       "chance": 50,
       "news": "Other",
-      "weight": 0.0238
+      "weight": 0.0221
      },
      {
       "name": "Kacper Potulski",
@@ -653,7 +717,7 @@
       "status": "d",
       "chance": 50,
       "news": "Hamstring",
-      "weight": 0.0114
+      "weight": 0.0106
      },
      {
       "name": "Silvan Widmer",
@@ -661,34 +725,42 @@
       "status": "d",
       "chance": 50,
       "news": "Other",
-      "weight": 0.0104
+      "weight": 0.0096
+     },
+     {
+      "name": "Dominik Kohr",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Illness",
+      "weight": 0.0024
      }
     ],
     "n_out": 1,
-    "n_doubt": 3,
+    "n_doubt": 5,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.023294272632617,
+   "mult": 1.0014319715812565,
    "lineup": null
   },
   "Paderborn": {
    "name": "Paderborn",
    "ko": "파더보른",
    "badge": "",
-   "elo": 1544.18,
+   "elo": 1539.44,
    "form": [
-    "D",
     "L",
     "W",
     "L",
+    "L",
     "L"
    ],
-   "xgf5": 2.168,
-   "xga5": 2.5220000000000002,
+   "xgf5": 1.954,
+   "xga5": 2.6500000000000004,
    "pts": 13,
    "rank": 15,
    "inj": {
-    "missing_share": 0.17468354430379743,
+    "missing_share": 0.15935334872979212,
     "absences": [
      {
       "name": "Stefano Marino",
@@ -696,7 +768,7 @@
       "status": "s",
       "chance": 0,
       "news": "2nd yellow (Red) · 복귀 2027-01-13",
-      "weight": 0.1304
+      "weight": 0.1189
      },
      {
       "name": "Laurin Curda",
@@ -704,7 +776,7 @@
       "status": "d",
       "chance": 50,
       "news": "Other",
-      "weight": 0.0278
+      "weight": 0.0254
      },
      {
       "name": "Mattes Hansen",
@@ -712,42 +784,58 @@
       "status": "d",
       "chance": 50,
       "news": "Head",
-      "weight": 0.0165
+      "weight": 0.015
      }
     ],
     "n_out": 1,
     "n_doubt": 4,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.951555005847962,
+   "mult": 0.9680023629341858,
    "lineup": null
   },
   "RB Leipzig": {
    "name": "RB Leipzig",
    "ko": "RB 라이프치히",
    "badge": "",
-   "elo": 1742.73,
+   "elo": 1759.99,
    "form": [
-    "W",
     "W",
     "D",
     "L",
-    "L"
+    "L",
+    "W"
    ],
-   "xgf5": 2.786,
-   "xga5": 2.3240000000000003,
-   "pts": 22,
+   "xgf5": 3.2520000000000002,
+   "xga5": 2.04,
+   "pts": 25,
    "rank": 5,
    "inj": {
-    "missing_share": 0.018625827814569534,
+    "missing_share": 0.06386292834890965,
     "absences": [
+     {
+      "name": "Ridle Baku",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Illness",
+      "weight": 0.0253
+     },
+     {
+      "name": "Andrija Maksimovic",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Illness",
+      "weight": 0.0191
+     },
      {
       "name": "Nicolas Seiwald",
       "pos": "M",
       "status": "d",
       "chance": 50,
       "news": "Calf",
-      "weight": 0.0083
+      "weight": 0.0078
      },
      {
       "name": "Lukas Klostermann",
@@ -755,50 +843,42 @@
       "status": "s",
       "chance": 0,
       "news": "Yellow cards",
-      "weight": 0.0041
-     },
-     {
-      "name": "Marc Guiu",
-      "pos": "F",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring",
-      "weight": 0.0041
+      "weight": 0.0039
      },
      {
       "name": "F. Assan Ouedraogo",
       "pos": "M",
-      "status": "d",
-      "chance": 50,
-      "news": "Shoulder · 복귀 2026-12-25",
-      "weight": 0.0021
+      "status": "i",
+      "chance": 0,
+      "news": "Shoulder · 복귀 2027-01-10",
+      "weight": 0.0039
      }
     ],
-    "n_out": 2,
-    "n_doubt": 3,
+    "n_out": 3,
+    "n_doubt": 4,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0376262691997107,
+   "mult": 1.0215024104048616,
    "lineup": null
   },
   "Schalke 04": {
    "name": "Schalke 04",
    "ko": "샬케 04",
    "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/133.png",
-   "elo": 1542.52,
+   "elo": 1551.92,
    "form": [
-    "L",
     "D",
     "L",
     "L",
+    "W",
     "W"
    ],
-   "xgf5": 1.778,
-   "xga5": 2.514,
-   "pts": 10,
+   "xgf5": 1.536,
+   "xga5": 2.626,
+   "pts": 13,
    "rank": 16,
    "inj": {
-    "missing_share": 0.06270358306188925,
+    "missing_share": 0.08623188405797101,
     "absences": [
      {
       "name": "Maximilian Woeber",
@@ -806,15 +886,31 @@
       "status": "d",
       "chance": 50,
       "news": "Thigh",
-      "weight": 0.022
+      "weight": 0.0196
      },
      {
       "name": "Adrian Gantenbein",
       "pos": "D",
       "status": "d",
       "chance": 50,
+      "news": "Thigh",
+      "weight": 0.0181
+     },
+     {
+      "name": "Vitalie Becker",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Illness",
+      "weight": 0.0159
+     },
+     {
+      "name": "Dejan Ljubicic",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
       "news": "Other",
-      "weight": 0.0204
+      "weight": 0.0145
      },
      {
       "name": "Eric Ebimbe",
@@ -822,42 +918,34 @@
       "status": "d",
       "chance": 50,
       "news": "Other",
-      "weight": 0.0163
-     },
-     {
-      "name": "Bryan Lasme",
-      "pos": "F",
-      "status": "d",
-      "chance": 50,
-      "news": "Thigh",
-      "weight": 0.0041
+      "weight": 0.0145
      }
     ],
     "n_out": 0,
-    "n_doubt": 5,
+    "n_doubt": 7,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0140564330055633,
+   "mult": 1.0092242419251949,
    "lineup": null
   },
   "Stuttgart": {
    "name": "Stuttgart",
    "ko": "슈투트가르트",
    "badge": "",
-   "elo": 1725.9,
+   "elo": 1718.3,
    "form": [
-    "W",
     "D",
     "D",
     "L",
-    "W"
+    "W",
+    "L"
    ],
-   "xgf5": 2.09,
-   "xga5": 1.858,
+   "xgf5": 2.2399999999999998,
+   "xga5": 2.036,
    "pts": 17,
-   "rank": 10,
+   "rank": 13,
    "inj": {
-    "missing_share": 0.10250569476082004,
+    "missing_share": 0.09656652360515021,
     "absences": [
      {
       "name": "Angelo Stiller",
@@ -865,15 +953,15 @@
       "status": "s",
       "chance": 0,
       "news": "2nd yellow (Red) · 복귀 2027-01-12",
-      "weight": 0.0478
+      "weight": 0.0451
      },
      {
       "name": "Jeff Chabot",
       "pos": "D",
       "status": "i",
       "chance": 0,
-      "news": "Thigh · 복귀 2027-01-08",
-      "weight": 0.0421
+      "news": "Thigh · 복귀 2027-01-10",
+      "weight": 0.0397
      },
      {
       "name": "Ramon Hendriks",
@@ -881,21 +969,21 @@
       "status": "d",
       "chance": 50,
       "news": "Foot",
-      "weight": 0.0125
+      "weight": 0.0118
      }
     ],
     "n_out": 3,
     "n_doubt": 1,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.992292015627049,
+   "mult": 1.0035008931617189,
    "lineup": null
   },
   "Union Berlin": {
    "name": "Union Berlin",
    "ko": "우니온 베를린",
    "badge": "",
-   "elo": 1553.03,
+   "elo": 1536.01,
    "form": [
     "L",
     "L",
@@ -903,12 +991,12 @@
     "L",
     "L"
    ],
-   "xgf5": 0.9099999999999999,
-   "xga5": 3.0879999999999996,
+   "xgf5": 1.0259999999999998,
+   "xga5": 3.058,
    "pts": 7,
    "rank": 17,
    "inj": {
-    "missing_share": 0.06306990881458967,
+    "missing_share": 0.07514044943820224,
     "absences": [
      {
       "name": "Derrick Koehn",
@@ -916,7 +1004,7 @@
       "status": "s",
       "chance": 0,
       "news": "2nd yellow (Red) · 복귀 2027-01-10",
-      "weight": 0.0243
+      "weight": 0.0225
      },
      {
       "name": "Josip Juranovic",
@@ -924,7 +1012,15 @@
       "status": "d",
       "chance": 50,
       "news": "Illness",
-      "weight": 0.0198
+      "weight": 0.0183
+     },
+     {
+      "name": "Felix Uduokhai",
+      "pos": "D",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh · 복귀 2027-01-10",
+      "weight": 0.0169
      },
      {
       "name": "Rani Khedira",
@@ -932,7 +1028,7 @@
       "status": "d",
       "chance": 50,
       "news": "Physical discom",
-      "weight": 0.0152
+      "weight": 0.014
      },
      {
       "name": "Robert Skov",
@@ -940,34 +1036,34 @@
       "status": "d",
       "chance": 50,
       "news": "Knock",
-      "weight": 0.0038
+      "weight": 0.0035
      }
     ],
-    "n_out": 3,
+    "n_out": 4,
     "n_doubt": 3,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0138582506149172,
+   "mult": 1.0153308138912374,
    "lineup": null
   },
   "Werder Bremen": {
    "name": "Werder Bremen",
    "ko": "베르더 브레멘",
    "badge": "",
-   "elo": 1639.24,
+   "elo": 1636.03,
    "form": [
-    "L",
     "W",
     "D",
     "L",
+    "L",
     "L"
    ],
-   "xgf5": 1.2779999999999998,
-   "xga5": 1.9420000000000002,
+   "xgf5": 1.1960000000000002,
+   "xga5": 2.244,
    "pts": 19,
-   "rank": 7,
+   "rank": 10,
    "inj": {
-    "missing_share": 0.07401656314699791,
+    "missing_share": 0.07164328657314628,
     "absences": [
      {
       "name": "Marco Friedl",
@@ -975,7 +1071,7 @@
       "status": "s",
       "chance": 0,
       "news": "2nd yellow (Red) · 복귀 2027-01-10",
-      "weight": 0.0424
+      "weight": 0.0411
      },
      {
       "name": "Mitchell Weiser",
@@ -983,7 +1079,7 @@
       "status": "d",
       "chance": 50,
       "news": "Muscle",
-      "weight": 0.016
+      "weight": 0.0155
      },
      {
       "name": "Olivier Deman",
@@ -991,7 +1087,7 @@
       "status": "d",
       "chance": 50,
       "news": "Foot",
-      "weight": 0.0124
+      "weight": 0.012
      },
      {
       "name": "Salim Musah",
@@ -999,25 +1095,25 @@
       "status": "d",
       "chance": 50,
       "news": "Hamstring",
-      "weight": 0.0031
+      "weight": 0.003
      }
     ],
-    "n_out": 3,
+    "n_out": 4,
     "n_doubt": 4,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0079181256863166,
+   "mult": 1.0172486331519606,
    "lineup": null
   }
  },
  "matches": [],
  "track": {
   "live": {
-   "evaluated": 6,
-   "hits": 4,
-   "accuracy": 0.6667,
-   "log_loss": 0.9574,
-   "brier": 0.5604,
+   "evaluated": 8,
+   "hits": 5,
+   "accuracy": 0.625,
+   "log_loss": 0.9655,
+   "brier": 0.5691,
    "score_exact": 0
   },
   "by_outcome": {
@@ -1035,17 +1131,17 @@
    },
    "a": {
     "label": "원정승",
-    "picks": 0,
-    "hits": 0,
-    "accuracy": null
+    "picks": 2,
+    "hits": 1,
+    "accuracy": 0.5
    }
   },
   "market": {
-   "evaluated": 6,
-   "hits": 4,
-   "accuracy": 0.6667,
-   "log_loss": 0.8637,
-   "model_log_loss": 0.9574
+   "evaluated": 8,
+   "hits": 6,
+   "accuracy": 0.75,
+   "log_loss": 0.8387,
+   "model_log_loss": 0.9655
   },
   "pending": {
    "unlocked": 0,
@@ -1075,6 +1171,78 @@
    "archived": 8
   },
   "results": [
+   {
+    "fixture_id": 401884693,
+    "season": "2026-27",
+    "gameweek": 14,
+    "gw_label": "14R",
+    "kickoff_utc": "2026-12-20T18:30Z",
+    "kickoff_kst": "12.21 (월) 03:30",
+    "home_team": "Schalke 04",
+    "away_team": "M'gladbach",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-21 02:49",
+    "p": {
+     "h": 0.3234,
+     "d": 0.287,
+     "a": 0.3897
+    },
+    "predicted_score": "1-1",
+    "home_goals": 2,
+    "away_goals": 1,
+    "actual": "h",
+    "actual_ko": "홈승",
+    "pick": "a",
+    "pick_ko": "원정승",
+    "hit": false,
+    "log_loss": 1.1289,
+    "brier": 0.692,
+    "score_exact": false,
+    "market": {
+     "h": 0.3959,
+     "d": 0.2658,
+     "a": 0.3383
+    },
+    "market_pick": "h",
+    "market_hit": true,
+    "market_log_loss": 0.9266
+   },
+   {
+    "fixture_id": 401884694,
+    "season": "2026-27",
+    "gameweek": 14,
+    "gw_label": "14R",
+    "kickoff_utc": "2026-12-20T16:30Z",
+    "kickoff_kst": "12.21 (월) 01:30",
+    "home_team": "Union Berlin",
+    "away_team": "Hoffenheim",
+    "state": "lineup",
+    "locked_at_kst": "2026-12-21 00:49",
+    "p": {
+     "h": 0.3432,
+     "d": 0.2296,
+     "a": 0.4272
+    },
+    "predicted_score": "1-1",
+    "home_goals": 1,
+    "away_goals": 5,
+    "actual": "a",
+    "actual_ko": "원정승",
+    "pick": "a",
+    "pick_ko": "원정승",
+    "hit": true,
+    "log_loss": 0.8505,
+    "brier": 0.4986,
+    "score_exact": false,
+    "market": {
+     "h": 0.2259,
+     "d": 0.2259,
+     "a": 0.5482
+    },
+    "market_pick": "a",
+    "market_hit": true,
+    "market_log_loss": 0.6011
+   },
    {
     "fixture_id": 401884697,
     "season": "2026-27",

@@ -1,9 +1,45 @@
 {
  "version": 2,
- "updated_kst": "2026-12-22 07:05",
+ "updated_kst": "2026-12-23 06:01",
  "leagues": {
   "eng.1": {
    "results": [
+    {
+     "fixture_id": 155,
+     "season": "2026-27",
+     "gameweek": 16,
+     "gw_label": "16R",
+     "kickoff_utc": "2026-12-21T20:00Z",
+     "kickoff_kst": "12.22 (화) 05:00",
+     "home_team": "Chelsea",
+     "away_team": "Aston Villa",
+     "state": "lineup",
+     "locked_at_kst": "2026-12-22 04:35",
+     "p": {
+      "h": 0.3515,
+      "d": 0.2549,
+      "a": 0.3936
+     },
+     "predicted_score": "1-1",
+     "home_goals": 0,
+     "away_goals": 2,
+     "actual": "a",
+     "actual_ko": "원정승",
+     "pick": "a",
+     "pick_ko": "원정승",
+     "hit": true,
+     "log_loss": 0.9324,
+     "brier": 0.5562,
+     "score_exact": false,
+     "market": {
+      "h": 0.469,
+      "d": 0.2564,
+      "a": 0.2747
+     },
+     "market_pick": "h",
+     "market_hit": false,
+     "market_log_loss": 1.2921
+    },
     {
      "fixture_id": 151,
      "season": "2026-27",
@@ -1060,6 +1096,78 @@
   },
   "ger.1": {
    "results": [
+    {
+     "fixture_id": 401884693,
+     "season": "2026-27",
+     "gameweek": 14,
+     "gw_label": "14R",
+     "kickoff_utc": "2026-12-20T18:30Z",
+     "kickoff_kst": "12.21 (월) 03:30",
+     "home_team": "Schalke 04",
+     "away_team": "M'gladbach",
+     "state": "lineup",
+     "locked_at_kst": "2026-12-21 02:49",
+     "p": {
+      "h": 0.3234,
+      "d": 0.287,
+      "a": 0.3897
+     },
+     "predicted_score": "1-1",
+     "home_goals": 2,
+     "away_goals": 1,
+     "actual": "h",
+     "actual_ko": "홈승",
+     "pick": "a",
+     "pick_ko": "원정승",
+     "hit": false,
+     "log_loss": 1.1289,
+     "brier": 0.692,
+     "score_exact": false,
+     "market": {
+      "h": 0.3959,
+      "d": 0.2658,
+      "a": 0.3383
+     },
+     "market_pick": "h",
+     "market_hit": true,
+     "market_log_loss": 0.9266
+    },
+    {
+     "fixture_id": 401884694,
+     "season": "2026-27",
+     "gameweek": 14,
+     "gw_label": "14R",
+     "kickoff_utc": "2026-12-20T16:30Z",
+     "kickoff_kst": "12.21 (월) 01:30",
+     "home_team": "Union Berlin",
+     "away_team": "Hoffenheim",
+     "state": "lineup",
+     "locked_at_kst": "2026-12-21 00:49",
+     "p": {
+      "h": 0.3432,
+      "d": 0.2296,
+      "a": 0.4272
+     },
+     "predicted_score": "1-1",
+     "home_goals": 1,
+     "away_goals": 5,
+     "actual": "a",
+     "actual_ko": "원정승",
+     "pick": "a",
+     "pick_ko": "원정승",
+     "hit": true,
+     "log_loss": 0.8505,
+     "brier": 0.4986,
+     "score_exact": false,
+     "market": {
+      "h": 0.2259,
+      "d": 0.2259,
+      "a": 0.5482
+     },
+     "market_pick": "a",
+     "market_hit": true,
+     "market_log_loss": 0.6011
+    },
     {
      "fixture_id": 401884697,
      "season": "2026-27",

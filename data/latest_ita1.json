@@ -1,7 +1,7 @@
 {
  "build": "9f1bcf0298",
- "generated_at": "2026-12-21T19:05:05Z",
- "updated_kst": "2026-12-22 04:05",
+ "generated_at": "2026-12-22T21:01:55Z",
+ "updated_kst": "2026-12-23 06:01",
  "mode": "auto",
  "league": {
   "code": "ita.1",
@@ -13,13 +13,13 @@
  },
  "season": "2026-27",
  "gameweek": {
-  "id": 16,
-  "name": "16라운드"
+  "id": 17,
+  "name": "17라운드"
  },
- "subtitle": "2026-27 · 16라운드 · 5경기",
+ "subtitle": "2026-27 · 17라운드 · 10경기",
  "tags": [
-  "<b>2,050</b>경기 학습",
-  "다음 라운드 <b>5</b>경기",
+  "<b>2,060</b>경기 학습",
+  "다음 라운드 <b>10</b>경기",
   "SportsGambler 부상·징계 <b>20</b>팀 반영",
   "ESPN 선발 <b>0</b>팀",
   "ClubElo · 슈팅 기반 xG"
@@ -33,9 +33,9 @@
  },
  "gloss_source": "부상·징계 목록은 SportsGambler 에서 가져오며, 결장(부상·징계)은 0% · 출전 의심은 50% 가중치로 결손 전력을 계산합니다. 라리가·세리에 A·분데스리가는 2025-26 이전 공개 xG 가 없어 슈팅 기반 추정 xG(0.22×유효슈팅 + 0.07×그 외 슈팅)를 쓰고, 2026-27 은 제공되는 실제 xG 를 씁니다.",
  "counts": {
-  "history": 2050,
-  "train": 2050,
-  "round": 5
+  "history": 2060,
+  "train": 2060,
+  "round": 10
  },
  "sources": {
   "warnings": []
@@ -44,21 +44,21 @@
   "Atalanta": {
    "name": "Atalanta",
    "ko": "아탈란타",
-   "badge": "",
-   "elo": 1762.3,
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+   "elo": 1761.22,
    "form": [
-    "W",
     "D",
     "W",
     "D",
-    "W"
+    "W",
+    "D"
    ],
-   "xgf5": 2.192,
-   "xga5": 1.6780000000000002,
-   "pts": 22,
+   "xgf5": 2.248,
+   "xga5": 1.7180000000000004,
+   "pts": 23,
    "rank": 9,
    "inj": {
-    "missing_share": 0.03147810218978102,
+    "missing_share": 0.029436860068259386,
     "absences": [
      {
       "name": "Marco Carnesecchi",
@@ -66,7 +66,7 @@
       "status": "i",
       "chance": 0,
       "news": "Knee · 복귀 2027-01-05",
-      "weight": 0.0201
+      "weight": 0.0188
      },
      {
       "name": "Giacomo Raspadori",
@@ -74,34 +74,34 @@
       "status": "d",
       "chance": 50,
       "news": "Muscle",
-      "weight": 0.0114
+      "weight": 0.0107
      }
     ],
     "n_out": 3,
     "n_doubt": 1,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0395388854677965,
+   "mult": 1.0437584906701167,
    "lineup": null
   },
   "Bologna": {
    "name": "Bologna",
    "ko": "볼로냐",
-   "badge": "",
-   "elo": 1747.78,
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
+   "elo": 1761.65,
    "form": [
-    "W",
     "D",
     "D",
     "W",
-    "L"
+    "L",
+    "W"
    ],
-   "xgf5": 1.7580000000000002,
-   "xga5": 1.716,
-   "pts": 22,
+   "xgf5": 1.422,
+   "xga5": 1.6220000000000003,
+   "pts": 25,
    "rank": 8,
    "inj": {
-    "missing_share": 0.20378619153674832,
+    "missing_share": 0.19277108433734938,
     "absences": [
      {
       "name": "Tommaso Pobega",
@@ -109,7 +109,7 @@
       "status": "s",
       "chance": 0,
       "news": "Yellow cards · 복귀 2027-01-03",
-      "weight": 0.0813
+      "weight": 0.0733
      },
      {
       "name": "Riccardo Orsolini",
@@ -117,7 +117,7 @@
       "status": "i",
       "chance": 0,
       "news": "Low back · 복귀 2027-01-09",
-      "weight": 0.0535
+      "weight": 0.0482
      },
      {
       "name": "Lewis Ferguson",
@@ -125,7 +125,7 @@
       "status": "i",
       "chance": 0,
       "news": "Thigh · 복귀 2027-02-12",
-      "weight": 0.0501
+      "weight": 0.0452
      },
      {
       "name": "Emil Holm",
@@ -133,42 +133,42 @@
       "status": "i",
       "chance": 0,
       "news": "Thigh · 복귀 2027-01-31",
-      "weight": 0.0111
+      "weight": 0.01
      },
      {
-      "name": "Nikola Moro",
-      "pos": "M",
+      "name": "Rahim Alhassane",
+      "pos": "D",
       "status": "d",
       "chance": 50,
-      "news": "Other",
-      "weight": 0.0078
+      "news": "Illness",
+      "weight": 0.009
      }
     ],
     "n_out": 5,
-    "n_doubt": 2,
+    "n_doubt": 3,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.942542343246107,
+   "mult": 0.9518893760000935,
    "lineup": null
   },
   "Cagliari": {
    "name": "Cagliari",
    "ko": "칼리아리",
    "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
-   "elo": 1611.12,
+   "elo": 1604.17,
    "form": [
-    "W",
     "L",
     "L",
     "L",
-    "D"
+    "D",
+    "L"
    ],
-   "xgf5": 0.7220000000000001,
-   "xga5": 1.558,
+   "xgf5": 0.726,
+   "xga5": 1.4060000000000001,
    "pts": 17,
-   "rank": 12,
+   "rank": 13,
    "inj": {
-    "missing_share": 0.051246537396121894,
+    "missing_share": 0.04907161803713528,
     "absences": [
      {
       "name": "Raphael Kofler",
@@ -176,7 +176,7 @@
       "status": "i",
       "chance": 0,
       "news": "Knee · 복귀 2027-01-24",
-      "weight": 0.0194
+      "weight": 0.0186
      },
      {
       "name": "Roberto Gagliardini",
@@ -184,7 +184,15 @@
       "status": "s",
       "chance": 0,
       "news": "Yellow cards",
-      "weight": 0.0111
+      "weight": 0.0106
+     },
+     {
+      "name": "Kingstone Mutandwa",
+      "pos": "F",
+      "status": "i",
+      "chance": 0,
+      "news": "Ankle · 복귀 2027-01-02",
+      "weight": 0.0066
      },
      {
       "name": "Yerry Mina",
@@ -192,15 +200,7 @@
       "status": "d",
       "chance": 50,
       "news": "Other",
-      "weight": 0.0069
-     },
-     {
-      "name": "Kingstone Mutandwa",
-      "pos": "F",
-      "status": "i",
-      "chance": 0,
-      "news": "Ankle · 복귀 2026-12-31",
-      "weight": 0.0069
+      "weight": 0.0066
      },
      {
       "name": "Mattia Felici",
@@ -208,69 +208,77 @@
       "status": "i",
       "chance": 0,
       "news": "Cruciate ligame · 복귀 2027-07-01",
-      "weight": 0.0069
+      "weight": 0.0066
      }
     ],
     "n_out": 4,
     "n_doubt": 1,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0288752119791953,
+   "mult": 1.0331467870612856,
    "lineup": null
   },
   "Como": {
    "name": "Como",
    "ko": "코모",
-   "badge": "",
-   "elo": 1810.91,
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/2572.png",
+   "elo": 1813.82,
    "form": [
-    "L",
     "W",
     "W",
     "L",
-    "W"
+    "W",
+    "D"
    ],
-   "xgf5": 0.922,
-   "xga5": 1.274,
-   "pts": 32,
+   "xgf5": 1.246,
+   "xga5": 1.2360000000000002,
+   "pts": 33,
    "rank": 5,
    "inj": {
-    "missing_share": 0.007766990291262136,
+    "missing_share": 0.016605166051660517,
     "absences": [
+     {
+      "name": "Jayden Addai",
+      "pos": "F",
+      "status": "i",
+      "chance": 0,
+      "news": "Other · 복귀 2027-01-03",
+      "weight": 0.0092
+     },
      {
       "name": "Jesus Rodriguez",
       "pos": "F",
       "status": "i",
       "chance": 0,
       "news": "Knee · 복귀 2027-01-03",
-      "weight": 0.0078
+      "weight": 0.0074
      }
     ],
-    "n_out": 2,
+    "n_out": 3,
     "n_doubt": 0,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0521868087685475,
+   "mult": 1.0506355354701569,
    "lineup": null
   },
   "Fiorentina": {
    "name": "Fiorentina",
    "ko": "피오렌티나",
    "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/109.png",
-   "elo": 1651.54,
+   "elo": 1637.68,
    "form": [
-    "D",
     "L",
     "L",
     "W",
+    "L",
     "L"
    ],
-   "xgf5": 1.9419999999999997,
-   "xga5": 1.1539999999999997,
+   "xgf5": 1.716,
+   "xga5": 1.034,
    "pts": 12,
-   "rank": 16,
+   "rank": 17,
    "inj": {
-    "missing_share": 0.15869565217391302,
+    "missing_share": 0.16940451745379873,
     "absences": [
      {
       "name": "Giovanni Fabbian",
@@ -278,7 +286,7 @@
       "status": "s",
       "chance": 0,
       "news": "Red card (direct) · 복귀 2027-01-03",
-      "weight": 0.0641
+      "weight": 0.0606
      },
      {
       "name": "Christ Inao Oulai",
@@ -286,7 +294,7 @@
       "status": "s",
       "chance": 0,
       "news": "2nd yellow (Red) · 복귀 2027-01-05",
-      "weight": 0.0402
+      "weight": 0.038
      },
      {
       "name": "Marin Pongracic",
@@ -294,7 +302,15 @@
       "status": "i",
       "chance": 0,
       "news": "Thigh · 복귀 2027-01-05",
-      "weight": 0.0272
+      "weight": 0.0257
+     },
+     {
+      "name": "Simon Sohm",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0195
      },
      {
       "name": "Luca Ranieri",
@@ -302,42 +318,34 @@
       "status": "s",
       "chance": 0,
       "news": "Red card (direct)",
-      "weight": 0.0174
-     },
-     {
-      "name": "Moise Kean",
-      "pos": "F",
-      "status": "d",
-      "chance": 50,
-      "news": "Lower leg",
-      "weight": 0.0098
+      "weight": 0.0164
      }
     ],
     "n_out": 5,
-    "n_doubt": 1,
+    "n_doubt": 3,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9688634751161496,
+   "mult": 0.9655680946759148,
    "lineup": null
   },
   "Frosinone": {
    "name": "Frosinone",
    "ko": "프로시노네",
    "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/4057.png",
-   "elo": 1673.52,
+   "elo": 1659.07,
    "form": [
-    "L",
     "L",
     "W",
     "D",
-    "W"
+    "W",
+    "L"
    ],
-   "xgf5": 1.9280000000000002,
-   "xga5": 1.6219999999999999,
+   "xgf5": 2.0460000000000003,
+   "xga5": 1.988,
    "pts": 27,
-   "rank": 6,
+   "rank": 7,
    "inj": {
-    "missing_share": 0.0344,
+    "missing_share": 0.03469079939668175,
     "absences": [
      {
       "name": "Ilario Monterisi",
@@ -345,34 +353,42 @@
       "status": "s",
       "chance": 0,
       "news": "Yellow cards · 복귀 2027-01-02",
-      "weight": 0.0344
+      "weight": 0.0324
+     },
+     {
+      "name": "Omar Fayed",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0023
      }
     ],
     "n_out": 1,
-    "n_doubt": 0,
+    "n_doubt": 1,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.037969627851171,
+   "mult": 1.0409295735592594,
    "lineup": null
   },
   "Genoa": {
    "name": "Genoa",
    "ko": "제노아",
    "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/3263.png",
-   "elo": 1644.19,
+   "elo": 1623.88,
    "form": [
-    "L",
     "W",
     "L",
     "D",
+    "L",
     "L"
    ],
-   "xgf5": 1.198,
-   "xga5": 1.7920000000000003,
+   "xgf5": 1.0219999999999998,
+   "xga5": 2.016,
    "pts": 17,
-   "rank": 11,
+   "rank": 14,
    "inj": {
-    "missing_share": 0.08641975308641975,
+    "missing_share": 0.0831353919239905,
     "absences": [
      {
       "name": "Lorenzo Colombo",
@@ -380,7 +396,7 @@
       "status": "i",
       "chance": 0,
       "news": "Knee · 복귀 2027-06-01",
-      "weight": 0.0494
+      "weight": 0.0475
      },
      {
       "name": "Vitinha",
@@ -388,34 +404,34 @@
       "status": "s",
       "chance": 0,
       "news": "Yellow cards",
-      "weight": 0.037
+      "weight": 0.0356
      }
     ],
     "n_out": 3,
     "n_doubt": 0,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0096233070032266,
+   "mult": 1.0144735515050043,
    "lineup": null
   },
   "Inter": {
    "name": "Inter",
    "ko": "인터 밀란",
-   "badge": "",
-   "elo": 1943.1,
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
+   "elo": 1949.22,
    "form": [
-    "W",
     "D",
     "W",
     "D",
-    "D"
+    "D",
+    "W"
    ],
-   "xgf5": 2.5620000000000003,
-   "xga5": 1.5100000000000002,
-   "pts": 34,
+   "xgf5": 2.554,
+   "xga5": 1.81,
+   "pts": 37,
    "rank": 2,
    "inj": {
-    "missing_share": 0.18373071528751755,
+    "missing_share": 0.18271683673469388,
     "absences": [
      {
       "name": "Andy Diouf",
@@ -423,7 +439,7 @@
       "status": "i",
       "chance": 0,
       "news": "Muscle · 복귀 2027-01-03",
-      "weight": 0.0603
+      "weight": 0.0548
      },
      {
       "name": "Carlos Augusto",
@@ -431,7 +447,7 @@
       "status": "i",
       "chance": 0,
       "news": "Calf · 복귀 2027-01-06",
-      "weight": 0.0519
+      "weight": 0.0472
      },
      {
       "name": "Hakan Calhanoglu",
@@ -439,7 +455,7 @@
       "status": "i",
       "chance": 0,
       "news": "Other · 복귀 2027-01-03",
-      "weight": 0.0456
+      "weight": 0.0415
      },
      {
       "name": "Piotr Zielinski",
@@ -447,34 +463,42 @@
       "status": "d",
       "chance": 50,
       "news": "Foot",
-      "weight": 0.0259
+      "weight": 0.0236
+     },
+     {
+      "name": "Ebenezer Akinsanmiro",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Lower leg",
+      "weight": 0.0156
      }
     ],
     "n_out": 3,
-    "n_doubt": 1,
+    "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9543391594289329,
+   "mult": 0.9577990470852982,
    "lineup": null
   },
   "Juventus": {
    "name": "Juventus",
    "ko": "유벤투스",
-   "badge": "",
-   "elo": 1778.27,
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/111.png",
+   "elo": 1803.3,
    "form": [
-    "D",
     "W",
     "L",
     "W",
-    "L"
+    "L",
+    "W"
    ],
-   "xgf5": 1.5560000000000003,
-   "xga5": 1.0100000000000002,
-   "pts": 24,
-   "rank": 7,
+   "xgf5": 1.568,
+   "xga5": 0.772,
+   "pts": 27,
+   "rank": 6,
    "inj": {
-    "missing_share": 0.12896825396825398,
+    "missing_share": 0.11980108499095841,
     "absences": [
      {
       "name": "Gleison Bremer",
@@ -482,7 +506,7 @@
       "status": "s",
       "chance": 0,
       "news": "Yellow cards",
-      "weight": 0.0863
+      "weight": 0.0787
      },
      {
       "name": "Juan Cabal",
@@ -490,7 +514,7 @@
       "status": "i",
       "chance": 0,
       "news": "Groin · 복귀 2027-02-05",
-      "weight": 0.0268
+      "weight": 0.0244
      },
      {
       "name": "Manuel Locatelli",
@@ -498,34 +522,42 @@
       "status": "i",
       "chance": 0,
       "news": "Knee · 복귀 2027-03-12",
-      "weight": 0.0159
+      "weight": 0.0145
+     },
+     {
+      "name": "Kenan Yildiz",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
+      "news": "Illness",
+      "weight": 0.0023
      }
     ],
     "n_out": 4,
-    "n_doubt": 1,
+    "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9858322222560548,
+   "mult": 0.9939820438206486,
    "lineup": null
   },
   "Lazio": {
    "name": "Lazio",
    "ko": "라치오",
    "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/112.png",
-   "elo": 1842.56,
+   "elo": 1857.01,
    "form": [
-    "D",
     "W",
     "W",
     "D",
+    "W",
     "W"
    ],
-   "xgf5": 1.534,
-   "xga5": 1.5859999999999999,
-   "pts": 39,
+   "xgf5": 1.9240000000000002,
+   "xga5": 1.6600000000000001,
+   "pts": 42,
    "rank": 1,
    "inj": {
-    "missing_share": 0.234527687296417,
+    "missing_share": 0.21623563218390804,
     "absences": [
      {
       "name": "Nuno Tavares",
@@ -533,7 +565,7 @@
       "status": "s",
       "chance": 0,
       "news": "Yellow cards",
-      "weight": 0.066
+      "weight": 0.0582
      },
      {
       "name": "Kenneth Taylor",
@@ -541,7 +573,7 @@
       "status": "s",
       "chance": 0,
       "news": "Yellow cards",
-      "weight": 0.0619
+      "weight": 0.0546
      },
      {
       "name": "Alfonso Pedraza",
@@ -549,7 +581,7 @@
       "status": "i",
       "chance": 0,
       "news": "Muscle · 복귀 2027-01-02",
-      "weight": 0.0375
+      "weight": 0.033
      },
      {
       "name": "Nicolo Rovella",
@@ -557,42 +589,42 @@
       "status": "s",
       "chance": 0,
       "news": "Red card (direct)",
-      "weight": 0.0358
+      "weight": 0.0316
      },
      {
       "name": "Fisayo Dele-Bashiru",
       "pos": "M",
       "status": "d",
       "chance": 50,
-      "news": "Other",
-      "weight": 0.0334
+      "news": "Ankle",
+      "weight": 0.0295
      }
     ],
     "n_out": 5,
-    "n_doubt": 1,
+    "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.924167646616768,
+   "mult": 0.9379525796939596,
    "lineup": null
   },
   "Lecce": {
    "name": "Lecce",
    "ko": "레체",
-   "badge": "",
-   "elo": 1575.97,
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+   "elo": 1569.85,
    "form": [
-    "D",
     "L",
     "L",
     "W",
+    "L",
     "L"
    ],
-   "xgf5": 0.9560000000000001,
-   "xga5": 1.6179999999999999,
+   "xgf5": 1.248,
+   "xga5": 1.8,
    "pts": 13,
-   "rank": 15,
+   "rank": 16,
    "inj": {
-    "missing_share": 0.037436548223350255,
+    "missing_share": 0.035035629453681716,
     "absences": [
      {
       "name": "Santiago Pierotti",
@@ -600,7 +632,7 @@
       "status": "i",
       "chance": 0,
       "news": "Ankle",
-      "weight": 0.0178
+      "weight": 0.0166
      },
      {
       "name": "Medon Berisha",
@@ -608,7 +640,7 @@
       "status": "d",
       "chance": 50,
       "news": "Other",
-      "weight": 0.0133
+      "weight": 0.0125
      },
      {
       "name": "Omri Gandelman",
@@ -616,34 +648,34 @@
       "status": "d",
       "chance": 50,
       "news": "Low back",
-      "weight": 0.0063
+      "weight": 0.0059
      }
     ],
     "n_out": 2,
     "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0363362772629565,
+   "mult": 1.040743635278874,
    "lineup": null
   },
   "Milan": {
    "name": "Milan",
    "ko": "AC 밀란",
    "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
-   "elo": 1844.57,
+   "elo": 1841.67,
    "form": [
     "W",
     "W",
     "W",
-    "W",
+    "D",
     "D"
    ],
-   "xgf5": 1.3699999999999999,
-   "xga5": 0.96,
-   "pts": 34,
+   "xgf5": 1.568,
+   "xga5": 1.096,
+   "pts": 35,
    "rank": 3,
    "inj": {
-    "missing_share": 0.1695352839931153,
+    "missing_share": 0.16200657894736842,
     "absences": [
      {
       "name": "Adrien Rabiot",
@@ -651,7 +683,7 @@
       "status": "d",
       "chance": 50,
       "news": "Other",
-      "weight": 0.0749
+      "weight": 0.0715
      },
      {
       "name": "Mario Gila",
@@ -659,7 +691,7 @@
       "status": "i",
       "chance": 0,
       "news": "Knee · 복귀 2027-10-15",
-      "weight": 0.0353
+      "weight": 0.0337
      },
      {
       "name": "Samuel Chukwueze",
@@ -667,7 +699,7 @@
       "status": "i",
       "chance": 0,
       "news": "Hip · 복귀 2027-02-14",
-      "weight": 0.0293
+      "weight": 0.028
      },
      {
       "name": "Alexis Saelemaekers",
@@ -675,7 +707,7 @@
       "status": "i",
       "chance": 0,
       "news": "Ankle · 복귀 2027-03-13",
-      "weight": 0.0155
+      "weight": 0.0148
      },
      {
       "name": "Pervis Estupinan",
@@ -683,34 +715,34 @@
       "status": "d",
       "chance": 50,
       "news": "Knee",
-      "weight": 0.0095
+      "weight": 0.009
      }
     ],
     "n_out": 5,
     "n_doubt": 4,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9626016679299613,
+   "mult": 0.9698586176847587,
    "lineup": null
   },
   "Monza": {
    "name": "Monza",
    "ko": "몬차",
    "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/4007.png",
-   "elo": 1609.66,
+   "elo": 1620.82,
    "form": [
-    "L",
     "W",
     "L",
+    "W",
     "W",
     "W"
    ],
-   "xgf5": 1.114,
-   "xga5": 1.764,
-   "pts": 16,
-   "rank": 14,
+   "xgf5": 1.1480000000000001,
+   "xga5": 1.7440000000000002,
+   "pts": 19,
+   "rank": 12,
    "inj": {
-    "missing_share": 0.022817460317460316,
+    "missing_share": 0.02121771217712177,
     "absences": [
      {
       "name": "Samuele Birindelli",
@@ -718,34 +750,34 @@
       "status": "d",
       "chance": 50,
       "news": "Foot",
-      "weight": 0.0228
+      "weight": 0.0212
      }
     ],
     "n_out": 0,
     "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0441763835247673,
+   "mult": 1.0481686723914916,
    "lineup": null
   },
   "Napoli": {
    "name": "Napoli",
    "ko": "나폴리",
-   "badge": "",
-   "elo": 1794.36,
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/114.png",
+   "elo": 1795.44,
    "form": [
-    "D",
     "W",
     "D",
     "L",
+    "D",
     "D"
    ],
-   "xgf5": 2.004,
-   "xga5": 0.8699999999999999,
-   "pts": 20,
+   "xgf5": 1.85,
+   "xga5": 1.026,
+   "pts": 21,
    "rank": 10,
    "inj": {
-    "missing_share": 0.14130434782608697,
+    "missing_share": 0.19779116465863456,
     "absences": [
      {
       "name": "Kevin De Bruyne",
@@ -753,7 +785,7 @@
       "status": "d",
       "chance": 50,
       "news": "Ankle",
-      "weight": 0.0576
+      "weight": 0.0532
      },
      {
       "name": "Antonio Vergara",
@@ -761,7 +793,23 @@
       "status": "i",
       "chance": 0,
       "news": "Muscle · 복귀 2027-01-17",
-      "weight": 0.0446
+      "weight": 0.0412
+     },
+     {
+      "name": "Giovanni Di Lorenzo",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0281
+     },
+     {
+      "name": "Amir Rrahmani",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0191
      },
      {
       "name": "Giovane Nascimento",
@@ -769,58 +817,50 @@
       "status": "d",
       "chance": 50,
       "news": "Muscle",
-      "weight": 0.0152
-     },
-     {
-      "name": "Alex Meret",
-      "pos": "G",
-      "status": "i",
-      "chance": 0,
-      "news": "Low back · 복귀 2027-01-30",
-      "weight": 0.0152
-     },
-     {
-      "name": "Sam Beukema",
-      "pos": "D",
-      "status": "d",
-      "chance": 50,
-      "news": "Thigh",
-      "weight": 0.0087
+      "weight": 0.0141
      }
     ],
-    "n_out": 3,
-    "n_doubt": 4,
+    "n_out": 4,
+    "n_doubt": 7,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9788263435610319,
+   "mult": 0.9489249048457351,
    "lineup": null
   },
   "Parma": {
    "name": "Parma",
    "ko": "파르마",
-   "badge": "",
-   "elo": 1604.52,
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/115.png",
+   "elo": 1589.76,
    "form": [
     "L",
     "L",
     "L",
-    "L",
-    "W"
+    "W",
+    "L"
    ],
-   "xgf5": 1.076,
-   "xga5": 2.424,
+   "xgf5": 0.976,
+   "xga5": 2.456,
    "pts": 11,
-   "rank": 18,
+   "rank": 20,
    "inj": {
-    "missing_share": 0.036011080332409975,
+    "missing_share": 0.04896907216494845,
     "absences": [
      {
       "name": "Pontus Almqvist",
       "pos": "F",
       "status": "d",
       "chance": 50,
+      "news": "Thigh",
+      "weight": 0.0303
+     },
+     {
+      "name": "Sascha Britschgi",
+      "pos": "D",
+      "status": "d",
+      "chance": 50,
       "news": "Other",
-      "weight": 0.0325
+      "weight": 0.0155
      },
      {
       "name": "Lautaro Valenti",
@@ -828,34 +868,34 @@
       "status": "d",
       "chance": 50,
       "news": "Banned by club",
-      "weight": 0.0035
+      "weight": 0.0032
      }
     ],
     "n_out": 0,
-    "n_doubt": 2,
+    "n_doubt": 3,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.037103352704209,
+   "mult": 1.0332024916150284,
    "lineup": null
   },
   "Roma": {
    "name": "Roma",
    "ko": "AS 로마",
    "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
-   "elo": 1868.25,
+   "elo": 1843.22,
    "form": [
     "W",
     "W",
-    "W",
+    "L",
     "L",
     "L"
    ],
-   "xgf5": 2.882,
-   "xga5": 1.2600000000000002,
+   "xgf5": 2.318,
+   "xga5": 1.704,
    "pts": 33,
    "rank": 4,
    "inj": {
-    "missing_share": 0.11396526772793057,
+    "missing_share": 0.11492220650636492,
     "absences": [
      {
       "name": "Wesley",
@@ -863,7 +903,7 @@
       "status": "s",
       "chance": 0,
       "news": "Red card (direct)",
-      "weight": 0.055
+      "weight": 0.0537
      },
      {
       "name": "Gianluca Mancini",
@@ -871,7 +911,7 @@
       "status": "i",
       "chance": 0,
       "news": "Ankle · 복귀 2027-01-05",
-      "weight": 0.0304
+      "weight": 0.0297
      },
      {
       "name": "Nahuel Molina",
@@ -879,7 +919,7 @@
       "status": "d",
       "chance": 50,
       "news": "Thigh",
-      "weight": 0.0159
+      "weight": 0.0156
      },
      {
       "name": "Artem Dovbyk",
@@ -887,42 +927,42 @@
       "status": "d",
       "chance": 50,
       "news": "Thigh",
-      "weight": 0.009
+      "weight": 0.0088
      },
      {
-      "name": "Lorenzo Pellegrini",
-      "pos": "M",
-      "status": "i",
-      "chance": 0,
-      "news": "Thigh · 복귀 2027-01-17",
-      "weight": 0.0036
+      "name": "Pierluigi Gollini",
+      "pos": "G",
+      "status": "d",
+      "chance": 50,
+      "news": "Other",
+      "weight": 0.0035
      }
     ],
     "n_out": 4,
-    "n_doubt": 2,
+    "n_doubt": 3,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9942861511722842,
+   "mult": 0.9967330220113069,
    "lineup": null
   },
   "Sassuolo": {
    "name": "Sassuolo",
    "ko": "사수올로",
-   "badge": "",
-   "elo": 1589.35,
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/3997.png",
+   "elo": 1604.1,
    "form": [
-    "L",
     "L",
     "D",
     "L",
+    "W",
     "W"
    ],
-   "xgf5": 0.9600000000000002,
-   "xga5": 2.374,
-   "pts": 12,
-   "rank": 17,
+   "xgf5": 1.64,
+   "xga5": 1.816,
+   "pts": 15,
+   "rank": 15,
    "inj": {
-    "missing_share": 0.11757990867579908,
+    "missing_share": 0.10341365461847389,
     "absences": [
      {
       "name": "Vasilije Adzic",
@@ -930,7 +970,7 @@
       "status": "i",
       "chance": 0,
       "news": "Knee · 복귀 2027-06-05",
-      "weight": 0.0833
+      "weight": 0.0733
      },
      {
       "name": "Jay Idzes",
@@ -938,34 +978,34 @@
       "status": "s",
       "chance": 0,
       "news": "Yellow cards",
-      "weight": 0.0342
+      "weight": 0.0301
      }
     ],
     "n_out": 3,
     "n_doubt": 2,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9922559483586305,
+   "mult": 1.0031922877580604,
    "lineup": null
   },
   "Torino": {
    "name": "Torino",
    "ko": "토리노",
    "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/239.png",
-   "elo": 1650.39,
+   "elo": 1657.34,
    "form": [
-    "D",
     "L",
     "L",
     "D",
-    "D"
+    "D",
+    "W"
    ],
-   "xgf5": 1.006,
-   "xga5": 1.614,
-   "pts": 16,
-   "rank": 13,
+   "xgf5": 1.1019999999999999,
+   "xga5": 1.764,
+   "pts": 19,
+   "rank": 11,
    "inj": {
-    "missing_share": 0.0870488322717622,
+    "missing_share": 0.13604417670682734,
     "absences": [
      {
       "name": "Pietro Comuzzo",
@@ -973,7 +1013,15 @@
       "status": "s",
       "chance": 0,
       "news": "2nd yellow (Red) · 복귀 2027-01-02",
-      "weight": 0.0563
+      "weight": 0.0532
+     },
+     {
+      "name": "Rolando Mandragora",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Muscle",
+      "weight": 0.0457
      },
      {
       "name": "Ivan Ilic",
@@ -981,42 +1029,50 @@
       "status": "d",
       "chance": 50,
       "news": "Thigh",
-      "weight": 0.0159
+      "weight": 0.0151
      },
      {
       "name": "Ardian Ismajli",
       "pos": "D",
       "status": "d",
       "chance": 50,
+      "news": "Hamstring",
+      "weight": 0.0141
+     },
+     {
+      "name": "Duvan Zapata",
+      "pos": "F",
+      "status": "d",
+      "chance": 50,
       "news": "Other",
-      "weight": 0.0149
+      "weight": 0.008
      }
     ],
     "n_out": 2,
-    "n_doubt": 2,
+    "n_doubt": 4,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0092756405648868,
+   "mult": 0.984767920391608,
    "lineup": null
   },
   "Udinese": {
    "name": "Udinese",
    "ko": "우디네세",
-   "badge": "",
-   "elo": 1585.51,
+   "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/118.png",
+   "elo": 1605.82,
    "form": [
-    "L",
     "D",
     "W",
     "L",
-    "L"
+    "L",
+    "W"
    ],
-   "xgf5": 1.09,
-   "xga5": 1.4140000000000001,
-   "pts": 9,
-   "rank": 20,
+   "xgf5": 1.234,
+   "xga5": 1.1640000000000001,
+   "pts": 12,
+   "rank": 18,
    "inj": {
-    "missing_share": 0.22475961538461542,
+    "missing_share": 0.20594713656387664,
     "absences": [
      {
       "name": "Hassane Kamara",
@@ -1024,7 +1080,7 @@
       "status": "s",
       "chance": 0,
       "news": "Yellow cards",
-      "weight": 0.1106
+      "weight": 0.1013
      },
      {
       "name": "Keinan Davis",
@@ -1032,7 +1088,7 @@
       "status": "i",
       "chance": 0,
       "news": "Other · 복귀 2027-02-05",
-      "weight": 0.0481
+      "weight": 0.0441
      },
      {
       "name": "Sandi Lovric",
@@ -1040,7 +1096,7 @@
       "status": "s",
       "chance": 0,
       "news": "Yellow cards",
-      "weight": 0.0349
+      "weight": 0.0319
      },
      {
       "name": "Thomas Kristensen",
@@ -1048,7 +1104,7 @@
       "status": "s",
       "chance": 0,
       "news": "Yellow cards",
-      "weight": 0.0216
+      "weight": 0.0198
      },
      {
       "name": "Alessandro Zanoli",
@@ -1056,103 +1112,119 @@
       "status": "i",
       "chance": 0,
       "news": "Thigh · 복귀 2027-01-03",
-      "weight": 0.0096
+      "weight": 0.0088
      }
     ],
     "n_out": 6,
     "n_doubt": 0,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 0.9300455334293118,
+   "mult": 0.9440887720412672,
    "lineup": null
   },
   "Venezia": {
    "name": "Venezia",
    "ko": "베네치아",
    "badge": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
-   "elo": 1580.02,
+   "elo": 1568.86,
    "form": [
-    "W",
     "L",
     "D",
     "W",
-    "D"
+    "D",
+    "L"
    ],
-   "xgf5": 1.564,
-   "xga5": 1.138,
+   "xgf5": 1.512,
+   "xga5": 1.236,
    "pts": 11,
    "rank": 19,
    "inj": {
-    "missing_share": 0.0035714285714285713,
+    "missing_share": 0.0629973474801061,
     "absences": [
+     {
+      "name": "Kike Perez",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Illness",
+      "weight": 0.0298
+     },
+     {
+      "name": "John Yeboah",
+      "pos": "M",
+      "status": "d",
+      "chance": 50,
+      "news": "Illness",
+      "weight": 0.0298
+     },
      {
       "name": "Bartol Franjic",
       "pos": "D",
       "status": "d",
       "chance": 50,
       "news": "Shoulder",
-      "weight": 0.0036
+      "weight": 0.0033
      }
     ],
     "n_out": 1,
-    "n_doubt": 4,
+    "n_doubt": 6,
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
-   "mult": 1.0544089974613173,
+   "mult": 1.0255540043622142,
    "lineup": null
   }
  },
  "matches": [
   {
    "id": 401875057,
-   "gw": "16R",
+   "gw": "17R",
    "kickoff_utc": "2027-01-02T11:30Z",
    "kst": "1.2 (토) 20:30",
    "home": "Cagliari",
    "away": "Genoa",
    "p": {
-    "h": 0.3475268740278945,
-    "d": 0.3135375629550553,
-    "a": 0.3389355630170502
+    "h": 0.3784149076384369,
+    "d": 0.30244427012093866,
+    "a": 0.31914082224062446
    },
    "p_dc": {
-    "h": 0.35671172617675545,
-    "d": 0.2877743051700694,
-    "a": 0.35551396865317514
+    "h": 0.35424896596263844,
+    "d": 0.2928759399223469,
+    "a": 0.3528750941150147
    },
    "p_lgbm": {
-    "h": 0.333749595804603,
-    "d": 0.35218244963253414,
-    "a": 0.3140679545628628
+    "h": 0.4146638201521346,
+    "d": 0.3167967654188264,
+    "a": 0.26853941442903906
    },
    "lambda": {
-    "h": 1.0733786761612178,
-    "a": 1.0710247448908812
+    "h": 1.0445961399264727,
+    "a": 1.0419267525424427
    },
    "scores": [
     {
-     "s": "1-1",
-     "p": 0.13064061110537345
-    },
-    {
      "s": "1-0",
-     "p": 0.12975723935072453
+     "p": 0.13357888256076964
     },
     {
      "s": "0-1",
-     "p": 0.1294815036994593
+     "p": 0.13324756259959203
+    },
+    {
+     "s": "1-1",
+     "p": 0.131164171170667
     },
     {
      "s": "0-0",
-     "p": 0.11311494081662973
+     "p": 0.12019301947078728
     },
     {
      "s": "2-1",
-     "p": 0.07227274989573032
+     "p": 0.07055698670689395
     },
     {
      "s": "1-2",
-     "p": 0.07211425495843454
+     "p": 0.07037668359933719
     }
    ],
    "market": {
@@ -1163,8 +1235,8 @@
    },
    "state": "injury",
    "adj": {
-    "home": 1.0288752119791953,
-    "away": 1.0096233070032266,
+    "home": 1.0331467870612856,
+    "away": 1.0144735515050043,
     "basis": [
      "부상·징계",
      "부상·징계"
@@ -1172,80 +1244,75 @@
    },
    "explain": {
     "pick": "h",
-    "summary": "홈승 35%로 가장 높습니다 — 칼리아리 우위 지표(휴식 21일 대 19일, 결손 5% 대 9%)가 반영됐습니다. 다만 Elo 1,611로 상대(1,644)보다 33 낮음.",
+    "summary": "홈승 38%로 가장 높습니다 — 칼리아리 우위 지표(결손 5% 대 8%)가 반영됐습니다. 다만 최근 5경기 xG 0.73·xGA 1.41(상대 1.02·2.02).",
     "score": {
      "modal": {
-      "s": "1-1",
-      "p": 0.13064061110537345,
-      "o": "d"
+      "s": "1-0",
+      "p": 0.13357888256076964,
+      "o": "h"
      },
-     "note": "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다. 1-1(13%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 31%로 홈승 35%보다 낮습니다. 홈승 쪽에서 가장 높은 스코어는 1-0입니다. 모델도 갈렸습니다 — Dixon-Coles는 홈승 36%, LightGBM은 무승부 35%로 봐서 앙상블이 홈승 35%로 정해졌습니다.",
-     "lines": [
-      "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다.",
-      "1-1(13%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 31%로 홈승 35%보다 낮습니다.",
-      "홈승 쪽에서 가장 높은 스코어는 1-0입니다.",
-      "모델도 갈렸습니다 — Dixon-Coles는 홈승 36%, LightGBM은 무승부 35%로 봐서 앙상블이 홈승 35%로 정해졌습니다."
-     ],
-     "short": "최빈 스코어 1-1은 단일 스코어 기준입니다 — 무승부 전체 31% vs 홈승 35%.",
+     "note": null,
+     "lines": [],
+     "short": null,
      "pick_score": "1-0"
     },
     "lam": {
      "base": {
-      "h": 1.379604631999956,
-      "a": 1.1802437831238697
+      "h": 1.381157500477319,
+      "a": 1.2053312115105381
      },
      "att": {
-      "h": 0.7138469205562781,
-      "a": 0.8261497338806926
+      "h": 0.6910927077440004,
+      "a": 0.7964826239753847
      },
      "dfn": {
-      "h": 1.0593281787554514,
-      "a": 1.0879517834261734
+      "h": 1.0592704828022501,
+      "a": 1.0698274867831115
      },
      "adj": {
-      "h": 1.0288752119791953,
-      "a": 1.0096233070032266
+      "h": 1.0331467870612856,
+      "a": 1.0144735515050043
      },
      "raw": {
-      "h": 1.0432544818495664,
-      "a": 1.0608161850679803
+      "h": 1.0110820195238222,
+      "a": 1.027061524666376
      },
      "final": {
-      "h": 1.073378676161218,
-      "a": 1.071024744890881
+      "h": 1.044596139926473,
+      "a": 1.041926752542443
      },
      "params": {
-      "gamma": 0.15607594656253446,
-      "rho": 0.029877468316295036,
-      "dbar": 0.1657210130072721,
+      "gamma": 0.13616752256281042,
+      "rho": 0.029057267774825313,
+      "dbar": 0.1867543934984386,
       "teams": 20,
       "beta": 0.0
      }
     },
     "models": {
      "dc": {
-      "h": 0.35671172617675545,
-      "d": 0.2877743051700694,
-      "a": 0.35551396865317514
+      "h": 0.35424896596263844,
+      "d": 0.2928759399223469,
+      "a": 0.3528750941150147
      },
      "lgbm": {
-      "h": 0.333749595804603,
-      "d": 0.35218244963253414,
-      "a": 0.3140679545628628
+      "h": 0.4146638201521346,
+      "d": 0.3167967654188264,
+      "a": 0.26853941442903906
      },
      "blend": {
-      "h": 0.3475268740278945,
-      "d": 0.3135375629550553,
-      "a": 0.3389355630170502
+      "h": 0.3784149076384369,
+      "d": 0.30244427012093866,
+      "a": 0.31914082224062446
      },
-     "note": "Dixon-Coles(득점 통계 모델)는 홈승 36%, LightGBM(AI 지표 모델)은 무승부 35%로 봤습니다. 가장 크게 갈린 항목은 무승부입니다 — Dixon-Coles(득점 통계) 29% vs LightGBM(AI 지표) 35%, 차이 6%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 35%입니다."
+     "note": "Dixon-Coles(득점 통계 모델)는 홈승 35%, LightGBM(AI 지표 모델)은 홈승 41%로 봤습니다. 가장 크게 갈린 항목은 원정승입니다 — Dixon-Coles(득점 통계) 35% vs LightGBM(AI 지표) 27%, 차이 8%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 38%입니다."
     },
     "market": {
      "available": true,
      "model": {
-      "h": 0.3475268740278945,
-      "d": 0.3135375629550553,
-      "a": 0.3389355630170502
+      "h": 0.3784149076384369,
+      "d": 0.30244427012093866,
+      "a": 0.31914082224062446
      },
      "market": {
       "h": 0.3413173652694611,
@@ -1253,71 +1320,71 @@
       "a": 0.3413173652694611
      },
      "edge": {
-      "h": 0.006209508758433402,
-      "d": -0.003827706506022488,
-      "a": -0.002381802252410914
+      "h": 0.03709754236897578,
+      "d": -0.01492099934013913,
+      "a": -0.02217654302883665
      },
      "book": "DraftKings",
-     "note": "시장과 차이가 0.6%p로 사실상 같은 확률입니다(시장 홈승 34.1% · 모델 34.8%)."
+     "note": "시장(마진 제거)은 홈승 34%, 모델은 38% — 모델이 4%p 높게 봅니다. 칼리아리 우위 지표(결손 5% 대 8%)를 시장보다 크게 반영했습니다."
     },
     "dc_grid": {
      "n": 5,
      "cells": [
       [
-       0.11311494081662973,
-       0.1294815036994593,
-       0.06718435586622669,
-       0.02398536920076122,
-       0.006422230982339718
+       0.12019301947078728,
+       0.13324756259959203,
+       0.06737214595134428,
+       0.023398947080966542,
+       0.006094997236245983
       ],
       [
-       0.12975723935072453,
-       0.13064061110537345,
-       0.07211425495843454,
-       0.02574538383995112,
-       0.0068934857898253635
+       0.13357888256076964,
+       0.131164171170667,
+       0.07037668359933719,
+       0.024442449799121458,
+       0.0063668105858450735
       ],
       [
-       0.0674800001031663,
-       0.07227274989573032,
-       0.038702951759818506,
-       0.013817273011694574,
-       0.0036996603256094582
+       0.06771779929320879,
+       0.07055698670689395,
+       0.03675760601434716,
+       0.012766244355254433,
+       0.003325372880808384
       ],
       [
-       0.024143864392698496,
-       0.02585867620186994,
-       0.013847641041161825,
-       0.004943722071150282,
-       0.001323712167516287
+       0.0235792505820005,
+       0.024567851986288285,
+       0.012798951118508378,
+       0.004445189858285633,
+       0.0011578905583695372
       ],
       [
-       0.00647887729981267,
-       0.006939037907211187,
-       0.003715940652179507,
-       0.001326621463010071,
-       0.00035521110349678213
+       0.00615769853507919,
+       0.0064158708377904175,
+       0.0033424337333753653,
+       0.0011608570418013692,
+       0.0003023820019325317
       ]
      ],
      "sums": {
-      "h": 0.3518206483075649,
-      "d": 0.28775743685646876,
-      "a": 0.3506672298418183
+      "h": 0.3498765823957159,
+      "d": 0.2928623685160196,
+      "a": 0.34854910464688493
      },
      "tail": {
-      "h": 0.004891077869190574,
-      "d": 1.6868313600648666e-05,
-      "a": 0.004846738811356832
+      "h": 0.004372383566922544,
+      "d": 1.3571406327295144e-05,
+      "a": 0.004325989468129787
      },
      "total": {
-      "h": 0.35671172617675545,
-      "d": 0.2877743051700694,
-      "a": 0.35551396865317514
+      "h": 0.35424896596263844,
+      "d": 0.2928759399223469,
+      "a": 0.3528750941150147
      },
-     "rho": 0.029877468316295036,
+     "rho": 0.029057267774825313,
      "lambda": {
-      "h": 1.0733786761612178,
-      "a": 1.0710247448908812
+      "h": 1.0445961399264727,
+      "a": 1.0419267525424427
      },
      "tau_cells": [
       [
@@ -1340,127 +1407,127 @@
     },
     "shap": {
      "base": {
-      "h": 0.41116022775846855,
-      "d": 0.2811476861681864,
-      "a": 0.30769208607334514
+      "h": 0.4078681714067084,
+      "d": 0.2797985687824505,
+      "a": 0.31233325981084115
      },
      "final": {
-      "h": 0.33374959580460356,
-      "d": 0.3521824496325332,
-      "a": 0.3140679545628633
+      "h": 0.4146638201521345,
+      "d": 0.3167967654188261,
+      "a": 0.26853941442903945
      },
      "items": [
       {
        "k": "h_xgf_10",
        "label": "홈 최근 10경기 xG",
        "e": {
-        "h": -0.04497510146038258,
-        "d": 0.02692079182769702,
-        "a": 0.018054309632685395
-       }
-      },
-      {
-       "k": "h_gf_5",
-       "label": "홈 최근 5경기 득점",
-       "e": {
-        "h": -0.02735111445940247,
-        "d": 0.022181582044537462,
-        "a": 0.005169532414864952
-       }
-      },
-      {
-       "k": "h_xgf_5",
-       "label": "홈 최근 5경기 xG",
-       "e": {
-        "h": -0.02573441817627259,
-        "d": 0.02054899076863098,
-        "a": 0.005185427407641663
-       }
-      },
-      {
-       "k": "h_elo",
-       "label": "홈 Elo",
-       "e": {
-        "h": -0.022881281700293576,
-        "d": -0.0009054216626159795,
-        "a": 0.023786703362909445
-       }
-      },
-      {
-       "k": "a_away_xga_5",
-       "label": "원정 원정경기 xGA",
-       "e": {
-        "h": 0.023301469479601655,
-        "d": -0.002332578914689243,
-        "a": -0.020968890564912468
+        "h": -0.034330678849961827,
+        "d": 0.01651042327964719,
+        "a": 0.017820255570314525
        }
       },
       {
        "k": "elo_diff",
        "label": "Elo 격차",
        "e": {
-        "h": -0.017540137180613813,
-        "d": 0.022893022951740005,
-        "a": -0.005352885771126359
+        "h": -0.012800597911255929,
+        "d": 0.026616138272168355,
+        "a": -0.013815540360912482
        }
       },
       {
-       "k": "a_xgf_5",
-       "label": "원정 최근 5경기 xG",
+       "k": "a_away_xga_5",
+       "label": "원정 원정경기 xGA",
        "e": {
-        "h": 0.020231226899577903,
-        "d": -0.013412683135228254,
-        "a": -0.006818543764349816
+        "h": 0.025746293160324174,
+        "d": -0.0009571277982895476,
+        "a": -0.024789165362034737
+       }
+      },
+      {
+       "k": "a_xga_5",
+       "label": "원정 최근 5경기 xGA",
+       "e": {
+        "h": 0.023763670221028876,
+        "d": -0.006642896988467428,
+        "a": -0.017120773232561448
+       }
+      },
+      {
+       "k": "h_elo",
+       "label": "홈 Elo",
+       "e": {
+        "h": -0.019065374999556073,
+        "d": -0.0035244869574089233,
+        "a": 0.022589861956964885
+       }
+      },
+      {
+       "k": "h_xgf_5",
+       "label": "홈 최근 5경기 xG",
+       "e": {
+        "h": -0.022565527111340578,
+        "d": 0.020624790964785977,
+        "a": 0.0019407361465544892
+       }
+      },
+      {
+       "k": "h_gf_5",
+       "label": "홈 최근 5경기 득점",
+       "e": {
+        "h": -0.02200716997780694,
+        "d": 0.019878337088618414,
+        "a": 0.002128832889188581
        }
       }
      ],
      "rest": {
-      "h": 0.016734081426922454,
-      "d": -0.006811715936301865,
-      "a": -0.009922365490624752
+      "h": 0.07059352051201145,
+      "d": -0.035817563015373255,
+      "a": -0.03477595749663975
      },
      "rest_n": 29,
      "rest_features": [
-      "Elo 홈 승률",
-      "원정 최근 5경기 실점",
-      "원정 Elo",
-      "홈 홈경기 xGA",
-      "원정 휴식일",
+      "원정 최근 5경기 xG",
       "원정 최근 10경기 xGA",
+      "원정 최근 5경기 실점",
+      "Elo 홈 승률",
+      "홈 홈경기 xGA",
       "원정 최근 10경기 xG",
-      "홈 최근 10경기 xGA",
+      "원정 Elo",
       "홈 휴식일",
-      "홈 xG 매치업",
-      "원정 최근 5경기 xGA",
-      "홈 최근 5경기 코너킥",
       "원정 시즌 승점",
-      "홈 최근 10경기 승점",
-      "홈 최근 5경기 xGA",
-      "원정 원정경기 xG",
+      "홈 최근 10경기 xGA",
+      "홈 xG 매치업",
       "홈 최근 5경기 실점",
-      "홈 홈경기 xG",
-      "원정 최근 5경기 코너킥",
-      "원정 최근 5경기 승점",
-      "홈 시즌 승점",
+      "홈 최근 5경기 xGA",
       "홈 최근 5경기 승점",
+      "홈 최근 10경기 승점",
+      "원정 최근 5경기 코너킥",
+      "원정 최근 10경기 승점",
+      "홈 홈경기 xG",
+      "홈 최근 5경기 코너킥",
+      "원정 원정경기 xG",
+      "홈 시즌 승점",
+      "원정 휴식일",
+      "원정 xG 매치업",
+      "원정 시즌 경기 수",
       "홈 시즌 경기 수",
       "홈 최근 5경기 유효슈팅",
-      "원정 최근 10경기 승점",
-      "원정 xG 매치업",
-      "원정 최근 5경기 유효슈팅",
+      "원정 최근 5경기 승점",
       "원정 최근 5경기 득점",
-      "원정 시즌 경기 수"
+      "원정 최근 5경기 유효슈팅"
      ],
      "interaction": {
-      "h": 0.0008046432169980244,
-      "d": 0.001952775520576655,
-      "a": -0.0027574187375699055
+      "h": -0.002538486298017062,
+      "d": 0.0003105817906948194,
+      "a": 0.002227904507324241
      },
      "n_features": 36
     },
     "risks": [
-     "칼리아리 결손 5% — Raphael Kofler(M·결장), Roberto Gagliardini(M·결장), Yerry Mina(D·출전 가능 50%)",
-     "제노아 결손 9% — Lorenzo Colombo(F·결장), Vitinha(F·결장)",
+     "칼리아리 결손 5% — Raphael Kofler(M·결장), Roberto Gagliardini(M·결장), Kingstone Mutandwa(F·결장)",
+     "제노아 결손 8% — Lorenzo Colombo(F·결장), Vitinha(F·결장)",
      "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
     ],
     "state": "injury"
@@ -1468,54 +1535,54 @@
   },
   {
    "id": 401875014,
-   "gw": "16R",
+   "gw": "17R",
    "kickoff_utc": "2027-01-02T14:00Z",
    "kst": "1.2 (토) 23:00",
    "home": "Fiorentina",
    "away": "Lazio",
    "p": {
-    "h": 0.2764107897942041,
-    "d": 0.25470275952339605,
-    "a": 0.4688864506824
+    "h": 0.2655884913554239,
+    "d": 0.22917728031048595,
+    "a": 0.5052342283340903
    },
    "p_dc": {
-    "h": 0.31575864177038854,
-    "d": 0.2520657430776285,
-    "a": 0.43217561515198305
+    "h": 0.28582442390871,
+    "d": 0.24273371557954068,
+    "a": 0.4714418605117494
    },
    "p_lgbm": {
-    "h": 0.2173890118299274,
-    "d": 0.25865828419204734,
-    "a": 0.5239527039780253
+    "h": 0.23523459252549478,
+    "d": 0.20884262740690382,
+    "a": 0.5559227800676014
    },
    "lambda": {
-    "h": 1.1922833046464756,
-    "a": 1.4428928305351294
+    "h": 1.1685254821246411,
+    "a": 1.5771164784669085
    },
    "scores": [
     {
      "s": "1-1",
-     "p": 0.11967642718876607
+     "p": 0.11489411728859925
     },
     {
      "s": "0-1",
-     "p": 0.10715291729939411
-    },
-    {
-     "s": "1-0",
-     "p": 0.08918217317208607
+     "p": 0.104704964543224
     },
     {
      "s": "1-2",
-     "p": 0.08899920017063886
+     "p": 0.093312097429005
     },
     {
      "s": "0-2",
-     "p": 0.07464601728783583
+     "p": 0.0798545678775808
+    },
+    {
+     "s": "1-0",
+     "p": 0.07846936381089462
     },
     {
      "s": "2-1",
-     "p": 0.07354133186106991
+     "p": 0.06913729272696671
     }
    ],
    "market": {
@@ -1526,8 +1593,8 @@
    },
    "state": "injury",
    "adj": {
-    "home": 0.9688634751161496,
-    "away": 0.924167646616768,
+    "home": 0.9655680946759148,
+    "away": 0.9379525796939596,
     "basis": [
      "부상·징계",
      "부상·징계"
@@ -1535,79 +1602,80 @@
    },
    "explain": {
     "pick": "a",
-    "summary": "원정승 47%로 가장 높습니다 — 라치오 우위 지표(Elo -191, 승점 0.80 대 2.60/경기)가 반영됐습니다. 다만 결손 23%(상대 16%).",
+    "summary": "원정승 51%로 가장 높습니다 — 라치오 우위 지표(Elo -219, 승점 0.75 대 2.62/경기)가 반영됐습니다. 다만 결손 22%(상대 17%).",
     "score": {
      "modal": {
       "s": "1-1",
-      "p": 0.11967642718876607,
+      "p": 0.11489411728859925,
       "o": "d"
      },
-     "note": "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다. 1-1(12%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 25%로 원정승 47%보다 낮습니다. 원정승 쪽에서 가장 높은 스코어는 0-1입니다.",
+     "note": "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다. 1-1(11%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 23%로 원정승 51%보다 낮습니다. 기대득점(λ)은 1.17 : 1.58로 라치오가 앞서지만, 골은 한 개 단위로 끊어져 1-1 11% · 0-1 10%처럼 확률이 붙어 있어 단일 최빈값만 보면 무승부 스코어가 1위가 됩니다. 원정승 쪽에서 가장 높은 스코어는 0-1입니다.",
      "lines": [
       "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다.",
-      "1-1(12%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 25%로 원정승 47%보다 낮습니다.",
+      "1-1(11%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 23%로 원정승 51%보다 낮습니다.",
+      "기대득점(λ)은 1.17 : 1.58로 라치오가 앞서지만, 골은 한 개 단위로 끊어져 1-1 11% · 0-1 10%처럼 확률이 붙어 있어 단일 최빈값만 보면 무승부 스코어가 1위가 됩니다.",
       "원정승 쪽에서 가장 높은 스코어는 0-1입니다."
      ],
-     "short": "최빈 스코어 1-1은 단일 스코어 기준입니다 — 무승부 전체 25% vs 원정승 47%.",
+     "short": "최빈 스코어 1-1은 단일 스코어 기준입니다 — 무승부 전체 23% vs 원정승 51%.",
      "pick_score": "0-1"
     },
     "lam": {
      "base": {
-      "h": 1.379604631999956,
-      "a": 1.1802437831238697
+      "h": 1.381157500477319,
+      "a": 1.2053312115105381
      },
      "att": {
-      "h": 1.0266878597820446,
-      "a": 1.1753966168027257
+      "h": 1.0152794001182268,
+      "a": 1.2272498723342273
      },
      "dfn": {
-      "h": 0.8688079939882071,
-      "a": 1.1254524659148324
+      "h": 0.8630312068124942,
+      "a": 1.1366937946079876
      },
      "adj": {
-      "h": 0.9688634751161496,
-      "a": 0.924167646616768
+      "h": 0.9655680946759148,
+      "a": 0.9379525796939596
      },
      "raw": {
-      "h": 1.2305999093458881,
-      "a": 1.5612890537959563
+      "h": 1.2101947947201461,
+      "a": 1.6814458562302785
      },
      "final": {
-      "h": 1.1922833046464758,
-      "a": 1.4428928305351294
+      "h": 1.1685254821246414,
+      "a": 1.5771164784669085
      },
      "params": {
-      "gamma": 0.15607594656253446,
-      "rho": 0.029877468316295036,
-      "dbar": 0.1657210130072721,
+      "gamma": 0.13616752256281042,
+      "rho": 0.029057267774825313,
+      "dbar": 0.1867543934984386,
       "teams": 20,
       "beta": 0.0
      }
     },
     "models": {
      "dc": {
-      "h": 0.31575864177038854,
-      "d": 0.2520657430776285,
-      "a": 0.43217561515198305
+      "h": 0.28582442390871,
+      "d": 0.24273371557954068,
+      "a": 0.4714418605117494
      },
      "lgbm": {
-      "h": 0.2173890118299274,
-      "d": 0.25865828419204734,
-      "a": 0.5239527039780253
+      "h": 0.23523459252549478,
+      "d": 0.20884262740690382,
+      "a": 0.5559227800676014
      },
      "blend": {
-      "h": 0.2764107897942041,
-      "d": 0.25470275952339605,
-      "a": 0.4688864506824
+      "h": 0.2655884913554239,
+      "d": 0.22917728031048595,
+      "a": 0.5052342283340903
      },
-     "note": "Dixon-Coles(득점 통계 모델)는 원정승 43%, LightGBM(AI 지표 모델)은 원정승 52%로 봤습니다. 가장 크게 갈린 항목은 홈승입니다 — Dixon-Coles(득점 통계) 32% vs LightGBM(AI 지표) 22%, 차이 10%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 원정승 47%입니다."
+     "note": "Dixon-Coles(득점 통계 모델)는 원정승 47%, LightGBM(AI 지표 모델)은 원정승 56%로 봤습니다. 가장 크게 갈린 항목은 원정승입니다 — Dixon-Coles(득점 통계) 47% vs LightGBM(AI 지표) 56%, 차이 8%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 원정승 51%입니다."
     },
     "market": {
      "available": true,
      "model": {
-      "h": 0.2764107897942041,
-      "d": 0.25470275952339605,
-      "a": 0.4688864506824
+      "h": 0.2655884913554239,
+      "d": 0.22917728031048595,
+      "a": 0.5052342283340903
      },
      "market": {
       "h": 0.30904756969634156,
@@ -1615,71 +1683,71 @@
       "a": 0.43413825266867023
      },
      "edge": {
-      "h": -0.03263677990213748,
-      "d": -0.0021114181115919894,
-      "a": 0.03474819801372975
+      "h": -0.04345907834091767,
+      "d": -0.027636897324502085,
+      "a": 0.07109597566542003
      },
      "book": "DraftKings",
-     "note": "시장(마진 제거)은 원정승 43%, 모델은 47% — 모델이 3%p 높게 봅니다. 라치오 우위 지표(Elo -191, 승점 0.80 대 2.60/경기)를 시장보다 크게 반영했습니다."
+     "note": "시장(마진 제거)은 원정승 43%, 모델은 51% — 모델이 7%p 높게 봅니다. 라치오 우위 지표(Elo -219, 승점 0.75 대 2.62/경기)를 시장보다 크게 반영했습니다."
     },
     "dc_grid": {
      "n": 5,
      "cells": [
       [
-       0.06802239510069094,
-       0.10715291729939411,
-       0.07464601728783583,
-       0.035902067724206545,
-       0.012950709030161073
+       0.06077151334060932,
+       0.104704964543224,
+       0.0798545678775808,
+       0.04197998496019564,
+       0.016551831511629384
       ],
       [
-       0.08918217317208607,
-       0.11967642718876607,
-       0.08899920017063886,
-       0.042805435949858556,
-       0.015440914159995397
+       0.07846936381089462,
+       0.11489411728859925,
+       0.093312097429005,
+       0.0490546821651978,
+       0.019341236897172556
       ],
       [
-       0.05096797925996726,
-       0.07354133186106991,
-       0.05305613024517123,
-       0.025518103315565203,
-       0.009204972080720936
+       0.04383778476157579,
+       0.06913729272696671,
+       0.054518781818144776,
+       0.0286608230637794,
+       0.011300364085077732
       ],
       [
-       0.020256090247742265,
-       0.02922736739313986,
-       0.021085979433488864,
-       0.010141602849797421,
-       0.003658311510526834
+       0.017075189524598865,
+       0.02692956277219041,
+       0.021235528602965247,
+       0.011163634029563952,
+       0.004401587796899811
       ],
       [
-       0.006037749554948845,
-       0.008711825545402355,
-       0.006285115310166926,
-       0.0030229159400421445,
-       0.0010904359342992927
+       0.0049881985179003755,
+       0.007866970080444891,
+       0.00620356407473789,
+       0.0032612477091648155,
+       0.0012858418756215716
       ]
      ],
      "sums": {
-      "h": 0.30831852771805446,
-      "d": 0.25198699131872493,
-      "a": 0.4162786485289033
+      "h": 0.2790047025814396,
+      "d": 0.24263388835253885,
+      "a": 0.44916214032976215
      },
      "tail": {
-      "h": 0.007440114052334079,
-      "d": 7.875175890359465e-05,
-      "a": 0.015896966623079767
+      "h": 0.006819721327270378,
+      "d": 9.982722700183078e-05,
+      "a": 0.02227972018198726
      },
      "total": {
-      "h": 0.31575864177038854,
-      "d": 0.2520657430776285,
-      "a": 0.43217561515198305
+      "h": 0.28582442390871,
+      "d": 0.24273371557954068,
+      "a": 0.4714418605117494
      },
-     "rho": 0.029877468316295036,
+     "rho": 0.029057267774825313,
      "lambda": {
-      "h": 1.1922833046464756,
-      "a": 1.4428928305351294
+      "h": 1.1685254821246411,
+      "a": 1.5771164784669085
      },
      "tau_cells": [
       [
@@ -1702,127 +1770,127 @@
     },
     "shap": {
      "base": {
-      "h": 0.41116022775846855,
-      "d": 0.2811476861681864,
-      "a": 0.30769208607334514
+      "h": 0.4078681714067084,
+      "d": 0.2797985687824505,
+      "a": 0.31233325981084115
      },
      "final": {
-      "h": 0.21738901182992756,
-      "d": 0.2586582841920467,
-      "a": 0.5239527039780257
+      "h": 0.23523459252549417,
+      "d": 0.20884262740690404,
+      "a": 0.5559227800676019
      },
      "items": [
       {
        "k": "elo_diff",
        "label": "Elo 격차",
        "e": {
-        "h": -0.06898747879619005,
-        "d": -0.017075924469097614,
-        "a": 0.08606340326528761
+        "h": -0.07336860463058426,
+        "d": -0.023689360352257105,
+        "a": 0.0970579649828413
        }
       },
       {
        "k": "elo_exp_home",
        "label": "Elo 홈 승률",
        "e": {
-        "h": -0.039332176951941245,
-        "d": -0.015063452870893446,
-        "a": 0.05439562982283447
+        "h": -0.04369893285656978,
+        "d": -0.005437246550939134,
+        "a": 0.04913617940750897
        }
       },
       {
        "k": "h_elo",
        "label": "홈 Elo",
        "e": {
-        "h": -0.03820149308197157,
-        "d": 0.013417019631263183,
-        "a": 0.024784473450708333
-       }
-      },
-      {
-       "k": "h_xgf_10",
-       "label": "홈 최근 10경기 xG",
-       "e": {
-        "h": 0.031044328132504018,
-        "d": -0.005033257181808415,
-        "a": -0.026011070950695825
-       }
-      },
-      {
-       "k": "a_away_xga_5",
-       "label": "원정 원정경기 xGA",
-       "e": {
-        "h": -0.029809339647906496,
-        "d": 0.005920039304844582,
-        "a": 0.023889300343061803
-       }
-      },
-      {
-       "k": "a_xga_10",
-       "label": "원정 최근 10경기 xGA",
-       "e": {
-        "h": -0.02439215573039827,
-        "d": -0.0015598838862745379,
-        "a": 0.02595203961667264
+        "h": -0.023174917772839032,
+        "d": -0.006624929611333041,
+        "a": 0.029799847384172073
        }
       },
       {
        "k": "a_elo",
        "label": "원정 Elo",
        "e": {
-        "h": -0.022627254374463723,
-        "d": -0.00040975769149492747,
-        "a": 0.023037012065958595
+        "h": -0.020194044887716533,
+        "d": -0.0041375672732431035,
+        "a": 0.024331612160959692
+       }
+      },
+      {
+       "k": "a_xgf_5",
+       "label": "원정 최근 5경기 xG",
+       "e": {
+        "h": -0.02330992044350061,
+        "d": 0.017926736164962154,
+        "a": 0.005383184278538455
+       }
+      },
+      {
+       "k": "a_season_ppg",
+       "label": "원정 시즌 승점",
+       "e": {
+        "h": -0.02188465924291555,
+        "d": 0.0004351607751312825,
+        "a": 0.021449498467784156
+       }
+      },
+      {
+       "k": "h_xgf_10",
+       "label": "홈 최근 10경기 xG",
+       "e": {
+        "h": 0.01926490733140168,
+        "d": -0.002566371319827787,
+        "a": -0.01669853601157384
        }
       }
      ],
      "rest": {
-      "h": -0.020481889733317882,
-      "d": 0.02241217589853106,
-      "a": -0.0019302861652168435
+      "h": 0.011983073954743684,
+      "d": -0.029997682054906938,
+      "a": 0.018014608100161755
      },
      "rest_n": 29,
      "rest_features": [
-      "홈 홈경기 xG",
-      "원정 시즌 승점",
-      "원정 최근 5경기 xG",
+      "원정 최근 5경기 xGA",
       "홈 최근 5경기 xG",
-      "원정 최근 5경기 실점",
-      "원정 휴식일",
+      "홈 홈경기 xG",
       "홈 홈경기 xGA",
-      "원정 원정경기 xG",
+      "홈 최근 5경기 xGA",
+      "원정 원정경기 xGA",
+      "홈 휴식일",
       "원정 최근 10경기 승점",
       "홈 최근 10경기 xGA",
-      "원정 최근 5경기 코너킥",
-      "홈 최근 5경기 xGA",
-      "홈 최근 5경기 코너킥",
-      "홈 xG 매치업",
-      "홈 최근 5경기 득점",
-      "홈 최근 10경기 승점",
-      "홈 시즌 승점",
-      "홈 휴식일",
-      "홈 최근 5경기 실점",
-      "원정 최근 5경기 xGA",
-      "홈 최근 5경기 유효슈팅",
-      "원정 최근 5경기 승점",
-      "홈 최근 5경기 승점",
+      "원정 휴식일",
+      "원정 원정경기 xG",
       "원정 최근 10경기 xG",
+      "원정 최근 5경기 코너킥",
+      "원정 최근 5경기 실점",
+      "홈 최근 5경기 득점",
+      "홈 최근 5경기 코너킥",
+      "홈 최근 5경기 유효슈팅",
+      "홈 최근 5경기 실점",
+      "홈 최근 5경기 승점",
+      "홈 시즌 승점",
       "원정 최근 5경기 득점",
+      "홈 xG 매치업",
+      "홈 최근 10경기 승점",
       "원정 시즌 경기 수",
-      "원정 최근 5경기 유효슈팅",
+      "홈 시즌 경기 수",
+      "원정 최근 10경기 xGA",
       "원정 xG 매치업",
-      "홈 시즌 경기 수"
+      "원정 최근 5경기 승점",
+      "원정 최근 5경기 유효슈팅"
      ],
      "interaction": {
-      "h": 0.019016244255144227,
-      "d": -0.02509636071120963,
-      "a": 0.006080116456069817
+      "h": 0.001749519666766175,
+      "d": -0.016864681153132804,
+      "a": 0.015115161486368156
      },
      "n_features": 36
     },
     "risks": [
-     "피오렌티나 결손 16% — Giovanni Fabbian(M·결장), Christ Inao Oulai(M·결장), Marin Pongracic(D·결장)",
-     "라치오 결손 23% — Nuno Tavares(D·결장), Kenneth Taylor(M·결장), Alfonso Pedraza(D·결장)",
+     "피오렌티나 결손 17% — Giovanni Fabbian(M·결장), Christ Inao Oulai(M·결장), Marin Pongracic(D·결장)",
+     "라치오 결손 22% — Nuno Tavares(D·결장), Kenneth Taylor(M·결장), Alfonso Pedraza(D·결장)",
      "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
     ],
     "state": "injury"
@@ -1830,66 +1898,66 @@
   },
   {
    "id": 401875042,
-   "gw": "16R",
+   "gw": "17R",
    "kickoff_utc": "2027-01-02T14:00Z",
    "kst": "1.2 (토) 23:00",
    "home": "Torino",
    "away": "Venezia",
    "p": {
-    "h": 0.4634926338650844,
-    "d": 0.29484169414607203,
-    "a": 0.24166567198884362
+    "h": 0.45196695992091973,
+    "d": 0.2930494537390328,
+    "a": 0.2549835863400475
    },
    "p_dc": {
-    "h": 0.5288879544676831,
-    "d": 0.259445216269667,
-    "a": 0.2116668292626499
+    "h": 0.5238363179797363,
+    "d": 0.26629765112436576,
+    "a": 0.20986603089589811
    },
    "p_lgbm": {
-    "h": 0.3653996529611863,
-    "d": 0.3479364109606795,
-    "a": 0.2866639360781342
+    "h": 0.344162922832695,
+    "d": 0.33317715766103334,
+    "a": 0.3226599195062716
    },
    "lambda": {
-    "h": 1.4599534673998027,
-    "a": 0.8089674663702444
+    "h": 1.4091425543324678,
+    "a": 0.7754668894627872
    },
    "scores": [
     {
      "s": "1-0",
-     "p": 0.1546468397427037
+     "p": 0.16213467890325794
     },
     {
      "s": "1-1",
-     "p": 0.11850227537360211
+     "p": 0.11938657113735153
     },
     {
      "s": "2-0",
-     "p": 0.11022448030295824
+     "p": 0.11171809954201023
     },
     {
      "s": "0-0",
-     "p": 0.09977648278227856
-    },
-    {
-     "s": "2-1",
-     "p": 0.08916801856266106
+     "p": 0.10895074928405038
     },
     {
      "s": "0-1",
-     "p": 0.08731791523493235
+     "p": 0.09083120263774819
+    },
+    {
+     "s": "2-1",
+     "p": 0.0866336871485367
     }
    ],
    "market": {
-    "h": 0.42073499299493483,
-    "d": 0.28268132341847185,
-    "a": 0.29658368358659337,
+    "h": 0.4113552316728301,
+    "d": 0.2919295192516859,
+    "a": 0.296715249075484,
     "book": "DraftKings"
    },
    "state": "injury",
    "adj": {
-    "home": 1.0092756405648868,
-    "away": 1.0544089974613173,
+    "home": 0.984767920391608,
+    "away": 1.0255540043622142,
     "basis": [
      "부상·징계",
      "부상·징계"
@@ -1897,11 +1965,11 @@
    },
    "explain": {
     "pick": "h",
-    "summary": "홈승 46%로 가장 높습니다 — 토리노 우위 지표(Elo +70, 승점 1.07 대 0.73/경기)가 반영됐습니다. 다만 결손 9%(상대 0%).",
+    "summary": "홈승 45%로 가장 높습니다 — 토리노 우위 지표(Elo +88, 승점 1.19 대 0.69/경기)가 반영됐습니다. 다만 결손 14%(상대 6%).",
     "score": {
      "modal": {
       "s": "1-0",
-      "p": 0.1546468397427037,
+      "p": 0.16213467890325794,
       "o": "h"
      },
      "note": null,
@@ -1911,133 +1979,133 @@
     },
     "lam": {
      "base": {
-      "h": 1.379604631999956,
-      "a": 1.1802437831238697
+      "h": 1.381157500477319,
+      "a": 1.2053312115105381
      },
      "att": {
-      "h": 0.8987007830873504,
-      "a": 0.5696863366675518
+      "h": 0.8841542673891243,
+      "a": 0.5635974362579087
      },
      "dfn": {
-      "h": 1.1667007001622764,
-      "a": 1.1410756244953302
+      "h": 1.1717899906005316,
+      "a": 1.1130875190773166
      },
      "adj": {
-      "h": 1.0092756405648868,
-      "a": 1.0544089974613173
+      "h": 0.984767920391608,
+      "a": 1.0255540043622142
      },
      "raw": {
-      "h": 1.446535920140383,
-      "a": 0.7672235994931585
+      "h": 1.4309387269358864,
+      "a": 0.7561443728602526
      },
      "final": {
-      "h": 1.459953467399803,
-      "a": 0.8089674663702445
+      "h": 1.4091425543324678,
+      "a": 0.7754668894627872
      },
      "params": {
-      "gamma": 0.15607594656253446,
-      "rho": 0.029877468316295036,
-      "dbar": 0.1657210130072721,
+      "gamma": 0.13616752256281042,
+      "rho": 0.029057267774825313,
+      "dbar": 0.1867543934984386,
       "teams": 20,
       "beta": 0.0
      }
     },
     "models": {
      "dc": {
-      "h": 0.5288879544676831,
-      "d": 0.259445216269667,
-      "a": 0.2116668292626499
+      "h": 0.5238363179797363,
+      "d": 0.26629765112436576,
+      "a": 0.20986603089589811
      },
      "lgbm": {
-      "h": 0.3653996529611863,
-      "d": 0.3479364109606795,
-      "a": 0.2866639360781342
+      "h": 0.344162922832695,
+      "d": 0.33317715766103334,
+      "a": 0.3226599195062716
      },
      "blend": {
-      "h": 0.4634926338650844,
-      "d": 0.29484169414607203,
-      "a": 0.24166567198884362
+      "h": 0.45196695992091973,
+      "d": 0.2930494537390328,
+      "a": 0.2549835863400475
      },
-     "note": "Dixon-Coles(득점 통계 모델)는 홈승 53%, LightGBM(AI 지표 모델)은 홈승 37%로 봤습니다. 가장 크게 갈린 항목은 홈승입니다 — Dixon-Coles(득점 통계) 53% vs LightGBM(AI 지표) 37%, 차이 16%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 46%입니다."
+     "note": "Dixon-Coles(득점 통계 모델)는 홈승 52%, LightGBM(AI 지표 모델)은 홈승 34%로 봤습니다. 가장 크게 갈린 항목은 홈승입니다 — Dixon-Coles(득점 통계) 52% vs LightGBM(AI 지표) 34%, 차이 18%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 45%입니다."
     },
     "market": {
      "available": true,
      "model": {
-      "h": 0.4634926338650844,
-      "d": 0.29484169414607203,
-      "a": 0.24166567198884362
+      "h": 0.45196695992091973,
+      "d": 0.2930494537390328,
+      "a": 0.2549835863400475
      },
      "market": {
-      "h": 0.42073499299493483,
-      "d": 0.28268132341847185,
-      "a": 0.29658368358659337
+      "h": 0.4113552316728301,
+      "d": 0.2919295192516859,
+      "a": 0.296715249075484
      },
      "edge": {
-      "h": 0.04275764087014955,
-      "d": 0.012160370727600178,
-      "a": -0.054918011597749755
+      "h": 0.04061172824808962,
+      "d": 0.0011199344873468742,
+      "a": -0.04173166273543655
      },
      "book": "DraftKings",
-     "note": "시장(마진 제거)은 원정승 30%, 모델은 24% — 모델이 5%p 낮게 봅니다. 베네치아에 불리한 지표(Elo 1,580로 상대(1,650)보다 70 낮음, 시즌 승점 0.73/경기(19위)(상대 1.07(13위)))를 시장보다 무겁게 봤습니다."
+     "note": "시장(마진 제거)은 원정승 30%, 모델은 25% — 모델이 4%p 낮게 봅니다. 베네치아에 불리한 지표(Elo 1,569로 상대(1,657)보다 88 낮음, 시즌 승점 0.69/경기(19위)(상대 1.19(11위)))를 시장보다 무겁게 봤습니다."
     },
     "dc_grid": {
      "n": 5,
      "cells": [
       [
-       0.09977648278227856,
-       0.08731791523493235,
-       0.03384247717100542,
-       0.009125821004240366,
-       0.0018456230740871709
+       0.10895074928405038,
+       0.09083120263774819,
+       0.03383297572947851,
+       0.008745450816736226,
+       0.0016954518854510586
       ],
       [
-       0.1546468397427037,
-       0.11850227537360211,
-       0.04940844189120802,
-       0.01332327401801067,
-       0.002694523806526647
+       0.16213467890325794,
+       0.11938657113735153,
+       0.04767548584010573,
+       0.012323586902684648,
+       0.0023891334006123028
       ],
       [
-       0.11022448030295824,
-       0.08916801856266106,
-       0.03606701302894542,
-       0.009725680049856193,
-       0.001966939687164947
+       0.11171809954201023,
+       0.0866336871485367,
+       0.033590777947883996,
+       0.008682845363293598,
+       0.0016833147713899183
       ],
       [
-       0.05364087073688172,
-       0.043393719293909,
-       0.017552053576787578,
-       0.004733013437202878,
-       0.0009572134721475829
+       0.052475576051265724,
+       0.04069307173324296,
+       0.015778064879831993,
+       0.004078455631368454,
+       0.0007906768255673209
       ],
       [
-       0.01957829380666376,
-       0.01583820273662903,
-       0.00640629536985453,
-       0.0017274948447235493,
-       0.0003493717819259169
+       0.01848639181923706,
+       0.014335584761454079,
+       0.005558385661797464,
+       0.0014367813465295451,
+       0.00027854409040785545
       ]
      ],
      "sums": {
-      "h": 0.5121762689737721,
-      "d": 0.2594281564039549,
-      "a": 0.21020790940917938
+      "h": 0.5092503218471637,
+      "d": 0.2662850980910622,
+      "a": 0.20865012417306752
      },
      "tail": {
-      "h": 0.016711685493911,
-      "d": 1.7059865712099054e-05,
-      "a": 0.0014589198534705194
+      "h": 0.01458599613257261,
+      "d": 1.255303330355284e-05,
+      "a": 0.0012159067228305898
      },
      "total": {
-      "h": 0.5288879544676831,
-      "d": 0.259445216269667,
-      "a": 0.2116668292626499
+      "h": 0.5238363179797363,
+      "d": 0.26629765112436576,
+      "a": 0.20986603089589811
      },
-     "rho": 0.029877468316295036,
+     "rho": 0.029057267774825313,
      "lambda": {
-      "h": 1.4599534673998027,
-      "a": 0.8089674663702444
+      "h": 1.4091425543324678,
+      "a": 0.7754668894627872
      },
      "tau_cells": [
       [
@@ -2060,126 +2128,127 @@
     },
     "shap": {
      "base": {
-      "h": 0.41116022775846855,
-      "d": 0.2811476861681864,
-      "a": 0.30769208607334514
+      "h": 0.4078681714067084,
+      "d": 0.2797985687824505,
+      "a": 0.31233325981084115
      },
      "final": {
-      "h": 0.36539965296118676,
-      "d": 0.3479364109606788,
-      "a": 0.28666393607813456
+      "h": 0.3441629228326947,
+      "d": 0.3331771576610333,
+      "a": 0.32265991950627204
      },
      "items": [
       {
        "k": "elo_diff",
        "label": "Elo 격차",
        "e": {
-        "h": 0.034464528045112075,
-        "d": 0.01484292485307609,
-        "a": -0.049307452898188164
-       }
-      },
-      {
-       "k": "h_xgf_10",
-       "label": "홈 최근 10경기 xG",
-       "e": {
-        "h": -0.036664290605463834,
-        "d": 0.012226275672071185,
-        "a": 0.024438014933392482
+        "h": 0.03690251255266319,
+        "d": 0.014910939268146406,
+        "a": -0.0518134518208096
        }
       },
       {
        "k": "a_away_xga_5",
        "label": "원정 원정경기 xGA",
        "e": {
-        "h": -0.03183438270023359,
-        "d": -0.002031196474492125,
-        "a": 0.03386557917472566
+        "h": -0.03516752807929463,
+        "d": -0.004994355337588796,
+        "a": 0.04016188341688326
        }
       },
       {
-       "k": "elo_exp_home",
-       "label": "Elo 홈 승률",
+       "k": "h_xgf_10",
+       "label": "홈 최근 10경기 xG",
        "e": {
-        "h": 0.02736542301861905,
-        "d": 0.006244898525667952,
-        "a": -0.033610321544287225
+        "h": -0.03779256005261966,
+        "d": 0.014163264958148236,
+        "a": 0.023629295094471314
        }
       },
       {
        "k": "a_elo",
        "label": "원정 Elo",
        "e": {
-        "h": 0.017569178324928436,
-        "d": 0.016001303247312693,
-        "a": -0.033570481572241184
+        "h": 0.008801612659013358,
+        "d": 0.02646298841455319,
+        "a": -0.03526460107356666
        }
       },
       {
        "k": "h_elo",
        "label": "홈 Elo",
        "e": {
-        "h": -0.03341528427059809,
-        "d": 0.011377129655992968,
-        "a": 0.02203815461460501
+        "h": -0.0341305889161983,
+        "d": 0.010035304626493158,
+        "a": 0.024095284289705088
        }
       },
       {
-       "k": "h_xgf_5",
-       "label": "홈 최근 5경기 xG",
+       "k": "elo_exp_home",
+       "label": "Elo 홈 승률",
        "e": {
-        "h": -0.021730101117071188,
-        "d": 0.011056701194390894,
-        "a": 0.010673399922680127
+        "h": 0.02538464184095146,
+        "d": 0.004044112278807355,
+        "a": -0.029428754119758982
+       }
+      },
+      {
+       "k": "h_home_xgf_5",
+       "label": "홈 홈경기 xG",
+       "e": {
+        "h": -0.01810852306520294,
+        "d": -0.0005406040188919992,
+        "a": 0.01864912708409494
        }
       }
      ],
      "rest": {
-      "h": -0.0017004980950005022,
-      "d": -0.01067797141166238,
-      "a": 0.012378469506659717
+      "h": -0.012844379682267815,
+      "d": -0.01636278749281528,
+      "a": 0.029207167175081095
      },
      "rest_n": 29,
      "rest_features": [
-      "홈 홈경기 xG",
+      "홈 최근 5경기 xG",
+      "홈 홈경기 xGA",
       "원정 최근 5경기 xG",
       "원정 시즌 승점",
-      "원정 휴식일",
-      "원정 최근 10경기 xGA",
-      "홈 홈경기 xGA",
       "홈 휴식일",
-      "홈 최근 10경기 승점",
-      "원정 최근 5경기 xGA",
-      "홈 최근 5경기 승점",
-      "홈 xG 매치업",
       "원정 최근 5경기 실점",
       "홈 최근 10경기 xGA",
-      "홈 최근 5경기 코너킥",
       "홈 최근 5경기 득점",
-      "홈 최근 5경기 xGA",
-      "홈 시즌 승점",
-      "원정 원정경기 xG",
-      "원정 최근 10경기 승점",
       "홈 최근 5경기 실점",
+      "원정 최근 5경기 xGA",
+      "홈 xG 매치업",
       "홈 최근 5경기 유효슈팅",
-      "원정 최근 5경기 코너킥",
       "원정 최근 10경기 xG",
-      "원정 xG 매치업",
-      "홈 시즌 경기 수",
-      "원정 최근 5경기 승점",
-      "원정 최근 5경기 득점",
+      "원정 최근 10경기 xGA",
+      "홈 최근 5경기 xGA",
+      "원정 휴식일",
+      "홈 최근 10경기 승점",
+      "원정 최근 5경기 코너킥",
       "원정 최근 5경기 유효슈팅",
-      "원정 시즌 경기 수"
+      "홈 최근 5경기 코너킥",
+      "원정 최근 5경기 득점",
+      "원정 시즌 경기 수",
+      "원정 최근 10경기 승점",
+      "원정 원정경기 xG",
+      "홈 시즌 경기 수",
+      "원정 xG 매치업",
+      "홈 시즌 승점",
+      "홈 최근 5경기 승점",
+      "원정 최근 5경기 승점"
      ],
      "interaction": {
-      "h": 0.00018485260242584456,
-      "d": 0.0077486595301350936,
-      "a": -0.007933512132556997
+      "h": 0.003249564168941621,
+      "d": 0.005659726181730496,
+      "a": -0.008909290350669563
      },
      "n_features": 36
     },
     "risks": [
-     "토리노 결손 9% — Pietro Comuzzo(D·결장), Ivan Ilic(M·출전 가능 50%), Ardian Ismajli(D·출전 가능 50%)",
+     "토리노 결손 14% — Pietro Comuzzo(D·결장), Rolando Mandragora(M·출전 가능 50%), Ivan Ilic(M·출전 가능 50%)",
+     "베네치아 결손 6% — Kike Perez(M·출전 가능 50%), John Yeboah(M·출전 가능 50%)",
      "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
     ],
     "state": "injury"
@@ -2187,54 +2256,54 @@
   },
   {
    "id": 401875076,
-   "gw": "16R",
+   "gw": "17R",
    "kickoff_utc": "2027-01-02T17:00Z",
    "kst": "1.3 (일) 02:00",
    "home": "Roma",
    "away": "Frosinone",
    "p": {
-    "h": 0.6565542200676138,
-    "d": 0.1881846158547772,
-    "a": 0.15526116407760898
+    "h": 0.6686475548881369,
+    "d": 0.1792003105499208,
+    "a": 0.15215213456194238
    },
    "p_dc": {
-    "h": 0.6563302792540784,
-    "d": 0.1635946176868859,
-    "a": 0.1800751030590357
+    "h": 0.6769538921586981,
+    "d": 0.15340400079115546,
+    "a": 0.16964210705014646
    },
    "p_lgbm": {
-    "h": 0.656890131287917,
-    "d": 0.22506961310661414,
-    "a": 0.11804025560546888
+    "h": 0.656188048982295,
+    "d": 0.2178947751880688,
+    "a": 0.12591717582963627
    },
    "lambda": {
-    "h": 2.7691875509603654,
-    "a": 1.4320504908506995
+    "h": 2.99007036679044,
+    "a": 1.5047960484374812
    },
    "scores": [
     {
      "s": "2-1",
-     "p": 0.08242340824266954
+     "p": 0.07539579322615807
     },
     {
      "s": "3-1",
-     "p": 0.07608195867110819
+     "p": 0.07514624236873156
     },
     {
      "s": "2-2",
-     "p": 0.05901724111575126
-    },
-    {
-     "s": "1-1",
-     "p": 0.05775037190720246
-    },
-    {
-     "s": "2-0",
-     "p": 0.05755621660637574
+     "p": 0.05672764585776605
     },
     {
      "s": "3-2",
-     "p": 0.054476603129921565
+     "p": 0.05653988428569625
+    },
+    {
+     "s": "4-1",
+     "p": 0.05617313812059911
+    },
+    {
+     "s": "2-0",
+     "p": 0.050103662422855244
     }
    ],
    "market": {
@@ -2245,8 +2314,8 @@
    },
    "state": "injury",
    "adj": {
-    "home": 0.9942861511722842,
-    "away": 1.037969627851171,
+    "home": 0.9967330220113069,
+    "away": 1.0409295735592594,
     "basis": [
      "부상·징계",
      "부상·징계"
@@ -2254,11 +2323,11 @@
    },
    "explain": {
     "pick": "h",
-    "summary": "홈승 66%로 가장 높습니다 — AS 로마 우위 지표(Elo +195, 승점 2.20 대 1.80/경기)가 반영됐습니다. 다만 결손 11%(상대 3%).",
+    "summary": "홈승 67%로 가장 높습니다 — AS 로마 우위 지표(Elo +184, 승점 2.06 대 1.69/경기)가 반영됐습니다. 다만 결손 11%(상대 3%).",
     "score": {
      "modal": {
       "s": "2-1",
-      "p": 0.08242340824266954,
+      "p": 0.07539579322615807,
       "o": "h"
      },
      "note": null,
@@ -2268,61 +2337,61 @@
     },
     "lam": {
      "base": {
-      "h": 1.379604631999956,
-      "a": 1.1802437831238697
+      "h": 1.381157500477319,
+      "a": 1.2053312115105381
      },
      "att": {
-      "h": 1.419185328778935,
-      "a": 1.5605671850540226
+      "h": 1.3886510621319084,
+      "a": 1.5594287596887009
      },
      "dfn": {
-      "h": 1.422483453787861,
-      "a": 0.7490649785285687
+      "h": 1.564106155650016,
+      "a": 0.7691027297499405
      },
      "adj": {
-      "h": 0.9942861511722842,
-      "a": 1.037969627851171
+      "h": 0.9967330220113069,
+      "a": 1.0409295735592594
      },
      "raw": {
-      "h": 2.785101198176637,
-      "a": 1.3796651196965788
+      "h": 2.999870878920795,
+      "a": 1.4456271458328531
      },
      "final": {
-      "h": 2.7691875509603654,
-      "a": 1.4320504908506992
+      "h": 2.990070366790439,
+      "a": 1.5047960484374812
      },
      "params": {
-      "gamma": 0.15607594656253446,
-      "rho": 0.029877468316295036,
-      "dbar": 0.1657210130072721,
+      "gamma": 0.13616752256281042,
+      "rho": 0.029057267774825313,
+      "dbar": 0.1867543934984386,
       "teams": 20,
       "beta": 0.0
      }
     },
     "models": {
      "dc": {
-      "h": 0.6563302792540784,
-      "d": 0.1635946176868859,
-      "a": 0.1800751030590357
+      "h": 0.6769538921586981,
+      "d": 0.15340400079115546,
+      "a": 0.16964210705014646
      },
      "lgbm": {
-      "h": 0.656890131287917,
-      "d": 0.22506961310661414,
-      "a": 0.11804025560546888
+      "h": 0.656188048982295,
+      "d": 0.2178947751880688,
+      "a": 0.12591717582963627
      },
      "blend": {
-      "h": 0.6565542200676138,
-      "d": 0.1881846158547772,
-      "a": 0.15526116407760898
+      "h": 0.6686475548881369,
+      "d": 0.1792003105499208,
+      "a": 0.15215213456194238
      },
-     "note": "Dixon-Coles(득점 통계 모델)는 홈승 66%, LightGBM(AI 지표 모델)은 홈승 66%로 봤습니다. 가장 크게 갈린 항목은 원정승입니다 — Dixon-Coles(득점 통계) 18% vs LightGBM(AI 지표) 12%, 차이 6%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 66%입니다."
+     "note": "Dixon-Coles(득점 통계 모델)는 홈승 68%, LightGBM(AI 지표 모델)은 홈승 66%로 봤습니다. 가장 크게 갈린 항목은 무승부입니다 — Dixon-Coles(득점 통계) 15% vs LightGBM(AI 지표) 22%, 차이 6%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 67%입니다."
     },
     "market": {
      "available": true,
      "model": {
-      "h": 0.6565542200676138,
-      "d": 0.1881846158547772,
-      "a": 0.15526116407760898
+      "h": 0.6686475548881369,
+      "d": 0.1792003105499208,
+      "a": 0.15215213456194238
      },
      "market": {
       "h": 0.6827586206896551,
@@ -2330,71 +2399,71 @@
       "a": 0.15172413793103445
      },
      "edge": {
-      "h": -0.026204400622041324,
-      "d": 0.02266737447546685,
-      "a": 0.003537026146574529
+      "h": -0.014111065801518219,
+      "d": 0.013683069170610462,
+      "a": 0.00042799663090792306
      },
      "book": "DraftKings",
-     "note": "시장(마진 제거)은 홈승 68%, 모델은 66% — 모델이 3%p 낮게 봅니다. AS 로마에 불리한 지표(결손 11%(상대 3%), 휴식 20일로 상대(22일)보다 2일 적음)를 시장보다 무겁게 봤습니다."
+     "note": "시장과 차이가 1.4%p로 사실상 같은 확률입니다(시장 홈승 68.3% · 모델 66.9%)."
     },
     "dc_grid": {
      "n": 5,
      "cells": [
       [
-       0.013232697749906664,
-       0.023275473567216595,
-       0.01539232264439458,
-       0.007347527732745864,
-       0.0026305076740544596
+       0.00974283935909239,
+       0.018331466037536815,
+       0.012690009259456682,
+       0.006365291929421819,
+       0.0023946165356362363
       ],
       [
-       0.043347601612503554,
-       0.05775037190720246,
-       0.0426242282472228,
-       0.020346682327855886,
-       0.007284369103697315
+       0.03497874749473289,
+       0.048965401139953055,
+       0.03794402064099773,
+       0.01903267077413453,
+       0.007160071943032294
       ],
       [
-       0.05755621660637574,
-       0.08242340824266954,
-       0.05901724111575126,
-       0.028171889702821893,
-       0.010085892119279459
+       0.050103662422855244,
+       0.07539579322615807,
+       0.05672764585776605,
+       0.02845451244130906,
+       0.010704559470474257
       ],
       [
-       0.053127986168918014,
-       0.07608195867110819,
-       0.054476603129921565,
-       0.02600441541736098,
-       0.009309908965679316
+       0.04993782542608373,
+       0.07514624236873156,
+       0.05653988428569625,
+       0.028360331484076046,
+       0.01066912868740368
       ],
       [
-       0.036780339476640535,
-       0.05267130320117844,
-       0.0377139828014968,
-       0.018002775860939443,
-       0.0064452210020833605
+       0.03732940299712178,
+       0.05617313812059911,
+       0.0422645581361052,
+       0.02119984669072243,
+       0.007975361381919883
       ]
      ],
      "sums": {
-      "h": 0.5121821757717517,
-      "d": 0.16244994719230474,
-      "a": 0.16646880208496817
+      "h": 0.49906910116880626,
+      "d": 0.1517715792228074,
+      "a": 0.1537463477194031
      },
      "tail": {
-      "h": 0.14414810348232665,
-      "d": 0.001144670494581168,
-      "a": 0.013606300974067537
+      "h": 0.1778847909898918,
+      "d": 0.001632421568348058,
+      "a": 0.01589575933074336
      },
      "total": {
-      "h": 0.6563302792540784,
-      "d": 0.1635946176868859,
-      "a": 0.1800751030590357
+      "h": 0.6769538921586981,
+      "d": 0.15340400079115546,
+      "a": 0.16964210705014646
      },
-     "rho": 0.029877468316295036,
+     "rho": 0.029057267774825313,
      "lambda": {
-      "h": 2.7691875509603654,
-      "a": 1.4320504908506995
+      "h": 2.99007036679044,
+      "a": 1.5047960484374812
      },
      "tau_cells": [
       [
@@ -2417,121 +2486,121 @@
     },
     "shap": {
      "base": {
-      "h": 0.41116022775846855,
-      "d": 0.2811476861681864,
-      "a": 0.30769208607334514
+      "h": 0.4078681714067084,
+      "d": 0.2797985687824505,
+      "a": 0.31233325981084115
      },
      "final": {
-      "h": 0.6568901312879171,
-      "d": 0.2250696131066142,
-      "a": 0.11804025560546888
+      "h": 0.656188048982295,
+      "d": 0.21789477518806888,
+      "a": 0.12591717582963627
      },
      "items": [
       {
        "k": "elo_diff",
        "label": "Elo 격차",
        "e": {
-        "h": 0.09674733940966301,
-        "d": -0.024644810284992824,
-        "a": -0.0721025291246703
+        "h": 0.09711475205207343,
+        "d": -0.01665622174083564,
+        "a": -0.08045853031123784
        }
       },
       {
        "k": "elo_exp_home",
        "label": "Elo 홈 승률",
        "e": {
-        "h": 0.05435289191666909,
-        "d": -0.00938522213307541,
-        "a": -0.04496766978359373
+        "h": 0.05756130168181861,
+        "d": -0.012854655767370604,
+        "a": -0.04470664591444812
        }
       },
       {
        "k": "h_elo",
        "label": "홈 Elo",
        "e": {
-        "h": 0.03771683424166061,
-        "d": -0.0009419098682741378,
-        "a": -0.0367749243733867
-       }
-      },
-      {
-       "k": "a_xgf_10",
-       "label": "원정 최근 10경기 xG",
-       "e": {
-        "h": -0.02681582356028811,
-        "d": 0.009654925924689695,
-        "a": 0.01716089763559836
+        "h": 0.03546441685769802,
+        "d": 0.0020087483733511324,
+        "a": -0.03747316523104921
        }
       },
       {
        "k": "a_xga_10",
        "label": "원정 최근 10경기 xGA",
        "e": {
-        "h": 0.024619725465370057,
-        "d": 0.0014303175175003346,
-        "a": -0.026050042982870558
+        "h": 0.022977686232019845,
+        "d": -0.002368870624147479,
+        "a": -0.020608815607872588
        }
       },
       {
        "k": "a_xgf_5",
        "label": "원정 최근 5경기 xG",
        "e": {
-        "h": -0.024052936504751377,
-        "d": 0.022058241412063917,
-        "a": 0.001994695092687404
+        "h": -0.022433356387794867,
+        "d": 0.021467157036593076,
+        "a": 0.0009661993512016798
+       }
+      },
+      {
+       "k": "a_xgf_10",
+       "label": "원정 최근 10경기 xG",
+       "e": {
+        "h": -0.022229910522474305,
+        "d": 0.010272580806406362,
+        "a": 0.011957329716067944
        }
       },
       {
        "k": "h_xgf_10",
        "label": "홈 최근 10경기 xG",
        "e": {
-        "h": 0.020996878613191106,
-        "d": -0.00529544841289753,
-        "a": -0.015701430200293576
+        "h": 0.016887442798519503,
+        "d": -0.002386574670980801,
+        "a": -0.014500868127538591
        }
       }
      ],
      "rest": {
-      "h": 0.07828098313669085,
-      "d": -0.017140631818928387,
-      "a": -0.06114035131776524
+      "h": 0.07509243607551586,
+      "d": -0.033848884441988525,
+      "a": -0.04124355163352866
      },
      "rest_n": 29,
      "rest_features": [
-      "홈 홈경기 xG",
-      "홈 최근 5경기 xG",
-      "원정 최근 5경기 실점",
       "원정 원정경기 xGA",
-      "홈 최근 5경기 득점",
-      "원정 Elo",
-      "홈 최근 5경기 코너킥",
-      "홈 홈경기 xGA",
-      "원정 휴식일",
       "원정 최근 5경기 코너킥",
-      "홈 휴식일",
+      "홈 최근 5경기 xG",
+      "홈 홈경기 xG",
+      "원정 최근 5경기 실점",
+      "원정 휴식일",
+      "원정 Elo",
+      "홈 홈경기 xGA",
       "원정 최근 5경기 xGA",
+      "홈 최근 5경기 코너킥",
+      "홈 휴식일",
+      "홈 최근 10경기 xGA",
+      "홈 최근 5경기 득점",
+      "홈 최근 5경기 xGA",
       "원정 원정경기 xG",
       "홈 최근 5경기 실점",
-      "원정 최근 5경기 유효슈팅",
-      "홈 최근 10경기 승점",
-      "원정 시즌 승점",
       "홈 시즌 승점",
-      "홈 xG 매치업",
-      "홈 최근 5경기 xGA",
-      "원정 xG 매치업",
-      "홈 최근 10경기 xGA",
-      "홈 시즌 경기 수",
-      "홈 최근 5경기 승점",
       "홈 최근 5경기 유효슈팅",
-      "원정 최근 10경기 승점",
-      "원정 시즌 경기 수",
+      "원정 시즌 승점",
+      "홈 시즌 경기 수",
       "원정 최근 5경기 득점",
+      "원정 시즌 경기 수",
+      "홈 최근 10경기 승점",
+      "원정 xG 매치업",
+      "원정 최근 5경기 유효슈팅",
+      "홈 xG 매치업",
+      "홈 최근 5경기 승점",
+      "원정 최근 10경기 승점",
       "원정 최근 5경기 승점"
      ],
      "interaction": {
-      "h": -0.01611598918875673,
-      "d": -0.03181353539765788,
-      "a": 0.04792952458641808
+      "h": -0.012114891211789491,
+      "d": -0.02753707256540916,
+      "a": 0.03965196377720051
      },
      "n_features": 36
     },
@@ -2545,54 +2614,54 @@
   },
   {
    "id": 401874986,
-   "gw": "16R",
+   "gw": "17R",
    "kickoff_utc": "2027-01-02T19:45Z",
    "kst": "1.3 (일) 04:45",
    "home": "Monza",
    "away": "Milan",
    "p": {
-    "h": 0.18170553658827593,
-    "d": 0.19832829692985804,
-    "a": 0.6199661664818661
+    "h": 0.18529366309072579,
+    "d": 0.20277477937786226,
+    "a": 0.6119315575314119
    },
    "p_dc": {
-    "h": 0.2126666866738508,
-    "d": 0.20911323405385482,
-    "a": 0.5782200792722945
+    "h": 0.21185385481413244,
+    "d": 0.20877388450702983,
+    "a": 0.5793722606788377
    },
    "p_lgbm": {
-    "h": 0.13526381145991365,
-    "d": 0.1821508912438629,
-    "a": 0.6825852972962235
+    "h": 0.1454533755056158,
+    "d": 0.1937761216841109,
+    "a": 0.6607705028102733
    },
    "lambda": {
-    "h": 1.1227563112427357,
-    "a": 1.9930647112833422
+    "h": 1.1231962580369241,
+    "a": 1.999335995896404
    },
    "scores": [
     {
      "s": "1-2",
-     "p": 0.09890454432522931
+     "p": 0.0989014884012005
     },
     {
      "s": "1-1",
-     "p": 0.09628340353689008
+     "p": 0.09605957334484334
     },
     {
      "s": "0-1",
-     "p": 0.09136266863013094
+     "p": 0.09095761794545759
     },
     {
      "s": "0-2",
-     "p": 0.08809083799827916
+     "p": 0.0880536127978706
     },
     {
      "s": "1-3",
-     "p": 0.06570771902672455
+     "p": 0.06591243526941695
     },
     {
      "s": "0-3",
-     "p": 0.05852358020058264
+     "p": 0.05868291921183566
     }
    ],
    "market": {
@@ -2603,8 +2672,8 @@
    },
    "state": "injury",
    "adj": {
-    "home": 1.0441763835247673,
-    "away": 0.9626016679299613,
+    "home": 1.0481686723914916,
+    "away": 0.9698586176847587,
     "basis": [
      "부상·징계",
      "부상·징계"
@@ -2612,11 +2681,11 @@
    },
    "explain": {
     "pick": "a",
-    "summary": "원정승 62%로 가장 높습니다 — AC 밀란 우위 지표(Elo -235, 승점 1.07 대 2.27/경기)가 반영됐습니다. 다만 결손 17%(상대 2%).",
+    "summary": "원정승 61%로 가장 높습니다 — AC 밀란 우위 지표(Elo -221, 승점 1.19 대 2.19/경기)가 반영됐습니다. 다만 결손 16%(상대 2%).",
     "score": {
      "modal": {
       "s": "1-2",
-      "p": 0.09890454432522931,
+      "p": 0.0989014884012005,
       "o": "a"
      },
      "note": null,
@@ -2626,61 +2695,61 @@
     },
     "lam": {
      "base": {
-      "h": 1.379604631999956,
-      "a": 1.1802437831238697
+      "h": 1.381157500477319,
+      "a": 1.2053312115105381
      },
      "att": {
-      "h": 0.9407856687825491,
-      "a": 1.2815624213699555
+      "h": 0.9516297763310317,
+      "a": 1.2656180486338686
      },
      "dfn": {
-      "h": 0.8284499988750312,
-      "a": 1.3688734620665766
+      "h": 0.8152921180162304,
+      "a": 1.3513513936659738
      },
      "adj": {
-      "h": 1.0441763835247673,
-      "a": 0.9626016679299613
+      "h": 1.0481686723914916,
+      "a": 0.9698586176847587
      },
      "raw": {
-      "h": 1.0752554156154257,
-      "a": 2.070497878493555
+      "h": 1.0715796871454384,
+      "a": 2.0614715995092237
      },
      "final": {
-      "h": 1.1227563112427357,
-      "a": 1.9930647112833422
+      "h": 1.1231962580369241,
+      "a": 1.999335995896404
      },
      "params": {
-      "gamma": 0.15607594656253446,
-      "rho": 0.029877468316295036,
-      "dbar": 0.1657210130072721,
+      "gamma": 0.13616752256281042,
+      "rho": 0.029057267774825313,
+      "dbar": 0.1867543934984386,
       "teams": 20,
       "beta": 0.0
      }
     },
     "models": {
      "dc": {
-      "h": 0.2126666866738508,
-      "d": 0.20911323405385482,
-      "a": 0.5782200792722945
+      "h": 0.21185385481413244,
+      "d": 0.20877388450702983,
+      "a": 0.5793722606788377
      },
      "lgbm": {
-      "h": 0.13526381145991365,
-      "d": 0.1821508912438629,
-      "a": 0.6825852972962235
+      "h": 0.1454533755056158,
+      "d": 0.1937761216841109,
+      "a": 0.6607705028102733
      },
      "blend": {
-      "h": 0.18170553658827593,
-      "d": 0.19832829692985804,
-      "a": 0.6199661664818661
+      "h": 0.18529366309072579,
+      "d": 0.20277477937786226,
+      "a": 0.6119315575314119
      },
-     "note": "Dixon-Coles(득점 통계 모델)는 원정승 58%, LightGBM(AI 지표 모델)은 원정승 68%로 봤습니다. 가장 크게 갈린 항목은 원정승입니다 — Dixon-Coles(득점 통계) 58% vs LightGBM(AI 지표) 68%, 차이 10%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 원정승 62%입니다."
+     "note": "Dixon-Coles(득점 통계 모델)는 원정승 58%, LightGBM(AI 지표 모델)은 원정승 66%로 봤습니다. 가장 크게 갈린 항목은 원정승입니다 — Dixon-Coles(득점 통계) 58% vs LightGBM(AI 지표) 66%, 차이 8%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 원정승 61%입니다."
     },
     "market": {
      "available": true,
      "model": {
-      "h": 0.18170553658827593,
-      "d": 0.19832829692985804,
-      "a": 0.6199661664818661
+      "h": 0.18529366309072579,
+      "d": 0.20277477937786226,
+      "a": 0.6119315575314119
      },
      "market": {
       "h": 0.2109997368484008,
@@ -2688,71 +2757,71 @@
       "a": 0.5369727996937873
      },
      "edge": {
-      "h": -0.02929420026012486,
-      "d": -0.053699166527954034,
-      "a": 0.08299336678807878
+      "h": -0.025706073757675002,
+      "d": -0.049252684079949816,
+      "a": 0.07495875783762462
      },
      "book": "DraftKings",
-     "note": "시장(마진 제거)은 원정승 54%, 모델은 62% — 모델이 8%p 높게 봅니다. AC 밀란 우위 지표(Elo -235, 승점 1.07 대 2.27/경기)를 시장보다 크게 반영했습니다."
+     "note": "시장(마진 제거)은 원정승 54%, 모델은 61% — 모델이 7%p 높게 봅니다. AC 밀란 우위 지표(Elo -221, 승점 1.19 대 2.19/경기)를 시장보다 크게 반영했습니다."
     },
     "dc_grid": {
      "n": 5,
      "cells": [
       [
-       0.041387182959540726,
-       0.09136266863013094,
-       0.08809083799827916,
-       0.05852358020058264,
-       0.029160320618935445
+       0.0411812934856067,
+       0.09095761794545759,
+       0.0880536127978706,
+       0.05868291921183566,
+       0.029331718181125923
       ],
       [
-       0.052762330151950275,
-       0.09628340353689008,
-       0.09890454432522931,
-       0.06570771902672455,
-       0.03273993401277144
+       0.05235835751560065,
+       0.09605957334484334,
+       0.0989014884012005,
+       0.06591243526941695,
+       0.032945276102834264
       ],
       [
-       0.027954964944810357,
-       0.05571605413666441,
-       0.055522850675869054,
-       0.03688687811730969,
-       0.01837948377125492
+       0.0277898949627702,
+       0.05556133732124661,
+       0.055542890843255324,
+       0.03701630032635505,
+       0.01850200541934837
       ],
       [
-       0.010462204440785087,
-       0.020851850473160627,
-       0.020779543671506653,
-       0.01380499173608367,
-       0.006878560467186631
+       0.010404502011140886,
+       0.020802095390250498,
+       0.020795189051899244,
+       0.013858856670977658,
+       0.006927127751063661
       ],
       [
-       0.0029366265163508092,
-       0.005852886679957732,
-       0.005832590950482039,
-       0.0038749103995854395,
-       0.0019307367941996435
+       0.002921574431412772,
+       0.0058412089254141234,
+       0.005839269632065907,
+       0.0038915539883780394,
+       0.0019451309922346078
       ]
      ],
      "sums": {
-      "h": 0.20702396236525344,
-      "d": 0.20892916570258319,
-      "a": 0.5266345271684048
+      "h": 0.20620498323017894,
+      "d": 0.20858774533691765,
+      "a": 0.5272305014065086
      },
      "tail": {
-      "h": 0.005642724308597358,
-      "d": 0.00018406835127163235,
-      "a": 0.05158555210388971
+      "h": 0.005648871583953496,
+      "d": 0.00018613917011217618,
+      "a": 0.05214175927232911
      },
      "total": {
-      "h": 0.2126666866738508,
-      "d": 0.20911323405385482,
-      "a": 0.5782200792722945
+      "h": 0.21185385481413244,
+      "d": 0.20877388450702983,
+      "a": 0.5793722606788377
      },
-     "rho": 0.029877468316295036,
+     "rho": 0.029057267774825313,
      "lambda": {
-      "h": 1.1227563112427357,
-      "a": 1.9930647112833422
+      "h": 1.1231962580369241,
+      "a": 1.999335995896404
      },
      "tau_cells": [
       [
@@ -2775,127 +2844,1922 @@
     },
     "shap": {
      "base": {
-      "h": 0.41116022775846855,
-      "d": 0.2811476861681864,
-      "a": 0.30769208607334514
+      "h": 0.4078681714067084,
+      "d": 0.2797985687824505,
+      "a": 0.31233325981084115
      },
      "final": {
-      "h": 0.13526381145991365,
-      "d": 0.1821508912438623,
-      "a": 0.682585297296224
+      "h": 0.14545337550561535,
+      "d": 0.19377612168411074,
+      "a": 0.6607705028102739
      },
      "items": [
       {
        "k": "elo_diff",
        "label": "Elo 격차",
        "e": {
-        "h": -0.08210972255772175,
-        "d": -0.012084730702740298,
-        "a": 0.09419445326046205
+        "h": -0.07359729840092738,
+        "d": -0.02280321571305488,
+        "a": 0.09640051411398215
        }
       },
       {
        "k": "elo_exp_home",
        "label": "Elo 홈 승률",
        "e": {
-        "h": -0.056105578044158555,
-        "d": -0.004405110811978419,
-        "a": 0.06051068885613686
+        "h": -0.04218216919448775,
+        "d": -0.004940118973208396,
+        "a": 0.04712228816769598
        }
       },
       {
        "k": "h_elo",
        "label": "홈 Elo",
        "e": {
-        "h": -0.02615576656241042,
-        "d": -0.0037312554503113327,
-        "a": 0.029887022012721642
+        "h": -0.02419051516619014,
+        "d": -0.006831768196059407,
+        "a": 0.031022283362249492
        }
       },
       {
        "k": "h_xgf_10",
        "label": "홈 최근 10경기 xG",
        "e": {
-        "h": -0.029224323844207978,
-        "d": 0.004866118477344417,
-        "a": 0.02435820536686345
+        "h": -0.0299400875816328,
+        "d": 0.006066164116272144,
+        "a": 0.023873923465360547
        }
       },
       {
        "k": "a_away_xga_5",
        "label": "원정 원정경기 xGA",
        "e": {
-        "h": -0.020065285088084694,
-        "d": -0.007862304366421158,
-        "a": 0.027927589454505686
+        "h": -0.018688406275237712,
+        "d": -0.00952195197681005,
+        "a": 0.02821035825204765
        }
       },
       {
        "k": "a_xga_10",
        "label": "원정 최근 10경기 xGA",
        "e": {
-        "h": -0.025837257053393348,
-        "d": -0.0007440225888397656,
-        "a": 0.026581279642232947
+        "h": -0.023975640789547392,
+        "d": 0.0012489097928901072,
+        "a": 0.022726730996657174
        }
       },
       {
        "k": "a_elo",
        "label": "원정 Elo",
        "e": {
-        "h": -0.018735102239376022,
-        "d": -0.004472037379385174,
-        "a": 0.02320713961876103
+        "h": -0.016531642686740622,
+        "d": -0.005767526291454161,
+        "a": 0.022299168978194617
        }
       }
      ],
      "rest": {
-      "h": -0.06117914118757806,
-      "d": -0.010221995115987093,
-      "a": 0.07140113630356226
+      "h": -0.07455337888650315,
+      "d": 0.012370605868085138,
+      "a": 0.062182773018415904
      },
      "rest_n": 29,
      "rest_features": [
       "원정 시즌 승점",
       "원정 최근 5경기 실점",
-      "홈 홈경기 xGA",
-      "홈 최근 5경기 xG",
-      "원정 휴식일",
       "원정 최근 5경기 xG",
-      "홈 최근 10경기 xGA",
-      "원정 최근 10경기 승점",
-      "홈 홈경기 xG",
-      "원정 원정경기 xG",
-      "홈 휴식일",
+      "홈 최근 5경기 xG",
+      "홈 홈경기 xGA",
       "홈 최근 5경기 득점",
-      "홈 최근 5경기 xGA",
+      "원정 휴식일",
+      "홈 휴식일",
+      "홈 홈경기 xG",
+      "원정 최근 10경기 승점",
+      "원정 최근 5경기 코너킥",
+      "홈 최근 10경기 xGA",
+      "원정 최근 5경기 xGA",
+      "원정 원정경기 xG",
+      "원정 최근 10경기 xG",
       "홈 xG 매치업",
       "홈 최근 5경기 코너킥",
-      "홈 최근 10경기 승점",
-      "홈 최근 5경기 유효슈팅",
-      "원정 최근 5경기 코너킥",
-      "홈 시즌 승점",
+      "홈 최근 5경기 xGA",
       "홈 최근 5경기 실점",
-      "원정 최근 5경기 승점",
-      "원정 최근 10경기 xG",
       "원정 시즌 경기 수",
-      "원정 xG 매치업",
+      "홈 최근 5경기 유효슈팅",
       "홈 시즌 경기 수",
-      "홈 최근 5경기 승점",
+      "홈 시즌 승점",
       "원정 최근 5경기 유효슈팅",
-      "원정 최근 5경기 xGA",
+      "홈 최근 10경기 승점",
+      "원정 xG 매치업",
+      "원정 최근 5경기 승점",
+      "홈 최근 5경기 승점",
       "원정 최근 5경기 득점"
      ],
      "interaction": {
-      "h": 0.04351576027837595,
-      "d": -0.06034145698600529,
-      "a": 0.016825696707632898
+      "h": 0.041244343080173884,
+      "d": -0.055843545725000276,
+      "a": 0.014599202644829279
      },
      "n_features": 36
     },
     "risks": [
      "몬차 결손 2% — Samuele Birindelli(D·출전 가능 50%)",
-     "AC 밀란 결손 17% — Adrien Rabiot(M·출전 가능 50%), Mario Gila(D·결장), Samuel Chukwueze(F·결장)",
+     "AC 밀란 결손 16% — Adrien Rabiot(M·출전 가능 50%), Mario Gila(D·결장), Samuel Chukwueze(F·결장)",
+     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+    ],
+    "state": "injury"
+   }
+  },
+  {
+   "id": 401874793,
+   "gw": "17R",
+   "kickoff_utc": "2027-01-03T11:30Z",
+   "kst": "1.3 (일) 20:30",
+   "home": "Inter",
+   "away": "Sassuolo",
+   "p": {
+    "h": 0.740622350363331,
+    "d": 0.16234289099969304,
+    "a": 0.09703475863697592
+   },
+   "p_dc": {
+    "h": 0.7977909295747891,
+    "d": 0.11798040991347405,
+    "a": 0.0842286605117368
+   },
+   "p_lgbm": {
+    "h": 0.6548694815461439,
+    "d": 0.22888661262902152,
+    "a": 0.1162439058248346
+   },
+   "lambda": {
+    "h": 3.1438107158025153,
+    "a": 0.9769481590657331
+   },
+   "scores": [
+    {
+     "s": "3-0",
+     "p": 0.08449339729048397
+    },
+    {
+     "s": "3-1",
+     "p": 0.08254566893614793
+    },
+    {
+     "s": "2-0",
+     "p": 0.08062832491705735
+    },
+    {
+     "s": "2-1",
+     "p": 0.07876969359627295
+    },
+    {
+     "s": "4-0",
+     "p": 0.06640781195409566
+    },
+    {
+     "s": "4-1",
+     "p": 0.06487698963613714
+    }
+   ],
+   "market": {
+    "h": 0.7602103960396039,
+    "d": 0.13923267326732675,
+    "a": 0.1005569306930693,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 0.9577990470852982,
+    "away": 1.0031922877580604,
+    "basis": [
+     "부상·징계",
+     "부상·징계"
+    ]
+   },
+   "explain": {
+    "pick": "h",
+    "summary": "홈승 74%로 가장 높습니다 — 인터 밀란 우위 지표(Elo +345, 승점 2.31 대 0.94/경기)가 반영됐습니다. 다만 결손 18%(상대 10%).",
+    "score": {
+     "modal": {
+      "s": "3-0",
+      "p": 0.08449339729048397,
+      "o": "h"
+     },
+     "note": null,
+     "lines": [],
+     "short": null,
+     "pick_score": "3-0"
+    },
+    "lam": {
+     "base": {
+      "h": 1.381157500477319,
+      "a": 1.2053312115105381
+     },
+     "att": {
+      "h": 1.8522241624983853,
+      "a": 0.9288453119651418
+     },
+     "dfn": {
+      "h": 1.283054894547993,
+      "a": 0.8698363207347172
+     },
+     "adj": {
+      "h": 0.9577990470852982,
+      "a": 1.0031922877580604
+     },
+     "raw": {
+      "h": 3.2823280889342317,
+      "a": 0.9738393835233944
+     },
+     "final": {
+      "h": 3.143810715802515,
+      "a": 0.9769481590657332
+     },
+     "params": {
+      "gamma": 0.13616752256281042,
+      "rho": 0.029057267774825313,
+      "dbar": 0.1867543934984386,
+      "teams": 20,
+      "beta": 0.0
+     }
+    },
+    "models": {
+     "dc": {
+      "h": 0.7977909295747891,
+      "d": 0.11798040991347405,
+      "a": 0.0842286605117368
+     },
+     "lgbm": {
+      "h": 0.6548694815461439,
+      "d": 0.22888661262902152,
+      "a": 0.1162439058248346
+     },
+     "blend": {
+      "h": 0.740622350363331,
+      "d": 0.16234289099969304,
+      "a": 0.09703475863697592
+     },
+     "note": "Dixon-Coles(득점 통계 모델)는 홈승 80%, LightGBM(AI 지표 모델)은 홈승 65%로 봤습니다. 가장 크게 갈린 항목은 홈승입니다 — Dixon-Coles(득점 통계) 80% vs LightGBM(AI 지표) 65%, 차이 14%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 74%입니다."
+    },
+    "market": {
+     "available": true,
+     "model": {
+      "h": 0.740622350363331,
+      "d": 0.16234289099969304,
+      "a": 0.09703475863697592
+     },
+     "market": {
+      "h": 0.7602103960396039,
+      "d": 0.13923267326732675,
+      "a": 0.1005569306930693
+     },
+     "edge": {
+      "h": -0.019588045676272925,
+      "d": 0.023110217732366295,
+      "a": -0.003522172056093384
+     },
+     "book": "DraftKings",
+     "note": "시장과 차이가 2.3%p로 사실상 같은 확률입니다(시장 무승부 13.9% · 모델 16.2%)."
+    },
+    "dc_grid": {
+     "n": 5,
+     "cells": [
+      [
+       0.014859580045551444,
+       0.01739564929581944,
+       0.007786062671787888,
+       0.0025355265311911997,
+       0.0006192694942273916
+      ],
+      [
+       0.05274945885236545,
+       0.048654876791704015,
+       0.024477907261476722,
+       0.007971215478960474,
+       0.0019468660719216776
+      ],
+      [
+       0.08062832491705735,
+       0.07876969359627295,
+       0.03847695357452536,
+       0.01252999632036341,
+       0.00306028920956986
+      ],
+      [
+       0.08449339729048397,
+       0.08254566893614793,
+       0.040321419653009595,
+       0.013130645566974861,
+       0.0032069900035001796
+      ],
+      [
+       0.06640781195409566,
+       0.06487698963613714,
+       0.03169072779537541,
+       0.010320066059715086,
+       0.0025205423846188517
+      ]
+     ],
+     "sums": {
+      "h": 0.5928035586906606,
+      "d": 0.11764259836337453,
+      "a": 0.08152977233881824
+     },
+     "tail": {
+      "h": 0.20498737088412855,
+      "d": 0.0003378115500995288,
+      "a": 0.002698888172918565
+     },
+     "total": {
+      "h": 0.7977909295747891,
+      "d": 0.11798040991347405,
+      "a": 0.0842286605117368
+     },
+     "rho": 0.029057267774825313,
+     "lambda": {
+      "h": 3.1438107158025153,
+      "a": 0.9769481590657331
+     },
+     "tau_cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "shap": {
+     "base": {
+      "h": 0.4078681714067084,
+      "d": 0.2797985687824505,
+      "a": 0.31233325981084115
+     },
+     "final": {
+      "h": 0.6548694815461439,
+      "d": 0.2288866126290216,
+      "a": 0.11624390582483454
+     },
+     "items": [
+      {
+       "k": "elo_diff",
+       "label": "Elo 격차",
+       "e": {
+        "h": 0.10419158522547489,
+        "d": -0.021770322769732453,
+        "a": -0.08242126245574255
+       }
+      },
+      {
+       "k": "elo_exp_home",
+       "label": "Elo 홈 승률",
+       "e": {
+        "h": 0.06510986807436048,
+        "d": -0.017500459988522288,
+        "a": -0.047609408085838134
+       }
+      },
+      {
+       "k": "h_ga_5",
+       "label": "홈 최근 5경기 실점",
+       "e": {
+        "h": -0.025909165011740842,
+        "d": -0.020477407759444954,
+        "a": 0.046386572771185686
+       }
+      },
+      {
+       "k": "h_elo",
+       "label": "홈 Elo",
+       "e": {
+        "h": 0.03832309332386047,
+        "d": -0.002507353100243803,
+        "a": -0.035815740223616666
+       }
+      },
+      {
+       "k": "h_home_xga_5",
+       "label": "홈 홈경기 xGA",
+       "e": {
+        "h": -0.005022592940420789,
+        "d": 0.024439386391551465,
+        "a": -0.019416793451130787
+       }
+      },
+      {
+       "k": "a_xga_10",
+       "label": "원정 최근 10경기 xGA",
+       "e": {
+        "h": 0.019750306541577334,
+        "d": -0.005242151353234581,
+        "a": -0.014508155188342697
+       }
+      },
+      {
+       "k": "a_xgf_5",
+       "label": "원정 최근 5경기 xG",
+       "e": {
+        "h": -0.01836504369106745,
+        "d": 0.019220715666956267,
+        "a": -0.0008556719758889275
+       }
+      }
+     ],
+     "rest": {
+      "h": 0.08534932312999788,
+      "d": 0.005974679323736243,
+      "a": -0.09132400245373573
+     },
+     "rest_n": 29,
+     "rest_features": [
+      "홈 최근 10경기 xG",
+      "홈 최근 10경기 xGA",
+      "홈 최근 5경기 xG",
+      "원정 원정경기 xGA",
+      "홈 홈경기 xG",
+      "원정 최근 5경기 실점",
+      "원정 최근 10경기 xG",
+      "홈 최근 5경기 득점",
+      "원정 Elo",
+      "홈 휴식일",
+      "원정 최근 5경기 코너킥",
+      "원정 시즌 승점",
+      "홈 최근 5경기 xGA",
+      "홈 시즌 경기 수",
+      "원정 최근 5경기 xGA",
+      "홈 최근 5경기 유효슈팅",
+      "홈 최근 5경기 코너킥",
+      "홈 시즌 승점",
+      "원정 시즌 경기 수",
+      "홈 xG 매치업",
+      "홈 최근 10경기 승점",
+      "원정 원정경기 xG",
+      "원정 휴식일",
+      "원정 최근 10경기 승점",
+      "원정 최근 5경기 득점",
+      "원정 xG 매치업",
+      "원정 최근 5경기 유효슈팅",
+      "홈 최근 5경기 승점",
+      "원정 최근 5경기 승점"
+     ],
+     "interaction": {
+      "h": -0.016426064512606475,
+      "d": -0.03304904256449481,
+      "a": 0.0494751070771032
+     },
+     "n_features": 36
+    },
+    "risks": [
+     "인터 밀란 결손 18% — Andy Diouf(M·결장), Carlos Augusto(D·결장), Hakan Calhanoglu(M·결장)",
+     "사수올로 결손 10% — Vasilije Adzic(M·결장), Jay Idzes(M·결장)",
+     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+    ],
+    "state": "injury"
+   }
+  },
+  {
+   "id": 401874830,
+   "gw": "17R",
+   "kickoff_utc": "2027-01-03T14:00Z",
+   "kst": "1.3 (일) 23:00",
+   "home": "Como",
+   "away": "Lecce",
+   "p": {
+    "h": 0.680153345771439,
+    "d": 0.2145114276954892,
+    "a": 0.10533522653307184
+   },
+   "p_dc": {
+    "h": 0.7191081308976826,
+    "d": 0.18700135623257222,
+    "a": 0.09389051286974534
+   },
+   "p_lgbm": {
+    "h": 0.6217211680820738,
+    "d": 0.2557765348898646,
+    "a": 0.1225022970280616
+   },
+   "lambda": {
+    "h": 1.9865588302771446,
+    "a": 0.5451326105378208
+   },
+   "scores": [
+    {
+     "s": "1-0",
+     "p": 0.16051860094938872
+    },
+    {
+     "s": "2-0",
+     "p": 0.15695366591944473
+    },
+    {
+     "s": "3-0",
+     "p": 0.10393256365888064
+    },
+    {
+     "s": "2-1",
+     "p": 0.0855605616361479
+    },
+    {
+     "s": "1-1",
+     "p": 0.08363649162520113
+    },
+    {
+     "s": "0-0",
+     "p": 0.07703940537377978
+    }
+   ],
+   "market": {
+    "h": 0.7217665615141955,
+    "d": 0.16487907465825447,
+    "a": 0.11335436382754994,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 1.0506355354701569,
+    "away": 1.040743635278874,
+    "basis": [
+     "부상·징계",
+     "부상·징계"
+    ]
+   },
+   "explain": {
+    "pick": "h",
+    "summary": "홈승 68%로 가장 높습니다 — 코모 우위 지표(Elo +244, 승점 2.06 대 0.81/경기)가 반영됐습니다.",
+    "score": {
+     "modal": {
+      "s": "1-0",
+      "p": 0.16051860094938872,
+      "o": "h"
+     },
+     "note": null,
+     "lines": [],
+     "short": null,
+     "pick_score": "1-0"
+    },
+    "lam": {
+     "base": {
+      "h": 1.381157500477319,
+      "a": 1.2053312115105381
+     },
+     "att": {
+      "h": 1.1553027520287136,
+      "a": 0.6139878931429812
+     },
+     "dfn": {
+      "h": 1.1849781188084891,
+      "a": 0.7077700629725414
+     },
+     "adj": {
+      "h": 1.0506355354701569,
+      "a": 1.040743635278874
+     },
+     "raw": {
+      "h": 1.8908163327905756,
+      "a": 0.5237914430211711
+     },
+     "final": {
+      "h": 1.9865588302771446,
+      "a": 0.5451326105378208
+     },
+     "params": {
+      "gamma": 0.13616752256281042,
+      "rho": 0.029057267774825313,
+      "dbar": 0.1867543934984386,
+      "teams": 20,
+      "beta": 0.0
+     }
+    },
+    "models": {
+     "dc": {
+      "h": 0.7191081308976826,
+      "d": 0.18700135623257222,
+      "a": 0.09389051286974534
+     },
+     "lgbm": {
+      "h": 0.6217211680820738,
+      "d": 0.2557765348898646,
+      "a": 0.1225022970280616
+     },
+     "blend": {
+      "h": 0.680153345771439,
+      "d": 0.2145114276954892,
+      "a": 0.10533522653307184
+     },
+     "note": "Dixon-Coles(득점 통계 모델)는 홈승 72%, LightGBM(AI 지표 모델)은 홈승 62%로 봤습니다. 가장 크게 갈린 항목은 홈승입니다 — Dixon-Coles(득점 통계) 72% vs LightGBM(AI 지표) 62%, 차이 10%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 홈승 68%입니다."
+    },
+    "market": {
+     "available": true,
+     "model": {
+      "h": 0.680153345771439,
+      "d": 0.2145114276954892,
+      "a": 0.10533522653307184
+     },
+     "market": {
+      "h": 0.7217665615141955,
+      "d": 0.16487907465825447,
+      "a": 0.11335436382754994
+     },
+     "edge": {
+      "h": -0.04161321574275645,
+      "d": 0.04963235303723473,
+      "a": -0.008019137294478104
+     },
+     "book": "DraftKings",
+     "note": "시장(마진 제거)은 무승부 16%, 모델은 21% — 모델이 5%p 높게 봅니다. 무승부는 양 팀 격차(최근 5경기 xG 1.25 대 1.25, 결손 2% 대 4%)가 작을수록 확률이 올라갑니다."
+    },
+    "dc_grid": {
+     "n": 5,
+     "cells": [
+      [
+       0.07703940537377978,
+       0.04586412451590783,
+       0.011818787600562342,
+       0.0021476021793621924,
+       0.00029268199560810647
+      ],
+      [
+       0.16051860094938872,
+       0.08363649162520113,
+       0.02347871687106715,
+       0.004266338073334403,
+       0.0005814300028384203
+      ],
+      [
+       0.15695366591944473,
+       0.0855605616361479,
+       0.02332092616189771,
+       0.004237665786265021,
+       0.0005775224531633646
+      ],
+      [
+       0.10393256365888064,
+       0.05665702974725383,
+       0.015442797265719727,
+       0.0028061241291560384,
+       0.00038242744300500027
+      ],
+      [
+       0.05161703802247267,
+       0.028138130685420478,
+       0.007669506318098813,
+       0.0013936326669071722,
+       0.00018992865346047308
+      ]
+     ],
+     "sums": {
+      "h": 0.6678835268697347,
+      "d": 0.18699287594349515,
+      "a": 0.09364729692111382
+     },
+     "tail": {
+      "h": 0.05122460402794782,
+      "d": 8.480289077072989e-06,
+      "a": 0.00024321594863152551
+     },
+     "total": {
+      "h": 0.7191081308976826,
+      "d": 0.18700135623257222,
+      "a": 0.09389051286974534
+     },
+     "rho": 0.029057267774825313,
+     "lambda": {
+      "h": 1.9865588302771446,
+      "a": 0.5451326105378208
+     },
+     "tau_cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "shap": {
+     "base": {
+      "h": 0.4078681714067084,
+      "d": 0.2797985687824505,
+      "a": 0.31233325981084115
+     },
+     "final": {
+      "h": 0.6217211680820738,
+      "d": 0.2557765348898647,
+      "a": 0.12250229702806152
+     },
+     "items": [
+      {
+       "k": "elo_diff",
+       "label": "Elo 격차",
+       "e": {
+        "h": 0.0969568741394109,
+        "d": -0.020030877850822026,
+        "a": -0.07692599628858895
+       }
+      },
+      {
+       "k": "elo_exp_home",
+       "label": "Elo 홈 승률",
+       "e": {
+        "h": 0.05819993784495969,
+        "d": -0.01448523219444714,
+        "a": -0.043714705650512664
+       }
+      },
+      {
+       "k": "h_elo",
+       "label": "홈 Elo",
+       "e": {
+        "h": 0.03626226374919572,
+        "d": -0.004913767743956965,
+        "a": -0.03134849600523898
+       }
+      },
+      {
+       "k": "h_home_xga_5",
+       "label": "홈 홈경기 xGA",
+       "e": {
+        "h": -0.006724888842989107,
+        "d": 0.02632821806150154,
+        "a": -0.019603329218512433
+       }
+      },
+      {
+       "k": "a_elo",
+       "label": "원정 Elo",
+       "e": {
+        "h": 0.005227904434392028,
+        "d": 0.02019052661528664,
+        "a": -0.025418431049678725
+       }
+      },
+      {
+       "k": "h_xga_10",
+       "label": "홈 최근 10경기 xGA",
+       "e": {
+        "h": 0.009404269428576084,
+        "d": 0.011732785374862331,
+        "a": -0.021137054803438415
+       }
+      },
+      {
+       "k": "a_xgf_5",
+       "label": "원정 최근 5경기 xG",
+       "e": {
+        "h": 0.01921931558887796,
+        "d": -0.016461057495370912,
+        "a": -0.0027582580935071044
+       }
+      }
+     ],
+     "rest": {
+      "h": 0.012808478005838675,
+      "d": 0.006458100897232977,
+      "a": -0.019266578903073206
+     },
+     "rest_n": 29,
+     "rest_features": [
+      "원정 원정경기 xGA",
+      "홈 최근 5경기 xG",
+      "홈 홈경기 xG",
+      "원정 최근 5경기 코너킥",
+      "원정 최근 10경기 xGA",
+      "원정 최근 5경기 실점",
+      "홈 최근 5경기 코너킥",
+      "홈 최근 10경기 xG",
+      "홈 최근 5경기 실점",
+      "홈 최근 5경기 득점",
+      "원정 시즌 승점",
+      "홈 최근 5경기 유효슈팅",
+      "홈 시즌 승점",
+      "홈 시즌 경기 수",
+      "홈 xG 매치업",
+      "원정 원정경기 xG",
+      "원정 시즌 경기 수",
+      "원정 최근 5경기 xGA",
+      "홈 휴식일",
+      "원정 xG 매치업",
+      "원정 최근 5경기 득점",
+      "홈 최근 5경기 xGA",
+      "홈 최근 10경기 승점",
+      "원정 최근 10경기 승점",
+      "원정 최근 10경기 xG",
+      "원정 최근 5경기 승점",
+      "원정 최근 5경기 유효슈팅",
+      "원정 휴식일",
+      "홈 최근 5경기 승점"
+     ],
+     "interaction": {
+      "h": -0.01750115767289656,
+      "d": -0.03284072955687228,
+      "a": 0.05034188722977087
+     },
+     "n_features": 36
+    },
+    "risks": [
+     "코모 결손 2% — Jayden Addai(F·결장), Jesus Rodriguez(F·결장)",
+     "레체 결손 4% — Santiago Pierotti(F·결장), Medon Berisha(M·출전 가능 50%), Omri Gandelman(M·출전 가능 50%)",
+     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+    ],
+    "state": "injury"
+   }
+  },
+  {
+   "id": 401874770,
+   "gw": "17R",
+   "kickoff_utc": "2027-01-03T14:00Z",
+   "kst": "1.3 (일) 23:00",
+   "home": "Udinese",
+   "away": "Atalanta",
+   "p": {
+    "h": 0.23615436838307205,
+    "d": 0.2157255286429925,
+    "a": 0.5481201029739354
+   },
+   "p_dc": {
+    "h": 0.2197617028181187,
+    "d": 0.220326828589153,
+    "a": 0.5599114685927283
+   },
+   "p_lgbm": {
+    "h": 0.2607433667305021,
+    "d": 0.20882357872375173,
+    "a": 0.5304330545457462
+   },
+   "lambda": {
+    "h": 1.0690793958704936,
+    "a": 1.852266704080064
+   },
+   "scores": [
+    {
+     "s": "1-1",
+     "p": 0.1035719924090832
+    },
+    {
+     "s": "0-1",
+     "p": 0.1028784947280547
+    },
+    {
+     "s": "1-2",
+     "p": 0.09879210516099057
+    },
+    {
+     "s": "0-2",
+     "p": 0.09240857652162446
+    },
+    {
+     "s": "1-3",
+     "p": 0.06099644233855969
+    },
+    {
+     "s": "1-0",
+     "p": 0.06068933488104117
+    }
+   ],
+   "market": {
+    "h": 0.2899768859003992,
+    "d": 0.2605589409539819,
+    "a": 0.44946417314561876,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 0.9440887720412672,
+    "away": 1.0437584906701167,
+    "basis": [
+     "부상·징계",
+     "부상·징계"
+    ]
+   },
+   "explain": {
+    "pick": "a",
+    "summary": "원정승 55%로 가장 높습니다 — 아탈란타 우위 지표(결손 21% 대 3%, Elo -155)가 반영됐습니다.",
+    "score": {
+     "modal": {
+      "s": "1-1",
+      "p": 0.1035719924090832,
+      "o": "d"
+     },
+     "note": "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다. 1-1(10%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 22%로 원정승 55%보다 낮습니다. 기대득점(λ)은 1.07 : 1.85로 아탈란타가 앞서지만, 골은 한 개 단위로 끊어져 1-1 10% · 0-1 10% · 1-2 10%처럼 확률이 붙어 있어 단일 최빈값만 보면 무승부 스코어가 1위가 됩니다. 원정승 쪽에서 가장 높은 스코어는 0-1입니다.",
+     "lines": [
+      "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다.",
+      "1-1(10%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 22%로 원정승 55%보다 낮습니다.",
+      "기대득점(λ)은 1.07 : 1.85로 아탈란타가 앞서지만, 골은 한 개 단위로 끊어져 1-1 10% · 0-1 10% · 1-2 10%처럼 확률이 붙어 있어 단일 최빈값만 보면 무승부 스코어가 1위가 됩니다.",
+      "원정승 쪽에서 가장 높은 스코어는 0-1입니다."
+     ],
+     "short": "최빈 스코어 1-1은 단일 스코어 기준입니다 — 무승부 전체 22% vs 원정승 55%.",
+     "pick_score": "0-1"
+    },
+    "lam": {
+     "base": {
+      "h": 1.381157500477319,
+      "a": 1.2053312115105381
+     },
+     "att": {
+      "h": 0.8816640267220675,
+      "a": 1.268573857139306
+     },
+     "dfn": {
+      "h": 0.9299311582992603,
+      "a": 1.1605967201296636
+     },
+     "adj": {
+      "h": 0.9440887720412672,
+      "a": 1.0437584906701167
+     },
+     "raw": {
+      "h": 1.1323928718683702,
+      "a": 1.7746123462822003
+     },
+     "final": {
+      "h": 1.0690793958704936,
+      "a": 1.852266704080064
+     },
+     "params": {
+      "gamma": 0.13616752256281042,
+      "rho": 0.029057267774825313,
+      "dbar": 0.1867543934984386,
+      "teams": 20,
+      "beta": 0.0
+     }
+    },
+    "models": {
+     "dc": {
+      "h": 0.2197617028181187,
+      "d": 0.220326828589153,
+      "a": 0.5599114685927283
+     },
+     "lgbm": {
+      "h": 0.2607433667305021,
+      "d": 0.20882357872375173,
+      "a": 0.5304330545457462
+     },
+     "blend": {
+      "h": 0.23615436838307205,
+      "d": 0.2157255286429925,
+      "a": 0.5481201029739354
+     },
+     "note": "Dixon-Coles(득점 통계 모델)는 원정승 56%, LightGBM(AI 지표 모델)은 원정승 53%로 봤습니다. 가장 크게 갈린 항목은 홈승입니다 — Dixon-Coles(득점 통계) 22% vs LightGBM(AI 지표) 26%, 차이 4%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 원정승 55%입니다."
+    },
+    "market": {
+     "available": true,
+     "model": {
+      "h": 0.23615436838307205,
+      "d": 0.2157255286429925,
+      "a": 0.5481201029739354
+     },
+     "market": {
+      "h": 0.2899768859003992,
+      "d": 0.2605589409539819,
+      "a": 0.44946417314561876
+     },
+     "edge": {
+      "h": -0.05382251751732717,
+      "d": -0.04483341231098942,
+      "a": 0.09865592982831667
+     },
+     "book": "DraftKings",
+     "note": "시장(마진 제거)은 원정승 45%, 모델은 55% — 모델이 10%p 높게 봅니다. 아탈란타 우위 지표(결손 21% 대 3%, Elo -155)를 시장보다 크게 반영했습니다."
+    },
+    "dc_grid": {
+     "n": 5,
+     "cells": [
+      [
+       0.050768959263306906,
+       0.1028784947280547,
+       0.09240857652162446,
+       0.057055109820813237,
+       0.026420320054680944
+      ],
+      [
+       0.06068933488104117,
+       0.1035719924090832,
+       0.09879210516099057,
+       0.06099644233855969,
+       0.028245419802763398
+      ],
+      [
+       0.030784007731992614,
+       0.05702019254011317,
+       0.052808302051143036,
+       0.032605019862778396,
+       0.015098298169423383
+      ],
+      [
+       0.010970182796197091,
+       0.020319704331067806,
+       0.018818755884594186,
+       0.011619118312414857,
+       0.005380426495213244
+      ],
+      [
+       0.0029319990990868154,
+       0.005430844307631254,
+       0.005029686043034059,
+       0.003105439996496065,
+       0.0014380257767570423
+      ]
+     ],
+     "sums": {
+      "h": 0.2151001476112542,
+      "d": 0.220206397812705,
+      "a": 0.519880212954902
+     },
+     "tail": {
+      "h": 0.004661555206864482,
+      "d": 0.00012043077644799394,
+      "a": 0.04003125563782628
+     },
+     "total": {
+      "h": 0.2197617028181187,
+      "d": 0.220326828589153,
+      "a": 0.5599114685927283
+     },
+     "rho": 0.029057267774825313,
+     "lambda": {
+      "h": 1.0690793958704936,
+      "a": 1.852266704080064
+     },
+     "tau_cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "shap": {
+     "base": {
+      "h": 0.4078681714067084,
+      "d": 0.2797985687824505,
+      "a": 0.31233325981084115
+     },
+     "final": {
+      "h": 0.26074336673050125,
+      "d": 0.20882357872375176,
+      "a": 0.530433054545747
+     },
+     "items": [
+      {
+       "k": "elo_diff",
+       "label": "Elo 격차",
+       "e": {
+        "h": -0.06301188647627742,
+        "d": -0.029794253110708158,
+        "a": 0.09280613958698564
+       }
+      },
+      {
+       "k": "elo_exp_home",
+       "label": "Elo 홈 승률",
+       "e": {
+        "h": -0.03581330386426551,
+        "d": -0.006819797550620621,
+        "a": 0.04263310141488613
+       }
+      },
+      {
+       "k": "h_xgf_10",
+       "label": "홈 최근 10경기 xG",
+       "e": {
+        "h": -0.029799599993272197,
+        "d": 0.010739990439722569,
+        "a": 0.019059609553549572
+       }
+      },
+      {
+       "k": "h_elo",
+       "label": "홈 Elo",
+       "e": {
+        "h": -0.02443915960796278,
+        "d": -0.004871647069944418,
+        "a": 0.029310806677907086
+       }
+      },
+      {
+       "k": "a_elo",
+       "label": "원정 Elo",
+       "e": {
+        "h": -0.014799577289963006,
+        "d": -0.009577956850249758,
+        "a": 0.024377534140212598
+       }
+      },
+      {
+       "k": "a_xgf_5",
+       "label": "원정 최근 5경기 xG",
+       "e": {
+        "h": -0.019243494842531905,
+        "d": 0.013598399554619445,
+        "a": 0.0056450952879123495
+       }
+      },
+      {
+       "k": "a_xga_10",
+       "label": "원정 최근 10경기 xGA",
+       "e": {
+        "h": 0.01852149895452171,
+        "d": -0.002720142518333968,
+        "a": -0.015801356436187686
+       }
+      }
+     ],
+     "rest": {
+      "h": 0.02450338562921911,
+      "d": -0.03071058524976994,
+      "a": 0.006207199620549164
+     },
+     "rest_n": 29,
+     "rest_features": [
+      "원정 원정경기 xGA",
+      "원정 최근 10경기 xG",
+      "홈 홈경기 xGA",
+      "원정 최근 5경기 실점",
+      "원정 최근 5경기 xGA",
+      "홈 최근 5경기 xG",
+      "원정 최근 5경기 코너킥",
+      "원정 시즌 승점",
+      "홈 휴식일",
+      "홈 최근 10경기 xGA",
+      "홈 최근 5경기 실점",
+      "원정 원정경기 xG",
+      "홈 최근 5경기 득점",
+      "홈 홈경기 xG",
+      "홈 시즌 승점",
+      "홈 최근 5경기 코너킥",
+      "원정 휴식일",
+      "원정 최근 5경기 득점",
+      "홈 xG 매치업",
+      "홈 최근 10경기 승점",
+      "홈 최근 5경기 xGA",
+      "홈 최근 5경기 유효슈팅",
+      "원정 xG 매치업",
+      "원정 최근 10경기 승점",
+      "원정 시즌 경기 수",
+      "홈 시즌 경기 수",
+      "원정 최근 5경기 유효슈팅",
+      "원정 최근 5경기 승점",
+      "홈 최근 5경기 승점"
+     ],
+     "interaction": {
+      "h": -0.003042667185675141,
+      "d": -0.010818997703413907,
+      "a": 0.013861664889090963
+     },
+     "n_features": 36
+    },
+    "risks": [
+     "우디네세 결손 21% — Hassane Kamara(M·결장), Keinan Davis(F·결장), Sandi Lovric(M·결장)",
+     "아탈란타 결손 3% — Marco Carnesecchi(G·결장), Giacomo Raspadori(F·출전 가능 50%)",
+     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+    ],
+    "state": "injury"
+   }
+  },
+  {
+   "id": 401875020,
+   "gw": "17R",
+   "kickoff_utc": "2027-01-03T17:00Z",
+   "kst": "1.4 (월) 02:00",
+   "home": "Parma",
+   "away": "Napoli",
+   "p": {
+    "h": 0.15924434882096566,
+    "d": 0.23690290534356204,
+    "a": 0.6038527458354723
+   },
+   "p_dc": {
+    "h": 0.18999336396812105,
+    "d": 0.2748969205123712,
+    "a": 0.5351097155195078
+   },
+   "p_lgbm": {
+    "h": 0.11312082610023262,
+    "d": 0.17991188259034832,
+    "a": 0.706967291309419
+   },
+   "lambda": {
+    "h": 0.6767296625014037,
+    "a": 1.3549019033045282
+   },
+   "scores": [
+    {
+     "s": "0-1",
+     "p": 0.18115237325006048
+    },
+    {
+     "s": "0-0",
+     "p": 0.12762960525594585
+    },
+    {
+     "s": "0-2",
+     "p": 0.12035519335856659
+    },
+    {
+     "s": "1-1",
+     "p": 0.11673358033553018
+    },
+    {
+     "s": "1-0",
+     "p": 0.09222834376535514
+    },
+    {
+     "s": "1-2",
+     "p": 0.08144792938183396
+    }
+   ],
+   "market": {
+    "h": 0.12964366944655042,
+    "d": 0.20166793025018956,
+    "a": 0.66868840030326,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 1.0332024916150284,
+    "away": 0.9489249048457351,
+    "basis": [
+     "부상·징계",
+     "부상·징계"
+    ]
+   },
+   "explain": {
+    "pick": "a",
+    "summary": "원정승 60%로 가장 높습니다 — 나폴리 우위 지표(Elo -206, 승점 0.69 대 1.31/경기)가 반영됐습니다. 다만 결손 20%(상대 5%).",
+    "score": {
+     "modal": {
+      "s": "0-1",
+      "p": 0.18115237325006048,
+      "o": "a"
+     },
+     "note": null,
+     "lines": [],
+     "short": null,
+     "pick_score": "0-1"
+    },
+    "lam": {
+     "base": {
+      "h": 1.381157500477319,
+      "a": 1.2053312115105381
+     },
+     "att": {
+      "h": 0.6481838108109547,
+      "a": 1.0836699745108278
+     },
+     "dfn": {
+      "h": 0.731624738854444,
+      "a": 1.0931318916958324
+     },
+     "adj": {
+      "h": 1.0332024916150284,
+      "a": 0.9489249048457351
+     },
+     "raw": {
+      "h": 0.6549826079528592,
+      "a": 1.427828373336657
+     },
+     "final": {
+      "h": 0.6767296625014035,
+      "a": 1.354901903304528
+     },
+     "params": {
+      "gamma": 0.13616752256281042,
+      "rho": 0.029057267774825313,
+      "dbar": 0.1867543934984386,
+      "teams": 20,
+      "beta": 0.0
+     }
+    },
+    "models": {
+     "dc": {
+      "h": 0.18999336396812105,
+      "d": 0.2748969205123712,
+      "a": 0.5351097155195078
+     },
+     "lgbm": {
+      "h": 0.11312082610023262,
+      "d": 0.17991188259034832,
+      "a": 0.706967291309419
+     },
+     "blend": {
+      "h": 0.15924434882096566,
+      "d": 0.23690290534356204,
+      "a": 0.6038527458354723
+     },
+     "note": "Dixon-Coles(득점 통계 모델)는 원정승 54%, LightGBM(AI 지표 모델)은 원정승 71%로 봤습니다. 가장 크게 갈린 항목은 원정승입니다 — Dixon-Coles(득점 통계) 54% vs LightGBM(AI 지표) 71%, 차이 17%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 원정승 60%입니다."
+    },
+    "market": {
+     "available": true,
+     "model": {
+      "h": 0.15924434882096566,
+      "d": 0.23690290534356204,
+      "a": 0.6038527458354723
+     },
+     "market": {
+      "h": 0.12964366944655042,
+      "d": 0.20166793025018956,
+      "a": 0.66868840030326
+     },
+     "edge": {
+      "h": 0.02960067937441524,
+      "d": 0.03523497509337248,
+      "a": -0.06483565446778772
+     },
+     "book": "DraftKings",
+     "note": "시장(마진 제거)은 원정승 67%, 모델은 60% — 모델이 6%p 낮게 봅니다. 나폴리에 불리한 지표(결손 20%(상대 5%), 휴식 14일로 상대(15일)보다 1일 적음)를 시장보다 무겁게 봤습니다."
+    },
+    "dc_grid": {
+     "n": 5,
+     "cells": [
+      [
+       0.12762960525594585,
+       0.18115237325006048,
+       0.12035519335856659,
+       0.05435649351803545,
+       0.018411929131136623
+      ],
+      [
+       0.09222834376535514,
+       0.11673358033553018,
+       0.08144792938183396,
+       0.036784651513219864,
+       0.012459898586913846
+      ],
+      [
+       0.03002476072867424,
+       0.04068060545754378,
+       0.027559114881003325,
+       0.012446632401886513,
+       0.004215991482761962
+      ],
+      [
+       0.006772882064867038,
+       0.009176590800545455,
+       0.00621669017075293,
+       0.0028076684482025646,
+       0.0009510288310794315
+      ],
+      [
+       0.0011458525484798203,
+       0.0015525177988416528,
+       0.001051754660282356,
+       0.00047500813034199036,
+       0.00016089735497137205
+      ]
+     ],
+     "sums": {
+      "h": 0.1893250061256844,
+      "d": 0.2748908662756533,
+      "a": 0.5225821214554948
+     },
+     "tail": {
+      "h": 0.0006683578424366565,
+      "d": 6.0542367179006185e-06,
+      "a": 0.012527594064013048
+     },
+     "total": {
+      "h": 0.18999336396812105,
+      "d": 0.2748969205123712,
+      "a": 0.5351097155195078
+     },
+     "rho": 0.029057267774825313,
+     "lambda": {
+      "h": 0.6767296625014037,
+      "a": 1.3549019033045282
+     },
+     "tau_cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "shap": {
+     "base": {
+      "h": 0.4078681714067084,
+      "d": 0.2797985687824505,
+      "a": 0.31233325981084115
+     },
+     "final": {
+      "h": 0.11312082610023237,
+      "d": 0.17991188259034802,
+      "a": 0.7069672913094197
+     },
+     "items": [
+      {
+       "k": "elo_diff",
+       "label": "Elo 격차",
+       "e": {
+        "h": -0.07348896401671223,
+        "d": -0.02597677416994676,
+        "a": 0.09946573818665894
+       }
+      },
+      {
+       "k": "elo_exp_home",
+       "label": "Elo 홈 승률",
+       "e": {
+        "h": -0.041814085188938255,
+        "d": -0.004976329533482815,
+        "a": 0.046790414722421014
+       }
+      },
+      {
+       "k": "h_ga_5",
+       "label": "홈 최근 5경기 실점",
+       "e": {
+        "h": -0.024506174618813104,
+        "d": -0.019216503244622374,
+        "a": 0.04372267786343548
+       }
+      },
+      {
+       "k": "h_xgf_10",
+       "label": "홈 최근 10경기 xG",
+       "e": {
+        "h": -0.03895007372905379,
+        "d": 0.014194427301453538,
+        "a": 0.024755646427600253
+       }
+      },
+      {
+       "k": "a_away_xga_5",
+       "label": "원정 원정경기 xGA",
+       "e": {
+        "h": -0.027259984906098877,
+        "d": -0.010393247172977738,
+        "a": 0.037653232079076615
+       }
+      },
+      {
+       "k": "h_gf_5",
+       "label": "홈 최근 5경기 득점",
+       "e": {
+        "h": -0.03217830739590549,
+        "d": 0.02008119511545825,
+        "a": 0.012097112280447131
+       }
+      },
+      {
+       "k": "h_elo",
+       "label": "홈 Elo",
+       "e": {
+        "h": -0.019778116011281544,
+        "d": -0.011283954085617443,
+        "a": 0.031062070096898986
+       }
+      }
+     ],
+     "rest": {
+      "h": -0.10735449678877235,
+      "d": 0.015305161705269132,
+      "a": 0.0920493350835016
+     },
+     "rest_n": 29,
+     "rest_features": [
+      "원정 최근 10경기 xGA",
+      "원정 Elo",
+      "원정 최근 5경기 xG",
+      "홈 최근 5경기 xG",
+      "홈 홈경기 xG",
+      "홈 홈경기 xGA",
+      "원정 최근 5경기 실점",
+      "홈 최근 10경기 xGA",
+      "홈 시즌 승점",
+      "홈 최근 5경기 xGA",
+      "원정 최근 10경기 xG",
+      "홈 휴식일",
+      "원정 최근 5경기 코너킥",
+      "홈 xG 매치업",
+      "원정 휴식일",
+      "원정 시즌 승점",
+      "원정 원정경기 xG",
+      "홈 최근 5경기 유효슈팅",
+      "원정 최근 5경기 xGA",
+      "홈 최근 10경기 승점",
+      "홈 최근 5경기 승점",
+      "원정 시즌 경기 수",
+      "원정 최근 10경기 승점",
+      "홈 시즌 경기 수",
+      "홈 최근 5경기 코너킥",
+      "원정 xG 매치업",
+      "원정 최근 5경기 유효슈팅",
+      "원정 최근 5경기 승점",
+      "원정 최근 5경기 득점"
+     ],
+     "interaction": {
+      "h": 0.07058285734909964,
+      "d": -0.0776206621076363,
+      "a": 0.007037804758538546
+     },
+     "n_features": 36
+    },
+    "risks": [
+     "파르마 결손 5% — Pontus Almqvist(F·출전 가능 50%), Sascha Britschgi(D·출전 가능 50%)",
+     "나폴리 결손 20% — Kevin De Bruyne(M·출전 가능 50%), Antonio Vergara(M·결장), Giovanni Di Lorenzo(D·출전 가능 50%)",
+     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+    ],
+    "state": "injury"
+   }
+  },
+  {
+   "id": 401875000,
+   "gw": "17R",
+   "kickoff_utc": "2027-01-03T19:45Z",
+   "kst": "1.4 (월) 04:45",
+   "home": "Bologna",
+   "away": "Juventus",
+   "p": {
+    "h": 0.31289120958480154,
+    "d": 0.30561925126007833,
+    "a": 0.3814895391551202
+   },
+   "p_dc": {
+    "h": 0.3141711936972842,
+    "d": 0.28318142922591155,
+    "a": 0.40264737707680437
+   },
+   "p_lgbm": {
+    "h": 0.31097123341607763,
+    "d": 0.33927598431132844,
+    "a": 0.349752782272594
+   },
+   "lambda": {
+    "h": 1.005276645838255,
+    "a": 1.1808223951092476
+   },
+   "scores": [
+    {
+     "s": "0-1",
+     "p": 0.13654645984482164
+    },
+    {
+     "s": "1-1",
+     "p": 0.12949571747493285
+    },
+    {
+     "s": "1-0",
+     "p": 0.11682305295994391
+    },
+    {
+     "s": "0-0",
+     "p": 0.10847939592792695
+    },
+    {
+     "s": "1-2",
+     "p": 0.07874380135412479
+    },
+    {
+     "s": "0-2",
+     "p": 0.07833047915727104
+    }
+   ],
+   "market": {
+    "h": 0.2617637893424743,
+    "d": 0.28669367404175755,
+    "a": 0.45154253661576815,
+    "book": "DraftKings"
+   },
+   "state": "injury",
+   "adj": {
+    "home": 0.9518893760000935,
+    "away": 0.9939820438206486,
+    "basis": [
+     "부상·징계",
+     "부상·징계"
+    ]
+   },
+   "explain": {
+    "pick": "a",
+    "summary": "원정승 38%로 가장 높습니다 — 유벤투스 우위 지표(결손 19% 대 12%, Elo -42)가 반영됐습니다. 다만 최근 5경기 xG 1.57·xGA 0.77(상대 1.42·1.62).",
+    "score": {
+     "modal": {
+      "s": "0-1",
+      "p": 0.13654645984482164,
+      "o": "a"
+     },
+     "note": null,
+     "lines": [],
+     "short": null,
+     "pick_score": "0-1"
+    },
+    "lam": {
+     "base": {
+      "h": 1.381157500477319,
+      "a": 1.2053312115105381
+     },
+     "att": {
+      "h": 1.0237453820475926,
+      "a": 1.14299359455697
+     },
+     "dfn": {
+      "h": 0.7469025663145306,
+      "a": 0.8622949508844744
+     },
+     "adj": {
+      "h": 0.9518893760000935,
+      "a": 0.9939820438206486
+     },
+     "raw": {
+      "h": 1.056085582194959,
+      "a": 1.187971555874818
+     },
+     "final": {
+      "h": 1.005276645838255,
+      "a": 1.1808223951092476
+     },
+     "params": {
+      "gamma": 0.13616752256281042,
+      "rho": 0.029057267774825313,
+      "dbar": 0.1867543934984386,
+      "teams": 20,
+      "beta": 0.0
+     }
+    },
+    "models": {
+     "dc": {
+      "h": 0.3141711936972842,
+      "d": 0.28318142922591155,
+      "a": 0.40264737707680437
+     },
+     "lgbm": {
+      "h": 0.31097123341607763,
+      "d": 0.33927598431132844,
+      "a": 0.349752782272594
+     },
+     "blend": {
+      "h": 0.31289120958480154,
+      "d": 0.30561925126007833,
+      "a": 0.3814895391551202
+     },
+     "note": "Dixon-Coles(득점 통계 모델)는 원정승 40%, LightGBM(AI 지표 모델)은 원정승 35%로 봤습니다. 가장 크게 갈린 항목은 무승부입니다 — Dixon-Coles(득점 통계) 28% vs LightGBM(AI 지표) 34%, 차이 6%p. 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)은 원정승 38%입니다."
+    },
+    "market": {
+     "available": true,
+     "model": {
+      "h": 0.31289120958480154,
+      "d": 0.30561925126007833,
+      "a": 0.3814895391551202
+     },
+     "market": {
+      "h": 0.2617637893424743,
+      "d": 0.28669367404175755,
+      "a": 0.45154253661576815
+     },
+     "edge": {
+      "h": 0.05112742024232725,
+      "d": 0.018925577218320777,
+      "a": -0.07005299746064797
+     },
+     "book": "DraftKings",
+     "note": "시장(마진 제거)은 원정승 45%, 모델은 38% — 모델이 7%p 낮게 봅니다. 유벤투스에 불리한 지표(최근 5경기 xG 1.57·xGA 0.77(상대 1.42·1.62))를 시장보다 무겁게 봤습니다."
+    },
+    "dc_grid": {
+     "n": 5,
+     "cells": [
+      [
+       0.10847939592792695,
+       0.13654645984482164,
+       0.07833047915727104,
+       0.030831461336181264,
+       0.009101620004926926
+      ],
+      [
+       0.11682305295994391,
+       0.12949571747493285,
+       0.07874380135412479,
+       0.030994148038328145,
+       0.009149646030247302
+      ],
+      [
+       0.05677181871964673,
+       0.06703743495524127,
+       0.03957965225291419,
+       0.015578846590292423,
+       0.004598962735947156
+      ],
+      [
+       0.019023794500207976,
+       0.022463722585801715,
+       0.013262833353418038,
+       0.005220350215439301,
+       0.0015410766111760275
+      ],
+      [
+       0.004781044081571327,
+       0.005645563923523947,
+       0.0033332041569589534,
+       0.0013119740386694572,
+       0.00038730208166570514
+      ]
+     ],
+     "sums": {
+      "h": 0.3104544432749833,
+      "d": 0.28316241795287905,
+      "a": 0.39541650170331666
+     },
+     "tail": {
+      "h": 0.0037167504223009074,
+      "d": 1.901127303249872e-05,
+      "a": 0.007230875373487711
+     },
+     "total": {
+      "h": 0.3141711936972842,
+      "d": 0.28318142922591155,
+      "a": 0.40264737707680437
+     },
+     "rho": 0.029057267774825313,
+     "lambda": {
+      "h": 1.005276645838255,
+      "a": 1.1808223951092476
+     },
+     "tau_cells": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "shap": {
+     "base": {
+      "h": 0.4078681714067084,
+      "d": 0.2797985687824505,
+      "a": 0.31233325981084115
+     },
+     "final": {
+      "h": 0.3109712334160771,
+      "d": 0.3392759843113285,
+      "a": 0.34975278227259443
+     },
+     "items": [
+      {
+       "k": "a_xga_10",
+       "label": "원정 최근 10경기 xGA",
+       "e": {
+        "h": -0.045576546555006814,
+        "d": 0.030059492112814168,
+        "a": 0.015517054442192535
+       }
+      },
+      {
+       "k": "h_elo",
+       "label": "홈 Elo",
+       "e": {
+        "h": 0.03985203625598449,
+        "d": 0.004474878433375351,
+        "a": -0.04432691468935973
+       }
+      },
+      {
+       "k": "elo_diff",
+       "label": "Elo 격차",
+       "e": {
+        "h": -0.03951271406115858,
+        "d": 0.010933645476924825,
+        "a": 0.028579068584233702
+       }
+      },
+      {
+       "k": "a_away_xga_5",
+       "label": "원정 원정경기 xGA",
+       "e": {
+        "h": -0.032124236160473385,
+        "d": -0.00023985647375263097,
+        "a": 0.032364092634226016
+       }
+      },
+      {
+       "k": "h_xgf_10",
+       "label": "홈 최근 10경기 xG",
+       "e": {
+        "h": 0.024505693620166802,
+        "d": -0.0029837776986385567,
+        "a": -0.02152191592152819
+       }
+      },
+      {
+       "k": "elo_exp_home",
+       "label": "Elo 홈 승률",
+       "e": {
+        "h": -0.02296834835649958,
+        "d": 0.010878996683320874,
+        "a": 0.012089351673178705
+       }
+      },
+      {
+       "k": "a_xgf_5",
+       "label": "원정 최근 5경기 xG",
+       "e": {
+        "h": -0.019989215102726,
+        "d": 0.01786432217746614,
+        "a": 0.002124892925259747
+       }
+      }
+     ],
+     "rest": {
+      "h": -0.004728303404268497,
+      "d": -0.01349020141778473,
+      "a": 0.01821850482205134
+     },
+     "rest_n": 29,
+     "rest_features": [
+      "홈 홈경기 xGA",
+      "홈 홈경기 xG",
+      "원정 최근 5경기 실점",
+      "원정 휴식일",
+      "원정 Elo",
+      "홈 최근 10경기 xGA",
+      "홈 최근 5경기 실점",
+      "홈 최근 5경기 득점",
+      "홈 휴식일",
+      "원정 시즌 승점",
+      "원정 최근 5경기 코너킥",
+      "홈 xG 매치업",
+      "홈 최근 5경기 xGA",
+      "홈 최근 10경기 승점",
+      "홈 시즌 승점",
+      "원정 원정경기 xG",
+      "홈 최근 5경기 유효슈팅",
+      "홈 시즌 경기 수",
+      "원정 최근 5경기 득점",
+      "원정 시즌 경기 수",
+      "홈 최근 5경기 xG",
+      "홈 최근 5경기 코너킥",
+      "원정 최근 10경기 xG",
+      "원정 최근 5경기 유효슈팅",
+      "원정 최근 5경기 xGA",
+      "원정 최근 10경기 승점",
+      "원정 xG 매치업",
+      "원정 최근 5경기 승점",
+      "홈 최근 5경기 승점"
+     ],
+     "interaction": {
+      "h": 0.0036446957733502483,
+      "d": 0.0019799162351525346,
+      "a": -0.00562461200850084
+     },
+     "n_features": 36
+    },
+    "risks": [
+     "볼로냐 결손 19% — Tommaso Pobega(M·결장), Riccardo Orsolini(F·결장), Lewis Ferguson(M·결장)",
+     "유벤투스 결손 12% — Gleison Bremer(D·결장), Juan Cabal(D·결장), Manuel Locatelli(M·결장)",
      "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
     ],
     "state": "injury"
@@ -2939,15 +4803,19 @@
    "model_log_loss": 1.0345
   },
   "pending": {
-   "unlocked": 5,
+   "unlocked": 10,
    "locked_pending": 10,
    "rounds": [
     {
      "label": "16R",
      "count": 5
+    },
+    {
+     "label": "17R",
+     "count": 5
     }
    ],
-   "label": "16R 5경기 예측 기록 중 · 10경기 결과 반영 대기"
+   "label": "16R 5경기 예측 기록 중 · 17R 5경기 예측 기록 중 · 10경기 결과 반영 대기"
   },
   "hint": "",
   "backtest": {
@@ -2968,7 +4836,7 @@
    "generated_at": "2026-12-16T13:25Z"
   },
   "counts": {
-   "archived": 15
+   "archived": 20
   },
   "results": [
    {
