@@ -659,7 +659,8 @@ def break_html(league: str, rno: int, bt: dict | None, track: dict | None) -> st
     desc = ("리그 페이즈 6라운드가 끝나 휴식기입니다. 경기 일정이 열리면 자동으로 예측과 선발 라인업이 "
             "올라옵니다." if rno == 7 else "다음 라운드 일정이 열리면 자동으로 예측과 선발 라인업이 올라옵니다.")
     parts = [f'<div class="breakbox"><div class="bt-h">{build_site._esc(title)}</div>'
-             f'<div class="bt-d">{build_site._esc(desc)}</div>']
+             f'<div class="bt-d">{build_site._esc(desc)}</div>'
+             f'<div class="bt-auto">{build_site.AUTO_WINDOW_NOTE}</div>']
     if bt:
         def p1(v):
             return f"{v * 100:.1f}%" if isinstance(v, (int, float)) else "—"

@@ -404,5 +404,48 @@ class RenderTest(unittest.TestCase):
                         html.index('<div class="note" id="models">'))
 
 
+class EmptyScheduleNoticeTest(unittest.TestCase):
+    """경기가 0경기인 리그 — 12일 자동 수집 창 안내와 분데스리가 겨울 휴식기 안내."""
+
+    def test_common_window_sentence_everywhere(self):
+        self.assertEqual(build_site.AUTO_WINDOW_NOTE,
+                         "앞으로 12일 내에 열리는 경기만 자동으로 불러옵니다.")
+        # JS 폴백에도 같은 문구가 있다(empty_html 없는 예전 페이로드 대비).
+        self.assertIn("앞으로 12일 내에 열리는 경기만 자동으로 불러옵니다.", build_site.TEMPLATE)
+
+    def test_bundesliga_winter_break_notice(self):
+        h = build_site.empty_state_html("ger.1", "2026-27", "15라운드")
+        self.assertIn("2026-27 겨울 휴식기", h)
+        self.assertIn("15라운드", h)
+        self.assertIn("2027년 1월 8일(금)", h)
+        self.assertIn("12월 27일경", h)
+        self.assertIn("앞으로 12일 내에 열리는 경기만 자동으로 불러옵니다.", h)
+        self.assertIn('class="breakbox"', h)
+        self.assertIn('class="bt-auto"', h)
+
+    def test_winter_break_note_is_season_and_league_bound(self):
+        # 다른 리그·다른 시즌에는 분데스리가 전용 문구가 붙지 않는다(공통 12일 안내만).
+        other = build_site.empty_state_html("eng.1", "2026-27", "18라운드")
+        next_season = build_site.empty_state_html("ger.1", "2027-28", "15라운드")
+        for h in (other, next_season):
+            self.assertIn("앞으로 12일 내에 열리는 경기만 자동으로 불러옵니다.", h)
+            self.assertNotIn("겨울 휴식기", h)
+        self.assertIn("다음 라운드 일정 대기 중", other)
+
+    def test_empty_subtitle_hides_zero_matches(self):
+        self.assertNotIn("0경기", build_site.empty_subtitle("ger.1", "2026-27", "15라운드"))
+        self.assertIn("겨울 휴식기", build_site.empty_subtitle("ger.1", "2026-27", "15라운드"))
+        self.assertIn("다음 라운드 대기", build_site.empty_subtitle("eng.1", "2026-27", "18라운드"))
+
+    def test_card_names_wrap_two_lines_without_overlap(self):
+        t = build_site.TEMPLATE
+        self.assertIn(".teams{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr)", t)
+        self.assertIn(".team .tn{display:block;flex:1 1 auto;min-width:0}", t)
+        self.assertIn("-webkit-line-clamp:2", t)
+        self.assertIn("overflow-wrap:break-word;word-break:keep-all", t)
+        self.assertIn('<span class="tn"><span class="nm">${esc(h.ko)}</span><span class="en">${esc(h.name)}</span></span>', t)
+        self.assertIn('<span class="tn"><span class="nm">${esc(a.ko)}</span><span class="en">${esc(a.name)}</span></span>', t)
+
+
 if __name__ == "__main__":
     unittest.main()

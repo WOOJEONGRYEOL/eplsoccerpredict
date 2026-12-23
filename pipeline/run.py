@@ -116,6 +116,11 @@ def main() -> int:
             payloads[league] = prev
     if "eng.1" not in payloads:
         return 1
+    # 이전 페이로드로 대체된 리그도 경기가 0경기면 빈 일정 안내를 붙인다.
+    for league, p in payloads.items():
+        if not (p.get("matches") or []) and not p.get("empty_html"):
+            p["empty_html"] = build_site.empty_state_html(
+                league, p.get("season") or "", ((p.get("gameweek") or {}).get("name") or ""))
     html = build_site.render_multi(payloads)
     with open(C.INDEX_HTML, "w", encoding="utf-8") as f:
         f.write(html)
@@ -590,10 +595,13 @@ def _other_payload(league, hist, season, gw_name, gw_id, matches, adj, st, form,
         f"ESPN 선발 <b>{len(lineups)}</b>팀",
         "ClubElo · 슈팅 기반 xG",
     ]
-    subtitle = f"{season} · {gw_name} · {len(matches)}경기"
-    if warnings:
-        subtitle += " · 일부 소스 대체"
-    return {
+    if matches:
+        subtitle = f"{season} · {gw_name} · {len(matches)}경기"
+        if warnings:
+            subtitle += " · 일부 소스 대체"
+    else:
+        subtitle = build_site.empty_subtitle(league, season, gw_name)
+    payload = {
         "build": hashlib.sha1(build_site.TEMPLATE.encode("utf-8")).hexdigest()[:10],
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "updated_kst": upd.strftime("%Y-%m-%d %H:%M"),
@@ -611,6 +619,9 @@ def _other_payload(league, hist, season, gw_name, gw_id, matches, adj, st, form,
         "sources": {"warnings": warnings},
         "teams": teams, "matches": matches, "track": track,
     }
+    if not matches:
+        payload["empty_html"] = build_site.empty_state_html(league, season, gw_name)
+    return payload
 
 
 # ---------------------------------------------------------------- 이전 페이로드
@@ -744,10 +755,13 @@ def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, mark
     ]
     note = model_note()
     footer = footer_html()
-    subtitle = f"{season} · {gw_name or '다음 라운드'} · {len(matches)}경기"
-    if warnings:
-        subtitle += " · 일부 소스 대체"
-    return {
+    if matches:
+        subtitle = f"{season} · {gw_name or '다음 라운드'} · {len(matches)}경기"
+        if warnings:
+            subtitle += " · 일부 소스 대체"
+    else:
+        subtitle = build_site.empty_subtitle("eng.1", season, gw_name)
+    payload = {
         "build": hashlib.sha1(build_site.TEMPLATE.encode("utf-8")).hexdigest()[:10],
         "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "updated_kst": upd.strftime("%Y-%m-%d %H:%M"),
@@ -762,6 +776,9 @@ def _payload(hist, season, gw_name, gw_id, matches, adj, st, form, lineups, mark
         "sources": {"warnings": warnings},
         "teams": teams, "matches": matches, "track": track,
     }
+    if not matches:
+        payload["empty_html"] = build_site.empty_state_html("eng.1", season, gw_name)
+    return payload
 
 
 def footer_html(league: str = "eng.1") -> str:

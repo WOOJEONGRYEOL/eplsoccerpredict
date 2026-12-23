@@ -418,6 +418,8 @@ class UefaRenderSixTabsTest(unittest.TestCase):
         self.assertIn("0.9146", html)
         self.assertIn("58.8%", html)
         self.assertIn("최근 채점 요약", html)
+        self.assertIn("앞으로 12일 내에 열리는 경기만 자동으로 불러옵니다.", html)
+        self.assertIn('class="bt-auto"', html)
 
     def test_uefa_card_markup_has_optional_elo_row_and_3model_ensemble(self):
         t = B.TEMPLATE

@@ -87,12 +87,15 @@ html[data-theme="dark"] .state.injury{color:#fbbf72;border-color:#5d431f;backgro
   .state.lineup{color:#6ee7b7;border-color:#1f5f45;background:#0f2a20}
   .state.injury{color:#fbbf72;border-color:#5d431f;background:#2a2011}
 }
-.teams{display:grid;grid-template-columns:1fr 44px 1fr;align-items:center;gap:4px}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;gap:4px}
 .team{display:flex;align-items:center;gap:8px;min-width:0}
 .team.away{flex-direction:row-reverse;text-align:right}
 .team img{width:28px;height:28px;object-fit:contain;flex:0 0 auto}
-.team .nm{font-size:15px;font-weight:650;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.team .en{display:block;font-size:10.5px;color:var(--ink3);font-weight:500}
+/* 팀명 영역 — 좁은 화면에서 긴 팀명이 반대편 팀명·가운데 vs 와 겹치지 않도록 남는 폭만큼만 차지하고 최대 2줄에서 접는다 */
+.team .tn{display:block;flex:1 1 auto;min-width:0}
+.team .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  font-size:15px;font-weight:650;letter-spacing:-.02em;line-height:1.25;overflow-wrap:break-word;word-break:keep-all}
+.team .en{display:block;font-size:10.5px;color:var(--ink3);font-weight:500;line-height:1.3;overflow-wrap:anywhere}
 .vs{text-align:center;color:var(--ink3);font-size:11px;font-weight:600}
 .bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:12px 0 6px;background:var(--chip)}
 .bar span{display:block;height:100%}
@@ -244,6 +247,8 @@ details.howto[open]>summary{color:var(--ink);margin-bottom:6px}
 .breakbox td:last-child,.breakbox th:last-child{text-align:right}
 .breakbox tr.ours td{color:var(--ink);font-weight:700}
 .breakbox .bt-n{font-size:11px;color:var(--ink3);margin-top:6px;line-height:1.55}
+.breakbox .bt-auto{margin-top:9px;background:var(--chip);border-left:3px solid var(--accent);border-radius:8px;
+  padding:7px 9px;font-size:12px;color:var(--ink);line-height:1.6}
 @media (max-width:560px){ .tabs{flex-wrap:wrap;overflow-x:visible} }
 /* 누적 적중도 */
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -912,9 +917,9 @@ function card(m){
       ${state}
     </div>
     <div class="teams">
-      <div class="team">${badge(h)}<span><span class="nm">${esc(h.ko)}</span><span class="en">${esc(h.name)}</span></span></div>
+      <div class="team">${badge(h)}<span class="tn"><span class="nm">${esc(h.ko)}</span><span class="en">${esc(h.name)}</span></span></div>
       <div class="vs">vs</div>
-      <div class="team away">${badge(a)}<span><span class="nm">${esc(a.ko)}</span><span class="en">${esc(a.name)}</span></span></div>
+      <div class="team away">${badge(a)}<span class="tn"><span class="nm">${esc(a.ko)}</span><span class="en">${esc(a.name)}</span></span></div>
     </div>
     <div class="bar"><span class="h" style="width:${(p.h*100).toFixed(1)}%"></span><span class="d" style="width:${(p.d*100).toFixed(1)}%"></span><span class="a" style="width:${(p.a*100).toFixed(1)}%"></span></div>
     <div class="pnums"><span>홈 승 <b>${pct(p.h)}%</b></span><span>무승부 <b>${pct(p.d)}%</b></span><span>원정팀 승 <b>${pct(p.a)}%</b></span></div>
@@ -1069,7 +1074,7 @@ function renderPage(){
   document.getElementById('track').innerHTML = trackBlock(D.track);
   const list = document.getElementById('list');
   list.innerHTML = (D.matches||[]).length ? D.matches.map(card).join('')
-    : (D.empty_html || '<div class="empty">지금은 예측할 다음 라운드 경기가 없습니다. 라운드 일정이 잡히면 자동으로 채워집니다.</div>');
+    : (D.empty_html || '<div class="breakbox"><div class="bt-h">다음 라운드 일정 대기 중</div><div class="bt-d">지금은 예측할 다음 라운드 경기가 없습니다. 라운드 일정이 잡히면 자동으로 예측과 선발 라인업이 올라옵니다.</div><div class="bt-auto">앞으로 12일 내에 열리는 경기만 자동으로 불러옵니다.</div></div>');
   document.getElementById('foot').innerHTML = D.footer || '';
   const gs = document.getElementById('gloss-src');
   if(gs) gs.textContent = D.gloss_source || '';
@@ -1236,6 +1241,50 @@ if(reduceMQ.addEventListener){
 </body>
 </html>
 """
+
+
+# ---------------------------------------------------------------- 빈 일정 안내
+AUTO_WINDOW_NOTE = "앞으로 12일 내에 열리는 경기만 자동으로 불러옵니다."
+
+# 공식 일정으로 확인한 휴식기 메모 — 해당 시즌에 경기가 0경기일 때만 화면에 붙는다.
+# (경기가 다시 잡히면 payload 의 empty_html 자체가 빠지므로 안내도 자동으로 사라진다.)
+BREAK_NOTES = {
+    "ger.1": {
+        "season": "2026-27",
+        "round": 15,
+        "title": "2026-27 겨울 휴식기 · 15라운드 1월 8일(금) 재개 예정",
+        "body": ("14라운드까지 치르고 겨울 휴식기입니다. 분데스리가 공식 일정 기준 "
+                 "<b>15라운드가 2027년 1월 8일(금)</b>에 재개됩니다."),
+        "resume_short": "1월 8일(금) 재개 예정",
+        "from": "12월 27일경",
+    },
+}
+
+
+def empty_subtitle(league: str, season: str, gw_name: str = "") -> str:
+    """경기가 0경기인 리그의 부제 — '0경기'처럼 보이지 않게 휴식기·대기 상태를 적는다."""
+    note = BREAK_NOTES.get(league) or {}
+    if note.get("season") == season:
+        return f"{season} · 겨울 휴식기 · {note['round']}라운드 {note['resume_short']}"
+    gw = f"{gw_name} · " if gw_name else ""
+    return f"{season} · {gw}다음 라운드 대기"
+
+
+def empty_state_html(league: str, season: str, gw_name: str = "") -> str:
+    """경기가 0경기인 리그의 빈 상태 안내 카드 — 12일 자동 수집 창을 공통으로 밝힌다."""
+    note = BREAK_NOTES.get(league) or {}
+    if note.get("season") == season:
+        title, body = note["title"], note["body"]
+        tail = (f" <b>{note['round']}라운드</b>가 12일 앞으로 들어오는 "
+                f"<b>{note['from']}부터</b> 이 화면에 자동으로 표시될 예정입니다.")
+    else:
+        title = "다음 라운드 일정 대기 중"
+        body = ("지금은 예측할 다음 라운드 경기가 없습니다. 라운드 일정이 잡히면 "
+                "자동으로 예측과 선발 라인업이 올라옵니다.")
+        tail = " 다음 라운드가 12일 앞으로 들어오면 자동으로 표시됩니다."
+    return (f'<div class="breakbox"><div class="bt-h">{_esc(title)}</div>'
+            f'<div class="bt-d">{body}</div>'
+            f'<div class="bt-auto">{AUTO_WINDOW_NOTE}{tail}</div></div>')
 
 
 # ---------------------------------------------------------------- 그라운드 포메이션
