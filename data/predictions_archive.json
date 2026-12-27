@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_kst": "2026-12-28 01:01",
+ "updated_kst": "2026-12-28 01:31",
  "leagues": {
   "eng.1": {
    "fixtures": {
@@ -1707,8 +1707,8 @@
      "away_team": "Nott'm Forest",
      "first_seen_kst": "2026-12-22 05:07",
      "updated_kst": "2026-12-28 01:01",
-     "locked": false,
-     "locked_at_kst": null,
+     "locked": true,
+     "locked_at_kst": "2026-12-28 01:01",
      "stages": {
       "injury": {
        "state": "injury",
@@ -1800,22 +1800,22 @@
      "home_team": "Crystal Palace",
      "away_team": "Arsenal",
      "first_seen_kst": "2026-12-22 05:07",
-     "updated_kst": "2026-12-28 01:01",
+     "updated_kst": "2026-12-28 01:31",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
       "injury": {
        "state": "injury",
-       "at_kst": "2026-12-28 01:01",
+       "at_kst": "2026-12-28 01:31",
        "p_ensemble": {
         "h": 0.1241,
-        "d": 0.2069,
-        "a": 0.669
+        "d": 0.2068,
+        "a": 0.6691
        },
        "p_dc": {
         "h": 0.123,
-        "d": 0.2145,
-        "a": 0.6625
+        "d": 0.2144,
+        "a": 0.6626
        },
        "p_lgbm": {
         "h": 0.1257,
@@ -1823,25 +1823,25 @@
         "a": 0.6788
        },
        "p_market": {
-        "h": 0.1193,
-        "d": 0.1948,
-        "a": 0.6858
+        "h": 0.1127,
+        "d": 0.1916,
+        "a": 0.6956
        },
        "lambda_home": 0.764,
-       "lambda_away": 2.032,
+       "lambda_away": 2.033,
        "predicted_score": "0-2"
       }
      },
      "state": "injury",
      "p_ensemble": {
       "h": 0.1241,
-      "d": 0.2069,
-      "a": 0.669
+      "d": 0.2068,
+      "a": 0.6691
      },
      "p_dc": {
       "h": 0.123,
-      "d": 0.2145,
-      "a": 0.6625
+      "d": 0.2144,
+      "a": 0.6626
      },
      "p_lgbm": {
       "h": 0.1257,
@@ -1849,12 +1849,12 @@
       "a": 0.6788
      },
      "p_market": {
-      "h": 0.1193,
-      "d": 0.1948,
-      "a": 0.6858
+      "h": 0.1127,
+      "d": 0.1916,
+      "a": 0.6956
      },
      "lambda_home": 0.764,
-     "lambda_away": 2.032,
+     "lambda_away": 2.033,
      "predicted_score": "0-2"
     }
    }
@@ -3253,13 +3253,13 @@
      "home_team": "Santander",
      "away_team": "Ath Bilbao",
      "first_seen_kst": "2026-12-23 06:01",
-     "updated_kst": "2026-12-27 22:01",
+     "updated_kst": "2026-12-28 01:31",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
       "injury": {
        "state": "injury",
-       "at_kst": "2026-12-27 22:01",
+       "at_kst": "2026-12-28 01:31",
        "p_ensemble": {
         "h": 0.2615,
         "d": 0.2433,
@@ -3276,9 +3276,9 @@
         "a": 0.436
        },
        "p_market": {
-        "h": 0.2373,
-        "d": 0.226,
-        "a": 0.5366
+        "h": 0.2309,
+        "d": 0.2254,
+        "a": 0.5438
        },
        "lambda_home": 1.237,
        "lambda_away": 1.956,
@@ -3302,9 +3302,9 @@
       "a": 0.436
      },
      "p_market": {
-      "h": 0.2373,
-      "d": 0.226,
-      "a": 0.5366
+      "h": 0.2309,
+      "d": 0.2254,
+      "a": 0.5438
      },
      "lambda_home": 1.237,
      "lambda_away": 1.956,
