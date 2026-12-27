@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_kst": "2026-12-28 01:31",
+ "updated_kst": "2026-12-28 03:01",
  "leagues": {
   "eng.1": {
    "fixtures": {
@@ -1800,7 +1800,7 @@
      "home_team": "Crystal Palace",
      "away_team": "Arsenal",
      "first_seen_kst": "2026-12-22 05:07",
-     "updated_kst": "2026-12-28 01:31",
+     "updated_kst": "2026-12-28 03:01",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
@@ -1830,18 +1830,45 @@
        "lambda_home": 0.764,
        "lambda_away": 2.033,
        "predicted_score": "0-2"
+      },
+      "lineup": {
+       "state": "lineup",
+       "at_kst": "2026-12-28 03:01",
+       "p_ensemble": {
+        "h": 0.1297,
+        "d": 0.2098,
+        "a": 0.6604
+       },
+       "p_dc": {
+        "h": 0.1324,
+        "d": 0.2194,
+        "a": 0.6482
+       },
+       "p_lgbm": {
+        "h": 0.1257,
+        "d": 0.1955,
+        "a": 0.6788
+       },
+       "p_market": {
+        "h": 0.1273,
+        "d": 0.1989,
+        "a": 0.6738
+       },
+       "lambda_home": 0.798,
+       "lambda_away": 2.004,
+       "predicted_score": "0-2"
       }
      },
-     "state": "injury",
+     "state": "lineup",
      "p_ensemble": {
-      "h": 0.1241,
-      "d": 0.2068,
-      "a": 0.6691
+      "h": 0.1297,
+      "d": 0.2098,
+      "a": 0.6604
      },
      "p_dc": {
-      "h": 0.123,
-      "d": 0.2144,
-      "a": 0.6626
+      "h": 0.1324,
+      "d": 0.2194,
+      "a": 0.6482
      },
      "p_lgbm": {
       "h": 0.1257,
@@ -1849,12 +1876,12 @@
       "a": 0.6788
      },
      "p_market": {
-      "h": 0.1127,
-      "d": 0.1916,
-      "a": 0.6956
+      "h": 0.1273,
+      "d": 0.1989,
+      "a": 0.6738
      },
-     "lambda_home": 0.764,
-     "lambda_away": 2.033,
+     "lambda_home": 0.798,
+     "lambda_away": 2.004,
      "predicted_score": "0-2"
     }
    }
