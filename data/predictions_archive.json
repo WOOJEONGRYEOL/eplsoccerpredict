@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_kst": "2026-12-27 23:31",
+ "updated_kst": "2026-12-28 00:31",
  "leagues": {
   "eng.1": {
    "fixtures": {
@@ -1706,7 +1706,7 @@
      "home_team": "Man United",
      "away_team": "Nott'm Forest",
      "first_seen_kst": "2026-12-22 05:07",
-     "updated_kst": "2026-12-27 23:31",
+     "updated_kst": "2026-12-28 00:31",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
@@ -1736,18 +1736,45 @@
        "lambda_home": 1.672,
        "lambda_away": 1.287,
        "predicted_score": "1-1"
+      },
+      "lineup": {
+       "state": "lineup",
+       "at_kst": "2026-12-28 00:31",
+       "p_ensemble": {
+        "h": 0.432,
+        "d": 0.242,
+        "a": 0.326
+       },
+       "p_dc": {
+        "h": 0.4683,
+        "d": 0.255,
+        "a": 0.2767
+       },
+       "p_lgbm": {
+        "h": 0.3776,
+        "d": 0.2225,
+        "a": 0.3999
+       },
+       "p_market": {
+        "h": 0.4673,
+        "d": 0.2589,
+        "a": 0.2737
+       },
+       "lambda_home": 1.708,
+       "lambda_away": 1.271,
+       "predicted_score": "1-1"
       }
      },
-     "state": "injury",
+     "state": "lineup",
      "p_ensemble": {
-      "h": 0.4245,
-      "d": 0.2436,
-      "a": 0.3319
+      "h": 0.432,
+      "d": 0.242,
+      "a": 0.326
      },
      "p_dc": {
-      "h": 0.4558,
-      "d": 0.2576,
-      "a": 0.2866
+      "h": 0.4683,
+      "d": 0.255,
+      "a": 0.2767
      },
      "p_lgbm": {
       "h": 0.3776,
@@ -1755,12 +1782,12 @@
       "a": 0.3999
      },
      "p_market": {
-      "h": 0.4639,
-      "d": 0.2605,
-      "a": 0.2756
+      "h": 0.4673,
+      "d": 0.2589,
+      "a": 0.2737
      },
-     "lambda_home": 1.672,
-     "lambda_away": 1.287,
+     "lambda_home": 1.708,
+     "lambda_away": 1.271,
      "predicted_score": "1-1"
     },
     "163": {
