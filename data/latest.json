@@ -1,7 +1,7 @@
 {
  "build": "05fe4da089",
- "generated_at": "2026-12-30T20:01:57Z",
- "updated_kst": "2026-12-31 05:01",
+ "generated_at": "2026-12-30T20:31:46Z",
+ "updated_kst": "2026-12-31 05:31",
  "mode": "auto",
  "league": {
   "code": "eng.1",
@@ -16,7 +16,7 @@
   "id": 18,
   "name": "Gameweek 18"
  },
- "subtitle": "2026-27 · Gameweek 18 · 2경기",
+ "subtitle": "2026-27 · Gameweek 18 · 2경기 · 일부 소스 대체",
  "tags": [
   "<b>2,070</b>경기 학습",
   "다음 라운드 <b>2</b>경기",
@@ -38,267 +38,11 @@
   "round": 2
  },
  "sources": {
-  "warnings": []
+  "warnings": [
+   "FPL API 실패(GET 실패 https://fantasy.premierleague.com/api/fixtures/: HTTP Error 403: Forbidden) — 2026-12-30T20:02Z 캐시로 계산"
+  ]
  },
  "teams": {
-  "Sunderland": {
-   "name": "Sunderland",
-   "ko": "선덜랜드",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t56.png",
-   "elo": 1720.65,
-   "form": [
-    "L",
-    "W",
-    "D",
-    "D",
-    "W"
-   ],
-   "xgf5": 1.390893235793625,
-   "xga5": 1.8323053888677243,
-   "pts": 17,
-   "rank": 15,
-   "inj": {
-    "missing_share": 0.27715885191141904,
-    "absences": [
-     {
-      "name": "Brian Brobbey",
-      "pos": "FW",
-      "status": "i",
-      "chance": 0,
-      "news": "Unspecified injury - Unknown return date",
-      "weight": 0.1051
-     },
-     {
-      "name": "Granit Xhaka",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Calf injury - Unknown return date",
-      "weight": 0.0539
-     },
-     {
-      "name": "Nilson Angulo",
-      "pos": "MF",
-      "status": "s",
-      "chance": 0,
-      "news": "Suspended until 2 Jan",
-      "weight": 0.0419
-     },
-     {
-      "name": "Chemsdine Talbi",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Expected back 16 Jan",
-      "weight": 0.0291
-     },
-     {
-      "name": "Thomas Meunier",
-      "pos": "DF",
-      "status": "d",
-      "chance": 25,
-      "news": "Muscular injury - 25% chance of playing",
-      "weight": 0.0263
-     }
-    ],
-    "n_out": 11,
-    "n_doubt": 4
-   },
-   "mult": 0.8952452922889464,
-   "lineup": null
-  },
-  "Fulham": {
-   "name": "Fulham",
-   "ko": "풀럼",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t54.png",
-   "elo": 1732.9,
-   "form": [
-    "D",
-    "D",
-    "L",
-    "L",
-    "L"
-   ],
-   "xgf5": 1.1552142904778235,
-   "xga5": 2.6665156193409225,
-   "pts": 13,
-   "rank": 18,
-   "inj": {
-    "missing_share": 0.2059608695149715,
-    "absences": [
-     {
-      "name": "Josh King",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Ankle injury - Expected back 16 Jan",
-      "weight": 0.0907
-     },
-     {
-      "name": "Oscar Bobb",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Groin injury - Expected back 16 Jan",
-      "weight": 0.0902
-     },
-     {
-      "name": "Ryan Sessegnon",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Thigh injury - Unknown return date",
-      "weight": 0.025
-     }
-    ],
-    "n_out": 6,
-    "n_doubt": 0
-   },
-   "mult": 0.9382996729925472,
-   "lineup": null
-  },
-  "Tottenham": {
-   "name": "Tottenham",
-   "ko": "토트넘",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t6.png",
-   "elo": 1775.38,
-   "form": [
-    "D",
-    "D",
-    "L",
-    "L",
-    "W"
-   ],
-   "xgf5": 1.42987885502456,
-   "xga5": 1.276121133463143,
-   "pts": 23,
-   "rank": 11,
-   "inj": {
-    "missing_share": 0.1433393221122528,
-    "absences": [
-     {
-      "name": "Omar Marmoush",
-      "pos": "FW",
-      "status": "n",
-      "chance": 0,
-      "news": "Ineligible to face parent club - Expected back 6 Jan",
-      "weight": 0.0582
-     },
-     {
-      "name": "Sávio Moreira de Oliveira",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Unknown return date",
-      "weight": 0.0329
-     },
-     {
-      "name": "Sandro Tonali",
-      "pos": "MF",
-      "status": "d",
-      "chance": 75,
-      "news": "Illness - 75% chance of playing",
-      "weight": 0.0202
-     },
-     {
-      "name": "Mohammed Kudus",
-      "pos": "MF",
-      "status": "d",
-      "chance": 75,
-      "news": "Knee injury - 75% chance of playing",
-      "weight": 0.0186
-     },
-     {
-      "name": "Mikey Moore",
-      "pos": "MF",
-      "status": "u",
-      "chance": 0,
-      "news": "Has joined FC Köln on loan for the rest of the season",
-      "weight": 0.0089
-     }
-    ],
-    "n_out": 17,
-    "n_doubt": 2
-   },
-   "mult": 0.9745969068177991,
-   "lineup": null
-  },
-  "Coventry": {
-   "name": "Coventry",
-   "ko": "코번트리",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t9.png",
-   "elo": 1620.04,
-   "form": [
-    "W",
-    "L",
-    "L",
-    "D",
-    "L"
-   ],
-   "xgf5": 1.504412411596156,
-   "xga5": 2.265822171828043,
-   "pts": 16,
-   "rank": 16,
-   "inj": {
-    "missing_share": 0.09803034664254287,
-    "absences": [
-     {
-      "name": "Taiwo Awoniyi",
-      "pos": "FW",
-      "status": "i",
-      "chance": 0,
-      "news": "Ankle injury - Unknown return date",
-      "weight": 0.0795
-     },
-     {
-      "name": "Caleb Yirenkyi",
-      "pos": "MF",
-      "status": "s",
-      "chance": 0,
-      "news": "Suspended until 2 Jan",
-      "weight": 0.0186
-     }
-    ],
-    "n_out": 12,
-    "n_doubt": 0
-   },
-   "mult": 1.000038167036229,
-   "lineup": null
-  },
-  "Arsenal": {
-   "name": "Arsenal",
-   "ko": "아스널",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t3.png",
-   "elo": 2018.63,
-   "form": [
-    "D",
-    "D",
-    "W",
-    "W",
-    "D"
-   ],
-   "xgf5": 2.1896909926414074,
-   "xga5": 1.7711500462402845,
-   "pts": 38,
-   "rank": 1,
-   "inj": {
-    "missing_share": 0.08019266957857847,
-    "absences": [
-     {
-      "name": "Bukayo Saka",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Thigh injury - Expected back 2 Jan",
-      "weight": 0.0802
-     }
-    ],
-    "n_out": 6,
-    "n_doubt": 0
-   },
-   "mult": 1.009878312328513,
-   "lineup": null
-  },
   "Liverpool": {
    "name": "Liverpool",
    "ko": "리버풀",
@@ -376,7 +120,7 @@
      },
      {
       "name": "Jérémy Jacquet",
-      "pos": "D",
+      "pos": "CD-L",
       "jersey": "5",
       "place": 6,
       "short": "J. Jacquet",
@@ -384,31 +128,39 @@
      },
      {
       "name": "Ronald Araujo",
-      "pos": "D",
+      "pos": "CD-R",
       "jersey": "33",
       "place": 5,
       "short": "R. Araujo",
       "xgi90": 2.376
      },
      {
-      "name": "Jeremie Frimpong",
-      "pos": "D",
-      "jersey": "30",
-      "place": 2,
-      "short": "J. Frimpong",
-      "xgi90": 1.312
-     },
-     {
       "name": "Kostas Tsimikas",
-      "pos": "D",
+      "pos": "LB",
       "jersey": "21",
       "place": 3,
       "short": "K. Tsimikas",
       "xgi90": 0.32
      },
      {
+      "name": "Dominik Szoboszlai",
+      "pos": "RB",
+      "jersey": "8",
+      "place": 2,
+      "short": "D. Szoboszlai",
+      "xgi90": 7.08
+     },
+     {
+      "name": "Florian Wirtz",
+      "pos": "AM",
+      "jersey": "7",
+      "place": 10,
+      "short": "F. Wirtz",
+      "xgi90": 8.294
+     },
+     {
       "name": "Alexis Mac Allister",
-      "pos": "M",
+      "pos": "LM",
       "jersey": "10",
       "place": 4,
       "short": "A. Mac Allister",
@@ -416,35 +168,11 @@
      },
      {
       "name": "Trey Nyoni",
-      "pos": "M",
+      "pos": "RM",
       "jersey": "42",
       "place": 8,
       "short": "T. Nyoni",
       "xgi90": 1.21
-     },
-     {
-      "name": "Florian Wirtz",
-      "pos": "M",
-      "jersey": "7",
-      "place": 10,
-      "short": "F. Wirtz",
-      "xgi90": 8.294
-     },
-     {
-      "name": "Bradley Barcola",
-      "pos": "M",
-      "jersey": "29",
-      "place": 11,
-      "short": "B. Barcola",
-      "xgi90": 5.288
-     },
-     {
-      "name": "Dominik Szoboszlai",
-      "pos": "M",
-      "jersey": "8",
-      "place": 7,
-      "short": "D. Szoboszlai",
-      "xgi90": 7.08
      },
      {
       "name": "Alexander Isak",
@@ -453,840 +181,22 @@
       "place": 9,
       "short": "A. Isak",
       "xgi90": 11.313
-     }
-    ]
-   }
-  },
-  "Brentford": {
-   "name": "Brentford",
-   "ko": "브렌트퍼드",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t94.png",
-   "elo": 1846.56,
-   "form": [
-    "D",
-    "D",
-    "W",
-    "L",
-    "D"
-   ],
-   "xgf5": 1.7612971078741844,
-   "xga5": 2.222521049936987,
-   "pts": 26,
-   "rank": 7,
-   "inj": {
-    "missing_share": 0.07816822247201993,
-    "absences": [
-     {
-      "name": "Mathias Jensen",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Knock - Unknown return date",
-      "weight": 0.0242
      },
      {
-      "name": "Callum Wilson",
-      "pos": "FW",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Unknown return date",
-      "weight": 0.0213
-     },
-     {
-      "name": "Jannik Schuster",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Ankle injury - Unknown return date",
-      "weight": 0.0142
-     },
-     {
-      "name": "Nathan Collins",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Knee injury - Unknown return date",
-      "weight": 0.0122
-     },
-     {
-      "name": "Aaron Hickey",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Unknown return date",
-      "weight": 0.0062
-     }
-    ],
-    "n_out": 6,
-    "n_doubt": 0
-   },
-   "mult": 1.0109890457762631,
-   "lineup": null
-  },
-  "Man United": {
-   "name": "Man United",
-   "ko": "맨체스터 유나이티드",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t1.png",
-   "elo": 1888.56,
-   "form": [
-    "L",
-    "W",
-    "L",
-    "L",
-    "W"
-   ],
-   "xgf5": 2.1516961026861563,
-   "xga5": 1.610632372115953,
-   "pts": 14,
-   "rank": 17,
-   "inj": {
-    "missing_share": 0.11874745371418223,
-    "absences": [
-     {
-      "name": "Mason Mount",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Unspecified injury - Unknown return date",
-      "weight": 0.0431
-     },
-     {
-      "name": "Matheus Santos Carneiro da Cunha",
-      "pos": "MF",
-      "status": "d",
-      "chance": 50,
-      "news": "Unspecified injury - 50% chance of playing",
-      "weight": 0.0367
-     },
-     {
-      "name": "Leny Yoro",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Unknown return date",
-      "weight": 0.015
-     },
-     {
-      "name": "Benjamin Sesko",
-      "pos": "FW",
-      "status": "i",
-      "chance": 0,
-      "news": "Shin injury - Unknown return date",
-      "weight": 0.0072
-     },
-     {
-      "name": "Lisandro Martínez",
-      "pos": "DF",
-      "status": "d",
-      "chance": 75,
-      "news": "Unspecified injury - 75% chance of playing",
-      "weight": 0.0066
-     }
-    ],
-    "n_out": 9,
-    "n_doubt": 3
-   },
-   "mult": 0.9884866420521312,
-   "lineup": null
-  },
-  "Hull": {
-   "name": "Hull",
-   "ko": "헐 시티",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t88.png",
-   "elo": 1661.49,
-   "form": [
-    "D",
-    "W",
-    "W",
-    "L",
-    "D"
-   ],
-   "xgf5": 1.3594633679379968,
-   "xga5": 2.0399865764878444,
-   "pts": 25,
-   "rank": 9,
-   "inj": {
-    "missing_share": 0.27599407815046884,
-    "absences": [
-     {
-      "name": "Oli McBurnie",
-      "pos": "FW",
-      "status": "i",
-      "chance": 0,
-      "news": "Thigh injury - Unknown return date",
-      "weight": 0.1696
-     },
-     {
-      "name": "Lewie Coyle",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Concussion - Expected back 2 Jan",
-      "weight": 0.0285
-     },
-     {
-      "name": "Tim Iroegbunam",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Unknown return date",
-      "weight": 0.0244
-     },
-     {
-      "name": "Elliot Stroud",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Calf injury - Unknown return date",
-      "weight": 0.0239
-     },
-     {
-      "name": "Liam Millar",
-      "pos": "MF",
-      "status": "u",
-      "chance": 0,
-      "news": "Has joined Birmingham on loan for the rest of the season",
-      "weight": 0.0164
-     }
-    ],
-    "n_out": 16,
-    "n_doubt": 2
-   },
-   "mult": 0.8959662933666241,
-   "lineup": null
-  },
-  "Crystal Palace": {
-   "name": "Crystal Palace",
-   "ko": "크리스털 팰리스",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t31.png",
-   "elo": 1715.33,
-   "form": [
-    "L",
-    "D",
-    "W",
-    "D",
-    "D"
-   ],
-   "xgf5": 1.1551444490520293,
-   "xga5": 1.99392220723604,
-   "pts": 13,
-   "rank": 19,
-   "inj": {
-    "missing_share": 0.23811876797547102,
-    "absences": [
-     {
-      "name": "Jean-Philippe Mateta",
-      "pos": "FW",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Unknown return date",
-      "weight": 0.1198
-     },
-     {
-      "name": "Daichi Kamada",
-      "pos": "MF",
-      "status": "s",
-      "chance": 0,
-      "news": "Suspended until 6 Jan",
-      "weight": 0.0803
-     },
-     {
-      "name": "Quinten Timber",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Ankle injury - Expected back 2 Jan",
-      "weight": 0.0279
-     },
-     {
-      "name": "Ben Chilwell",
-      "pos": "DF",
-      "status": "d",
-      "chance": 50,
-      "news": "Calf injury - 50% chance of playing",
-      "weight": 0.0063
-     },
-     {
-      "name": "Honest Ahanor",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Expected back 6 Jan",
-      "weight": 0.0023
-     }
-    ],
-    "n_out": 13,
-    "n_doubt": 2
-   },
-   "mult": 0.9191031406329938,
-   "lineup": null
-  },
-  "Newcastle": {
-   "name": "Newcastle",
-   "ko": "뉴캐슬",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t4.png",
-   "elo": 1822.86,
-   "form": [
-    "W",
-    "L",
-    "W",
-    "W",
-    "L"
-   ],
-   "xgf5": 1.5484992495273957,
-   "xga5": 1.532220971913261,
-   "pts": 25,
-   "rank": 10,
-   "inj": {
-    "missing_share": 0.00371204138327426,
-    "absences": [
-     {
-      "name": "Tino Livramento",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Unknown return date",
-      "weight": 0.0028
-     },
-     {
-      "name": "Nick Woltemade",
-      "pos": "FW",
-      "status": "u",
-      "chance": 0,
-      "news": "Has joined Juventus on loan for the rest of the season",
-      "weight": 0.0009
-     }
-    ],
-    "n_out": 6,
-    "n_doubt": 0
-   },
-   "mult": 1.0510250161646546,
-   "lineup": null
-  },
-  "Bournemouth": {
-   "name": "Bournemouth",
-   "ko": "본머스",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t91.png",
-   "elo": 1828.67,
-   "form": [
-    "D",
-    "L",
-    "L",
-    "D",
-    "L"
-   ],
-   "xgf5": 1.6422838553512569,
-   "xga5": 1.8209483571352543,
-   "pts": 23,
-   "rank": 12,
-   "inj": {
-    "missing_share": 0.05067224042481075,
-    "absences": [
-     {
-      "name": "Adrien Truffert",
-      "pos": "DF",
-      "status": "s",
-      "chance": 0,
-      "news": "Suspended until 2 Jan",
-      "weight": 0.0503
-     },
-     {
-      "name": "Alex Tóth",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Unknown return date",
-      "weight": 0.0002
-     },
-     {
-      "name": "Juanlu Sánchez",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Ankle injury - Unknown return date",
-      "weight": 0.0002
-     }
-    ],
-    "n_out": 5,
-    "n_doubt": 0
-   },
-   "mult": 1.025955921915535,
-   "lineup": null
-  },
-  "Brighton": {
-   "name": "Brighton",
-   "ko": "브라이턴",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t36.png",
-   "elo": 1887.29,
-   "form": [
-    "D",
-    "D",
-    "W",
-    "W",
-    "W"
-   ],
-   "xgf5": 2.4993107006218276,
-   "xga5": 1.2035630998820273,
-   "pts": 33,
-   "rank": 3,
-   "inj": {
-    "missing_share": 0.044977920381059494,
-    "absences": [
-     {
-      "name": "Malick Yalcouyé",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Knee injury - Unknown return date",
-      "weight": 0.0336
-     },
-     {
-      "name": "Lewis Dunk",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hip injury - Unknown return date",
-      "weight": 0.0108
-     },
-     {
-      "name": "Zadok Yohanna",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Unspecified injury - Unknown return date",
-      "weight": 0.0005
-     }
-    ],
-    "n_out": 10,
-    "n_doubt": 1
-   },
-   "mult": 1.0290282996263311,
-   "lineup": null
-  },
-  "Ipswich": {
-   "name": "Ipswich",
-   "ko": "입스위치",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t40.png",
-   "elo": 1610.11,
-   "form": [
-    "L",
-    "L",
-    "L",
-    "L",
-    "D"
-   ],
-   "xgf5": 1.0612201603765798,
-   "xga5": 1.904639798739079,
-   "pts": 13,
-   "rank": 20,
-   "inj": {
-    "missing_share": 0.0254122621564482,
-    "absences": [
-     {
-      "name": "Exequiel Palacios",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Hamstring injury - Unknown return date",
-      "weight": 0.0239
-     },
-     {
-      "name": "Darnell Furlong",
-      "pos": "DF",
-      "status": "i",
-      "chance": 0,
-      "news": "Knee injury - Unknown return date",
-      "weight": 0.0015
-     }
-    ],
-    "n_out": 10,
-    "n_doubt": 0
-   },
-   "mult": 0.9952797719055946,
-   "lineup": {
-    "formation": "4-2-3-1",
-    "xi": [
-     {
-      "name": "Christian Walton",
-      "pos": "G",
-      "jersey": "28",
-      "place": 1,
-      "short": "C. Walton",
-      "xgi90": 0.69
-     },
-     {
-      "name": "Dara O'Shea",
-      "pos": "D",
-      "jersey": "26",
-      "place": 6,
-      "short": "D. O'Shea",
-      "xgi90": 1.84
-     },
-     {
-      "name": "Issa Diop",
-      "pos": "D",
-      "jersey": "6",
-      "place": 5,
-      "short": "I. Diop",
-      "xgi90": 1.715
-     },
-     {
-      "name": "Abdoul Ouattara",
-      "pos": "D",
-      "jersey": "42",
-      "place": 2,
-      "short": "A. Ouattara",
-      "xgi90": 1.548
-     },
-     {
-      "name": "Leif Davis",
-      "pos": "D",
-      "jersey": "3",
-      "place": 3,
-      "short": "L. Davis",
-      "xgi90": 4.224
-     },
-     {
-      "name": "Jack Clarke",
-      "pos": "M",
-      "jersey": "47",
-      "place": 11,
-      "short": "J. Clarke",
-      "xgi90": 2.538
-     },
-     {
-      "name": "Daizen Maeda",
-      "pos": "M",
-      "jersey": "38",
-      "place": 7,
-      "short": "D. Maeda",
-      "xgi90": 2.276
-     },
-     {
-      "name": "Julio Enciso",
-      "pos": "M",
-      "jersey": "10",
-      "place": 10,
-      "short": "J. Enciso",
-      "xgi90": 6.84
-     },
-     {
-      "name": "Sasa Lukic",
-      "pos": "M",
-      "jersey": "23",
-      "place": 4,
-      "short": "S. Lukic",
-      "xgi90": 1.086
-     },
-     {
-      "name": "Azor Matusiwa",
-      "pos": "M",
-      "jersey": "5",
-      "place": 8,
-      "short": "A. Matusiwa",
-      "xgi90": 0.26
-     },
-     {
-      "name": "Chuba Akpom",
-      "pos": "F",
+      "name": "Bradley Barcola",
+      "pos": "AM-L",
       "jersey": "29",
-      "place": 9,
-      "short": "C. Akpom",
-      "xgi90": 1.497
-     }
-    ]
-   }
-  },
-  "Nott'm Forest": {
-   "name": "Nott'm Forest",
-   "ko": "노팅엄 포리스트",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t17.png",
-   "elo": 1735.91,
-   "form": [
-    "D",
-    "D",
-    "D",
-    "W",
-    "L"
-   ],
-   "xgf5": 1.8864417401278792,
-   "xga5": 1.59612882339314,
-   "pts": 18,
-   "rank": 13,
-   "inj": {
-    "missing_share": 0.04405886722959894,
-    "absences": [
-     {
-      "name": "Dan Ndoye",
-      "pos": "MF",
-      "status": "d",
-      "chance": 75,
-      "news": "Thigh injury - 75% chance of playing",
-      "weight": 0.0302
-     },
-     {
-      "name": "Daniel Muñoz Mejía",
-      "pos": "DF",
-      "status": "d",
-      "chance": 75,
-      "news": "Knee injury - 75% chance of playing",
-      "weight": 0.0139
-     }
-    ],
-    "n_out": 6,
-    "n_doubt": 2
-   },
-   "mult": 1.0295233166019258,
-   "lineup": null
-  },
-  "Man City": {
-   "name": "Man City",
-   "ko": "맨체스터 시티",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t43.png",
-   "elo": 1997.12,
-   "form": [
-    "W",
-    "D",
-    "D",
-    "W",
-    "W"
-   ],
-   "xgf5": 2.365552815309878,
-   "xga5": 1.2612683776113596,
-   "pts": 34,
-   "rank": 2,
-   "inj": {
-    "missing_share": 0.008633105101819147,
-    "absences": [
-     {
-      "name": "Mateo Kovačić",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Unspecified injury - Unknown return date",
-      "weight": 0.0086
-     }
-    ],
-    "n_out": 8,
-    "n_doubt": 0
-   },
-   "mult": 1.0484260869626303,
-   "lineup": null
-  },
-  "Leeds": {
-   "name": "Leeds",
-   "ko": "리즈",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t2.png",
-   "elo": 1832.67,
-   "form": [
-    "L",
-    "W",
-    "D",
-    "W",
-    "L"
-   ],
-   "xgf5": 1.649191362731711,
-   "xga5": 1.3110742685667418,
-   "pts": 27,
-   "rank": 6,
-   "inj": {
-    "missing_share": 0.009570750257592334,
-    "absences": [
-     {
-      "name": "Brenden Aaronson",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Foot injury - Unknown return date",
-      "weight": 0.0096
-     }
-    ],
-    "n_out": 7,
-    "n_doubt": 0
-   },
-   "mult": 1.0479301635049265,
-   "lineup": null
-  },
-  "Everton": {
-   "name": "Everton",
-   "ko": "에버턴",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t11.png",
-   "elo": 1749.12,
-   "form": [
-    "L",
-    "D",
-    "L",
-    "L",
-    "L"
-   ],
-   "xgf5": 1.6835919938953847,
-   "xga5": 1.984322444038444,
-   "pts": 18,
-   "rank": 14,
-   "inj": {
-    "missing_share": 0.002372992308231828,
-    "absences": [
-     {
-      "name": "Norberto Bercique Gomes Betuncal",
-      "pos": "FW",
-      "status": "u",
-      "chance": 0,
-      "news": "Has joined Fiorentina permanently",
-      "weight": 0.0023
-     },
-     {
-      "name": "Christian Nørgaard",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Achilles injury - Unknown return date",
-      "weight": 0.0001
-     }
-    ],
-    "n_out": 4,
-    "n_doubt": 0
-   },
-   "mult": 1.0517310878831616,
-   "lineup": null
-  },
-  "Aston Villa": {
-   "name": "Aston Villa",
-   "ko": "아스톤 빌라",
-   "badge": "https://resources.premierleague.com/premierleague/badges/70/t7.png",
-   "elo": 1904.94,
-   "form": [
-    "W",
-    "D",
-    "W",
-    "W",
-    "W"
-   ],
-   "xgf5": 2.21148502646873,
-   "xga5": 1.2204370379454965,
-   "pts": 28,
-   "rank": 5,
-   "inj": {
-    "missing_share": 0.07084754657570193,
-    "absences": [
-     {
-      "name": "Joao Gomes",
-      "pos": "MF",
-      "status": "s",
-      "chance": 0,
-      "news": "Suspended until 2 Jan",
-      "weight": 0.0308
-     },
-     {
-      "name": "Leon Goretzka",
-      "pos": "MF",
-      "status": "i",
-      "chance": 0,
-      "news": "Unspecified injury - Expected back 16 Jan",
-      "weight": 0.025
-     },
-     {
-      "name": "Victor Lindelöf",
-      "pos": "DF",
-      "status": "d",
-      "chance": 50,
-      "news": "Hamstring injury - 50% chance of playing",
-      "weight": 0.0151
-     }
-    ],
-    "n_out": 10,
-    "n_doubt": 1
-   },
-   "mult": 1.0368522012307086,
-   "lineup": {
-    "formation": "4-2-3-1",
-    "xi": [
-     {
-      "name": "Zion Suzuki",
-      "pos": "G",
-      "jersey": "1",
-      "place": 1,
-      "short": "Z. Suzuki",
-      "xgi90": 0.81
-     },
-     {
-      "name": "Pau Torres",
-      "pos": "D",
-      "jersey": "14",
-      "place": 6,
-      "short": "P. Torres",
-      "xgi90": 2.309
-     },
-     {
-      "name": "Tyrone Mings",
-      "pos": "D",
-      "jersey": "5",
-      "place": 5,
-      "short": "T. Mings",
-      "xgi90": 0.583
-     },
-     {
-      "name": "Ian Maatsen",
-      "pos": "D",
-      "jersey": "22",
-      "place": 3,
-      "short": "I. Maatsen",
-      "xgi90": 2.606
-     },
-     {
-      "name": "Matty Cash",
-      "pos": "D",
-      "jersey": "2",
-      "place": 2,
-      "short": "M. Cash",
-      "xgi90": 1.589
-     },
-     {
-      "name": "John McGinn",
-      "pos": "M",
-      "jersey": "7",
-      "place": 10,
-      "short": "J. McGinn",
-      "xgi90": 6.909
-     },
-     {
-      "name": "Ibrahim Mbaye",
-      "pos": "M",
-      "jersey": "19",
-      "place": 7,
-      "short": "I. Mbaye",
-      "xgi90": 1.671
-     },
-     {
-      "name": "Taylor Harwood-Bellis",
-      "pos": "M",
-      "jersey": "4",
-      "place": 4,
-      "short": "T. Harwood-Bellis",
-      "xgi90": 0.972
-     },
-     {
-      "name": "Boubacar Kamara",
-      "pos": "M",
-      "jersey": "8",
-      "place": 8,
-      "short": "B. Kamara",
-      "xgi90": 1.754
-     },
-     {
-      "name": "Johan Manzambi",
-      "pos": "M",
-      "jersey": "44",
       "place": 11,
-      "short": "J. Manzambi",
-      "xgi90": 5.974
+      "short": "B. Barcola",
+      "xgi90": 5.288
      },
      {
-      "name": "Nicolas Jackson",
-      "pos": "F",
-      "jersey": "11",
-      "place": 9,
-      "short": "N. Jackson",
-      "xgi90": 9.341
+      "name": "Jeremie Frimpong",
+      "pos": "AM-R",
+      "jersey": "30",
+      "place": 7,
+      "short": "J. Frimpong",
+      "xgi90": 1.312
      }
     ]
    }
@@ -1367,24 +277,8 @@
       "xgi90": 0.681
      },
      {
-      "name": "Malo Gusto",
-      "pos": "D",
-      "jersey": "27",
-      "place": 2,
-      "short": "M. Gusto",
-      "xgi90": 1.245
-     },
-     {
-      "name": "Pep Chavarría",
-      "pos": "D",
-      "jersey": "29",
-      "place": 3,
-      "short": "P. Chavarría",
-      "xgi90": 1.488
-     },
-     {
       "name": "Levi Colwill",
-      "pos": "D",
+      "pos": "CD-L",
       "jersey": "6",
       "place": 6,
       "short": "L. Colwill",
@@ -1392,51 +286,51 @@
      },
      {
       "name": "Maxence Lacroix",
-      "pos": "D",
+      "pos": "CD-R",
       "jersey": "5",
       "place": 5,
       "short": "M. Lacroix",
       "xgi90": 1.032
      },
      {
-      "name": "Romeo Lavia",
-      "pos": "M",
-      "jersey": "45",
-      "place": 8,
-      "short": "R. Lavia",
-      "xgi90": 1.798
+      "name": "Pep Chavarría",
+      "pos": "LB",
+      "jersey": "29",
+      "place": 3,
+      "short": "P. Chavarría",
+      "xgi90": 1.488
      },
      {
-      "name": "Pedro Neto",
-      "pos": "M",
-      "jersey": "7",
-      "place": 11,
-      "short": "P. Neto",
-      "xgi90": 6.23
-     },
-     {
-      "name": "Moisés Caicedo",
-      "pos": "M",
-      "jersey": "25",
-      "place": 4,
-      "short": "M. Caicedo",
-      "xgi90": 1.569
+      "name": "Malo Gusto",
+      "pos": "RB",
+      "jersey": "27",
+      "place": 2,
+      "short": "M. Gusto",
+      "xgi90": 1.245
      },
      {
       "name": "Morgan Rogers",
-      "pos": "M",
+      "pos": "AM",
       "jersey": "17",
       "place": 10,
       "short": "M. Rogers",
       "xgi90": 7.349
      },
      {
-      "name": "Cole Palmer",
-      "pos": "M",
-      "jersey": "10",
-      "place": 7,
-      "short": "C. Palmer",
-      "xgi90": 6.709
+      "name": "Romeo Lavia",
+      "pos": "LM",
+      "jersey": "45",
+      "place": 4,
+      "short": "R. Lavia",
+      "xgi90": 1.798
+     },
+     {
+      "name": "Moisés Caicedo",
+      "pos": "RM",
+      "jersey": "25",
+      "place": 8,
+      "short": "M. Caicedo",
+      "xgi90": 1.569
      },
      {
       "name": "Chizaram Ezenwata",
@@ -1445,9 +339,1117 @@
       "place": 9,
       "short": "C. Ezenwata",
       "xgi90": null
+     },
+     {
+      "name": "Pedro Neto",
+      "pos": "AM-L",
+      "jersey": "7",
+      "place": 11,
+      "short": "P. Neto",
+      "xgi90": 6.23
+     },
+     {
+      "name": "Cole Palmer",
+      "pos": "AM-R",
+      "jersey": "10",
+      "place": 7,
+      "short": "C. Palmer",
+      "xgi90": 6.709
      }
     ]
    }
+  },
+  "Tottenham": {
+   "name": "Tottenham",
+   "ko": "토트넘",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t6.png",
+   "elo": 1775.38,
+   "form": [
+    "D",
+    "D",
+    "L",
+    "L",
+    "W"
+   ],
+   "xgf5": 1.42987885502456,
+   "xga5": 1.276121133463143,
+   "pts": 23,
+   "rank": 11,
+   "inj": {
+    "missing_share": 0.1433393221122528,
+    "absences": [
+     {
+      "name": "Omar Marmoush",
+      "pos": "FW",
+      "status": "n",
+      "chance": 0,
+      "news": "Ineligible to face parent club - Expected back 6 Jan",
+      "weight": 0.0582
+     },
+     {
+      "name": "Sávio Moreira de Oliveira",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0329
+     },
+     {
+      "name": "Sandro Tonali",
+      "pos": "MF",
+      "status": "d",
+      "chance": 75,
+      "news": "Illness - 75% chance of playing",
+      "weight": 0.0202
+     },
+     {
+      "name": "Mohammed Kudus",
+      "pos": "MF",
+      "status": "d",
+      "chance": 75,
+      "news": "Knee injury - 75% chance of playing",
+      "weight": 0.0186
+     },
+     {
+      "name": "Mikey Moore",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined FC Köln on loan for the rest of the season",
+      "weight": 0.0089
+     }
+    ],
+    "n_out": 17,
+    "n_doubt": 2
+   },
+   "mult": 0.9745969068177991,
+   "lineup": null
+  },
+  "Fulham": {
+   "name": "Fulham",
+   "ko": "풀럼",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t54.png",
+   "elo": 1732.9,
+   "form": [
+    "D",
+    "D",
+    "L",
+    "L",
+    "L"
+   ],
+   "xgf5": 1.1552142904778235,
+   "xga5": 2.6665156193409225,
+   "pts": 13,
+   "rank": 18,
+   "inj": {
+    "missing_share": 0.2059608695149715,
+    "absences": [
+     {
+      "name": "Josh King",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Ankle injury - Expected back 16 Jan",
+      "weight": 0.0907
+     },
+     {
+      "name": "Oscar Bobb",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Groin injury - Expected back 16 Jan",
+      "weight": 0.0902
+     },
+     {
+      "name": "Ryan Sessegnon",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh injury - Unknown return date",
+      "weight": 0.025
+     }
+    ],
+    "n_out": 6,
+    "n_doubt": 0
+   },
+   "mult": 0.9382996729925472,
+   "lineup": null
+  },
+  "Bournemouth": {
+   "name": "Bournemouth",
+   "ko": "본머스",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t91.png",
+   "elo": 1828.67,
+   "form": [
+    "D",
+    "L",
+    "L",
+    "D",
+    "L"
+   ],
+   "xgf5": 1.6422838553512569,
+   "xga5": 1.8209483571352543,
+   "pts": 23,
+   "rank": 12,
+   "inj": {
+    "missing_share": 0.05067224042481075,
+    "absences": [
+     {
+      "name": "Adrien Truffert",
+      "pos": "DF",
+      "status": "s",
+      "chance": 0,
+      "news": "Suspended until 2 Jan",
+      "weight": 0.0503
+     },
+     {
+      "name": "Alex Tóth",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0002
+     },
+     {
+      "name": "Juanlu Sánchez",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Ankle injury - Unknown return date",
+      "weight": 0.0002
+     }
+    ],
+    "n_out": 5,
+    "n_doubt": 0
+   },
+   "mult": 1.025955921915535,
+   "lineup": null
+  },
+  "Arsenal": {
+   "name": "Arsenal",
+   "ko": "아스널",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t3.png",
+   "elo": 2018.63,
+   "form": [
+    "D",
+    "D",
+    "W",
+    "W",
+    "D"
+   ],
+   "xgf5": 2.1896909926414074,
+   "xga5": 1.7711500462402845,
+   "pts": 38,
+   "rank": 1,
+   "inj": {
+    "missing_share": 0.08019266957857847,
+    "absences": [
+     {
+      "name": "Bukayo Saka",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh injury - Expected back 2 Jan",
+      "weight": 0.0802
+     }
+    ],
+    "n_out": 6,
+    "n_doubt": 0
+   },
+   "mult": 1.009878312328513,
+   "lineup": null
+  },
+  "Sunderland": {
+   "name": "Sunderland",
+   "ko": "선덜랜드",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t56.png",
+   "elo": 1720.65,
+   "form": [
+    "L",
+    "W",
+    "D",
+    "D",
+    "W"
+   ],
+   "xgf5": 1.390893235793625,
+   "xga5": 1.8323053888677243,
+   "pts": 17,
+   "rank": 15,
+   "inj": {
+    "missing_share": 0.27715885191141904,
+    "absences": [
+     {
+      "name": "Brian Brobbey",
+      "pos": "FW",
+      "status": "i",
+      "chance": 0,
+      "news": "Unspecified injury - Unknown return date",
+      "weight": 0.1051
+     },
+     {
+      "name": "Granit Xhaka",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Calf injury - Unknown return date",
+      "weight": 0.0539
+     },
+     {
+      "name": "Nilson Angulo",
+      "pos": "MF",
+      "status": "s",
+      "chance": 0,
+      "news": "Suspended until 2 Jan",
+      "weight": 0.0419
+     },
+     {
+      "name": "Chemsdine Talbi",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Expected back 16 Jan",
+      "weight": 0.0291
+     },
+     {
+      "name": "Thomas Meunier",
+      "pos": "DF",
+      "status": "d",
+      "chance": 25,
+      "news": "Muscular injury - 25% chance of playing",
+      "weight": 0.0263
+     }
+    ],
+    "n_out": 11,
+    "n_doubt": 4
+   },
+   "mult": 0.8952452922889464,
+   "lineup": null
+  },
+  "Crystal Palace": {
+   "name": "Crystal Palace",
+   "ko": "크리스털 팰리스",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t31.png",
+   "elo": 1715.33,
+   "form": [
+    "L",
+    "D",
+    "W",
+    "D",
+    "D"
+   ],
+   "xgf5": 1.1551444490520293,
+   "xga5": 1.99392220723604,
+   "pts": 13,
+   "rank": 19,
+   "inj": {
+    "missing_share": 0.23811876797547102,
+    "absences": [
+     {
+      "name": "Jean-Philippe Mateta",
+      "pos": "FW",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.1198
+     },
+     {
+      "name": "Daichi Kamada",
+      "pos": "MF",
+      "status": "s",
+      "chance": 0,
+      "news": "Suspended until 6 Jan",
+      "weight": 0.0803
+     },
+     {
+      "name": "Quinten Timber",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Ankle injury - Expected back 2 Jan",
+      "weight": 0.0279
+     },
+     {
+      "name": "Ben Chilwell",
+      "pos": "DF",
+      "status": "d",
+      "chance": 50,
+      "news": "Calf injury - 50% chance of playing",
+      "weight": 0.0063
+     },
+     {
+      "name": "Honest Ahanor",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Expected back 6 Jan",
+      "weight": 0.0023
+     }
+    ],
+    "n_out": 13,
+    "n_doubt": 2
+   },
+   "mult": 0.9191031406329938,
+   "lineup": null
+  },
+  "Hull": {
+   "name": "Hull",
+   "ko": "헐 시티",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t88.png",
+   "elo": 1661.49,
+   "form": [
+    "D",
+    "W",
+    "W",
+    "L",
+    "D"
+   ],
+   "xgf5": 1.3594633679379968,
+   "xga5": 2.0399865764878444,
+   "pts": 25,
+   "rank": 9,
+   "inj": {
+    "missing_share": 0.27599407815046884,
+    "absences": [
+     {
+      "name": "Oli McBurnie",
+      "pos": "FW",
+      "status": "i",
+      "chance": 0,
+      "news": "Thigh injury - Unknown return date",
+      "weight": 0.1696
+     },
+     {
+      "name": "Lewie Coyle",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Concussion - Expected back 2 Jan",
+      "weight": 0.0285
+     },
+     {
+      "name": "Tim Iroegbunam",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0244
+     },
+     {
+      "name": "Elliot Stroud",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Calf injury - Unknown return date",
+      "weight": 0.0239
+     },
+     {
+      "name": "Liam Millar",
+      "pos": "MF",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Birmingham on loan for the rest of the season",
+      "weight": 0.0164
+     }
+    ],
+    "n_out": 16,
+    "n_doubt": 2
+   },
+   "mult": 0.8959662933666241,
+   "lineup": null
+  },
+  "Ipswich": {
+   "name": "Ipswich",
+   "ko": "입스위치",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t40.png",
+   "elo": 1610.11,
+   "form": [
+    "L",
+    "L",
+    "L",
+    "L",
+    "D"
+   ],
+   "xgf5": 1.0612201603765798,
+   "xga5": 1.904639798739079,
+   "pts": 13,
+   "rank": 20,
+   "inj": {
+    "missing_share": 0.0254122621564482,
+    "absences": [
+     {
+      "name": "Exequiel Palacios",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0239
+     },
+     {
+      "name": "Darnell Furlong",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0015
+     }
+    ],
+    "n_out": 10,
+    "n_doubt": 0
+   },
+   "mult": 0.9952797719055945,
+   "lineup": {
+    "formation": "4-2-3-1",
+    "xi": [
+     {
+      "name": "Christian Walton",
+      "pos": "G",
+      "jersey": "28",
+      "place": 1,
+      "short": "C. Walton",
+      "xgi90": 0.69
+     },
+     {
+      "name": "Dara O'Shea",
+      "pos": "CD-L",
+      "jersey": "26",
+      "place": 6,
+      "short": "D. O'Shea",
+      "xgi90": 1.84
+     },
+     {
+      "name": "Issa Diop",
+      "pos": "CD-R",
+      "jersey": "6",
+      "place": 5,
+      "short": "I. Diop",
+      "xgi90": 1.715
+     },
+     {
+      "name": "Leif Davis",
+      "pos": "LB",
+      "jersey": "3",
+      "place": 3,
+      "short": "L. Davis",
+      "xgi90": 4.224
+     },
+     {
+      "name": "Abdoul Ouattara",
+      "pos": "RB",
+      "jersey": "42",
+      "place": 2,
+      "short": "A. Ouattara",
+      "xgi90": 1.548
+     },
+     {
+      "name": "Julio Enciso",
+      "pos": "AM",
+      "jersey": "10",
+      "place": 10,
+      "short": "J. Enciso",
+      "xgi90": 6.84
+     },
+     {
+      "name": "Sasa Lukic",
+      "pos": "LM",
+      "jersey": "23",
+      "place": 4,
+      "short": "S. Lukic",
+      "xgi90": 1.086
+     },
+     {
+      "name": "Azor Matusiwa",
+      "pos": "RM",
+      "jersey": "5",
+      "place": 8,
+      "short": "A. Matusiwa",
+      "xgi90": 0.26
+     },
+     {
+      "name": "Chuba Akpom",
+      "pos": "F",
+      "jersey": "29",
+      "place": 9,
+      "short": "C. Akpom",
+      "xgi90": 1.497
+     },
+     {
+      "name": "Jack Clarke",
+      "pos": "AM-L",
+      "jersey": "47",
+      "place": 11,
+      "short": "J. Clarke",
+      "xgi90": 2.538
+     },
+     {
+      "name": "Daizen Maeda",
+      "pos": "AM-R",
+      "jersey": "38",
+      "place": 7,
+      "short": "D. Maeda",
+      "xgi90": 2.276
+     }
+    ]
+   }
+  },
+  "Man City": {
+   "name": "Man City",
+   "ko": "맨체스터 시티",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t43.png",
+   "elo": 1997.12,
+   "form": [
+    "W",
+    "D",
+    "D",
+    "W",
+    "W"
+   ],
+   "xgf5": 2.365552815309878,
+   "xga5": 1.2612683776113596,
+   "pts": 34,
+   "rank": 2,
+   "inj": {
+    "missing_share": 0.008633105101819147,
+    "absences": [
+     {
+      "name": "Mateo Kovačić",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Unspecified injury - Unknown return date",
+      "weight": 0.0086
+     }
+    ],
+    "n_out": 8,
+    "n_doubt": 0
+   },
+   "mult": 1.0484260869626303,
+   "lineup": null
+  },
+  "Everton": {
+   "name": "Everton",
+   "ko": "에버턴",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t11.png",
+   "elo": 1749.12,
+   "form": [
+    "L",
+    "D",
+    "L",
+    "L",
+    "L"
+   ],
+   "xgf5": 1.6835919938953847,
+   "xga5": 1.984322444038444,
+   "pts": 18,
+   "rank": 14,
+   "inj": {
+    "missing_share": 0.002372992308231828,
+    "absences": [
+     {
+      "name": "Norberto Bercique Gomes Betuncal",
+      "pos": "FW",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Fiorentina permanently",
+      "weight": 0.0023
+     },
+     {
+      "name": "Christian Nørgaard",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Achilles injury - Unknown return date",
+      "weight": 0.0001
+     }
+    ],
+    "n_out": 4,
+    "n_doubt": 0
+   },
+   "mult": 1.0517310878831616,
+   "lineup": null
+  },
+  "Brentford": {
+   "name": "Brentford",
+   "ko": "브렌트퍼드",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t94.png",
+   "elo": 1846.56,
+   "form": [
+    "D",
+    "D",
+    "W",
+    "L",
+    "D"
+   ],
+   "xgf5": 1.7612971078741844,
+   "xga5": 2.222521049936987,
+   "pts": 26,
+   "rank": 7,
+   "inj": {
+    "missing_share": 0.07816822247201993,
+    "absences": [
+     {
+      "name": "Mathias Jensen",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knock - Unknown return date",
+      "weight": 0.0242
+     },
+     {
+      "name": "Callum Wilson",
+      "pos": "FW",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0213
+     },
+     {
+      "name": "Jannik Schuster",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Ankle injury - Unknown return date",
+      "weight": 0.0142
+     },
+     {
+      "name": "Nathan Collins",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0122
+     },
+     {
+      "name": "Aaron Hickey",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0062
+     }
+    ],
+    "n_out": 6,
+    "n_doubt": 0
+   },
+   "mult": 1.0109890457762631,
+   "lineup": null
+  },
+  "Brighton": {
+   "name": "Brighton",
+   "ko": "브라이턴",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t36.png",
+   "elo": 1887.29,
+   "form": [
+    "D",
+    "D",
+    "W",
+    "W",
+    "W"
+   ],
+   "xgf5": 2.4993107006218276,
+   "xga5": 1.2035630998820273,
+   "pts": 33,
+   "rank": 3,
+   "inj": {
+    "missing_share": 0.044977920381059494,
+    "absences": [
+     {
+      "name": "Malick Yalcouyé",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Knee injury - Unknown return date",
+      "weight": 0.0336
+     },
+     {
+      "name": "Lewis Dunk",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hip injury - Unknown return date",
+      "weight": 0.0108
+     },
+     {
+      "name": "Zadok Yohanna",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Unspecified injury - Unknown return date",
+      "weight": 0.0005
+     }
+    ],
+    "n_out": 10,
+    "n_doubt": 1
+   },
+   "mult": 1.0290282996263311,
+   "lineup": null
+  },
+  "Coventry": {
+   "name": "Coventry",
+   "ko": "코번트리",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t9.png",
+   "elo": 1620.04,
+   "form": [
+    "W",
+    "L",
+    "L",
+    "D",
+    "L"
+   ],
+   "xgf5": 1.504412411596156,
+   "xga5": 2.265822171828043,
+   "pts": 16,
+   "rank": 16,
+   "inj": {
+    "missing_share": 0.09803034664254287,
+    "absences": [
+     {
+      "name": "Taiwo Awoniyi",
+      "pos": "FW",
+      "status": "i",
+      "chance": 0,
+      "news": "Ankle injury - Unknown return date",
+      "weight": 0.0795
+     },
+     {
+      "name": "Caleb Yirenkyi",
+      "pos": "MF",
+      "status": "s",
+      "chance": 0,
+      "news": "Suspended until 2 Jan",
+      "weight": 0.0186
+     }
+    ],
+    "n_out": 12,
+    "n_doubt": 0
+   },
+   "mult": 1.000038167036229,
+   "lineup": null
+  },
+  "Aston Villa": {
+   "name": "Aston Villa",
+   "ko": "아스톤 빌라",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t7.png",
+   "elo": 1904.94,
+   "form": [
+    "W",
+    "D",
+    "W",
+    "W",
+    "W"
+   ],
+   "xgf5": 2.21148502646873,
+   "xga5": 1.2204370379454965,
+   "pts": 28,
+   "rank": 5,
+   "inj": {
+    "missing_share": 0.07084754657570193,
+    "absences": [
+     {
+      "name": "Joao Gomes",
+      "pos": "MF",
+      "status": "s",
+      "chance": 0,
+      "news": "Suspended until 2 Jan",
+      "weight": 0.0308
+     },
+     {
+      "name": "Leon Goretzka",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Unspecified injury - Expected back 16 Jan",
+      "weight": 0.025
+     },
+     {
+      "name": "Victor Lindelöf",
+      "pos": "DF",
+      "status": "d",
+      "chance": 50,
+      "news": "Hamstring injury - 50% chance of playing",
+      "weight": 0.0151
+     }
+    ],
+    "n_out": 10,
+    "n_doubt": 1
+   },
+   "mult": 1.0368522012307086,
+   "lineup": {
+    "formation": "4-2-3-1",
+    "xi": [
+     {
+      "name": "Zion Suzuki",
+      "pos": "G",
+      "jersey": "1",
+      "place": 1,
+      "short": "Z. Suzuki",
+      "xgi90": 0.81
+     },
+     {
+      "name": "Pau Torres",
+      "pos": "CD-L",
+      "jersey": "14",
+      "place": 6,
+      "short": "P. Torres",
+      "xgi90": 2.309
+     },
+     {
+      "name": "Tyrone Mings",
+      "pos": "CD-R",
+      "jersey": "5",
+      "place": 5,
+      "short": "T. Mings",
+      "xgi90": 0.583
+     },
+     {
+      "name": "Ian Maatsen",
+      "pos": "LB",
+      "jersey": "22",
+      "place": 3,
+      "short": "I. Maatsen",
+      "xgi90": 2.606
+     },
+     {
+      "name": "Taylor Harwood-Bellis",
+      "pos": "RB",
+      "jersey": "4",
+      "place": 2,
+      "short": "T. Harwood-Bellis",
+      "xgi90": 0.972
+     },
+     {
+      "name": "Johan Manzambi",
+      "pos": "AM",
+      "jersey": "44",
+      "place": 10,
+      "short": "J. Manzambi",
+      "xgi90": 5.974
+     },
+     {
+      "name": "Boubacar Kamara",
+      "pos": "LM",
+      "jersey": "8",
+      "place": 4,
+      "short": "B. Kamara",
+      "xgi90": 1.754
+     },
+     {
+      "name": "John McGinn",
+      "pos": "RM",
+      "jersey": "7",
+      "place": 8,
+      "short": "J. McGinn",
+      "xgi90": 6.909
+     },
+     {
+      "name": "Nicolas Jackson",
+      "pos": "F",
+      "jersey": "11",
+      "place": 9,
+      "short": "N. Jackson",
+      "xgi90": 9.341
+     },
+     {
+      "name": "Ibrahim Mbaye",
+      "pos": "AM-L",
+      "jersey": "19",
+      "place": 11,
+      "short": "I. Mbaye",
+      "xgi90": 1.671
+     },
+     {
+      "name": "Matty Cash",
+      "pos": "AM-R",
+      "jersey": "2",
+      "place": 7,
+      "short": "M. Cash",
+      "xgi90": 1.589
+     }
+    ]
+   }
+  },
+  "Man United": {
+   "name": "Man United",
+   "ko": "맨체스터 유나이티드",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t1.png",
+   "elo": 1888.56,
+   "form": [
+    "L",
+    "W",
+    "L",
+    "L",
+    "W"
+   ],
+   "xgf5": 2.1516961026861563,
+   "xga5": 1.610632372115953,
+   "pts": 14,
+   "rank": 17,
+   "inj": {
+    "missing_share": 0.11874745371418223,
+    "absences": [
+     {
+      "name": "Mason Mount",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Unspecified injury - Unknown return date",
+      "weight": 0.0431
+     },
+     {
+      "name": "Matheus Santos Carneiro da Cunha",
+      "pos": "MF",
+      "status": "d",
+      "chance": 50,
+      "news": "Unspecified injury - 50% chance of playing",
+      "weight": 0.0367
+     },
+     {
+      "name": "Leny Yoro",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.015
+     },
+     {
+      "name": "Benjamin Sesko",
+      "pos": "FW",
+      "status": "i",
+      "chance": 0,
+      "news": "Shin injury - Unknown return date",
+      "weight": 0.0072
+     },
+     {
+      "name": "Lisandro Martínez",
+      "pos": "DF",
+      "status": "d",
+      "chance": 75,
+      "news": "Unspecified injury - 75% chance of playing",
+      "weight": 0.0066
+     }
+    ],
+    "n_out": 9,
+    "n_doubt": 3
+   },
+   "mult": 0.9884866420521312,
+   "lineup": null
+  },
+  "Newcastle": {
+   "name": "Newcastle",
+   "ko": "뉴캐슬",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t4.png",
+   "elo": 1822.86,
+   "form": [
+    "W",
+    "L",
+    "W",
+    "W",
+    "L"
+   ],
+   "xgf5": 1.5484992495273957,
+   "xga5": 1.532220971913261,
+   "pts": 25,
+   "rank": 10,
+   "inj": {
+    "missing_share": 0.00371204138327426,
+    "absences": [
+     {
+      "name": "Tino Livramento",
+      "pos": "DF",
+      "status": "i",
+      "chance": 0,
+      "news": "Hamstring injury - Unknown return date",
+      "weight": 0.0028
+     },
+     {
+      "name": "Nick Woltemade",
+      "pos": "FW",
+      "status": "u",
+      "chance": 0,
+      "news": "Has joined Juventus on loan for the rest of the season",
+      "weight": 0.0009
+     }
+    ],
+    "n_out": 6,
+    "n_doubt": 0
+   },
+   "mult": 1.0510250161646546,
+   "lineup": null
+  },
+  "Nott'm Forest": {
+   "name": "Nott'm Forest",
+   "ko": "노팅엄 포리스트",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t17.png",
+   "elo": 1735.91,
+   "form": [
+    "D",
+    "D",
+    "D",
+    "W",
+    "L"
+   ],
+   "xgf5": 1.8864417401278792,
+   "xga5": 1.59612882339314,
+   "pts": 18,
+   "rank": 13,
+   "inj": {
+    "missing_share": 0.04405886722959894,
+    "absences": [
+     {
+      "name": "Dan Ndoye",
+      "pos": "MF",
+      "status": "d",
+      "chance": 75,
+      "news": "Thigh injury - 75% chance of playing",
+      "weight": 0.0302
+     },
+     {
+      "name": "Daniel Muñoz Mejía",
+      "pos": "DF",
+      "status": "d",
+      "chance": 75,
+      "news": "Knee injury - 75% chance of playing",
+      "weight": 0.0139
+     }
+    ],
+    "n_out": 6,
+    "n_doubt": 2
+   },
+   "mult": 1.0295233166019258,
+   "lineup": null
+  },
+  "Leeds": {
+   "name": "Leeds",
+   "ko": "리즈",
+   "badge": "https://resources.premierleague.com/premierleague/badges/70/t2.png",
+   "elo": 1832.67,
+   "form": [
+    "L",
+    "W",
+    "D",
+    "W",
+    "L"
+   ],
+   "xgf5": 1.649191362731711,
+   "xga5": 1.3110742685667418,
+   "pts": 27,
+   "rank": 6,
+   "inj": {
+    "missing_share": 0.009570750257592334,
+    "absences": [
+     {
+      "name": "Brenden Aaronson",
+      "pos": "MF",
+      "status": "i",
+      "chance": 0,
+      "news": "Foot injury - Unknown return date",
+      "weight": 0.0096
+     }
+    ],
+    "n_out": 7,
+    "n_doubt": 0
+   },
+   "mult": 1.0479301635049265,
+   "lineup": null
   }
  },
  "matches": [
@@ -1817,12 +1819,12 @@
    "home": "Ipswich",
    "away": "Chelsea",
    "p": {
-    "h": 0.1743333099321284,
+    "h": 0.17433330993212834,
     "d": 0.22436035687229172,
     "a": 0.6013063331955799
    },
    "p_dc": {
-    "h": 0.19701825518879132,
+    "h": 0.19701825518879124,
     "d": 0.2221072637734131,
     "a": 0.5808744810377957
    },
@@ -1832,33 +1834,33 @@
     "a": 0.6319541114322563
    },
    "lambda": {
-    "h": 1.1747434408642679,
+    "h": 1.1747434408642676,
     "a": 2.1148083410768352
    },
    "scores": [
     {
      "s": "1-1",
-     "p": 0.10065576350938875
+     "p": 0.10065576350938876
     },
     {
      "s": "1-2",
-     "p": 0.09794374777551058
+     "p": 0.0979437477755106
     },
     {
      "s": "0-2",
-     "p": 0.08337458577632287
+     "p": 0.08337458577632291
     },
     {
      "s": "0-1",
-     "p": 0.07081919242870666
+     "p": 0.07081919242870668
     },
     {
      "s": "1-3",
-     "p": 0.06904408491732518
+     "p": 0.0690440849173252
     },
     {
      "s": "0-3",
-     "p": 0.058773756477864564
+     "p": 0.05877375647786459
     }
    ],
    "market": {
@@ -1869,7 +1871,7 @@
    },
    "state": "lineup",
    "adj": {
-    "home": 0.9952797719055946,
+    "home": 0.9952797719055945,
     "away": 1.0121430971519594,
     "basis": [
      "부상+선발",
@@ -1882,7 +1884,7 @@
     "score": {
      "modal": {
       "s": "1-1",
-      "p": 0.10065576350938875,
+      "p": 0.10065576350938876,
       "o": "d"
      },
      "note": "최빈 스코어는 Dixon-Coles 득점 분포에서, 승무패 확률은 앙상블(0.6×Dixon-Coles + 0.4×LightGBM)에서 계산합니다. 1-1(10%)는 무승부 스코어 하나의 확률일 뿐이고, 무승부 시나리오를 모두 합치면 22%로 원정승 60%보다 낮습니다. 기대득점(λ)은 1.17 : 2.11로 첼시가 앞서지만, 골은 한 개 단위로 끊어져 1-1 10% · 1-2 10% · 0-2 8%처럼 확률이 붙어 있어 단일 최빈값만 보면 무승부 스코어가 1위가 됩니다. 원정승 쪽에서 가장 높은 스코어는 1-2입니다.",
@@ -1909,7 +1911,7 @@
       "a": 1.5143100445079456
      },
      "adj": {
-      "h": 0.9952797719055946,
+      "h": 0.9952797719055945,
       "a": 1.0121430971519594
      },
      "raw": {
@@ -1917,7 +1919,7 @@
       "a": 2.0894361153355034
      },
      "final": {
-      "h": 1.174743440864268,
+      "h": 1.1747434408642679,
       "a": 2.1148083410768352
      },
      "params": {
@@ -1930,7 +1932,7 @@
     },
     "models": {
      "dc": {
-      "h": 0.19701825518879132,
+      "h": 0.19701825518879124,
       "d": 0.2221072637734131,
       "a": 0.5808744810377957
      },
@@ -1940,7 +1942,7 @@
       "a": 0.6319541114322563
      },
      "blend": {
-      "h": 0.1743333099321284,
+      "h": 0.17433330993212834,
       "d": 0.22436035687229172,
       "a": 0.6013063331955799
      },
@@ -1949,7 +1951,7 @@
     "market": {
      "available": true,
      "model": {
-      "h": 0.1743333099321284,
+      "h": 0.17433330993212834,
       "d": 0.22436035687229172,
       "a": 0.6013063331955799
      },
@@ -1959,7 +1961,7 @@
       "a": 0.5663502422624345
      },
      "edge": {
-      "h": -0.017054013315177058,
+      "h": -0.017054013315177113,
       "d": -0.01790207761796836,
       "a": 0.034956090933145445
      },
@@ -1970,59 +1972,59 @@
      "n": 5,
      "cells": [
       [
-       0.04531309615570043,
-       0.07081919242870666,
-       0.08337458577632287,
-       0.058773756477864564,
-       0.031073807608951662
+       0.04531309615570045,
+       0.07081919242870668,
+       0.08337458577632291,
+       0.05877375647786459,
+       0.03107380760895168
       ],
       [
        0.03576988077769978,
-       0.10065576350938875,
-       0.09794374777551058,
-       0.06904408491732518,
-       0.036503751671294146
+       0.10065576350938876,
+       0.0979437477755106,
+       0.0690440849173252,
+       0.03650375167129415
       ],
       [
-       0.02572632297763351,
-       0.05440624241833599,
-       0.05752938763647264,
+       0.025726322977633508,
+       0.054406242418335984,
+       0.057529387636472626,
        0.04055454294355164,
-       0.021441271421395427
+       0.021441271421395423
       ],
       [
-       0.010073943058510226,
-       0.021304458807670512,
-       0.02252742359429472,
-       0.01588039444006186,
-       0.008395997655358254
+       0.01007394305851022,
+       0.021304458807670495,
+       0.022527423594294705,
+       0.015880394440061847,
+       0.008395997655358249
       ],
       [
-       0.002958574632906252,
-       0.006256818311368478,
-       0.0066159857767421676,
-       0.004663847301700014,
-       0.00246578579378597
+       0.0029585746329062503,
+       0.0062568183113684735,
+       0.006615985776742162,
+       0.004663847301700011,
+       0.0024657857937859682
       ]
      ],
      "sums": {
-      "h": 0.19030349765686164,
+      "h": 0.19030349765686158,
       "d": 0.22184442753540967,
-      "a": 0.517924738676281
+      "a": 0.5179247386762811
      },
      "tail": {
-      "h": 0.006714757531929683,
+      "h": 0.006714757531929655,
       "d": 0.0002628362380034388,
-      "a": 0.06294974236151474
+      "a": 0.06294974236151463
      },
      "total": {
-      "h": 0.19701825518879132,
+      "h": 0.19701825518879124,
       "d": 0.2221072637734131,
       "a": 0.5808744810377957
      },
      "rho": -0.08668318847166431,
      "lambda": {
-      "h": 1.1747434408642679,
+      "h": 1.1747434408642676,
       "a": 2.1148083410768352
      },
      "tau_cells": [
@@ -2206,15 +2208,10 @@
    "model_log_loss": 0.9786
   },
   "pending": {
-   "unlocked": 2,
-   "locked_pending": 28,
-   "rounds": [
-    {
-     "label": "18R",
-     "count": 2
-    }
-   ],
-   "label": "18R 2경기 예측 기록 중 · 28경기 결과 반영 대기"
+   "unlocked": 0,
+   "locked_pending": 30,
+   "rounds": [],
+   "label": "30경기 결과 반영 대기"
   },
   "hint": "",
   "backtest": {
