@@ -1,9 +1,81 @@
 {
  "version": 2,
- "updated_kst": "2026-12-31 07:32",
+ "updated_kst": "2027-01-01 06:02",
  "leagues": {
   "eng.1": {
    "results": [
+    {
+     "fixture_id": 171,
+     "season": "2026-27",
+     "gameweek": 18,
+     "gw_label": "18R",
+     "kickoff_utc": "2026-12-30T20:15Z",
+     "kickoff_kst": "12.31 (목) 05:15",
+     "home_team": "Aston Villa",
+     "away_team": "Liverpool",
+     "state": "lineup",
+     "locked_at_kst": "2026-12-31 05:01",
+     "p": {
+      "h": 0.3967,
+      "d": 0.2806,
+      "a": 0.3226
+     },
+     "predicted_score": "1-1",
+     "home_goals": 2,
+     "away_goals": 5,
+     "actual": "a",
+     "actual_ko": "원정승",
+     "pick": "h",
+     "pick_ko": "홈승",
+     "hit": false,
+     "log_loss": 1.1313,
+     "brier": 0.695,
+     "score_exact": false,
+     "market": {
+      "h": 0.3673,
+      "d": 0.2581,
+      "a": 0.3745
+     },
+     "market_pick": "a",
+     "market_hit": true,
+     "market_log_loss": 0.9822
+    },
+    {
+     "fixture_id": 177,
+     "season": "2026-27",
+     "gameweek": 18,
+     "gw_label": "18R",
+     "kickoff_utc": "2026-12-30T20:15Z",
+     "kickoff_kst": "12.31 (목) 05:15",
+     "home_team": "Ipswich",
+     "away_team": "Chelsea",
+     "state": "lineup",
+     "locked_at_kst": "2026-12-31 05:01",
+     "p": {
+      "h": 0.1743,
+      "d": 0.2244,
+      "a": 0.6013
+     },
+     "predicted_score": "1-1",
+     "home_goals": 0,
+     "away_goals": 4,
+     "actual": "a",
+     "actual_ko": "원정승",
+     "pick": "a",
+     "pick_ko": "원정승",
+     "hit": true,
+     "log_loss": 0.5087,
+     "brier": 0.2397,
+     "score_exact": false,
+     "market": {
+      "h": 0.1914,
+      "d": 0.2423,
+      "a": 0.5664
+     },
+     "market_pick": "a",
+     "market_hit": true,
+     "market_log_loss": 0.5685
+    },
     {
      "fixture_id": 172,
      "season": "2026-27",
