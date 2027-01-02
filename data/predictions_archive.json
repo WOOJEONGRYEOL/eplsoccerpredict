@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_kst": "2027-01-02 21:32",
+ "updated_kst": "2027-01-02 22:01",
  "leagues": {
   "eng.1": {
    "fixtures": {
@@ -3022,20 +3022,20 @@
      "home_team": "Arsenal",
      "away_team": "Ipswich",
      "first_seen_kst": "2026-12-31 06:02",
-     "updated_kst": "2027-01-02 21:32",
+     "updated_kst": "2027-01-02 22:01",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
       "injury": {
        "state": "injury",
-       "at_kst": "2027-01-02 21:32",
+       "at_kst": "2027-01-02 22:01",
        "p_ensemble": {
         "h": 0.7728,
         "d": 0.1691,
         "a": 0.0581
        },
        "p_dc": {
-        "h": 0.8697,
+        "h": 0.8696,
         "d": 0.0979,
         "a": 0.0325
        },
@@ -3061,7 +3061,7 @@
       "a": 0.0581
      },
      "p_dc": {
-      "h": 0.8697,
+      "h": 0.8696,
       "d": 0.0979,
       "a": 0.0325
      },
@@ -3491,13 +3491,13 @@
      "home_team": "Man City",
      "away_team": "Tottenham",
      "first_seen_kst": "2026-12-31 06:02",
-     "updated_kst": "2027-01-02 21:32",
+     "updated_kst": "2027-01-02 22:01",
      "locked": false,
      "locked_at_kst": null,
      "stages": {
       "injury": {
        "state": "injury",
-       "at_kst": "2027-01-02 21:32",
+       "at_kst": "2027-01-02 22:01",
        "p_ensemble": {
         "h": 0.6662,
         "d": 0.2184,
@@ -3506,7 +3506,7 @@
        "p_dc": {
         "h": 0.6791,
         "d": 0.197,
-        "a": 0.1238
+        "a": 0.1239
        },
        "p_lgbm": {
         "h": 0.6467,
@@ -3532,7 +3532,7 @@
      "p_dc": {
       "h": 0.6791,
       "d": 0.197,
-      "a": 0.1238
+      "a": 0.1239
      },
      "p_lgbm": {
       "h": 0.6467,
@@ -4476,8 +4476,8 @@
      "away_team": "Ath Madrid",
      "first_seen_kst": "2026-12-22 04:05",
      "updated_kst": "2027-01-02 21:02",
-     "locked": false,
-     "locked_at_kst": null,
+     "locked": true,
+     "locked_at_kst": "2027-01-02 21:02",
      "stages": {
       "injury": {
        "state": "injury",
@@ -5161,6 +5161,73 @@
      "lambda_home": 1.681,
      "lambda_away": 1.097,
      "predicted_score": "1-1"
+    },
+    "401882742": {
+     "fixture_id": 401882742,
+     "season": "2026-27",
+     "gameweek": 18,
+     "gw_label": "18R",
+     "kickoff_utc": "2027-01-08T20:00Z",
+     "kickoff_kst": "1.9 (토) 05:00",
+     "home_team": "Elche",
+     "away_team": "Getafe",
+     "first_seen_kst": "2027-01-02 22:01",
+     "updated_kst": "2027-01-02 22:01",
+     "locked": false,
+     "locked_at_kst": null,
+     "stages": {
+      "injury": {
+       "state": "injury",
+       "at_kst": "2027-01-02 22:01",
+       "p_ensemble": {
+        "h": 0.4143,
+        "d": 0.3957,
+        "a": 0.19
+       },
+       "p_dc": {
+        "h": 0.4626,
+        "d": 0.3396,
+        "a": 0.1978
+       },
+       "p_lgbm": {
+        "h": 0.3418,
+        "d": 0.4798,
+        "a": 0.1783
+       },
+       "p_market": {
+        "h": 0.3639,
+        "d": 0.3154,
+        "a": 0.3207
+       },
+       "lambda_home": 1.101,
+       "lambda_away": 0.619,
+       "predicted_score": "1-0"
+      }
+     },
+     "state": "injury",
+     "p_ensemble": {
+      "h": 0.4143,
+      "d": 0.3957,
+      "a": 0.19
+     },
+     "p_dc": {
+      "h": 0.4626,
+      "d": 0.3396,
+      "a": 0.1978
+     },
+     "p_lgbm": {
+      "h": 0.3418,
+      "d": 0.4798,
+      "a": 0.1783
+     },
+     "p_market": {
+      "h": 0.3639,
+      "d": 0.3154,
+      "a": 0.3207
+     },
+     "lambda_home": 1.101,
+     "lambda_away": 0.619,
+     "predicted_score": "1-0"
     }
    }
   },
