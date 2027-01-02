@@ -1,7 +1,7 @@
 {
  "build": "05fe4da089",
- "generated_at": "2027-01-02T12:32:06Z",
- "updated_kst": "2027-01-02 21:32",
+ "generated_at": "2027-01-02T13:31:33Z",
+ "updated_kst": "2027-01-02 22:31",
  "mode": "auto",
  "league": {
   "code": "ita.1",
@@ -21,7 +21,7 @@
   "<b>2,060</b>경기 학습",
   "다음 라운드 <b>10</b>경기",
   "SportsGambler 부상·징계 <b>20</b>팀 반영",
-  "ESPN 선발 <b>0</b>팀",
+  "ESPN 선발 <b>4</b>팀",
   "ClubElo · 슈팅 기반 xG"
  ],
  "note": "<b>적용</b> — 두 모델의 확률을 위 공식대로 합치고, SportsGambler 부상·징계(결장 0% · 의심 50%)를 Dixon-Coles의 기대득점(λ)에 최대 ±15% 반영합니다. 카드의 <b>판단 근거 보기</b>를 펼치면 경기별 계산 과정과 두 모델의 비중, 베팅 업체 배당과의 차이를 볼 수 있고, 어려운 지표는 페이지 아래 <b>용어 풀이</b>에 한 줄씩 정리해 두었습니다.<div class=\"bt-lead\">아래 표는 <b>과거 1,670경기를 사후에 몰래 보지 않고</b>(그 경기가 열리기 전에 예측해 두고) 채점한 세리에 A 결과입니다. <b>오차 점수(<button type='button' class='term-tip' aria-expanded='false' data-term='Log-loss' data-tip='예측 확률이 실제 결과에 얼마나 가까웠는지 재는 오차 점수입니다. 낮을수록 정확하고, 동전 던지기처럼 33%씩 찍으면 1.10입니다.'>Log-loss<span class='ti' aria-hidden='true'>?</span></button>)는 0에 가까울수록 정확</b>하고, 승·무·패를 <b>아무렇게나 동전 던지기(33%씩)로 찍으면 1.099점</b>이 나옵니다. 두 모델을 섞은 앙상블(0.9864)이 각 모델 단독(0.9860·1.0082)보다 오차가 작고, 베팅 시장 배당(0.9660)보다는 아직 오차가 큽니다.</div><table class=\"bt\"><tr><th>모델 / 비교 대상</th><th>예측 오차 ↓<br>(낮을수록 정확)</th><th>실제 적중률 ↑</th></tr><tr><td>Dixon-Coles(득점 통계) 단독</td><td>0.9860</td><td>52.8%</td></tr><tr><td>LightGBM(AI 지표) 단독</td><td>1.0082</td><td>50.4%</td></tr><tr class=\"ours\"><td>우리 최종 앙상블 (1,670경기 실전형 테스트)</td><td>0.9864</td><td>52.0%</td></tr><tr><td>시장 배당(마감, 베팅 업체) — 비교 기준</td><td>0.9660</td><td>53.9%</td></tr><tr class=\"ref\"><td>참고 · 동전 던지기처럼 33%씩 찍기</td><td>1.0986</td><td>—</td></tr></table><div class=\"scale\"><div class=\"sc-h\">Log-loss 눈금 — 이 숫자가 어느 정도인지</div><ul><li class=\"worst\"><span class=\"v\">1.10</span>아무렇게나 찍기(승·무·패 33%씩) — <em>꼴찌 기준</em></li><li class=\"ours\"><span class=\"v\">0.99</span><b>우리 앙상블</b>(0.9864 · 적중률 52.0%) — <em>단독 모델보다 개선</em></li><li class=\"best\"><span class=\"v\">0.97</span><b>베팅 시장 마감 배당</b>(0.9660 · 적중률 53.9%) — <em>현실 축구에서 사실상 최고치</em></li><li class=\"perfect\"><span class=\"v\">0.00</span>100% 전부 맞힘 — <em>이론상 완벽, 실제로는 불가능</em></li></ul><div class=\"sc-note\">1.10이 꼴찌 기준이고 0.97가 현실 최고치입니다. 우리 앙상블은 <b>0.99</b>입니다. 세리에 A는 2025-26 이전 공개 xG 가 없어 2026-27 실제 xG 로 맞춘 슈팅 기반 추정식(0.22×유효슈팅 + 0.07×그 외 슈팅)을 쓰며, LightGBM 에 유효슈팅·코너 최근 5경기 4개 지표를 더했습니다.</div></div>",
@@ -310,7 +310,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 0.9892027649749414,
-   "lineup": null
+   "lineup": {
+    "formation": "4-3-3",
+    "xi": [
+     {
+      "name": "David de Gea",
+      "pos": "G",
+      "jersey": "43",
+      "place": 1,
+      "short": "D. de Gea",
+      "xgi90": null
+     },
+     {
+      "name": "Viery",
+      "pos": "D",
+      "jersey": "33",
+      "place": 6,
+      "short": "Viery",
+      "xgi90": null
+     },
+     {
+      "name": "Radu Dragusin",
+      "pos": "D",
+      "jersey": "3",
+      "place": 5,
+      "short": "R. Dragusin",
+      "xgi90": null
+     },
+     {
+      "name": "Álex Jiménez",
+      "pos": "D",
+      "jersey": "20",
+      "place": 3,
+      "short": "Á. Jiménez",
+      "xgi90": null
+     },
+     {
+      "name": "Dodô",
+      "pos": "D",
+      "jersey": "2",
+      "place": 2,
+      "short": "Dodô",
+      "xgi90": null
+     },
+     {
+      "name": "Marco Brescianini",
+      "pos": "M",
+      "jersey": "4",
+      "place": 7,
+      "short": "M. Brescianini",
+      "xgi90": null
+     },
+     {
+      "name": "Nicolò Fagioli",
+      "pos": "M",
+      "jersey": "44",
+      "place": 4,
+      "short": "N. Fagioli",
+      "xgi90": null
+     },
+     {
+      "name": "Arthur Atta",
+      "pos": "M",
+      "jersey": "14",
+      "place": 8,
+      "short": "A. Atta",
+      "xgi90": null
+     },
+     {
+      "name": "Wilfried Gnonto",
+      "pos": "F",
+      "jersey": "29",
+      "place": 10,
+      "short": "W. Gnonto",
+      "xgi90": null
+     },
+     {
+      "name": "Alieu Njie",
+      "pos": "F",
+      "jersey": "25",
+      "place": 11,
+      "short": "A. Njie",
+      "xgi90": null
+     },
+     {
+      "name": "Mateo Pellegrino",
+      "pos": "F",
+      "jersey": "32",
+      "place": 9,
+      "short": "M. Pellegrino",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "Frosinone": {
    "name": "Frosinone",
@@ -565,7 +657,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 0.9618815707360393,
-   "lineup": null
+   "lineup": {
+    "formation": "4-3-3",
+    "xi": [
+     {
+      "name": "Christos Mandas",
+      "pos": "G",
+      "jersey": "35",
+      "place": 1,
+      "short": "C. Mandas",
+      "xgi90": null
+     },
+     {
+      "name": "Romano Floriani",
+      "pos": "D",
+      "jersey": "15",
+      "place": 2,
+      "short": "R. Floriani",
+      "xgi90": null
+     },
+     {
+      "name": "Diogo Leite",
+      "pos": "D",
+      "jersey": "2",
+      "place": 5,
+      "short": "D. Leite",
+      "xgi90": null
+     },
+     {
+      "name": "Nuno Tavares",
+      "pos": "D",
+      "jersey": "17",
+      "place": 3,
+      "short": "N. Tavares",
+      "xgi90": null
+     },
+     {
+      "name": "Oliver Provstgaard",
+      "pos": "D",
+      "jersey": "25",
+      "place": 6,
+      "short": "O. Provstgaard",
+      "xgi90": null
+     },
+     {
+      "name": "Kenneth Taylor",
+      "pos": "M",
+      "jersey": "24",
+      "place": 7,
+      "short": "K. Taylor",
+      "xgi90": null
+     },
+     {
+      "name": "Davide Frattesi",
+      "pos": "M",
+      "jersey": "16",
+      "place": 8,
+      "short": "D. Frattesi",
+      "xgi90": null
+     },
+     {
+      "name": "Reda Belahyane",
+      "pos": "M",
+      "jersey": "21",
+      "place": 4,
+      "short": "R. Belahyane",
+      "xgi90": null
+     },
+     {
+      "name": "Tijjani Noslin",
+      "pos": "F",
+      "jersey": "14",
+      "place": 9,
+      "short": "T. Noslin",
+      "xgi90": null
+     },
+     {
+      "name": "Gustav Isaksen",
+      "pos": "F",
+      "jersey": "11",
+      "place": 10,
+      "short": "G. Isaksen",
+      "xgi90": null
+     },
+     {
+      "name": "Mattia Zaccagni",
+      "pos": "F",
+      "jersey": "10",
+      "place": 11,
+      "short": "M. Zaccagni",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "Lecce": {
    "name": "Lecce",
@@ -1005,7 +1189,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 0.9799538256423093,
-   "lineup": null
+   "lineup": {
+    "formation": "3-5-2",
+    "xi": [
+     {
+      "name": "Lucas Perri",
+      "pos": "G",
+      "jersey": "20",
+      "place": 1,
+      "short": "L. Perri",
+      "xgi90": null
+     },
+     {
+      "name": "Pietro Comuzzo",
+      "pos": "CD",
+      "jersey": "15",
+      "place": 5,
+      "short": "P. Comuzzo",
+      "xgi90": null
+     },
+     {
+      "name": "Saúl Coco",
+      "pos": "CD-L",
+      "jersey": "23",
+      "place": 4,
+      "short": "S. Coco",
+      "xgi90": null
+     },
+     {
+      "name": "Nathan Patterson",
+      "pos": "CD-R",
+      "jersey": "2",
+      "place": 6,
+      "short": "N. Patterson",
+      "xgi90": null
+     },
+     {
+      "name": "Daniel Bragança",
+      "pos": "CM-L",
+      "jersey": "21",
+      "place": 8,
+      "short": "D. Bragança",
+      "xgi90": null
+     },
+     {
+      "name": "Cesare Casadei",
+      "pos": "CM-R",
+      "jersey": "22",
+      "place": 7,
+      "short": "C. Casadei",
+      "xgi90": null
+     },
+     {
+      "name": "Emirhan Ilkhan",
+      "pos": "AM",
+      "jersey": "6",
+      "place": 11,
+      "short": "E. Ilkhan",
+      "xgi90": null
+     },
+     {
+      "name": "Alessio Cacciamani",
+      "pos": "LM",
+      "jersey": "77",
+      "place": 3,
+      "short": "A. Cacciamani",
+      "xgi90": null
+     },
+     {
+      "name": "Gvidas Gineitis",
+      "pos": "RM",
+      "jersey": "66",
+      "place": 2,
+      "short": "G. Gineitis",
+      "xgi90": null
+     },
+     {
+      "name": "Ché Adams",
+      "pos": "CF-L",
+      "jersey": "19",
+      "place": 9,
+      "short": "C. Adams",
+      "xgi90": null
+     },
+     {
+      "name": "Pietro Pellegri",
+      "pos": "CF-R",
+      "jersey": "9",
+      "place": 10,
+      "short": "P. Pellegri",
+      "xgi90": null
+     }
+    ]
+   }
   },
   "Udinese": {
    "name": "Udinese",
@@ -1115,7 +1391,99 @@
     "note": "출전 가능 확률은 SportsGambler 기준 — 결장(부상·징계) 0%, 의심 50% 가중치. % 표시는 의심 선수의 출전 가능 확률입니다."
    },
    "mult": 1.042381301259661,
-   "lineup": null
+   "lineup": {
+    "formation": "3-5-2",
+    "xi": [
+     {
+      "name": "Filip Stankovic",
+      "pos": "G",
+      "jersey": "1",
+      "place": 1,
+      "short": "F. Stankovic",
+      "xgi90": null
+     },
+     {
+      "name": "Matías Moreno",
+      "pos": "D",
+      "jersey": "2",
+      "place": 5,
+      "short": "M. Moreno",
+      "xgi90": null
+     },
+     {
+      "name": "Armel Bella-Kotchap",
+      "pos": "D",
+      "jersey": "17",
+      "place": 4,
+      "short": "A. Bella-Kotchap",
+      "xgi90": null
+     },
+     {
+      "name": "Redouane Halhal",
+      "pos": "D",
+      "jersey": "25",
+      "place": 6,
+      "short": "R. Halhal",
+      "xgi90": null
+     },
+     {
+      "name": "Toma Basic",
+      "pos": "M",
+      "jersey": "26",
+      "place": 7,
+      "short": "T. Basic",
+      "xgi90": null
+     },
+     {
+      "name": "Matteo Dagasso",
+      "pos": "M",
+      "jersey": "30",
+      "place": 11,
+      "short": "M. Dagasso",
+      "xgi90": null
+     },
+     {
+      "name": "Enrique Perez",
+      "pos": "M",
+      "jersey": "71",
+      "place": 8,
+      "short": "E. Perez",
+      "xgi90": null
+     },
+     {
+      "name": "Pasquale Mazzocchi",
+      "pos": "M",
+      "jersey": "70",
+      "place": 3,
+      "short": "P. Mazzocchi",
+      "xgi90": null
+     },
+     {
+      "name": "Antoine Hainaut",
+      "pos": "M",
+      "jersey": "18",
+      "place": 2,
+      "short": "A. Hainaut",
+      "xgi90": null
+     },
+     {
+      "name": "Akor Adams",
+      "pos": "F",
+      "jersey": "45",
+      "place": 10,
+      "short": "A. Adams",
+      "xgi90": null
+     },
+     {
+      "name": "John Yeboah",
+      "pos": "F",
+      "jersey": "10",
+      "place": 9,
+      "short": "J. Yeboah",
+      "xgi90": null
+     }
+    ]
+   }
   }
  },
  "matches": [
@@ -1177,7 +1545,7 @@
     "a": 0.4718536648203014,
     "book": "DraftKings"
    },
-   "state": "injury",
+   "state": "lineup",
    "adj": {
     "home": 0.9892027649749414,
     "away": 0.9618815707360393,
@@ -1477,9 +1845,9 @@
     "risks": [
      "피오렌티나 결손 13% — Giovanni Fabbian(M·결장), Christ Inao Oulai(M·결장), Moise Kean(F·결장)",
      "라치오 결손 18% — Nuno Tavares(D·결장), Kenneth Taylor(M·결장), Nicolo Rovella(M·결장)",
-     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+     "선발 XI 공개분이 반영된 상태입니다. 킥오프까지 라인업이 바뀌면 다시 계산합니다."
     ],
-    "state": "injury"
+    "state": "lineup"
    }
   },
   {
@@ -1540,7 +1908,7 @@
     "a": 0.308466051969824,
     "book": "DraftKings"
    },
-   "state": "injury",
+   "state": "lineup",
    "adj": {
     "home": 0.9799538256423093,
     "away": 1.042381301259661,
@@ -1835,9 +2203,9 @@
     "risks": [
      "토리노 결손 15% — Rolando Mandragora(M·결장), Ivan Ilic(M·결장), Ardian Ismajli(D·결장)",
      "베네치아 결손 4% — Juan Jesus(D·결장)",
-     "선발 XI 미공개 — 킥오프 70분 전 자동 갱신에서 ESPN 선발 XI(공개 시)와 부상 정보를 다시 반영합니다."
+     "선발 XI 공개분이 반영된 상태입니다. 킥오프까지 라인업이 바뀌면 다시 계산합니다."
     ],
-    "state": "injury"
+    "state": "lineup"
    }
   },
   {
@@ -4722,19 +5090,19 @@
  ],
  "track": {
   "live": {
-   "evaluated": 10,
-   "hits": 5,
-   "accuracy": 0.5,
-   "log_loss": 1.0345,
-   "brier": 0.6178,
+   "evaluated": 11,
+   "hits": 6,
+   "accuracy": 0.5455,
+   "log_loss": 1.0269,
+   "brier": 0.613,
    "score_exact": 2
   },
   "by_outcome": {
    "h": {
     "label": "홈승",
-    "picks": 7,
-    "hits": 2,
-    "accuracy": 0.2857
+    "picks": 8,
+    "hits": 3,
+    "accuracy": 0.375
    },
    "d": {
     "label": "무",
@@ -4750,11 +5118,11 @@
    }
   },
   "market": {
-   "evaluated": 10,
+   "evaluated": 11,
    "hits": 4,
-   "accuracy": 0.4,
-   "log_loss": 1.0338,
-   "model_log_loss": 1.0345
+   "accuracy": 0.3636,
+   "log_loss": 1.0403,
+   "model_log_loss": 1.0269
   },
   "pending": {
    "unlocked": 10,
@@ -4793,6 +5161,42 @@
    "archived": 21
   },
   "results": [
+   {
+    "fixture_id": 401875057,
+    "season": "2026-27",
+    "gameweek": 16,
+    "gw_label": "16R",
+    "kickoff_utc": "2027-01-02T11:30Z",
+    "kickoff_kst": "1.2 (토) 20:30",
+    "home_team": "Cagliari",
+    "away_team": "Genoa",
+    "state": "lineup",
+    "locked_at_kst": "2027-01-02 20:01",
+    "p": {
+     "h": 0.3865,
+     "d": 0.3052,
+     "a": 0.3083
+    },
+    "predicted_score": "1-0",
+    "home_goals": 2,
+    "away_goals": 1,
+    "actual": "h",
+    "actual_ko": "홈승",
+    "pick": "h",
+    "pick_ko": "홈승",
+    "hit": true,
+    "log_loss": 0.9506,
+    "brier": 0.5646,
+    "score_exact": false,
+    "market": {
+     "h": 0.3313,
+     "d": 0.3313,
+     "a": 0.3373
+    },
+    "market_pick": "a",
+    "market_hit": false,
+    "market_log_loss": 1.1047
+   },
    {
     "fixture_id": 401874777,
     "season": "2026-27",
